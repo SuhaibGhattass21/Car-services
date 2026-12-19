@@ -57,6 +57,9 @@ import { PostgresRoster } from './modules/identity/infrastructure/postgres-roste
 import { MeTrainingController } from './modules/identity/presentation/me-training-controller'
 import { TrainingService } from './modules/identity/application/training'
 import { PostgresTraining } from './modules/identity/infrastructure/postgres-training'
+import { ShiftsController } from './modules/identity/presentation/shifts-controller'
+import { ShiftService } from './modules/identity/application/shifts'
+import { PostgresShifts } from './modules/identity/infrastructure/postgres-shifts'
 import { DepartmentsController } from './modules/identity/presentation/departments-controller'
 import { DepartmentService } from './modules/identity/application/departments'
 import { PostgresDepartments } from './modules/identity/infrastructure/postgres-departments'
@@ -103,6 +106,7 @@ let capabilities: Capabilities = new NoCapabilities()
     DelegationsController,
     EvaluationsController,
     LeaveRequestsController,
+    ShiftsController,
     RolesController,
     GrantRulesController,
     StaffRolesController,
@@ -192,6 +196,12 @@ let capabilities: Capabilities = new NoCapabilities()
       provide: EnrollMfa,
       inject: [Connections],
       useFactory: (c: Connections) => new EnrollMfa(new PostgresMfaEnrollments(c.db, c.redis)),
+    },
+    {
+      provide: ShiftService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new ShiftService(new PostgresShifts(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: LeaveService,

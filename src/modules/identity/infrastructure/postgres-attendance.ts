@@ -81,7 +81,7 @@ export class PostgresAttendance implements AttendanceBook {
   private async lock(m: EntityManager, id: string) {
     return (
       await m.query(
-        `select a.id,a.version,a.state,a.check_in,a.check_out,a.reviewer,sh.staff,w.actor,w.manager
+        `select a.id,a.shift,a.version,a.state,a.check_in,a.check_out,a.reviewer,sh.staff,w.actor,w.manager
  from attendance a join shift sh ON sh.id=a.shift join staff w ON w.id=sh.staff where a.id=$1 for update of a`,
         [id],
       )
@@ -132,6 +132,11 @@ export class PostgresAttendance implements AttendanceBook {
       await claimKey<Receipt>(m, 'post_attendance_id_check_out', i.key, i.requestHash, null)
       if (a.version !== i.version) throw stop('stale')
       if (a.state !== 'open') throw stop('invalid_state')
+      // Closing the interval closes the shift (transition active -> completed).
+      await m.query(
+        `update shift set state='completed',updated_at=now(),version=version+1 where id=$1 AND state='active'`,
+        [a.shift],
+      )
       return this.finish(
         m,
         i,

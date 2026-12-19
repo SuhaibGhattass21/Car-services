@@ -1,15 +1,16 @@
 {
-  "task": "03.08",
+  "task": "03.09",
   "status": "tested",
-  "done": "03.08 me/training: own records, verified past expiry reads as expired, no trainer/proof fields. Verify 9/5/28 x3",
-  "next": "03.09 shifts; bootstrap decision; gate 01.99 evidence",
+  "done": "03.09 shifts: create/cancel by scope with overlap and leave rules, check-in derives attendance, attendance check-out completes shift. Verify 9/5/29 x3",
+  "next": "03.10 trainings; bootstrap decision; gate 01.99 evidence",
   "files": [
-    "tests/me-training.e2e.test.cjs",
+    "tests/shifts.e2e.test.cjs",
     "src/main.ts",
-    "src/modules/identity/infrastructure/postgres-training.ts"
+    "src/modules/identity/infrastructure/postgres-shifts.ts",
+    "src/modules/identity/infrastructure/postgres-attendance.ts"
   ],
   "tokens": 0,
   "errors": [],
-  "at": "2026-12-19T06:43:48.964Z",
-  "base": "c7fdff1"
+  "at": "2026-12-19T06:58:36.823Z",
+  "base": "f186d4b"
 }
