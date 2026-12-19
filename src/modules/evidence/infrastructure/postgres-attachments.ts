@@ -20,14 +20,20 @@ const CTX = `cross join lateral (select
   else (select job from handover where id=a.target) end job,
  case when a.target_type='work_order' then a.target end work) c`
 const LINK = `((t.request IS NOT NULL AND t.request=c.req) OR (t.job IS NOT NULL AND t.job=c.job) OR (t.work IS NOT NULL AND t.work=c.work))`
-const FROM = `attachment a join asset s on s.id=a.asset ${CTX} left join staff me on me.actor=$1`
+export const FROM = `attachment a join asset s on s.id=a.asset ${CTX} left join staff me on me.actor=$1`
 // $1 caller's principal, $2 customer, $3 all, $4 department, $5 assigned.
 // The uploader and organization scope see everything. Visibility widens reach step by step.
-const VISIBLE = `($3::boolean OR s.owner=$1
+export const VISIBLE = `($3::boolean OR s.owner=$1
  OR ($2::boolean AND a.visibility='customer' AND exists(select 1 from request r join customer u on u.id=r.owner where r.id=c.req AND u.actor=$1))
  OR (NOT $2::boolean AND $5::boolean AND a.visibility IN ('related','operations','customer') AND exists(select 1 from task t where t.owner=me.id AND ${LINK}))
  OR (NOT $2::boolean AND $4::boolean AND a.visibility IN ('operations','customer') AND exists(select 1 from task t where t.department=me.department AND ${LINK})))`
-const args = (x: AttachmentReach, self: string) => [self, x.customer, x.all, x.department, x.assigned]
+export const args = (x: AttachmentReach, self: string) => [
+  self,
+  x.customer,
+  x.all,
+  x.department,
+  x.assigned,
+]
 
 /** Resolves a record to its request, job and work order. Null when it does not exist. */
 async function contextOf(m: EntityManager, type: string, id: string) {

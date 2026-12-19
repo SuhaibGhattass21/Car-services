@@ -114,6 +114,10 @@ import { PostgresAttachments } from './modules/evidence/infrastructure/postgres-
 import { AuditEventsController } from './modules/evidence/presentation/audit-events-controller'
 import { AuditEventService } from './modules/evidence/application/audit-events'
 import { PostgresAuditEvents } from './modules/evidence/infrastructure/postgres-audit-events'
+import { FilesController } from './modules/evidence/presentation/files-controller'
+import { FileService } from './modules/evidence/application/files'
+import { UnavailableStorage, type ObjectStorage } from './modules/evidence/application/storage'
+import { PostgresFiles } from './modules/evidence/infrastructure/postgres-files'
 import { PostgresExceptionRecords } from './modules/workflow/infrastructure/postgres-exception-records'
 import { OfferingsController } from './modules/catalog/presentation/offerings-controller'
 import { OfferingService } from './modules/catalog/application/offerings'
@@ -153,6 +157,7 @@ import { PostgresDirectory } from './modules/catalog/infrastructure/postgres-dir
 let codeSender: CodeSender = new UnavailableSender()
 let invitationSender: InvitationSender = new UnavailableInvitations()
 let capabilities: Capabilities = new NoCapabilities()
+let storage: ObjectStorage = new UnavailableStorage()
 @Module({
   controllers: [
     HealthController,
@@ -177,6 +182,7 @@ let capabilities: Capabilities = new NoCapabilities()
     TransitionsController,
     AttachmentsController,
     AuditEventsController,
+    FilesController,
     ApprovalsController,
     TasksController,
     TemplatesController,
@@ -376,6 +382,12 @@ let capabilities: Capabilities = new NoCapabilities()
         new AuditEventService(new PostgresAuditEvents(c.db), new PostgresAuthorizer(c.db)),
     },
     {
+      provide: FileService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new FileService(new PostgresFiles(c.db), new PostgresAuthorizer(c.db), capabilities, storage),
+    },
+    {
       provide: OfferingService,
       inject: [Connections],
       useFactory: (c: Connections) => new OfferingService(new PostgresOfferings(c.db)),
@@ -498,11 +510,13 @@ export async function createApp(
     codeSender?: CodeSender
     invitationSender?: InvitationSender
     capabilities?: Capabilities
+    storage?: ObjectStorage
   } = {},
 ) {
   if (options.codeSender) codeSender = options.codeSender
   if (options.invitationSender) invitationSender = options.invitationSender
   if (options.capabilities) capabilities = options.capabilities
+  if (options.storage) storage = options.storage
   const app = await NestFactory.create(AppModule, { abortOnError: false, logger: false })
   app.use(helmet())
   const origins = (process.env.ALLOWED_ORIGINS ?? '')
