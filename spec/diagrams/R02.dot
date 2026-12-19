@@ -1,0 +1,17 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=TB,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"ownership" -> "customer" [label="customer  1"];
+"ownership" -> "vehicle" [label="vehicle  1"];
+"history_share" -> "ownership" [label="ownership  1"];
+"history_share" -> "job" [label="original_job  1"];
+"representative" -> "customer" [label="owner  1"];
+"representative" -> "request" [label="request  1"];
+"request" -> "customer" [label="owner  0..1"];
+"request" -> "vehicle" [label="vehicle  1"];
+"request" -> "job" [label="parent_job  0..1"];
+"job" -> "request" [label="request  1  unique"];
+"job" -> "vehicle" [label="vehicle  1"];
+"job" -> "customer" [label="owner  0..1"];
+}

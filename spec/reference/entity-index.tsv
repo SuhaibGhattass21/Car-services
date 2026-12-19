@@ -1,0 +1,107 @@
+module	entity	summary	composite_unique	checks
+01	principal	Login identity independent of customer and personnel records		
+01	session_record	Revocable device session		
+01	challenge	Single use proof bound to the action and content		
+01	department	Organization and queue boundary		
+01	role	Predefined role with configurable permissions		
+01	grant_rule	Allowed operation within a role scope	role operation scope	
+01	staff_role	Effective role within one department		
+02	staff	Personnel and restricted field contractors		
+02	shift	Employee availability window		
+02	attendance	Reviewed work interval		
+02	leave_request	Absence blocks scheduling when approved		
+02	training	Onboarding, competency and certification history		
+02	evaluation	Manager assessment tied to measured throughput		
+02	delegation	Time limited acting manager assignment		manager <> delegate
+03	customer	Registered vehicle owner profile		
+03	address	Saved contact or preferred destination		
+03	vehicle	One record per normalized registration plate		
+03	ownership	Effective relationship with consent evidence		
+03	history_share	Per job history allowed after ownership transfer		
+03	representative	Named delegate limited to the request and resulting job		
+03	interaction	CRM log and follow-up queue		
+04	lookup	Bilingual reference option with parent hierarchy	family code	
+04	policy	Approved configuration revision including fees and thresholds	family scope revision	
+04	service	One version of an offered service	code revision	
+04	eligibility	Allowed vehicle family and year range		
+04	bundle_item	Catalog grouping only		
+04	template	Immutable published workflow or form revision	kind code revision	
+04	question	Typed field or checklist criterion	template code	
+04	submission	Pinned form response with capture attribution		
+04	answer	One typed response including unknown and inapplicable	submission question	
+05	request	Intake before commercial confirmation		(lat IS NULL) = (lon IS NULL) AND address IS NOT NULL OR lat IS NOT NULL
+05	request_item	Selected service and pinned intake definition	request service	
+05	triage	Breakdown-specific risk report and operational verification		
+05	fee_offer	Versioned charge before dispatch or later transport	request revision purpose	
+05	fee_component	Disclosed charge item		
+05	job	Confirmed engagement with separate commercial records	request	
+05	work_order	Executable service or corrective scope		
+05	job_hold	Independent blocker with reason and clearing authority		
+05	appointment	Preferred and confirmed visit with capacity decision		
+06	task	Department queue item with exclusive claimant		
+06	task_link	Prerequisite or manually authorized parallel route	predecessor successor	predecessor <> successor
+06	approval	Immutable vote on a specific record revision	target_type target revision action voter	
+06	exception_record	Override request or controlled privileged operation		
+06	transition	State change history and elapsed time reporting		
+07	district	Alexandria dispatch boundary		
+07	team	Single assigned service district		
+07	team_member	Effective staff assignment		
+07	fleet_unit	Company service vehicle		
+07	fleet_event	Fuel, scheduled maintenance, failure and cost history		
+07	dispatch	One assignment attempt including resource readiness		
+07	delay	Documented service delay		
+07	field_report	Roadside inspection and recommendations		
+08	tracking	Explicit GPS source association for unit or customer vehicle		(vehicle IS NULL) <> (unit IS NULL)
+08	position	Time-stamped reading independent of signatures	tracking event_key	
+08	custody	One possession chain may cover several jobs		
+08	handover	Transfer and fresh location evidence		fuel_pct BETWEEN 0 AND 100 AND (lat IS NULL) = (lon IS NULL)
+08	signature	Individual confirmation of a fixed evidence digest	handover signer digest	
+08	leg	One pickup, transfer or delivery movement		
+09	provider	Directory only for internal and external fulfillment		
+09	compatibility	Supplier and vehicle make index		
+09	resource	Workshop bay, technician or tool		
+09	reservation	Exclusive time allocation for an internal work order		
+09	diagnosis	Versioned findings before scope approval		
+09	repair_log	Actual work, functional tests and outcome		
+09	internal_feedback	Restricted workshop notes for designated Operations		
+10	quotation	Commercial version approved by customer OTP	ref revision	
+10	quote_line	Selling and internal cost fields separated by projection		
+10	quote_acceptance	One successful acceptance for one immutable revision	quote challenge	
+11	part_request	Free-text requirement with work-order context		
+11	supplier_offer	Nonbinding cost and availability		
+11	purchase	Separate job and company-use orders		(kind='job' AND job IS NOT NULL) OR (kind='internal' AND job IS NULL AND department IS NOT NULL)
+11	purchase_line	Ordered item linked to a quote for job buying		
+11	movement	Immutable quantity receipt, issue, supplier return or replacement		
+11	consumption	Actual use by technical or field staff		
+12	qc_report	Independent inspection and rework decision		
+12	qc_item	Result for one criterion	report criterion	
+12	release_exception	Noncritical disclosure and owner consent		
+12	delivery	Delivery appointment and physical outcome		
+12	warranty	Actual documented provider coverage		
+12	support_case	CRM issue, incident, deletion, dispute or callback		
+12	claim	Manual warranty assessment		
+12	survey	Required invitation with voluntary response		
+13	invoice	Versioned operational statement per job	ref revision	
+13	invoice_line	Approved customer charge origin and snapshot		(quote_line IS NULL) <> (component IS NULL)
+13	payment	Cash or manually verified InstaPay tender		amount > 0 AND (method <> 'instapay' OR (proof IS NOT NULL AND transaction_ref IS NOT NULL))
+13	allocation	Verified funds applied to one source		(CASE WHEN invoice_line IS NULL THEN 0 ELSE 1 END + CASE WHEN component IS NULL THEN 0 ELSE 1 END + CASE WHEN quote IS NULL THEN 0 ELSE 1 END)=1 AND amount > 0
+13	adjustment	Dual-authorized debit, credit or refund		
+13	cash_batch	Daily field cashier settlement	agent day	
+13	cash_entry	Unique receipt in daily settlement		
+14	expense	Incurred direct cost or internal expense		
+14	settlement	Payment or advance to a partner		
+14	settlement_item	Match advances and partial payments to expense		
+15	asset	Private immutable evidence revision		
+15	attachment	Authorized association and visibility		
+15	milestone	Operations-approved customer-safe update		
+15	notification	Idempotent delivery and read history		
+15	audit_event	Critical redacted history		
+15	outbox	Atomic asynchronous event		
+15	dedup	Scoped command replay protection	scope key	
+15	export_job	Scoped background report generation		
+15	push_device	Revocable customer or staff notification registration		
+15	sync_item	Idempotent offline submission outcome	staff device client_id	
+03	delegation_intent	Unconsumed authorization before job intake		
+08	location_authority	Approved position source and purpose		(vehicle IS NULL) <> (unit IS NULL)
+12	callback_window	Priority period recorded independently of warranty		
+01	invitation	Hashed invitation or recovery link for a staff identity		

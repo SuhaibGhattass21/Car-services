@@ -1,0 +1,17 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=TB,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"service" -> "template" [label="workflow  1"];
+"service" -> "template" [label="intake  1"];
+"service" -> "template" [label="diagnosis  0..1"];
+"service" -> "template" [label="qc  1"];
+"question" -> "template" [label="template  1"];
+"submission" -> "template" [label="template  1"];
+"submission" -> "request" [label="request  0..1"];
+"answer" -> "submission" [label="submission  1"];
+"answer" -> "question" [label="question  1"];
+"request_item" -> "request" [label="request  1"];
+"request_item" -> "service" [label="service  1"];
+"request_item" -> "submission" [label="form  0..1"];
+}

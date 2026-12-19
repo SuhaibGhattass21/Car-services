@@ -1,0 +1,15 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=TB,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"role" -> "department" [label="department  0..1"];
+"grant_rule" -> "role" [label="role  1"];
+"staff_role" -> "staff" [label="staff  1"];
+"staff_role" -> "role" [label="role  1"];
+"staff" -> "principal" [label="actor  1  unique"];
+"staff" -> "department" [label="department  1"];
+"staff" -> "staff" [label="manager  0..1"];
+"shift" -> "staff" [label="staff  1"];
+"attendance" -> "shift" [label="shift  1"];
+"attendance" -> "staff" [label="reviewer  0..1"];
+}

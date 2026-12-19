@@ -1,0 +1,65 @@
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Publish candidate, deploy it, or restore a known compatible image
+        options: [publish,deploy,rollback]
+        required: true
+      digest:
+        type: string
+        description: Required for deployment or rollback, including sha256 prefix
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: automotive-production
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+  promote:
+    needs: validate
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - name: Reject unfinished product rollout
+        if: inputs.mode == 'deploy'
+        run: node scripts/check.mjs --release
+      - uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5
+        with:
+          role-to-assume: ${{ vars.RELEASE_ROLE }}
+          aws-region: eu-central-1
+      - name: Verify the selected digest belongs to this commit or a previous live release
+        if: inputs.mode != 'publish'
+        env:
+          IMAGE_DIGEST: ${{ inputs.digest }}
+          PREVIOUS: ${{ vars.ROLLBACK_DIGEST }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          [[ "$IMAGE_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+          tags=$(aws ecr describe-images --repository-name automotive-prod --image-ids imageDigest="$IMAGE_DIGEST" --query 'imageDetails[0].imageTags')
+          if [[ "$MODE" == deploy ]];then
+            jq -e --arg p "$GITHUB_SHA-" 'any(.[];startswith($p))' <<< "$tags"
+          else
+            test "$IMAGE_DIGEST" = "${PREVIOUS:?Set approved rollback digest in the protected environment}"
+            aws ecs describe-services --cluster automotive-prod --services automotive-prod-api | jq -e '.services[0].desiredCount > 0'
+          fi
+      - name: Run release
+        env:
+          IMAGE_DIGEST: ${{ inputs.digest }}
+          MODE: ${{ inputs.mode }}
+          DEPLOY_CONFIG: ${{ vars.DEPLOY_CONFIG }}
+        run: bash scripts/deploy.sh "$MODE"

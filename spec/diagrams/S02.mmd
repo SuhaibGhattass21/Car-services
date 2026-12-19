@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant P0 as Owner
+    participant P1 as Service
+    participant P2 as Operations
+    participant P3 as Field
+    participant P4 as Workshop
+    P0->>P1: Select categories, method, location and preferred time
+    P1->>P2: Submit classified request
+    P2->>P0: Confirm availability and publish reviewed fees
+    P0->>P2: Accept and satisfy deposit conditions
+    P2->>P3: Dispatch local team for pickup or visit if applicable
+    P3->>P4: Transfer with verified evidence for custody jobs
+    P4->>P2: Complete authorized work and independent QC
+    P2->>P1: Delivery preparation after quality clearance
+    P1->>P0: Schedule collection or home delivery
+    P0->>P2: Pay outstanding amounts and confirm handover
+    P2->>P0: Release after verification or retain and reschedule

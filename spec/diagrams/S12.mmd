@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant P0 as HR
+    participant P1 as Admin
+    participant P2 as Staff
+    participant P3 as Operations
+    participant P4 as Queue
+    participant P5 as Access
+    P0->>P1: Supply employee identity and department
+    P1->>P2: Activate invitation and enrollment
+    P2->>P0: Provide qualifications and check in
+    P0->>P3: Verify competencies and shift
+    P3->>P4: Enable eligible work
+    P1->>P5: Suspend principal and revoke sessions
+    P5->>P4: Return claimed tasks and alert managers
+    P4->>P3: Reassign live work with history

@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant P0 as Technical
+    participant P1 as Procurement
+    participant P2 as Operations
+    participant P3 as Finance
+    participant P4 as Owner
+    participant P5 as Workshop
+    P0->>P1: Work-order specification
+    P1->>P2: Unavailable part places affected scope on hold
+    P1->>P0: Confirm original or proposed replacement
+    P0->>P3: Reprice substitution or cost overrun
+    P3->>P4: Publish revised terms through Operations
+    P4->>P1: Authorize exact change through application
+    P1->>P1: Recheck PO approval, quote and deposit
+    P1->>P5: Receive and issue approved quantities
+    P5->>P1: Incorrect part, reverse issue and record return
+    P1->>P5: Approved replacement and reconciliation

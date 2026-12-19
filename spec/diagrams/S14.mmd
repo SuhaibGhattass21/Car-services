@@ -1,0 +1,15 @@
+sequenceDiagram
+    autonumber
+    participant P0 as Department
+    participant P1 as Procurement
+    participant P2 as Manager
+    participant P3 as Finance
+    participant P4 as Payables
+    participant P5 as Export
+    P0->>P1: Request equipment for company use
+    P1->>P2: Internal order with department and supplier
+    P2->>P1: Approve under effective internal policy
+    P1->>P3: Record receipt and supporting expense
+    P3->>P4: Apply approved advance or settlement
+    P3->>P5: Select period and authorized report fields
+    P5->>P3: Recheck scope and grant expiring download

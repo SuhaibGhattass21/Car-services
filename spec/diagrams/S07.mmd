@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant P0 as Source
+    participant P1 as API
+    participant P2 as Operations
+    participant P3 as Field
+    participant P4 as Owner
+    P0->>P1: Submit authenticated points and capture times
+    P1->>P2: Live or stale positions by subject
+    P3->>P1: Submit fresh pin and condition digest
+    P4->>P1: Sign immutable packet
+    P3->>P1: Sign separately or stage evidence offline
+    P1->>P3: Conflict if version or authority changed
+    P2->>P1: Resolve conflict and review documented exceptions
+    P1->>P2: Verify required signers and evidence
+    P1->>P4: Publish verified custody, preserve location history

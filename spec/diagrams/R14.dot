@@ -1,0 +1,11 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=LR,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"support_case" -> "job" [label="job  0..1"];
+"claim" -> "support_case" [label="support  1  unique"];
+"claim" -> "warranty" [label="coverage  0..1"];
+"claim" -> "job" [label="corrective_job  0..1"];
+"survey" -> "job" [label="job  1  unique"];
+"callback_window" -> "job" [label="job  1  unique"];
+}

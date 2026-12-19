@@ -1,0 +1,90 @@
+ID	Diagram title	Family	PDF page	Source
+A01	System context	Architecture	3	A01.dot
+A02	Deployment and trust boundaries	Architecture	4	A02.dot
+D01	Intake and district assignment	Data flow	5	D01.dot
+D02	Workshop and procurement	Data flow	6	D02.dot
+D03	Custody and location evidence	Data flow	7	D03.dot
+D04	Money and obligations	Data flow	8	D04.dot
+D05	Feedback and privacy	Data flow	9	D05.dot
+S01	Guest emergency and conversion	Sequence	10	S01.mmd
+S02	Scheduled appointment and delivery	Sequence	11	S02.mmd
+S03	Roadside service and towing branch	Sequence	12	S03.mmd
+S04	Task claim, rejection and approval	Sequence	13	S04.mmd
+S05	Workshop diagnosis and quotation	Sequence	14	S05.mmd
+S06	Parts exceptions and work authorization	Sequence	15	S06.mmd
+S07	GPS, handover and offline recovery	Sequence	16	S07.mmd
+S08	QC, rework and shared release	Sequence	17	S08.mmd
+S09	Payment, credit and refund	Sequence	18	S09.mmd
+S10	Callback and provider claim	Sequence	19	S10.mmd
+S11	Operations publication and durable delivery	Sequence	20	S11.mmd
+S12	Staff onboarding and suspension	Sequence	21	S12.mmd
+S13	Vehicle ownership and privacy	Sequence	22	S13.mmd
+S14	Internal supply purchase and export	Sequence	23	S14.mmd
+T01	Request	State	24	T01.dot
+T02	Job	State	25	T02.dot
+T03	Task	State	26	T03.dot
+T04	Quotation	State	27	T04.dot
+T05	Work Order	State	28	T05.dot
+T06	Dispatch	State	29	T06.dot
+T07	Handover	State	30	T07.dot
+T08	Leg	State	31	T08.dot
+T09	Purchase	State	32	T09.dot
+T10	Qc Report	State	33	T10.dot
+T11	Invoice	State	34	T11.dot
+T12	Payment	State	35	T12.dot
+T13	Adjustment	State	36	T13.dot
+T14	Support Case	State	37	T14.dot
+T15	Tracking	State	38	T15.dot
+T16	Principal	State	39	T16.dot
+T17	Shift	State	40	T17.dot
+T18	Attendance	State	41	T18.dot
+T19	Leave Request	State	42	T19.dot
+T20	Training	State	43	T20.dot
+T21	Policy	State	44	T21.dot
+T22	Template	State	45	T22.dot
+T23	Fee Offer	State	46	T23.dot
+T24	Appointment	State	47	T24.dot
+T25	Exception Record	State	48	T25.dot
+T26	Custody	State	49	T26.dot
+T27	Reservation	State	50	T27.dot
+T28	Diagnosis	State	51	T28.dot
+T29	Part Request	State	52	T29.dot
+T30	Release Exception	State	53	T30.dot
+T31	Delivery	State	54	T31.dot
+T32	Cash Batch	State	55	T32.dot
+T33	Expense	State	56	T33.dot
+T34	Settlement	State	57	T34.dot
+T35	Asset	State	58	T35.dot
+T36	Notification	State	59	T36.dot
+T37	Export Job	State	60	T37.dot
+E01	Access and identity	Module relationships	61	E01.dot
+E02	Workforce	Module relationships	62	E02.dot
+E03	Customer and vehicle	Module relationships	63	E03.dot
+E04	Configuration and service catalog	Module relationships	64	E04.dot
+E05	Requests and jobs	Module relationships	65	E05.dot
+E06	Routing and approvals	Module relationships	66	E06.dot
+E07	Dispatch and fleet	Module relationships	67	E07.dot
+E08	Tracking and custody	Module relationships	68	E08.dot
+E09	Technical and partners	Module relationships	69	E09.dot
+E10	Quotations	Module relationships	70	E10.dot
+E11	Procurement	Module relationships	71	E11.dot
+E12	Quality and after-sales	Module relationships	72	E12.dot
+E13	Customer finance	Module relationships	73	E13.dot
+E14	Operational costs	Module relationships	74	E14.dot
+E15	Evidence, publication and reliability	Module relationships	75	E15.dot
+R01	Staff and authority	Foreign key diagram	76	R01.dot
+R02	Owner and vehicle history	Foreign key diagram	77	R02.dot
+R03	Intake and forms	Foreign key diagram	78	R03.dot
+R04	Initial price and conversion	Foreign key diagram	79	R04.dot
+R05	District dispatch	Foreign key diagram	80	R05.dot
+R06	Position and custody evidence	Foreign key diagram	81	R06.dot
+R07	Vehicle movements	Foreign key diagram	82	R07.dot
+R08	Workflow ownership	Foreign key diagram	83	R08.dot
+R09	Diagnosis and workshop capacity	Foreign key diagram	84	R09.dot
+R10	Quotation authority	Foreign key diagram	85	R10.dot
+R11	Procurement and issuance	Foreign key diagram	86	R11.dot
+R12	Independent quality review	Foreign key diagram	87	R12.dot
+R13	Shared vehicle release	Foreign key diagram	88	R13.dot
+R14	After-sales and claims	Foreign key diagram	89	R14.dot
+R15	Expense settlement	Foreign key diagram	90	R15.dot
+R16	Customer communications	Foreign key diagram	91	R16.dot

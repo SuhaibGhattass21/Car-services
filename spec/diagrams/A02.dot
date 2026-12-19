@@ -1,0 +1,22 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=TB,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"Flutter apps" [style="filled",fillcolor="#07203E",fontcolor="white",color="#07203E"];
+"Next.js admin" [style="filled",fillcolor="#07203E",fontcolor="white",color="#07203E"];
+"GPS source" [style="filled",fillcolor="#07203E",fontcolor="white",color="#07203E"];
+"PostgreSQL" [shape=cylinder,fillcolor="#F1F5FA",color="#6085A7"];
+"Private S3" [shape=cylinder,fillcolor="#F1F5FA",color="#6085A7"];
+"Redis queue" [shape=cylinder,fillcolor="#F1F5FA",color="#6085A7"];
+"Providers" [style="filled",fillcolor="#07203E",fontcolor="white",color="#07203E"];
+"Flutter apps" -> "API edge" [label="HTTPS requests and\npolling"];
+"Next.js admin" -> "API edge" [label="Staff session and CSRF"];
+"GPS source" -> "API edge" [label="Bound device readings"];
+"API edge" -> "NestJS" [label="Authenticated REST\ncommands"];
+"NestJS" -> "PostgreSQL" [label="Domain writes, history\nand outbox"];
+"NestJS" -> "Private S3" [label="Scoped upload or\ndownload grants"];
+"PostgreSQL" -> "Workers" [label="Committed outbox rows"];
+"Workers" -> "Redis queue" [label="Deduplicated BullMQ\njobs"];
+"Redis queue" -> "Workers" [label="Retry or execute"];
+"Workers" -> "Providers" [label="Notifications and\nstatus checks"];
+}

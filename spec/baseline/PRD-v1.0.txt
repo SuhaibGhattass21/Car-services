@@ -1,0 +1,1841 @@
+
+### PRD page 1
+A U T O M O T I V E    S E R V I C E    P L A T F O R M
+Product requirements document
+Implementation guide for the Alexandria launch
+Document control
+Phase 1
+Baseline
+Approved BRD v1.1, D01 to D05 and REC-01 to REC-20
+Prepared
+19 December 2026 by Ethereal Software Solutions
+Applications
+Customer and field Flutter apps, Next.js administration portal
+Contract set
+API v1, PostgreSQL model, system atlas and verification pack
+Status
+Engineering specification for implementation and review. Production release
+depends on the readiness checks in this document.
+
+### PRD page 2
+PRODUCT SCOPE
+Delivery scope and implementation authority
+Product outcome
+Coordinate a private passenger car service from app or call-center intake through emergency dispatch or
+appointment, diagnosis, authorization, completion, payment, verified return and after-sales support. Launch
+one Alexandria operation with 24-hour emergency intake and scheduled services.
+Business authority
+The approved BRD v1.1 governs business behavior. All 20 reconciliation decisions apply together with D01 to
+D05. Retain the company as coordinator. External partner organizations receive no application account.
+Restricted individual contractors may use the field app. Service language is Arabic or English, currency EGP and
+business timezone Africa/Cairo.
+Engineering choices
+Module boundaries, route names, data types, events, error codes and test budgets in this pack are proposed
+implementation decisions. They can be reviewed without reopening settled business policy. Scope any change
+to the affected contract, tests and diagram. The prototype schema is a migration starting point.
+Where to start
+Read this guide with the system atlas and dictionary. Each module links to its storage group, API tag and
+diagrams. Start with identity and configuration, then implement one full emergency flow. Extend the same
+authorization, settlement and release checks to scheduled and linked jobs.
+Open evidence
+The Google Sites triage workflow required authentication and the stakeholder PDF did not contain the
+embedded page 2 diagram. Use the approved ten groups. Keep additional diagnostic branching and any
+differing handoffs pending OP-16. The original workflow and the reviewed stakeholder text remain contextual
+sources.
+Launch exclusions
+No corporate account structure, multiple operating branches, recurring plan, direct partner booking, selectable
+quotation packages, warehouse, general ledger, payroll, automated tax filing, recruitment system, marketing
+automation or general company warranty.
+
+### PRD page 3
+NAVIGATION BY FUNCTIONAL RESPONSIBILITY
+Implementation map
+Area
+Screens and API groups
+Atlas
+01 Account access and permissions
+Sign-in, staff invitations, OTP challenge, session list and
+access editor
+A01 A02 S01 S04 S12
+E01 T16
+02 HR, attendance and qualifications
+Personnel, roster, absence calendar, training register and
+performance reviews
+S04 S12 E02 T17 T18 T19
+T20
+03 Customer records, representatives
+and CRM
+Customer profile, vehicle garage, CRM thread and follow-up
+calendar
+D01 S01 S13 E03
+04 Catalog, templates and configuration
+Bilingual service editor, reference lists, rule versions and
+form preview
+A01 D01 E04 T21 T22
+05 Intake, appointment and job
+conversion
+Customer request wizard, call center, appointments and
+Operations review
+D01 S01 S02 S03 S08
+E05 T01 T02 T05 T23
+T24
+06 Queues, dependencies and
+independent approvals
+My work, manager inbox, exceptions and dependency view
+S04 S05 S09 E06 T03 T25
+07 District dispatch and field operations
+District queue, fleet board, route brief, field inspection and
+dispatch attempts
+D01 S01 S03 S07 E07
+T06
+08 Continuous tracking and custody
+Live map, vehicle trace, transfer packet, signature and
+verification inbox
+D03 S07 S08 E08 T07
+T08 T15 T26
+09 Workshops and technical decisions
+Reception, diagnosis, resources, work orders and restricted
+feedback
+D02 D05 S05 S06 E09
+T27 T28
+10 Pricing, quotation and OTP
+Pricing workspace, quotation versions, publication and
+authorization history
+D02 S03 S05 S06 E10
+T04
+11 Purchasing and parts movement
+Sourcing, supplier directory, purchase orders, job balances
+and internal supplies
+D02 S06 S14 E11 T09
+T29
+12 QC, vehicle return and after-sales
+QC queue, corrective orders, release review, delivery and
+priority support
+D02 S08 S10 E12 T10
+T14 T30 T31
+13 Customer payments and settlement
+Deposit queue, payment verification, invoice revisions,
+refunds and daily cash
+D04 S08 S09 E13 T11
+T12 T13 T32
+14 Expenses, partner payables and
+reporting
+Payables ledger, supplier advances, accountant reports and
+job profitability
+D04 S09 S14 E14 T33
+T34
+15 Evidence, publishing and operational
+reliability
+Evidence viewer, publication console, notifications, audit
+and exports
+D05 S07 S11 S14 E15
+T35 T36 T37
+
+### PRD page 4
+PLATFORM DESIGN
+Architecture and ownership
+Applications
+Next.js and TypeScript provide the staff portal. Flutter delivers separate customer and field apps. Generate
+typed clients from contracts/openapi.json. Do not share private administration serializers with customer code.
+Keep all quote calculations, entitlements, financial verification and release decisions on the server.
+Modular monolith
+NestJS and TypeScript host the 15 domain modules. Keep controllers and DTOs in transport, command/query
+handlers in application, rules in domain and TypeORM adapters in infrastructure. One owning module writes
+each record. Other modules call its exported application interface using the same unit of work for atomic
+actions.
+Persistence
+Use managed PostgreSQL and explicit TypeORM migrations. The reference SQL creates tables before foreign
+keys to allow circular references. Supply UUIDs in the application. Increment version and updated_at on every
+mutation. Keep history append-only. Map optional omitted wire values to SQL null only where allowed.
+Workers and storage
+Run separate worker containers alongside the API on AWS EC2 with Docker. Redis and BullMQ schedule
+deliveries and exports. PostgreSQL remains authoritative for business state and pending messages. Evidence
+uses private S3-compatible objects. OSM-based routing supports Operations confirmation of road distance.
+Boundary between GPS and polling
+Authenticated devices supply a continuous stream of observations at a policy-controlled cadence. The user
+interface uses periodic HTTP polling with cursors and last-update timestamps. No source has been selected for
+customer vehicles at external workshops. Coverage and hardware require an explicit OP-15 decision.
+Environments
+Use isolated development, test, staging and production data, queues, storage and credentials. Use test doubles
+for providers until approved. Separate configuration from code and keep release artifacts immutable. Provision
+the first authorized administrator through a one-time bootstrap, then disable bootstrap access.
+
+### PRD page 5
+INTERACTION REQUIREMENTS
+Client behavior and record access
+Queue pattern
+Each queue shows reference, status, age, priority, separate hazard flag, owner, next permitted action and
+blockers where applicable. Filter by date, service, status and responsible team. Show pending, empty, failed,
+stale and permission-denied states. Refresh after commands and retain the user’s filters.
+Detail pattern
+Use a common record header, permitted linked records, current evidence and time-ordered history. Display the
+active version clearly. For a blocked action show the exact unmet condition and responsible department. Hide
+disallowed actions and enforce the same checks at the API.
+Arabic and English
+Use RTL for Arabic and LTR for English. Keep registration plates, phone numbers, references and amounts
+readable in mixed-direction text. Store UTC instants, render Africa/Cairo local dates and preserve offsets
+around clock changes. Translate API error codes on the client. Test keyboard navigation, screen-reader labels,
+focus restoration and color-independent error labels.
+Customer and field access
+After emergency submission a guest sees only initial dispatch actions. Registration unlocks authorized activity.
+Show customers a simplified published timeline, current vehicle location, charges, approvals and evidence.
+Field assignments expose the minimum necessary contact, vehicle, route, tasks and forms. Clear offline data on
+revocation at the next connectivity check.
+Confirmations and conflicts
+Before irreversible actions show amount, service scope, vehicle and version. After a 412, reload the current
+snapshot, preserve the draft separately, and require a fresh review. Do not automatically resubmit a changed
+financial, signature or custody decision.
+Evidence and printing
+Generate readable bilingual handover, service report, itemized invoice, payment receipt and approved exports.
+Preserve document reference and revision. Do not include raw internal feedback, employee cost or hidden
+markup on customer outputs.
+
+### PRD page 6
+MODULE 01   /   ACCESS AND IDENTITY
+Account access and permissions
+Workspace
+Primary users
+Sign-in, staff invitations, OTP challenge, session list and access editor
+Customer, contracted employee, staff,
+Super Admin
+Entry and validation
+The customer enters a phone number and receives an SMS challenge. Link OTP proof to its purpose, target,
+version and expiry. Consume a successful code once. Account creation and quote approval use separate
+challenges. A verified emergency contact can proceed through D01 without gaining customer privileges.
+Processing and handoff
+Staff use a username or email with password. Require an enrolled second factor for Super Admin and financial
+approvers. An activation credential can open enrollment only. Issue a normal session only after all required
+factors succeed. Revocation affects API calls, polling, downloads and offline synchronization.
+Completion and evidence
+Resolve staff roles against a single current department. Check explicit action grants, relationship and scope at
+every handler. Acting managers may approve ordinary work during a recorded delegation. Sensitive dual
+approval always needs two distinct eligible people. Revoke access and return claimed work when employment
+ends.
+Exceptions and restrictions
+If an OTP expires, request a fresh challenge without duplicating the underlying draft. Return the same recovery
+response for unknown staff accounts. Block a contractor who requests an unassigned job even with a valid token.
+Acceptance test
+Issue a dispatch challenge and try to use it against a quote. The quote remains pending. Disable a staff member
+during an active session and verify that the next request fails and the task returns to its queue.
+Trace D01 D04 REC-06 REC-14 REC-20 / Atlas A01 A02 S01 S04 S12 E01 T16 / Dictionary group 01
+
+### PRD page 7
+MODULE 02   /   WORKFORCE
+HR, attendance and qualifications
+Workspace
+Primary users
+Personnel, roster, absence calendar, training register and performance
+reviews
+HR, manager, employee
+Entry and validation
+Create a personnel record linked to the individual login. Capture employment type, title, department, supervisor
+and required documents. Assignment eligibility uses current status, shift, approved absence, role, certification,
+workload and active district assignment.
+Processing and handoff
+Employees check in and out of their own shift. Managers review discrepancies and return disputed entries for
+correction. A leave request records dates, category, decision and reviewer. Flag affected assignments for
+reassignment before finalizing a conflicting roster.
+Completion and evidence
+Track onboarding activities, training completion, evidence, verified skills and certification expiry. Preserve prior
+qualifications for historical assignments. Performance combines completed tasks within a period with a manager
+assessment. Keep recruitment, salaries and payroll outside this release.
+Exceptions and restrictions
+A shift override requires explicit authority and a recorded reason. It cannot grant missing district or technical
+eligibility. Exact workload limits and qualification rules remain OP-06 and OP-17.
+Acceptance test
+Approve leave for a technician with a scheduled visit. Confirm that Operations sees the conflict, a second
+assignment is refused and the technician cannot claim a competing task.
+Trace REC-18 REC-20 / Atlas S04 S12 E02 T17 T18 T19 T20 / Dictionary group 02
+
+### PRD page 8
+MODULE 03   /   CUSTOMER AND VEHICLE
+Customer records, representatives and CRM
+Workspace
+Primary users
+Customer profile, vehicle garage, CRM thread and follow-up calendar
+Owner, one-job representative,
+Customer Service
+Entry and validation
+Normalize phone numbers and plate text before matching. Map relevant letter and digit variants with an
+approved reference table. Preserve original display text. Choose make, model and year from controlled values.
+Model must belong to the selected make. A duplicate plate starts ownership review without exposing the current
+owner.
+Processing and handoff
+Use an owner-authorized intent for a representative initiating a request. Bind the verified delegate phone and
+consume the intent for one request and its job. Permit only the named operations. Keep quote approval and
+payments with the owner. Physical signature procedure for representatives remains OP-12.
+Completion and evidence
+On verified transfer, close the old relationship and open the new one atomically. Retain historical attribution and
+release only selected consented history. Log calls and WhatsApp summaries, outcome, follow-up time and
+employee. Account deletion opens a case with active job, dispute and balance checks.
+Exceptions and restrictions
+Administrative review is required for account deletion. Deactivate access separately from any purge. Delay
+removal of protected evidence pending OP-05. A recycled plate or uncertain identity is a review case.
+Acceptance test
+Transfer a vehicle with one shared job and two unshared jobs. Confirm that the new owner can retrieve only the
+shared service history, without original payer, phone, receipts or unrelated media.
+Trace D01 D02 REC-06 / Atlas D01 S01 S13 E03 / Dictionary group 03
+
+### PRD page 9
+MODULE 04   /   CONFIGURATION AND SERVICE CATALOG
+Catalog, templates and configuration
+Workspace
+Primary users
+Bilingual service editor, reference lists, rule versions and form preview
+Super Admin, Finance, customer
+Entry and validation
+Configure emergency, towing, mechanical, electrical, diagnostics, maintenance, tires, batteries, bodywork,
+painting, detailing, accessories, enhancements and Other. Choose eligible vehicle, urgency, duration, fulfillment,
+fees and predefined workflow. Catalog bundles group selections. Each quotation remains a single
+accept-or-decline decision.
+Processing and handoff
+When a service is activated, validate all linked templates, translated labels, required fee settings and QC method.
+Conditional fields can reference earlier answers only. Reject unknown choice codes, cycles, conflicting
+requirements and unpublished template versions. Store answers against their exact question revision.
+Completion and evidence
+The active business configuration applies to unapproved stages. Preserve accepted prices, completed forms,
+signatures and consent. If policy changes affect a pending quote, invalidate it and generate a new revision for
+review. Super Admin and Finance control commercial policies. Developers have no implied operational role.
+Exceptions and restrictions
+Disable services missing required production configuration. Do not prefill a guessed rate, interval or checklist
+threshold. Marketing automation and promotional codes remain deferred.
+Acceptance test
+Publish a new checklist after a handover. Verify that the old evidence remains readable with its original labels and
+that the next applicable submission uses the approved new version.
+Trace REC-01 REC-07 REC-19 REC-20 / Atlas A01 D01 E04 T21 T22 / Dictionary group 04
+
+### PRD page 10
+MODULE 05   /   REQUESTS AND JOBS
+Intake, appointment and job conversion
+Workspace
+Primary users
+Customer request wizard, call center, appointments and Operations
+review
+Guest, customer, authorized
+representative, Customer Service,
+Operations
+Entry and validation
+Capture the ten emergency groups on page 8 of the BRD. Use the same engine-start, smoke, leak, temperature,
+fuel smell and road hazard semantics across both channels. Allow unknown and inapplicable observations. Intake
+media is optional. Keep hazard independent of emergency or scheduled priority. A required technical callback
+must record its outcome before dispatch.
+Processing and handoff
+The call center can manually verify an emergency contact. An app guest verifies their phone, obtains a
+request-only capability, views initial charges, submits any required deposit proof and confirms the exact fee by
+OTP. Registration remains necessary for later approvals. A suggested implementation links the active request
+after successful login on the same verified number.
+Completion and evidence
+Operations reviews distance and availability. Finance approves or revises the proposal. Publish the applicable fee,
+even when the approved charge is zero. On fee acceptance or payment verification, lock the request and retry
+conversion. Require Operations acceptance, verified contact, accepted current offer and verified deposit if
+required. Create exactly one job and associated pending work orders.
+Exceptions and restrictions
+A duplicate warning allows review. Self-cancellation and self-rescheduling stop at dispatch or pickup, whichever
+occurs first. Unverified deposits hold the request and alert Operations after the configured timeout. Missing
+resources keep it queued.
+Acceptance test
+Race two payment-verification retries and a conversion retry. One request yields a single job, a single initial set of
+work orders and one successor task. A later distinct service receives a linked request and independent billing.
+Trace D01 D05 REC-01 REC-02 REC-07 REC-08 / Atlas D01 S01 S02 S03 S08 E05 T01 T02 T05 T23 T24 / Dictionary group 05
+
+### PRD page 11
+MODULE 06   /   ROUTING AND APPROVALS
+Queues, dependencies and independent approvals
+Workspace
+Primary users
+My work, manager inbox, exceptions and dependency view
+Department employee, manager, acting
+manager, Super Admin
+Entry and validation
+Tasks progress through queued, claimed, submitted and approved. A returned submission remains in the original
+department for correction with the rejected evidence preserved. A new claim checks employee eligibility and
+workload in the same transaction. Notify the manager when a submission is returned.
+Processing and handoff
+After manager approval, insert each eligible successor once. Operations may explicitly authorize parallel
+Technical and Procurement tasks. Join their approved results before Finance pricing. A parallel route cannot
+bypass the prerequisites of either task. For staff absence the manager reassigns eligible work.
+Completion and evidence
+Record votes against immutable target type, ID, revision and action. Require the relevant manager plus Super
+Admin for refunds, financial adjustments, reopening, missing signature overrides and all designated sensitive
+actions. Reject a second capacity for the same actor. Changed scope invalidates pending votes.
+Exceptions and restrictions
+Hold the action when an approver is missing. A missing GPS or photo exception uses the authorized Operations
+manager and reason. It does not substitute for the signature exception or any payment gate.
+Acceptance test
+Have two eligible users claim simultaneously. One succeeds, the other receives a conflict. Replay a prior vote
+after the target changes and confirm it cannot authorize the revised operation.
+Trace D04 REC-12 / Atlas S04 S05 S09 E06 T03 T25 / Dictionary group 06
+
+### PRD page 12
+MODULE 07   /   DISPATCH AND FLEET
+District dispatch and field operations
+Workspace
+Primary users
+District queue, fleet board, route brief, field inspection and dispatch
+attempts
+Operations, Fleet, Field Engineer, Field
+Technician, Driver
+Entry and validation
+Resolve the request district using approved boundaries. Restrict assignments to teams allocated to that district.
+Verify qualifications, tools, required parts, capacity, shift and availability. Operations makes the final manual
+selection. Preserve assignment, acceptance, arrival, failure, reassignment, completion and client-caused delay
+history.
+Processing and handoff
+The engineer verifies the customer and vehicle, assists customer-controlled registration and records findings,
+options and risks. The technician records diagnosis, tests and consumables and recommends repair, towing or
+escalation. The driver coordinates the authorized movement and separate handover evidence. Each role sees
+assigned work only.
+Completion and evidence
+For roadside work, Finance approves pricing and Operations publishes before registered customer quote OTP. For
+towing, Operations approves the technical recommendation and obtains the customer's separate authorization
+of disclosed charges before movement. Authorization to tow never implies authorization to repair.
+Exceptions and restrictions
+If no local team qualifies, queue and update ETA or escalate for manual resolution. No cross-district dispatch
+fallback. A reported unsafe situation goes to Operations for automotive recovery review. Do not automate
+clearance.
+Acceptance test
+With a nearer team in a different district and an unavailable local team, verify no assignment. Then enable a
+qualified local team and verify the dispatch snapshot contains readiness and local district evidence.
+Trace REC-02 REC-04 REC-05 REC-06 REC-08 / Atlas D01 S01 S03 S07 E07 T06 / Dictionary group 07
+
+### PRD page 13
+MODULE 08   /   TRACKING AND CUSTODY
+Continuous tracking and custody
+Workspace
+Primary users
+Live map, vehicle trace, transfer packet, signature and verification inbox
+Fleet, Operations, driver, field employee,
+owner
+Entry and validation
+Maintain distinct tracking sessions for field units and customer vehicles. Bind each authenticated source to one
+subject and approved purpose. Show exact vehicle coordinates and capture time to the authorized customer.
+Display stale or unavailable explicitly. Never infer a customer's car position from an unverified employee device.
+Processing and handoff
+Use separate legs for pickup, workshop or partner transfer and delivery. Record a fresh event pin, exterior and
+interior photos, visible damage, odometer, fuel, belongings, keys, notes, actual parties and time. Keep a
+measured location separate from the verified custodian. Continuous readings cannot replace a fresh handover
+pin.
+Completion and evidence
+Freeze the handover digest. Customer signs in the customer application, field employee signs separately,
+administration verifies both. Reject changed packets, request fresh confirmations and retain previous evidence.
+Verify approved missing-evidence exceptions. During internal transfers the actual custodian confirms under the
+approved procedure.
+Exceptions and restrictions
+Loss of connectivity allows local evidence capture. Store capture and receipt times separately. Only the server
+can finalize a transfer. An unavailable location requires documented review. OP-15 controls GPS devices, tracking
+boundaries and cross-district movements.
+Acceptance test
+Change a condition photo after one signature. The earlier signature cannot be applied to the new packet. Submit
+a stale GPS ping after a fresh reading and verify that the live position never moves backwards.
+Trace D02 D04 D05 REC-04 REC-09 REC-10 / Atlas D03 S07 S08 E08 T07 T08 T15 T26 / Dictionary group 08
+
+### PRD page 14
+MODULE 09   /   TECHNICAL AND PARTNERS
+Workshops and technical decisions
+Workspace
+Primary users
+Reception, diagnosis, resources, work orders and restricted feedback
+Workshop supervisor, Technical
+Committee, authorized Operations
+supervisor
+Entry and validation
+Operations selects each workshop. External workshops have no login. Technical staff transcribe external results
+and attach supporting evidence. Compare arrival condition to the verified transfer, document discrepancies as
+support cases and assign a specialist, bay and equipment without booking conflicts.
+Processing and handoff
+Permit only free, non-invasive diagnosis before commercial authorization. A paid or invasive diagnostic activity
+needs its own approved scope. Record symptoms, findings, severity, components, labor, required parts and
+completion estimate. The committee or authorized supervisor validates, requests correction or refers
+reassignment to Operations.
+Completion and evidence
+One service work order moves from pending through authorized, in progress and completed or cancelled. Record
+exact approved lines, actual installed items and test results. Additional work on the same service requires an
+add-on quote. Technical identifies independent approved work that can proceed while the extension awaits
+approval.
+Exceptions and restrictions
+Send maintenance feedback to a dedicated restricted record. Only designated Operations Manager or Fleet
+Coordinator roles and authorized Super Admin oversight may read it. Never include it in customer projections,
+notifications, search results, exports or ordinary QC notes.
+Acceptance test
+Submit restricted feedback with an identifiable test marker. Search every customer and general reporting
+response for the marker. It must appear only in the authorized internal report.
+Trace REC-07 REC-08 REC-14 / Atlas D02 D05 S05 S06 E09 T27 T28 / Dictionary group 09
+
+### PRD page 15
+MODULE 10   /   QUOTATIONS
+Pricing, quotation and OTP
+Workspace
+Primary users
+Pricing workspace, quotation versions, publication and authorization
+history
+Technical, Procurement, Finance, Super
+Admin, Operations, owner
+Entry and validation
+Technical supplies scope and labor. Procurement obtains nonbinding availability and cost. Once managers
+approve the inputs, Finance calculates eligible basis B, fixed contribution F, decimal rate R and minimum M. The
+company fee is max(M, F + R × B). Never include that fee in its own basis. Preserve the selected policy, source line
+costs and selling prices.
+Processing and handoff
+Reconcile the target fee against embedded markup and disclosed fees. Count each contribution once. Calculate
+line total as quantity times selling price plus separately charged fee less allocated discount. Sum line totals for the
+published total, including only approved applicable taxes. Discount requires Super Admin approval. Currency is
+EGP. The rounding and allocation policy requires OP-04.
+Completion and evidence
+Operations publishes the approved itemization with diagnostic evidence, brands, condition, provider warranty
+and expiry. Bind OTP to owner, quotation ID, revision and content digest. Validate active revision and expiry at
+commit, consume proof once and record acceptance atomically. A login or dispatch OTP is insufficient.
+Exceptions and restrictions
+Invalidate pending versions after scope, availability or price changes. An increase needs new customer approval.
+A reduction needs approved internal revision history. An expired or rejected quote stops affected work. Preserve
+already authorized independent scope.
+Acceptance test
+Replace revision 2 with revision 3 while the customer reads revision 2. The old code fails. Verify that the customer
+quote has no cost, margin, supplier agreement or private workshop feedback.
+Trace D01 D03 REC-08 REC-16 REC-19 / Atlas D02 S03 S05 S06 E10 T04 / Dictionary group 10
+
+### PRD page 16
+MODULE 11   /   PROCUREMENT
+Purchasing and parts movement
+Workspace
+Primary users
+Sourcing, supplier directory, purchase orders, job balances and internal
+supplies
+Procurement, Procurement Manager,
+Technical, Finance
+Entry and validation
+Search suppliers by make, model, category and compatibility. Preserve free-text specification, condition,
+preferred brand, quantity, needed-by date and supplier responses. Before customer approval permit only
+inquiries. An unavailable part places affected work on hold until Procurement confirms the approved
+specification is available.
+Processing and handoff
+A job order requires current registered quote acceptance, verified required deposits and approved purchase
+order. Revalidate each at order execution. Any substitution needs customer approval. A higher procurement cost
+requires fresh Procurement Manager, Finance and customer approvals even when the selling price is unchanged.
+Completion and evidence
+Post receipts, workshop issues, issue reversals, supplier returns and replacements against the specific purchase
+line. Available quantity equals receipts plus replacements plus issue reversals less issues and returns. Check
+remaining approved quantity and unit consistency under lock. Record actual consumption and evidence
+separately.
+Exceptions and restrictions
+A job purchase always references the approved part and work. Company tools, scanners, safety equipment and
+internal consumables use a department purchase and operational expense. Keep both flows separate. No
+standing spare parts warehouse or valuation.
+Acceptance test
+Receive two units, issue one and return the other. Reject another issue until replacement. Any attempt to use an
+internal purchase as approval for a customer charge fails.
+Trace REC-15 REC-16 / Atlas D02 S06 S14 E11 T09 T29 / Dictionary group 11
+
+### PRD page 17
+MODULE 12   /   QUALITY AND AFTER-SALES
+QC, vehicle return and after-sales
+Workspace
+Primary users
+QC queue, corrective orders, release review, delivery and priority support
+Independent QC, Technical, Operations,
+Customer Service, owner
+Entry and validation
+Inspect every completed service using the pinned checklist and authorized independent reviewer. Include fault
+resolution, agreed parts, functional results, relevant leaks or fault codes and inspection notes. Record pass, fail or
+inapplicable with evidence. A confirmed failure automatically creates one separate corrective order and an
+Operations selection task. Repeat independent QC after correction.
+Processing and handoff
+Block release for any unresolved safety-critical finding. A documented non-critical issue requires technical and
+operational approval plus authenticated owner acceptance. Prepare delivery only after the quality gate. Check all
+applicable linked-job balances before final physical release, then verify the handover. Roadside services without
+custody skip physical return.
+Completion and evidence
+When a customer cannot receive the vehicle, record current custody, failure reason and reschedule. After service
+invite feedback with voluntary response. During the 14-day priority period route related recurrences to Customer
+Service and Operations for review. Coverage comes solely from recorded provider terms.
+Exceptions and restrictions
+A callback never grants free work, auto-dispatch or automatic reopening. Pending professional policies govern
+uncollected vehicles, corrective cost responsibility and disputes. A rejected repair quote does not label an
+unperformed repair as QC-passed.
+Acceptance test
+Fail one service twice through a replayed decision. Assert one corrective order per failed report. Pay job A only on
+a shared chain with unpaid job B. Verification remains blocked until all applicable balances clear.
+Trace D02 D05 REC-11 REC-12 REC-13 / Atlas D02 S08 S10 E12 T10 T14 T30 T31 / Dictionary group 12
+
+### PRD page 18
+MODULE 13   /   CUSTOMER FINANCE
+Customer payments and settlement
+Workspace
+Primary users
+Deposit queue, payment verification, invoice revisions, refunds and daily
+cash
+Finance, cashier, authorized collector,
+Finance Manager, Super Admin
+Entry and validation
+Allow cash and InstaPay only. Before conversion associate the deposit with the request and approved offer. On
+conversion associate the same receipt with the created job. Require reference and proof for InstaPay. Finance
+checks the actual transaction manually. Warn on duplicates and prevent a second verified credit for the same
+transaction.
+Processing and handoff
+Allocate verified money to specific charges before residual invoice settlement. Match a fee allocation to the
+invoice line sourced from that component exactly once. Treat a quote deposit as reserved until applied. A
+reallocation reverses the original before reapplying. Reject over-allocation, negative balances and unintended
+transfers across linked jobs.
+Completion and evidence
+Issue a separate versioned invoice per job. Calculate outstanding from active invoice debits less credits and net
+applied receipts. Customer may pay in several installments before release. Cashier and authorized agent
+collections remain pending until Finance verification. Reconcile agent cash daily and record discrepancies
+separately.
+Exceptions and restrictions
+Refund or correction requires two independent approvals. For InstaPay use the verified original account. Cash
+refund method remains OP-13. Stop duplicate payout on retry. Disputes remain with Finance and cannot silently
+write off a balance.
+Acceptance test
+Submit the same transaction with different screenshots. Only one receipt becomes verified. Reissue a corrected
+invoice and check that prior money is neither forgotten nor credited twice.
+Trace D03 D04 D05 REC-17 / Atlas D04 S08 S09 E13 T11 T12 T13 T32 / Dictionary group 13
+
+### PRD page 19
+MODULE 14   /   OPERATIONAL COSTS
+Expenses, partner payables and reporting
+Workspace
+Primary users
+Payables ledger, supplier advances, accountant reports and job
+profitability
+Finance, Finance Manager, executive
+management
+Entry and validation
+Record incurred expenses by approved category, date, payee, supporting reference and attribution. Assign
+workshop labor, parts, towing, delivery and attributable fees to the actual job. Keep company-use equipment and
+general overhead separate. Mark estimates and incomplete costs visibly.
+Processing and handoff
+Register approved contract advances and settlements separately from customer receipts. Allocate payments to
+the supplier's matching expenses. A new payment changes cash position. Expense recognition determines
+incurred job cost. Show pending, partially settled, paid and disputed amounts, with an unallocated advance
+balance.
+Completion and evidence
+Operational profit equals active invoiced revenue adjusted for posted debits and credits less incurred direct costs.
+Track verified collections, pending refunds and actual payouts separately. Export filtered invoice revisions,
+payments, expenses, outstanding payables and references for the accountant. Restrict rows and columns at
+generation and download.
+Exceptions and restrictions
+No general ledger, automated statutory filing, payroll or self-service accountant access is included. Activate tax
+fields only under approved accounting policy. Avoid presenting provisional margin as final while costs remain
+open.
+Acceptance test
+Settle one expense in two payments. The payable falls twice and the cost appears once. Confirm that internal
+equipment does not lower a random customer's job margin.
+Trace REC-15 REC-17 / Atlas D04 S09 S14 E14 T33 T34 / Dictionary group 14
+
+### PRD page 20
+MODULE 15   /   EVIDENCE, PUBLICATION AND RELIABILITY
+Evidence, publishing and operational reliability
+Workspace
+Primary users
+Evidence viewer, publication console, notifications, audit and exports
+Assigned Operations employee,
+authorized record owners, Super Admin
+Entry and validation
+Issue a scoped upload grant for a declared media type and size. Keep images, short videos and PDF objects
+private. Verify uploaded bytes, type and checksum. Quarantine until accepted. Each replacement creates a new
+asset linked to its predecessor. Resolve access from the underlying resource and current role and ownership.
+Processing and handoff
+Internal state changes update staff views only. Once assigned Operations staff approve and publish a safe
+milestone, persist the bilingual text, publisher, time, approved evidence and manually chosen ETA. Enqueue the
+notification in the same transaction. Publish confirmed milestones from request confirmation to completion as
+applicable.
+Completion and evidence
+Workers use durable outbox IDs, deduplicated notification keys and provider receipts. Retry transient failures
+with bounded backoff and surface exhausted jobs for controlled replay. Maintain delivery history independently
+of service status. An overdue manual update does not trigger unapproved customer messaging.
+Exceptions and restrictions
+A delayed upload from a revoked device cannot mutate business state. Preserve eligible evidence for review on
+version conflict. Never include tokens, OTPs, raw financial proof, private feedback or unnecessary coordinates in
+telemetry.
+Acceptance test
+Simulate a worker crash after provider acceptance and before acknowledgement. Reconcile the provider
+reference before retrying. Recheck permission after export generation and refuse a revoked user's download.
+Trace REC-03 REC-04 REC-14 REC-20 / Atlas D05 S07 S11 S14 E15 T35 T36 T37 / Dictionary group 15
+
+### PRD page 21
+TRANSACTION DESIGN
+Rules that span multiple modules
+01 Request conversion
+Lock request then approved fee offer and qualifying receipts. Require matching owner or guest phone,
+approved district review, accepted offer revision and sufficient verified eligible money. Recheck unique request
+key. Write the job, service orders, task and notification intent in one commit. If a concurrent transaction
+already converted it, return its existing ID.
+02 Quote authorization
+Lock the parent job, quote revision and OTP challenge. Check current ownership, published state, expiry,
+digest, target, purpose, attempt policy and unused code. Consume once and insert acceptance. If availability
+changes before approval, invalidate and return the new review requirement. Retain prior scope on
+independent accepted lines.
+03 Goods and charges
+Lock the affected work and purchase lines before movement. Validate the original issue on reversal. Reject
+over-receipt, excessive supplier return or unauthorized procurement. Use the same charge source only once on
+an active invoice. A replacement invoice supersedes the original and carries validated credits explicitly.
+04 Shared vehicle release
+Acquire the custody row first. Select all associated job IDs in sorted order and lock jobs, active invoices, pending
+adjustments and QC outcomes. Check the same association lock when attaching another job. Require all
+applicable balances zero, no critical issues, required accepted exceptions and complete handover evidence.
+Record the return, effective custodian, applicable releases and audit atomically.
+05 Exceptions and reversals
+An approval references target ID, revision and operation. A new version invalidates unused prior votes. Persist
+approval decisions and business facts separately. Never let an override complete an unauthorized repair, apply
+a payment twice, release a safety-critical failure or skip an outstanding settlement.
+06 Execution failures
+Return a conflict on stale state and keep a correlation ID. Retry transient transaction failures under the same
+idempotency key, with bounded attempts. If a remote payout outcome is unknown, mark for Finance
+reconciliation before any retry. Never place an external call inside a long-lived row lock.
+
+### PRD page 22
+REST AND OPENAPI 3.1
+API and synchronization contract
+Transport
+Use /api/v1 and the operation IDs in the contract. For GET operations use path and query values. For writes use
+JSON with explicit allow-listed keys. The proposed API returns HTTP 200 for committed commands, including
+queued work with a receipt. A queued receipt acknowledges recording only. Query the job to verify
+completion.
+Authentication
+Select staff cookie plus CSRF for browser writes, customer or field bearer tokens for mobile, request-scoped
+guest capability for D01, and device credentials bound to the intended subject for positions. All credential and
+data traffic uses encrypted transport. Rotate sessions and revoke permissions on suspension.
+Concurrency
+Every mutation includes Idempotency-Key. Bind a key to caller or pre-auth flow, method, normalized path and
+hash of submitted content. Same key and same content returns the saved outcome. A changed payload
+conflicts. Mutable resource actions include If-Match with the quoted current version. Fetch the scoped version
+endpoint when a projection lacks ETag.
+Pagination and polling
+Return items and an opaque next_cursor anchored to the same filters with stable ordering by updated_at and
+id. Use updated_after for deltas where declared. Return a fresh page after a cursor or authorization change.
+List screens must resolve archived and deleted items by refresh. Configure limits and polling budgets before
+launch.
+Errors
+Use the Problem object with stable code, localized display key or safe message, correlation and optional field
+errors. 400 malformed, 401 missing identity, 403 unauthorized role, 404 inaccessible record, 409 state or
+duplicate conflict, 412 stale version, 422 unmet business rule, 429 throttling and 503 temporary failure. Never
+leak private identifiers on lookup.
+Offline evidence
+Encrypt the local queue. Capture client event UUID, device, target, version, capture time and media checksums.
+Upload assets first and submit references to sync. Return one decision per event. Retry only unapplied events
+with the same IDs. Resolve stale evidence manually. Never accept final financial, quote or handover
+authorization offline.
+
+### PRD page 23
+DATA CONTRACT DETAILS
+Field rules and configuration payloads
+Value domains
+UUIDs identify rows. Human references are separate year-prefixed sequences per document type, assigned
+atomically without recycling. Use integer EGP minor units, exact decimal arithmetic for quantity and multiplier,
+nonnegative ordinary amounts and signed reconciliation variance. Keep source cash amounts and display
+conversion separate.
+Intake fields
+Keep name, contact, vehicle make/model/year/plate, symptoms, GPS or detailed address and service
+preference. For emergency capture engine starts, smoke, leakage, high temperature, fuel odor and road hazard
+individually. Use yes, no, unknown or na. Optional files never block emergency submission. For scheduled
+services request method and preferred time.
+Dynamic values
+Store an answer as an object with exactly one typed value matching the pinned question. Text, number,
+boolean and date use value. Choice uses code. Location uses lat, lon and optional address. Photo uses
+asset_ids. Unknown or na has no fabricated value. A conditional requirement identifies earlier question code,
+operator and comparison value.
+Configuration JSON
+A template rules object declares steps with code, owning department, allowed predecessor codes and approval
+requirements. Each policy revision declares family, scope and validated typed values. Pricing contains
+fixed_minor, minimum_minor, rate, eligible_components and rounding_method. The latter requires an
+approved value. District boundaries are validated GeoJSON polygons. Reject unknown policy families.
+Relationships
+All ordinary foreign keys point to id. For typed targets such as approval, attachment and audit, resolve the
+allow-listed type and row within one transaction. Preserve targets by archive. Check job, request, vehicle and
+owner linkage through the full chain, even if individual foreign keys exist. No client may choose an author,
+reviewer, vote capacity or settlement status.
+Visibility
+General provider and technical views omit restricted costs and private notes. Use separately scoped details.
+Redact before serialization, export or notification. Store only references and permitted changed values in audit
+data. Keep OTP hashes, device credentials and recovery secrets out of generic reads, audit and replay bodies.
+
+### PRD page 24
+ASYNCHRONOUS WORK
+Event and worker dictionary
+Each internal event carries event_id, topic, aggregate and revision, occurred_at, correlation, initiating actor and the
+minimum linked record IDs. Use an outbox in the committing transaction. Consumers keep a deduplication key and
+preserve the last error for controlled replay.
+Trigger
+Event
+Consumer obligation
+Request conversion
+FeeAccepted, PaymentVerified
+Lock and retry conversion. Unique request to job.
+Queue progression
+TaskApproved, TaskReturned
+Create successors once or notify manager and return
+evidence.
+Deposit overdue
+DepositReviewDue
+If outstanding, alert Operations only. Do not cancel.
+Publication
+MilestonePublished
+Generate one eligible customer delivery per channel.
+Quote expiry
+QuoteExpiryDue
+Invalidate only the still-published revision. Hold affected
+scope.
+Parts blocked
+PartUnavailable, PartAvailable
+Own hold reason and release only when specification is
+valid.
+QC refused
+QCFailed
+Corrective order is created in the decision transaction.
+Notify Operations only after commit.
+Telemetry
+PositionReceived
+Update projection if newer. Preserve capture time and
+source.
+Transfer
+HandoverVerified
+Refresh custody and location evidence. On return, finalize
+eligible tracking sessions.
+Closure
+JobClosed
+Request feedback once, maintain callback period and
+reconcile costs.
+Recurrence
+CallbackReported
+Route matching case to Customer Service and Operations
+without automatic financial approval.
+Identity denied
+StaffSuspended
+Revoke access and return claimed tasks transactionally.
+Notify supervisors.
+Reports
+ExportRequested
+Build scoped artifact, recheck access and expire grant.
+Evidence
+UploadCompleted
+Verify integrity and scan before association or download.
+For retryable jobs, record attempt count and next due time. Failed delivery does not reverse a valid business action.
+Reconcile ambiguous provider outcomes and inspect failed jobs before replay.
+
+### PRD page 25
+OPERATIONAL ANALYTICS
+Reporting rules and measurement
+Request funnel
+Filter by request submission date. Count distinct submitted requests, Operations acceptances and converted
+jobs separately. Report confirmed requests divided by submissions, and accepted decisions divided by accepted
+plus declined. Exclude test data. Show numerator, denominator and data-through timestamp. Zero eligible
+rows produces no rate.
+Operating times
+Use request submission to first recorded Operations response, dispatch assignment to recorded arrival, and job
+confirmation to closure as proposed measurements. Report median and high-percentile timings alongside
+count. Keep documented client delay separate. Final SLA clock definitions and targets are OP-06.
+Quality
+Track unique accepted quotation versions against eligible decided versions and list expired or superseded
+separately. Show failed inspections, corrective volume, repeat failure rate and customer ratings with response
+count. Keep priority callbacks separate from verified provider claims.
+Financial performance
+Use effective invoice versions and approved corrections by issue period. Show invoiced value, verified customer
+collections, outstanding amounts, refunds, incurred direct costs, paid expenses and outstanding partner
+obligations separately. Label incomplete costs. Filter staff dashboards and exported records using the same
+permissions.
+Workforce
+Report claimed and completed tasks by role, department and period, backlog age, absence, attendance review,
+training completion and certification status. Separate manager evaluation from calculated productivity. No
+automated disciplinary or payroll effect.
+Export keys
+Proposed report keys are funnel, response, operations, backlog, quotations, quality, callbacks, satisfaction,
+finance, payables, profitability, workforce and accountant. Apply time, department, employee, service and
+status filters as appropriate. Use PDF for presentation and XLSX for analysis. Protect spreadsheet cells from
+formula interpretation.
+
+### PRD page 26
+ENGINEERING TARGETS FOR VALIDATION
+Non-functional requirements and verification
+Agreed requirements
+24/7 emergency operation with approved maintenance windows, daily backups, maximum 24-hour potential
+data loss, Arabic and English layouts, offline evidence capture, transactional writes, idempotency, centralized
+monitoring and unit, integration and end-to-end tests. Restore time, operational scale, maintenance times and
+service levels still require OP-07 approval.
+Proposed test workloads
+Start with a synthetic Alexandria dataset of 10,000 customers, 20,000 jobs and 100,000 payment or allocation
+records. Test 50 concurrent sessions, then 250 as a growth exercise. Include overlapping claims, verification,
+telemetry, dashboard polling and background exports. These are engineering fixtures only. Size GPS traffic
+separately from approved cadence and active assets.
+Proposed performance budgets
+Measure p95 reads under 500 ms, transactional commands under 1 second and dashboard data under 2
+seconds during a 30-minute steady run with representative indexes. Track provider latency and uploads
+separately. Report warm-up, dataset, volume, environment, errors and saturation. These figures are proposed
+test criteria, with no measured result or contractual SLA.
+Integrity and privacy tests
+Require zero duplicate financial postings, cross-owner reads, lost approved revisions or unauthorized releases
+in concurrency and negative-access tests. Test field contractor scope, expired roles, lost devices, bilingual text,
+expired asset links, malformed uploads and safe export behavior. Test permissions at API and client boundaries.
+Resilience exercises
+Interrupt Redis, a worker, object upload and the SMS provider independently. Ensure no partial approval or
+payment credit. Rebuild delayed jobs from durable records. Simulate source disconnection and stale GPS
+recovery. A failed OTP provider cannot turn a required challenge into a bypass.
+Accessibility and devices
+Validate RTL and LTR layouts with representative Arabic content, long names and plate formats. Check touch
+targets, large text, keyboard operation, visible focus, labels, contrast and accessible error messages on the
+supported web, iOS and Android test matrix.
+
+### PRD page 27
+PRODUCTION RUNBOOK
+Build, deploy and recover
+Stage 1 Foundation
+Provision separate environments and private object storage. Create credentials and initial roles outside source
+code. Test the reviewed migrations, load bilingual reference data, define district boundaries and activate only
+approved services. The application starts with no historical business data. Validate administrator recovery and
+disable bootstrap.
+Stage 2 Vertical integration
+Prove a complete emergency service with a guest, verified required deposit, local dispatch, registration, OTP
+quote, independent QC and settlement. Then add scheduled journeys, transfer, procurement, correction,
+linked jobs, after-sales, reporting and permission denial tests. Check every contract against generated mobile
+and web clients.
+Stage 3 Release pipeline
+Pin dependencies, run static checks, builds, unit tests, PostgreSQL integration tests, OpenAPI compatibility
+checks and end-to-end journeys. Scan artifacts, sign or verify release provenance, stage migrations using
+expand and contract, then promote the same tested image. Confirm compatible version support for installed
+field clients.
+Monitoring and response
+Track request latency, auth failures, job conversion conflicts, queue age, outbox lag, GPS freshness, duplicate
+payment alerts, QC failures, unavailable district teams and stalled custody. Correlate by opaque IDs. Route
+incidents to named on-call owners. Alert thresholds and escalation times require approved operations settings.
+Rollback
+Stop new feature entry on serious faults. Preserve accepted money, signatures and custody records. Pause
+affected workers, restore the last compatible application image, reconcile queued messages and resume after
+verification. Prefer a forward repair for irreversible schema changes. Never blindly replay payouts or approvals.
+Recovery drill
+Restore a daily backup into an isolated environment. Reconcile scoped object revisions and hashes, open
+custody and active payments, outbox offsets and role assignments. Compare last recoverable timestamp with
+the 24-hour ceiling. Record actual restore time and reconcile business events after the restore point before
+reopening writes.
+
+### PRD page 28
+IMPLEMENTATION WALKTHROUGH   /   S01, T01, R03 AND R04
+Emergency intake and conversion
+Follow the IDs between calls under /api/v1. Use each role’s own session and the current version. Apply all
+intermediate reviews and authorization checks in the dictionary.
+Key operation
+Record linkage and required result
+POST /emergency
+Save id as the request UUID. Capture the separate ref and challenge_id.
+Supply address or a complete pin and all risk answers. No ownership changes
+on a plate match.
+POST /emergency/{id}/contact
+Use that request and the contact challenge. Keep the returned capability in
+the guest session. It cannot authorize work.
+POST /requests/{id}/classify
+Record district, hazard and service IDs. Route through manager review.
+Operations completes required technical verification via the triage action.
+POST /requests/{id}/decide
+Operations accepts or declines. For acceptance, preserve the current district
+and fee prerequisites.
+POST /requests/{id}/offers
+Receipt.id is the fee offer. Finance reviews the revision. Operations publishes
+the approved revision only.
+GET /requests/{id}/status
+Use offer_id to read the scoped fee summary. A changed offer requires a
+fresh dispatch challenge.
+POST /auth/challenges
+Use purpose dispatch and the current offer UUID and revision. Authenticate
+using the request capability. The contact code has already been consumed.
+POST /fee-offers/{id}/accept
+The fee offer ID and current revision bind the dispatch code. An unpaid
+required deposit leaves conversion on hold.
+POST /requests/{id}/payment-proof
+Use a clean, scoped asset. The resulting payment belongs to the request
+before a job exists. Only Finance verification grants credit.
+GET /requests/{id}/conversion
+Operations looks up job_id after verification. Null means no dispatch. Confirm
+retries must reuse the same job. A guest must register for further approvals.
+The operation-links table pairs each path ID with its parent entity. A command receipt identifies the primary record. Use the
+named lookup when a related identifier is needed.
+
+### PRD page 29
+IMPLEMENTATION WALKTHROUGH   /   S02, S03, S07, T06 TO T08
+Scheduled service and field movements
+Follow the IDs between calls under /api/v1. Use each role’s own session and the current version. Apply all
+intermediate reviews and authorization checks in the dictionary.
+Key operation
+Record linkage and required result
+POST /requests
+A registered owner or authorized delegate selects services. For a scheduled
+request supply preferred_at and method. Record call-center emergencies
+through the dedicated intake route.
+GET /requests/{id}/items
+Use each request_item ID to link the correct form submission and its pinned
+intake revision. Reject a submission for another request.
+POST /requests/{id}/appointments
+Return an appointment ID. Operations confirms available time and resource
+capacity. Fee and deposit gates still apply.
+GET /districts/{id}/eligible
+Use the classified district and confirmed job ID. If the result is empty, queue
+the job and keep Operations in control of its ETA.
+POST /jobs/{id}/dispatch
+Use one eligible team and required assigned resources. Recheck qualification
+and readiness. The result identifies a dispatch attempt.
+GET /field/assignments/{id}/brief
+Assigned crew use the dispatch ID. Use the related work endpoint for
+approved service scope. Record status changes against this attempt.
+POST /field-reports/{id}/tow-decision
+Use the field report ID. If a tow is necessary, obtain the registered owner’s
+separate transport acceptance unless already covered.
+POST /jobs/{id}/custody
+Return the same vehicle custody ID for any linked job in the existing
+possession chain. This action does not complete a physical transfer.
+POST /legs
+Link the job, custody and approved offer when chargeable. Start and finish
+each movement with its relevant verified transfer evidence.
+POST /tracking/{id}/positions
+Track the authorized source by tracking ID. Upload unique event keys with
+capture time. A unit position cannot stand in for the car or a fresh transfer
+pin.
+The operation-links table pairs each path ID with its parent entity. A command receipt identifies the primary record. Use the
+named lookup when a related identifier is needed.
+
+### PRD page 30
+IMPLEMENTATION WALKTHROUGH   /   S05, S06, T04, T05 AND R10
+Technical approval and execution
+Follow the IDs between calls under /api/v1. Use each role’s own session and the current version. Apply all
+intermediate reviews and authorization checks in the dictionary.
+Key operation
+Record linkage and required result
+POST /work-orders/{id}/assign
+Use the pending work order from conversion. Operations chooses a
+workshop. Preserve each reassignment and record any new movement.
+POST /diagnoses
+Link the work order and completed form. Submit and validate before
+authorizing affected work. Invasive or paid investigation first requires its own
+approved scope.
+POST /jobs/{id}/estimate-inputs
+Technical and Procurement submit only their permitted inputs. Nonbinding
+offers must refer to the same work order. Join both approved tasks.
+POST /jobs/{id}/quotes
+Finance creates a revision from validated inputs. Its receipt identifies the
+quotation. After submission and Finance review, Operations publishes.
+GET /quotations/{id}/customer-view
+Find the ID in the job document list. Display the entire version and total. Use
+its digest, revision and an authenticated challenge with purpose quote.
+POST /quotations/{id}/accept
+Use the quotation UUID, revision, digest and OTP. The server locks and
+validates the exact version. A decline, expiry or replacement prevents
+authorization.
+POST /purchases
+Job purchases reference approved quote lines. Procurement Manager
+authorizes. Order execution rechecks acceptance, verified deposit and
+current specification.
+POST /purchase-lines/{id}/movements
+Use the purchase line ID and intended work order. Match receipts, issues and
+returns. A replacement cannot increase available stock twice.
+POST /work-orders/{id}/transition
+Authorize, start and complete as separate actions. Completion requires
+documented results and creates QC work. No commercial fallback through
+the field app.
+POST /qc-reports/{id}/decide
+Use the independent review ID. A failure creates one corrective order and
+task. A conditional result requires noncritical eligibility plus Technical,
+Operations and customer consent.
+The operation-links table pairs each path ID with its parent entity. A command receipt identifies the primary record. Use the
+named lookup when a related identifier is needed.
+
+### PRD page 31
+IMPLEMENTATION WALKTHROUGH   /   S08, S09, S10, T11 TO T13 AND R13
+Billing, signatures and release
+Follow the IDs between calls under /api/v1. Use each role’s own session and the current version. Apply all
+intermediate reviews and authorization checks in the dictionary.
+Key operation
+Record linkage and required result
+POST /jobs/{id}/invoices
+Use approved quote lines and fee components for this job. Issue the new
+invoice ID. Never combine linked jobs or bill the same transport fee twice.
+POST /payments
+Capture a payment against the correct request and job. Keep cash pending
+until verified. For InstaPay retain both evidence and transfer reference.
+POST /payments/{id}/verify
+Finance validates the payment. Allocate to each charge exactly once. Match
+deposits already attached to those components and reconcile unapplied
+funds.
+GET /custodies/{id}/release-check
+Preview all linked jobs and blockers. A clean preview carries no lasting
+authority. Continue only after QC clearance and verified settlement.
+POST /custodies/{id}/handovers
+Use the custody ID. Prepare a return packet for the correct vehicle. Submit
+evidence and fresh pin, or the documented exception, to seal the packet.
+GET /handovers/{id}/summary
+Each signer reviews the same packet digest. A superseded packet requires a
+new review and separate signatures.
+POST /handovers/{id}/sign
+Each participant supplies their own proof. Obtain a fresh ETag after each
+write without changing the document digest.
+POST /handovers/{id}/verify
+Administration checks signers, evidence and every balance under lock. On
+success release applicable jobs and record verified return. On conflict retain
+custody.
+POST /jobs/{id}/close
+Close each job after its own checks. For non-custody work use the release
+action first. Generate the service report and feedback invitation without
+restarting any active callback window.
+POST /support-cases
+Link the original job and vehicle. Assess recurring issues in the 14-day priority
+window independently from provider coverage. No automatic free repair.
+The operation-links table pairs each path ID with its parent entity. A command receipt identifies the primary record. Use the
+named lookup when a related identifier is needed.
+
+### PRD page 32
+BRD V1.1   /   EXPECTED OUTCOMES
+Acceptance scenarios
+Case
+Observable acceptance condition
+BA-01 Guest request
+Phone-verified emergency guest can submit and OTP-accept only initial dispatch
+fees. Required deposit must be verified before dispatch; later repairs/signatures
+require registered authentication.
+BA-02 Required deposit not
+verified
+Request stays on hold, alert Operations after configured time, no automatic dispatch
+or automatic cancellation.
+BA-03 Department transfer
+Employee claims eligible task, submits; manager approves; route to next queue
+once. Rejection returns to queue with reason and manager notification.
+BA-04 Repair authorization
+No repair until precise active quote is published, registered customer OTP approves
+its exact version and required payment conditions hold; invalid/stale OTP fails. Free
+non-invasive diagnosis may precede quote.
+BA-05 Add-on and linked job
+New cost within service uses add-on quote. New service creates linked job with
+separate quote/invoice. Prevent affected unauthorized work.
+BA-06 Procurement gate
+Purchase blocked until customer approval, required deposit and approved PO.
+Over-cost purchase and substitution require designated fresh approvals.
+BA-07 Dual handover
+Customer/app and field employee sign independently; administration verifies
+condition including interior/belongings/keys and fresh pin; documented
+missing-location exception; missing signature requires dual approvals.
+BA-08 QC failure
+Approved QC failure opens corrective order once, routes to Operations for workshop
+selection and requires repeat independent QC; no safety-critical release; non-critical
+issue only with technical, operations and customer approval.
+BA-09 Full settlement
+Partial verified payments reduce balance; duplicate transaction cannot double
+credit. No shared vehicle release while applicable linked-job balance is outstanding.
+BA-10 Refund / adjustment
+Finance manager and Super Admin independently approve; original financial record
+remains visible and history reconciles.
+BA-11 Permission boundaries
+External organization cannot log in; contracted field staff see assigned tasks only;
+technical/procurement cannot see overall margin; customer sees selling prices only.
+
+### PRD page 33
+BRD V1.1   /   EXPECTED OUTCOMES
+Acceptance scenarios  /  2
+Case
+Observable acceptance condition
+BA-12 Version / history
+Approved quote unaffected by later configuration change; completed checklist
+retains version; critical evidence replacement preserves original.
+BA-13 Closure and after-sales
+Complete QC/payment/handover, request feedback and start separate 14-day
+priority callback; recurring related issue prioritized without free repair or general
+warranty promise. Reopen only via D04.
+BA-14 Offline conflict
+Field captures evidence offline; on synchronization conflicting server status is not
+silently changed. Review preserves evidence and current job integrity.
+BA-15 Emergency intake
+Emergency/breakdown form captures all 10 groups; applicable diagnostic
+Unknown/N/A accepted and photos optional. Missing essential contact, vehicle or
+location prevents dispatch. Other services use conditional forms.
+BA-16 Technical and district
+dispatch
+Operations logs verification where required, critical flag and readiness; only a
+qualified available team allocated to request district can be dispatched. No
+cross-district fallback.
+BA-17 Customer progress
+Internal state change alone sends no milestone notification. Operations approved
+publication sends customer-safe notification; internal feedback and unpublished ETA
+are excluded.
+BA-18 GPS telemetry
+During authorized activity, both field unit and customer-vehicle locations update
+with source/time; stale/unavailable readings clearly labeled. Handovers require
+independent fresh pin or authorized logged exception.
+BA-19 Towing versus repair
+Customer accepts disclosed transport charge before movement, then separately
+approves final repair scope by in-app OTP after diagnosis. No repair authorization
+inferred from tow approval.
+BA-20 Restricted reports and
+field roles
+Field engineer assists OTP account setup; technician and driver see authorized
+functions; customer cannot retrieve operations-only feedback, including via
+API/export.
+BA-21 Non-job purchases
+Company equipment purchase uses authorized internal purchase/expense, not
+customer quote; job purchases still require approved quote/deposit/PO and
+job-specific quantity controls.
+BA-22 Supporting scope
+Finance can export approved accountant-ready data; HR records onboarding,
+certification and training; no payroll, general recruitment, marketing/referral or
+software development department module.
+
+### PRD page 34
+BUSINESS AUTHORITY    /    RETAIN UNRESOLVED VALUES
+Deferred policies and release dependencies
+Item
+Required decision or evidence
+OP-01 Custody liability / legal
+terms
+Management and professional review; supply custody-stage terms, responsibility
+and approved contract. Record incidents; do not assign liability automatically.
+OP-02 Corrective work cost
+responsibility
+Technical, Operations and Finance; approve company/workshop/customer
+allocation rules. Manual review; no unauthorized customer charge.
+OP-03 Storage and uncollected
+vehicles
+Management and Finance; approve grace period, rates/disclosure and
+non-collection conditions. No storage fee before approved activation.
+OP-04 Fee and cancellation
+values
+Finance/Super Admin; define commercial amounts, percentage basis/rate per
+service, minima, rounding, inspection, delay/cancellation charges and refund
+limits. D03 formula approved, numerical values not approved.
+OP-05 Retention and privacy
+Designated review: periods/protected exceptions, deletion/history disclosure,
+consent and access for continuous fleet/customer-car GPS, telemetry retention
+and permitted uses; no unapproved purge or covert/off-job tracking.
+OP-06 SLA and workloads
+Department processing time, shift/workload limits, deposit timeout,
+district/resource capacities, arrival/ETA and SOP measures. No invented timing
+guarantee; 14-day callback priority duration is approved, not response SLA.
+OP-07 Technical sizing /
+objectives
+Engineering and management; expected customers/jobs/employees/concurrency,
+p95 API/search/dashboard/update targets, recovery time and maintenance
+windows. Daily backups selected (up to 24h potential data loss); restore target
+TBD.
+OP-08 Integration selection
+Approve OSM routing/geocoding, SMS OTP, mobile push notification provider,
+optional WhatsApp and tracking device integration as needed; no unsupported
+provider presumed.
+OP-09 Attachment and form
+rules
+Configure category-specific fields, diagnostic question tree, diagnosis/QC
+templates, custody photo minimums/exception details and type/size/video limits.
+Ten-point emergency intake and expanded checklist approved; further source not
+verified.
+
+### PRD page 35
+BUSINESS AUTHORITY    /    RETAIN UNRESOLVED VALUES
+Deferred policies and release dependencies  /  2
+Item
+Required decision or evidence
+OP-10 Warranty terms
+Record actual provider start, duration, coverage/exclusions and terms or no
+applicable warranty. Approved separate 14-day priority after-sales window is not
+automatic coverage or free corrective work.
+OP-11 Product branding
+Management; commercial name deferred. Working title is descriptive, not final
+branding.
+OP-12 Noncustomer
+custodians/signature procedures
+Operations and professional review; confirmation method for authorized
+representatives/internal/external custodians and any legally required
+identity/contract detail. D02 governs owner and employee.
+OP-13 Cash refund method / tax
+policy
+Finance/management; confirm cash refund destination/method, proof, tax
+treatment and accounting activation. No unsupported tax or refund mechanism.
+OP-14 Detailed physical design
+PRD to specify API, data types/nullability/validation, IDs, exact state transitions,
+role matrix, integration adapters, limits and acceptance tests; derive final
+diagrams from reconciled BRD/PRD.
+OP-15 GPS and districts
+Operations/engineering with management: define Alexandria district
+boundaries/team mapping, transport coverage across district boundaries,
+qualification rules, GPS acquisition method/source/hardware for customer and
+field vehicles, coverage at workshops, start/stop conditions, frequency, stale
+threshold, connectivity loss, privacy permissions, cost and NFRs. Continuous
+tracking and strict district dispatch are approved; implementation parameters are
+not.
+OP-16 Unverified diagnostic
+source
+Obtain accessible copy/export of stakeholder Google Sites phone-triage diagnostic
+and missing PDF page 2 diagram; reconcile new requirements separately. Do not
+invent branching questions or claim that source review is complete.
+OP-17 Supporting controls
+Finance/operations/HR: set company-use purchasing approval thresholds,
+accountant exports exact fields/format/access, qualification/training and
+certification rules. Payroll, statutory accounting automation, full recruitment,
+marketing automation/promo codes/referrals remain deferred.
+
+### PRD page 36
+APPROVED BRD V1.1 TO MODULE AND DIAGRAM
+Business rule traceability
+BRD rule
+Requirement
+Module
+Atlas
+BR-BUS-01
+Single service relationship
+03, 05, 09
+D01, D02, D05, S01, S02, S03, S05, S06,
+S08, S13
+BR-BUS-02
+Continuous accountability
+05, 06, 08
+D01, D03, S01, S02, S03, S04, S05, S07,
+S08, S09
+BR-BUS-03
+Controlled commercial commitments
+06, 10, 11, 13
+D02, D04, S03, S04, S05, S06, S08, S09,
+S14
+BR-BUS-04
+Auditable custody
+08
+D03, S07, S08
+BR-BUS-05
+Acceptance
+04, 06, 15
+A01, D01, D05, S04, S05, S07, S09, S11,
+S14
+BR-SCP-01
+Catalog activation
+04
+A01, D01
+BR-SCP-02
+Customer choice
+04, 09
+A01, D01, D02, D05, S05, S06
+BR-SCP-03
+Availability
+04, 07
+A01, D01, S01, S03, S07
+BR-ORG-01
+Partner access
+01, 02, 06
+A01, A02, S01, S04, S05, S09, S12
+BR-ORG-02
+Visibility
+01, 02, 06
+A01, A02, S01, S04, S05, S09, S12
+BR-ORG-03
+Queue ownership
+01, 02, 06
+A01, A02, S01, S04, S05, S09, S12
+BR-ORG-04
+Completion and routing
+01, 02, 06
+A01, A02, S01, S04, S05, S09, S12
+BR-ORG-05
+Parallel execution
+01, 02, 06
+A01, A02, S01, S04, S05, S09, S12
+BR-ORG-06
+Rejection
+01, 02, 06
+A01, A02, S01, S04, S05, S09, S12
+BR-ORG-07
+Delegation and suspension
+01, 02, 06
+A01, A02, S01, S04, S05, S09, S12
+BR-ORG-08
+Sensitive actions
+01, 02, 06
+A01, A02, S01, S04, S05, S09, S12
+BR-ORG-09
+Overrides
+01, 02, 06
+A01, A02, S01, S04, S05, S09, S12
+BR-ORG-10
+Reopening
+01, 02, 06
+A01, A02, S01, S04, S05, S09, S12
+BR-CUS-01
+Account creation
+01, 03
+A01, A02, D01, S01, S04, S12, S13
+BR-CUS-02
+Guest fee exception
+01, 05, 13
+A01, A02, D01, D04, S01, S02, S03, S04,
+S08, S09, S12
+BR-CUS-03
+Customer profile
+03
+D01, S01, S13
+BR-CUS-04
+Vehicle records
+03
+D01, S01, S13
+BR-CUS-05
+Ownership
+03
+D01, S01, S13
+BR-CUS-06
+Representative
+01, 03, 05
+A01, A02, D01, S01, S02, S03, S04, S08,
+S12, S13
+BR-CUS-07
+Account deletion
+03, 12
+D01, D02, S01, S08, S10, S13
+BR-SRV-01
+Intake
+04, 05
+A01, D01, S01, S02, S03, S08
+BR-SRV-02
+Screening
+05, 07
+D01, S01, S02, S03, S07, S08
+BR-SRV-03
+Commercial confirmation
+05, 13
+D01, D04, S01, S02, S03, S08, S09
+
+### PRD page 37
+APPROVED BRD V1.1 TO MODULE AND DIAGRAM
+Business rule traceability  /  2
+BRD rule
+Requirement
+Module
+Atlas
+BR-SRV-04
+Scope boundaries
+05, 09, 10
+D01, D02, D05, S01, S02, S03, S05, S06,
+S08
+BR-SRV-05
+Status model
+05, 15
+D01, D05, S01, S02, S03, S07, S08, S11,
+S14
+BR-SRV-06
+Cancellation/rescheduling
+05, 07, 13
+D01, D04, S01, S02, S03, S07, S08, S09
+BR-SRV-07
+Quote rejection
+05, 10
+D01, D02, S01, S02, S03, S05, S06, S08
+BR-SRV-08
+Holds and escalation
+05, 06
+D01, S01, S02, S03, S04, S05, S08, S09
+BR-SRV-09
+Separate transport approval
+05, 08, 10
+D01, D02, D03, S01, S02, S03, S05, S06,
+S07, S08
+BR-CS-01
+Intake handoff
+03, 05, 06
+D01, S01, S02, S03, S04, S05, S08, S09,
+S13
+BR-CS-02
+Customer communication
+03, 15
+D01, D05, S01, S07, S11, S13, S14
+BR-CS-03
+Customer-facing privacy
+03, 09, 15
+D01, D02, D05, S01, S05, S06, S07, S11,
+S13, S14
+BR-CS-04
+Delivery readiness
+08, 12, 13
+D02, D03, D04, S07, S08, S09, S10
+BR-CS-05
+Callback queue
+03, 12
+D01, D02, S01, S08, S10, S13
+BR-OPS-01
+Acceptance authority
+05, 07
+D01, S01, S02, S03, S07, S08
+BR-OPS-02
+Dispatch gates
+05, 07, 13
+D01, D04, S01, S02, S03, S07, S08, S09
+BR-OPS-03
+Strict district dispatch
+07
+D01, S01, S03, S07
+BR-OPS-04
+Safety boundary
+05, 07
+D01, S01, S02, S03, S07, S08
+BR-OPS-05
+Appointments
+05
+D01, S01, S02, S03, S08
+BR-OPS-06
+Operational verification
+05, 09
+D01, D02, D05, S01, S02, S03, S05, S06,
+S08
+BR-OPS-07
+Milestone publication
+15
+D05, S07, S11, S14
+BR-FLT-01
+Resources
+07, 08
+D01, D03, S01, S03, S07, S08
+BR-FLT-02
+Dispatch records
+07, 08
+D01, D03, S01, S03, S07, S08
+BR-FLT-03
+Movement legs
+07, 08
+D01, D03, S01, S03, S07, S08
+BR-FLT-06
+Continuous fleet tracking
+07, 08
+D01, D03, S01, S03, S07, S08
+BR-FLT-04
+Field approval limit
+07, 08
+D01, D03, S01, S03, S07, S08
+BR-FLT-05
+Operational completeness
+07, 08
+D01, D03, S01, S03, S07, S08
+BR-CST-01
+Possession workflow
+08
+D03, S07, S08
+BR-CST-02
+Digital signatures
+01, 08
+A01, A02, D03, S01, S04, S07, S08, S12
+BR-CST-03
+Condition evidence
+08, 15
+D03, D05, S07, S08, S11, S14
+BR-CST-04
+Missing evidence
+06, 08
+D03, S04, S05, S07, S08, S09
+BR-CST-05
+Customer vehicle GPS
+08
+D03, S07, S08
+
+### PRD page 38
+APPROVED BRD V1.1 TO MODULE AND DIAGRAM
+Business rule traceability  /  3
+BRD rule
+Requirement
+Module
+Atlas
+BR-CST-06
+Linked jobs
+05, 08, 13
+D01, D03, D04, S01, S02, S03, S07, S08,
+S09
+BR-CST-07
+Incidents
+08, 12
+D02, D03, S07, S08, S10
+BR-WRK-01
+Provider model
+09
+D02, D05, S05, S06
+BR-WRK-02
+Diagnosis boundary
+09
+D02, D05, S05, S06
+BR-WRK-03
+Work orders
+09
+D02, D05, S05, S06
+BR-WRK-04
+Extra work and reassignment
+09
+D02, D05, S05, S06
+BR-WRK-05
+Evaluation
+09
+D02, D05, S05, S06
+BR-WRK-06
+Internal feedback
+09
+D02, D05, S05, S06
+BR-WRK-07
+Test and completion evidence
+09
+D02, D05, S05, S06
+BR-QTE-01
+Preparation
+09, 10, 11
+D02, D05, S03, S05, S06, S14
+BR-QTE-02
+Company coordination fee
+04, 10, 13
+A01, D01, D02, D04, S03, S05, S06, S08,
+S09
+BR-QTE-03
+Customer visibility
+10, 15
+D02, D05, S03, S05, S06, S07, S11, S14
+BR-QTE-04
+Quote contents
+10
+D02, S03, S05, S06
+BR-QTE-05
+Acceptance scope
+01, 10
+A01, A02, D02, S01, S03, S04, S05, S06,
+S12
+BR-QTE-06
+Versioning
+10, 11
+D02, S03, S05, S06, S14
+BR-QTE-07
+Inspection fees and discounts
+06, 10
+D02, S03, S04, S05, S06, S09
+BR-QTE-08
+Transport and repair distinction
+08, 10
+D02, D03, S03, S05, S06, S07, S08
+BR-PRC-01
+Before customer approval
+09, 11
+D02, D05, S05, S06, S14
+BR-PRC-02
+Job purchase prerequisite
+10, 11, 13
+D02, D04, S03, S05, S06, S08, S09, S14
+BR-PRC-03
+Supplier records
+09, 11
+D02, D05, S05, S06, S14
+BR-PRC-04
+Parts and PO
+10, 11
+D02, S03, S05, S06, S14
+BR-PRC-05
+Quantity control
+11
+D02, S06, S14
+BR-PRC-06
+Changes
+10, 11
+D02, S03, S05, S06, S14
+BR-PRC-07
+Returns and holds
+05, 11
+D01, D02, S01, S02, S03, S06, S08, S14
+BR-PRC-08
+Company-use supplies
+11, 14
+D02, D04, S06, S09, S14
+BR-QAC-01
+Mandatory inspection
+09, 12
+D02, D05, S05, S06, S08, S10
+BR-QAC-02
+Inspection evidence
+12, 15
+D02, D05, S07, S08, S10, S11, S14
+BR-QAC-03
+Automatic corrective work
+05, 09, 12
+D01, D02, D05, S01, S02, S03, S05, S06,
+S08, S10
+BR-QAC-04
+Non-critical issues
+06, 12
+D02, S04, S05, S08, S09, S10
+BR-QAC-05
+Release readiness
+08, 12, 13
+D02, D03, D04, S07, S08, S09, S10
+
+### PRD page 39
+APPROVED BRD V1.1 TO MODULE AND DIAGRAM
+Business rule traceability  /  4
+BRD rule
+Requirement
+Module
+Atlas
+BR-DEL-01
+Return planning
+08, 12
+D02, D03, S07, S08, S10
+BR-DEL-02
+Release sequence
+08, 12, 13
+D02, D03, D04, S07, S08, S09, S10
+BR-DEL-03
+Linked jobs
+05, 08, 13
+D01, D03, D04, S01, S02, S03, S07, S08,
+S09
+BR-DEL-04
+Failed delivery/non-collection
+08, 12
+D02, D03, S07, S08, S10
+BR-DEL-05
+Closure
+05, 08, 12, 13
+D01, D02, D03, D04, S01, S02, S03, S07,
+S08, S09, S10
+BR-DEL-06
+Provider warranties
+12
+D02, S08, S10
+BR-DEL-07
+Feedback and complaints
+03, 12
+D01, D02, S01, S08, S10, S13
+BR-DEL-08
+Priority after-sales callback
+03, 12
+D01, D02, S01, S08, S10, S13
+BR-FIN-01
+Initial charges
+13, 14
+D04, S08, S09, S14
+BR-FIN-02
+Methods
+13, 14
+D04, S08, S09, S14
+BR-FIN-03
+Payment record
+13, 14
+D04, S08, S09, S14
+BR-FIN-04
+Deposit accounting
+13, 14
+D04, S08, S09, S14
+BR-FIN-05
+Cash
+13, 14
+D04, S08, S09, S14
+BR-FIN-06
+Refunds and adjustments
+13, 14
+D04, S08, S09, S14
+BR-FIN-07
+Cancellation/decline
+13, 14
+D04, S08, S09, S14
+BR-FIN-08
+Final invoice
+13, 14
+D04, S08, S09, S14
+BR-FIN-09
+Corrections
+13, 14
+D04, S08, S09, S14
+BR-FIN-10
+Expense / settlement
+13, 14
+D04, S08, S09, S14
+BR-FIN-11
+Profit
+13, 14
+D04, S08, S09, S14
+BR-FIN-12
+Tax and accountant export
+13, 14
+D04, S08, S09, S14
+BR-FIN-13
+Dispute handling
+13, 14
+D04, S08, S09, S14
+BR-HR-01
+Employee records
+02
+S04, S12
+BR-HR-02
+Shifts, attendance, leave
+02
+S04, S12
+BR-HR-03
+Performance
+02
+S04, S12
+BR-HR-04
+Onboarding and training
+02
+S04, S12
+BR-RPT-01
+Scope
+14, 15
+D04, D05, S07, S09, S11, S14
+
+### PRD page 40
+APPROVED BRD V1.1 TO MODULE AND DIAGRAM
+Business rule traceability  /  5
+BRD rule
+Requirement
+Module
+Atlas
+BR-RPT-02
+SLA controls
+14, 15
+D04, D05, S07, S09, S11, S14
+BR-RPT-03
+Reports and exports
+14, 15
+D04, D05, S07, S09, S11, S14
+BR-APP-01
+Visibility
+15
+D05, S07, S11, S14
+BR-APP-02
+Promotions and development
+15
+D05, S07, S11, S14
+BR-DAT-01
+Record identification
+04, 15
+A01, D01, D05, S07, S11, S14
+BR-DAT-02
+Approved field baseline
+04, 15
+A01, D01, D05, S07, S11, S14
+BR-DAT-03
+Evidence
+04, 15
+A01, D01, D05, S07, S11, S14
+BR-DAT-04
+Configuration versions
+04, 15
+A01, D01, D05, S07, S11, S14
+BR-DAT-05
+History and access
+04, 15
+A01, D01, D05, S07, S11, S14
+BR-DAT-06
+Retention
+04, 15
+A01, D01, D05, S07, S11, S14
+BR-DAT-07
+GPS and customer notification integrity
+04, 15
+A01, D01, D05, S07, S11, S14
+
+### PRD page 41
+HANDOVER TO ENGINEERING AND OPERATIONS
+Release decision and evidence
+Product owner
+Confirm workflow outcomes against the approved BRD. Review proposed implementation details separately.
+Resolve launch-critical configuration for activated services and explicitly exclude unresolved features. Obtain
+the missing triage source before claiming coverage of its additional rules.
+Operations and Finance
+Run district shortage, deposit delay, mistaken receipt, linked job release, non-collection and customer refusal
+drills. Review charge allocation, accountant exports and supplier cost reconciliation on real policy examples.
+Document who can approve each exception.
+Technical and QC
+Approve service-specific inspection forms, workshop capability and corrective work routing. Test a failed repair
+and a noncritical disclosure end to end. Verify that every safety-critical issue blocks release and that the
+workshop cannot certify its own repair.
+Engineering and security review
+Execute the proposed SQL in disposable PostgreSQL through reviewed migrations and validate all transaction
+and record access rules. Run contract, permission, integration, load, recovery, data protection and
+source-device tests. Retain logs and reports with build ID, environment, dataset, result, owner and
+remediation.
+Go-live evidence
+Confirm service coverage, tracking hardware, active approvals, real notification providers, tested restore and
+incident contacts. Record unresolved defects, accepted exceptions and accountable release decision.
+Documentation alone does not establish operational readiness.

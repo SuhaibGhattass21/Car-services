@@ -1,0 +1,23 @@
+scenario	expected
+BA-01 Guest request	Phone-verified emergency guest can submit and OTP-accept only initial dispatch fees. Required deposit must be verified before dispatch; later repairs/signatures require registered authentication.
+BA-02 Required deposit not verified	Request stays on hold, alert Operations after configured time, no automatic dispatch or automatic cancellation.
+BA-03 Department transfer	Employee claims eligible task, submits; manager approves; route to next queue once. Rejection returns to queue with reason and manager notification.
+BA-04 Repair authorization	No repair until precise active quote is published, registered customer OTP approves its exact version and required payment conditions hold; invalid/stale OTP fails. Free non-invasive diagnosis may precede quote.
+BA-05 Add-on and linked job	New cost within service uses add-on quote. New service creates linked job with separate quote/invoice. Prevent affected unauthorized work.
+BA-06 Procurement gate	Purchase blocked until customer approval, required deposit and approved PO. Over-cost purchase and substitution require designated fresh approvals.
+BA-07 Dual handover	Customer/app and field employee sign independently; administration verifies condition including interior/belongings/keys and fresh pin; documented missing-location exception; missing signature requires dual approvals.
+BA-08 QC failure	Approved QC failure opens corrective order once, routes to Operations for workshop selection and requires repeat independent QC; no safety-critical release; non-critical issue only with technical, operations and customer approval.
+BA-09 Full settlement	Partial verified payments reduce balance; duplicate transaction cannot double credit. No shared vehicle release while applicable linked-job balance is outstanding.
+BA-10 Refund / adjustment	Finance manager and Super Admin independently approve; original financial record remains visible and history reconciles.
+BA-11 Permission boundaries	External organization cannot log in; contracted field staff see assigned tasks only; technical/procurement cannot see overall margin; customer sees selling prices only.
+BA-12 Version / history	Approved quote unaffected by later configuration change; completed checklist retains version; critical evidence replacement preserves original.
+BA-13 Closure and after-sales	Complete QC/payment/handover, request feedback and start separate 14-day priority callback; recurring related issue prioritized without free repair or general warranty promise. Reopen only via D04.
+BA-14 Offline conflict	Field captures evidence offline; on synchronization conflicting server status is not silently changed. Review preserves evidence and current job integrity.
+BA-15 Emergency intake	Emergency/breakdown form captures all 10 groups; applicable diagnostic Unknown/N/A accepted and photos optional. Missing essential contact, vehicle or location prevents dispatch. Other services use conditional forms.
+BA-16 Technical and district dispatch	Operations logs verification where required, critical flag and readiness; only a qualified available team allocated to request district can be dispatched. No cross-district fallback.
+BA-17 Customer progress	Internal state change alone sends no milestone notification. Operations approved publication sends customer-safe notification; internal feedback and unpublished ETA are excluded.
+BA-18 GPS telemetry	During authorized activity, both field unit and customer-vehicle locations update with source/time; stale/unavailable readings clearly labeled. Handovers require independent fresh pin or authorized logged exception.
+BA-19 Towing versus repair	Customer accepts disclosed transport charge before movement, then separately approves final repair scope by in-app OTP after diagnosis. No repair authorization inferred from tow approval.
+BA-20 Restricted reports and field roles	Field engineer assists OTP account setup; technician and driver see authorized functions; customer cannot retrieve operations-only feedback, including via API/export.
+BA-21 Non-job purchases	Company equipment purchase uses authorized internal purchase/expense, not customer quote; job purchases still require approved quote/deposit/PO and job-specific quantity controls.
+BA-22 Supporting scope	Finance can export approved accountant-ready data; HR records onboarding, certification and training; no payroll, general recruitment, marketing/referral or software development department module.

@@ -1,0 +1,33 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=LR,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"district" [shape=record,label="{district|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lcode  text\lname  text\lboundary  jsonb\lactive  boolean\l}"];
+"team" [shape=record,label="{team|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\ldistrict  uuid\lname  text\lskills  jsonb\lstatus  text\l}"];
+"team_member" [shape=record,label="{team_member|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lteam  uuid\lstaff  uuid\lstarts  timestamptz\lends  timestamptz ?\l}"];
+"fleet_unit" [shape=record,label="{fleet_unit|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lplate  text\lkind  text\lcapacity  text\lteam  uuid ?\ldriver  uuid ?\lodometer  integer\lstatus  text\l}"];
+"fleet_event" [shape=record,label="{fleet_event|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lunit  uuid\lkind  text\loccurred  timestamptz\lmeter  integer ?\lliters  numeric(16,4) ?\lnext_due  timestamptz ?\lexpense  uuid ?\lnotes  text ?\l}"];
+"dispatch" [shape=record,label="{dispatch|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\ljob  uuid\lteam  uuid\ldistrict  uuid\lengineer  uuid ?\ltechnician  uuid ?\ldriver  uuid ?\lunit  uuid ?\ltow_provider  uuid ?\lorigin  text\ldestination  text ?\lroute  text ?\leta  timestamptz ?\lreadiness  jsonb\lassigned  timestamptz\laccepted  timestamptz ?\larrived  timestamptz ?\lfinished  timestamptz ?\lreason  text ?\lstate  text\l}"];
+"delay" [shape=record,label="{delay|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\ljob  uuid\ldispatch  uuid ?\lsource  text\lstarts  timestamptz\lends  timestamptz ?\lreason  text\l}"];
+"field_report" [shape=record,label="{field_report|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\ldispatch  uuid\lwork  uuid\lauthor  uuid\lsymptoms  text\lfindings  text\lrecommendation  text\lrisks  text ?\lestimate  bigint ?\ltests  text ?\lcompleted  timestamptz ?\l}"];
+"team" -> "district" [label="district",style=solid];
+"team_member" -> "team" [label="team",style=solid];
+"team_member" -> "staff" [label="staff",style=solid];
+"fleet_unit" -> "team" [label="team",style=dashed];
+"fleet_unit" -> "staff" [label="driver",style=dashed];
+"fleet_event" -> "fleet_unit" [label="unit",style=solid];
+"fleet_event" -> "expense" [label="expense",style=dashed];
+"dispatch" -> "job" [label="job",style=solid];
+"dispatch" -> "team" [label="team",style=solid];
+"dispatch" -> "district" [label="district",style=solid];
+"dispatch" -> "staff" [label="engineer",style=dashed];
+"dispatch" -> "staff" [label="technician",style=dashed];
+"dispatch" -> "staff" [label="driver",style=dashed];
+"dispatch" -> "fleet_unit" [label="unit",style=dashed];
+"dispatch" -> "provider" [label="tow_provider",style=dashed];
+"delay" -> "job" [label="job",style=solid];
+"delay" -> "dispatch" [label="dispatch",style=dashed];
+"field_report" -> "dispatch" [label="dispatch",style=solid];
+"field_report" -> "work_order" [label="work",style=solid];
+"field_report" -> "staff" [label="author",style=solid];
+}

@@ -1,0 +1,13 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=LR,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"work_order" -> "job" [label="job  1"];
+"work_order" -> "work_order" [label="correction_of  0..1"];
+"quotation" -> "job" [label="job  1"];
+"quotation" -> "quotation" [label="previous  0..1"];
+"quote_line" -> "quotation" [label="quote  1"];
+"quote_line" -> "work_order" [label="work  1"];
+"quote_acceptance" -> "quotation" [label="quote  1  unique"];
+"quote_acceptance" -> "challenge" [label="challenge  1  unique"];
+}

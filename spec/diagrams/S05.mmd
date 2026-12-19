@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant P0 as Workshop
+    participant P1 as Technical
+    participant P2 as Finance
+    participant P3 as Procurement
+    participant P4 as Operations
+    participant P5 as Owner
+    P0->>P1: Intake, findings, components and tests
+    P1->>P0: Return if correction needed
+    P1->>P2: Approved labor scope
+    P3->>P2: Nonbinding supplier cost and availability
+    P2->>P4: Approved quote with authorized discounts
+    P4->>P5: Publish current revision
+    P5->>P4: Request challenge for that exact digest
+    P5->>P4: Send code and revision in authenticated session
+    P4->>P2: Persist acceptance and evaluate deposit
+    P2->>P3: Release eligible purchase for manager review

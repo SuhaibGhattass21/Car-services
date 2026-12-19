@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    participant P0 as Customer
+    participant P1 as Finance
+    participant P2 as Ledger
+    participant P3 as Invoice
+    participant P4 as Manager
+    participant P5 as Super Admin
+    P0->>P1: Submit receipt or pay authorized collector
+    P1->>P2: Check duplicate and post verified receipt
+    P2->>P3: Allocate to unique approved charges
+    P3->>P1: Remaining balance or excess credit
+    P1->>P4: Request documented adjustment
+    P4->>P5: First independent approval
+    P5->>P2: Second approval bound to revision
+    P2->>P1: Execute once, record proof and reconcile
+    P1->>P0: Issue corrected statement

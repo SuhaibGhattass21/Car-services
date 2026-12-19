@@ -1,0 +1,16 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=LR,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"Owner" [style="filled",fillcolor="#07203E",fontcolor="white",color="#07203E"];
+"Staff" [style="filled",fillcolor="#07203E",fontcolor="white",color="#07203E"];
+"Partners" [style="filled",fillcolor="#07203E",fontcolor="white",color="#07203E"];
+"Providers" [style="filled",fillcolor="#07203E",fontcolor="white",color="#07203E"];
+"Owner" -> "Platform" [label="Emergency or scheduled\nintake, approval and\nevidence"];
+"Platform" -> "Owner" [label="Fees, live vehicle\nlocation and published\nprogress"];
+"Staff" -> "Platform" [label="Decisions, evidence,\njob activity and\nverification"];
+"Platform" -> "Staff" [label="Scoped queues,\nassignments and reports"];
+"Partners" -> "Staff" [label="Off-platform workshop,\nsupplier and tow\ninformation"];
+"Platform" -> "Providers" [label="Scoped SMS,\nnotifications and map\nrequests"];
+"Providers" -> "Platform" [label="Delivery status and\nrouting estimates"];
+}

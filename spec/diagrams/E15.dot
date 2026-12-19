@@ -1,0 +1,29 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=LR,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"asset" [shape=record,label="{asset|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lowner  uuid ?\lobject_key  text\lmedia_type  text\lbytes  bigint\lchecksum  text\lcaptured  timestamptz ?\lprevious  uuid ?\lstate  text\l}"];
+"attachment" [shape=record,label="{attachment|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lasset  uuid\ltarget_type  text\ltarget  uuid\lpurpose  text\lvisibility  text\l}"];
+"milestone" [shape=record,label="{milestone|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\ljob  uuid\lcode  text\lmessage_ar  text\lmessage_en  text\leta  timestamptz ?\lpublisher  uuid\lpublished  timestamptz\l}"];
+"notification" [shape=record,label="{notification|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lcustomer  uuid ?\lrequest  uuid ?\lmilestone  uuid ?\lchannel  text\ldedupe  text\ltemplate_code  text\lstate  text\lsent  timestamptz ?\lread_at  timestamptz ?\l}"];
+"audit_event" [shape=record,label="{audit_event|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lactor  uuid ?\laction  text\ltarget_type  text\ltarget  uuid\lbefore_data  jsonb ?\lafter_data  jsonb ?\lreason  text ?\lcorrelation  uuid\loccurred  timestamptz\l}"];
+"outbox" [shape=record,label="{outbox|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\ltopic  text\laggregate  uuid\lrevision  integer\lpayload  jsonb\ldedupe  text\lattempts  integer\lavailable  timestamptz\ldelivered  timestamptz ?\lerror  text ?\l}"];
+"dedup" [shape=record,label="{dedup|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lscope  text\lkey  text\lrequest_hash  text\lresult  jsonb ?\lexpires  timestamptz\l}"];
+"export_job" [shape=record,label="{export_job|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lstaff  uuid\lreport  text\lfilters  jsonb\lformat  text\lasset  uuid ?\lexpires  timestamptz ?\lstate  text\l}"];
+"push_device" [shape=record,label="{push_device|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lactor  uuid\lsession  uuid\lplatform  text\ltoken_cipher  text\lrevoked_at  timestamptz ?\l}"];
+"sync_item" [shape=record,label="{sync_item|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lstaff  uuid\ldevice  text\lclient_id  uuid\ltarget  uuid\lversion_seen  integer\lcaptured  timestamptz\loutcome  text\l}"];
+"asset" -> "principal" [label="owner",style=dashed];
+"asset" -> "asset" [label="previous",style=dashed];
+"attachment" -> "asset" [label="asset",style=solid];
+"milestone" -> "job" [label="job",style=solid];
+"milestone" -> "staff" [label="publisher",style=solid];
+"notification" -> "customer" [label="customer",style=dashed];
+"notification" -> "request" [label="request",style=dashed];
+"notification" -> "milestone" [label="milestone",style=dashed];
+"audit_event" -> "principal" [label="actor",style=dashed];
+"export_job" -> "staff" [label="staff",style=solid];
+"export_job" -> "asset" [label="asset",style=dashed];
+"push_device" -> "principal" [label="actor",style=solid];
+"push_device" -> "session_record" [label="session",style=solid];
+"sync_item" -> "staff" [label="staff",style=solid];
+}

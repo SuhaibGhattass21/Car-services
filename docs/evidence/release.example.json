@@ -1,0 +1,9 @@
+{
+ "security":{"approved":false,"file":"docs/evidence/security.md"},
+ "restore":{"approved":false,"file":"docs/evidence/restore.md"},
+ "load":{"approved":false,"file":"docs/evidence/load.md"},
+ "acceptance":{"approved":false,"file":"docs/evidence/acceptance.md"},
+ "rollback":{"approved":false,"file":"docs/evidence/rollback.md"},
+ "policies":{"approved":false,"file":"docs/evidence/policies.md"},
+ "operations":{"approved":false,"file":"docs/evidence/operations.md"}
+}

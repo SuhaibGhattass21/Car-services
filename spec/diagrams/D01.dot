@@ -1,0 +1,17 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=TB,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"Customer" [style="filled",fillcolor="#07203E",fontcolor="white",color="#07203E"];
+"Requests" [shape=cylinder,fillcolor="#F1F5FA",color="#6085A7"];
+"Jobs" [shape=cylinder,fillcolor="#F1F5FA",color="#6085A7"];
+"Customer" -> "Intake" [label="Contact, issue,\nlocation, risk and\npreference"];
+"Catalog" -> "Intake" [label="Active services and\nquestions"];
+"Intake" -> "Requests" [label="Answers, source and\nconditional fields"];
+"Requests" -> "Operations" [label="Priority and hazard for\nverification"];
+"Operations" -> "Finance" [label="Proposed fees, distance\nand deposit"];
+"Finance" -> "Requests" [label="Reviewed offer revision"];
+"Customer" -> "Requests" [label="Acceptance and deposit\nproof"];
+"Requests" -> "Jobs" [label="Verified conversion"];
+"Jobs" -> "Fleet" [label="Eligible district\ndispatch order"];
+}

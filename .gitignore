@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+*.log
+.terraform/
+*.tfstate*
+*.tfvars
+*.tfplan
+*.tfbackend
+*.key
+*.p12
+*.local
+.agent/
+.DS_Store

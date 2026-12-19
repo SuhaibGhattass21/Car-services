@@ -1,0 +1,34 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=LR,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"tracking" [shape=record,label="{tracking|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\ljob  uuid ?\lvehicle  uuid ?\lunit  uuid ?\ldevice  text\lauthority  uuid\lstarts  timestamptz\lends  timestamptz ?\lstate  text\l}"];
+"position" [shape=record,label="{position|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\ltracking  uuid\levent_key  text\lcaptured  timestamptz\lreceived  timestamptz\llat  numeric(9,6)\llon  numeric(9,6)\laccuracy_m  numeric(16,4) ?\lsource  text\l}"];
+"custody" [shape=record,label="{custody|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lvehicle  uuid\lopened  timestamptz\lreturned  timestamptz ?\lstate  text\l}"];
+"handover" [shape=record,label="{handover|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lcustody  uuid\ljob  uuid\lkind  text\lfrom_party  text\lto_party  text\llocation  text\lcaptured  timestamptz\llat  numeric(9,6) ?\llon  numeric(9,6) ?\lpin_at  timestamptz ?\lmileage  integer ?\lfuel_pct  integer ?\lexterior  text ?\linterior  text ?\ldamage  text ?\lbelongings  text ?\lkeys  text ?\lnote  text ?\lverifier  uuid ?\lverified_at  timestamptz ?\ldigest  text ?\lexception  uuid ?\lstate  text\l}"];
+"signature" [shape=record,label="{signature|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lhandover  uuid\lsigner  uuid ?\lparty  text\lcapacity  text\lproof  uuid\ldigest  text\lsigned_at  timestamptz\l}"];
+"leg" [shape=record,label="{leg|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\ljob  uuid\lcustody  uuid\ldispatch  uuid ?\lkind  text\lmode  text\lorigin  text\ldestination  text\loffer  uuid ?\ldeparture  uuid ?\larrival  uuid ?\lplanned  timestamptz\lstarted  timestamptz ?\lfinished  timestamptz ?\lstate  text\l}"];
+"location_authority" [shape=record,label="{location_authority|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lvehicle  uuid ?\lunit  uuid ?\ldevice  text\lauthority  text\lauthorized_by  uuid\lstart_at  timestamptz\lend_at  timestamptz ?\l}"];
+"tracking" -> "job" [label="job",style=dashed];
+"tracking" -> "vehicle" [label="vehicle",style=dashed];
+"tracking" -> "fleet_unit" [label="unit",style=dashed];
+"tracking" -> "location_authority" [label="authority",style=solid];
+"position" -> "tracking" [label="tracking",style=solid];
+"custody" -> "vehicle" [label="vehicle",style=solid];
+"handover" -> "custody" [label="custody",style=solid];
+"handover" -> "job" [label="job",style=solid];
+"handover" -> "staff" [label="verifier",style=dashed];
+"handover" -> "exception_record" [label="exception",style=dashed];
+"signature" -> "handover" [label="handover",style=solid];
+"signature" -> "principal" [label="signer",style=dashed];
+"signature" -> "asset" [label="proof",style=solid];
+"leg" -> "job" [label="job",style=solid];
+"leg" -> "custody" [label="custody",style=solid];
+"leg" -> "dispatch" [label="dispatch",style=dashed];
+"leg" -> "fee_offer" [label="offer",style=dashed];
+"leg" -> "handover" [label="departure",style=dashed];
+"leg" -> "handover" [label="arrival",style=dashed];
+"location_authority" -> "vehicle" [label="vehicle",style=dashed];
+"location_authority" -> "fleet_unit" [label="unit",style=dashed];
+"location_authority" -> "staff" [label="authorized_by",style=solid];
+}

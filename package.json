@@ -1,0 +1,44 @@
+{
+  "name": "automotive-backend",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "prettier --check src tests scripts && node scripts/check.mjs",
+    "format": "prettier --write src tests scripts",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "worker": "node --env-file-if-exists=.env dist/worker.js",
+    "bootstrap": "node --env-file-if-exists=.env dist/database/cli.js bootstrap",
+    "migrate": "node --env-file-if-exists=.env dist/database/cli.js migrate",
+    "grants": "node --env-file-if-exists=.env dist/database/cli.js grants",
+    "test": "node --test tests/unit.test.cjs tests/agent.test.cjs",
+    "integration": "node --env-file-if-exists=.env --test tests/integration.test.cjs",
+    "e2e": "node --env-file-if-exists=.env --test tests/e2e.test.cjs",
+    "check": "npm run lint && npm run typecheck && npm run build && npm test",
+    "verify": "node --env-file-if-exists=.env tests/guard.cjs && npm run check && npm run migrate && npm run grants && npm run integration && npm run e2e",
+    "ai": "node scripts/agent.mjs",
+    "setup": "node scripts/setup.mjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "11.2.14",
+    "@nestjs/core": "11.2.14",
+    "@nestjs/platform-express": "11.2.14",
+    "bullmq": "6.7.16",
+    "helmet": "9.0.0",
+    "ioredis": "5.11.1",
+    "pg": "8.23.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "typeorm": "1.1.4"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,59 @@
+schema	property	type	presence	domain
+ContactList	people	contacts_list	required	People
+contacts_list	name	string	required	Name
+contacts_list	phone	string	required	Normalized E.164 number
+contacts_list	role	string	optional	Role
+contacts_list	email	string	optional	Email
+DispatchChecks	qualifications	boolean	required	True or false
+DispatchChecks	equipment	boolean	required	True or false
+DispatchChecks	supplies	boolean	required	True or false
+DispatchChecks	vehicle_ready	boolean	required	True or false
+DispatchChecks	checklist	array	required	Checklist
+DispatchChecks	notes	string	optional	Notes
+ReportFilters	starts	string	required	date-time
+ReportFilters	ends	string	required	date-time
+ReportFilters	department	string	optional	uuid
+ReportFilters	job	string	optional	uuid
+ReportFilters	provider	string	optional	uuid
+ReportFilters	district	string	optional	uuid
+ReportFilters	service	string	optional	uuid
+ReportFilters	status	string	optional	Status
+LabelChange	label	string	optional	Label
+LabelChange	label_en	string	optional	Label en
+LabelChange	label_ar	string	optional	Label ar
+LabelChange	name	string	optional	Name
+LabelChange	phone	string	optional	Normalized E.164 number
+LabelChange	email	string	optional	Email
+LabelChange	contact	string	optional	Contact
+LabelChange	address	string	optional	Address
+FieldCondition	question_code	string	required	Question code
+FieldCondition	operator	string	required	eq / ne / in / answered
+FieldCondition	values	array	optional	Versioned, typed policy values
+FormValue	See contract	object	by context	Use one matching value, code, asset_ids or location object.
+Area	type	Polygon	required	
+Area	coordinates	array	required	
+workflow_steps	code	string	required	Code
+workflow_steps	department	string	required	uuid
+workflow_steps	predecessors	array	required	Ordered list of codes
+workflow_steps	approvals	array	required	Ordered list of codes
+workflow_steps	parallel	boolean	required	True or false
+TemplateRules	steps	workflow_steps	optional	Steps
+TemplateRules	condition_form	string	optional	uuid
+TemplateRules	minimum_photos	integer	optional	int32
+TemplateRules	method	string	optional	remote / physical
+TemplateRules	instructions_ar	string	optional	Instructions ar
+TemplateRules	instructions_en	string	optional	Instructions en
+PricePolicy	fixed_minor	integer	required	int64
+PricePolicy	minimum_minor	integer	required	int64
+PricePolicy	rate	number	required	Decimal multiplier, scale 8
+PricePolicy	eligible_components	array	required	Ordered list of codes
+PricePolicy	rounding_method	string	required	Rounding method
+PolicyConfig	schema_version	integer	required	int32
+PolicyConfig	settings	object	required	Validated structured payload
+PolicyValues	See contract	object	by context	Pricing requires PricePolicy. Other reviewed families use PolicyConfig.
+EventPayload	event_id	string	required	uuid
+EventPayload	occurred_at	string	required	date-time
+EventPayload	correlation	string	required	uuid
+EventPayload	actor	string	optional	uuid
+EventPayload	linked_ids	array	required	Linked ids
+ChangeSet	See contract	object	by context	Redacted changed fields of the named target entity.

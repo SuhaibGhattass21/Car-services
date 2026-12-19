@@ -1,0 +1,27 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=LR,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"part_request" [shape=record,label="{part_request|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lwork  uuid\ldescription  text\lqty  numeric(16,4)\lunit  text\lspecification  text\lcondition  text\lbrand  text ?\lnotes  text ?\lrequested_by  uuid\lneeded  timestamptz ?\lstate  text\l}"];
+"supplier_offer" [shape=record,label="{supplier_offer|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lpart  uuid\lprovider  uuid\lcost  bigint\lavailable  numeric(16,4)\lvalid_until  timestamptz ?\lterms  text ?\l}"];
+"purchase" [shape=record,label="{purchase|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lref  text\lkind  text\ljob  uuid ?\ldepartment  uuid ?\lprovider  uuid\llocation  text\lterms  text\ltotal  bigint\lrevision  integer\lstate  text\l}"];
+"purchase_line" [shape=record,label="{purchase_line|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lpurchase  uuid\lquote_line  uuid ?\ldescription  text\lqty  numeric(16,4)\lunit  text\lcost  bigint\l}"];
+"movement" [shape=record,label="{movement|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lline  uuid\lwork  uuid ?\lkind  text\lqty  numeric(16,4)\lsource  text\ldestination  text\lreceiver  uuid\loccurred  timestamptz\lreason  text ?\loriginal  uuid ?\l}"];
+"consumption" [shape=record,label="{consumption|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lwork  uuid\lmovement  uuid ?\ldescription  text\lqty  numeric(16,4)\lunit  text\ltechnician  uuid\l}"];
+"part_request" -> "work_order" [label="work",style=solid];
+"part_request" -> "staff" [label="requested_by",style=solid];
+"supplier_offer" -> "part_request" [label="part",style=solid];
+"supplier_offer" -> "provider" [label="provider",style=solid];
+"purchase" -> "job" [label="job",style=dashed];
+"purchase" -> "department" [label="department",style=dashed];
+"purchase" -> "provider" [label="provider",style=solid];
+"purchase_line" -> "purchase" [label="purchase",style=solid];
+"purchase_line" -> "quote_line" [label="quote_line",style=dashed];
+"movement" -> "purchase_line" [label="line",style=solid];
+"movement" -> "work_order" [label="work",style=dashed];
+"movement" -> "staff" [label="receiver",style=solid];
+"movement" -> "movement" [label="original",style=dashed];
+"consumption" -> "work_order" [label="work",style=solid];
+"consumption" -> "movement" [label="movement",style=dashed];
+"consumption" -> "staff" [label="technician",style=solid];
+}

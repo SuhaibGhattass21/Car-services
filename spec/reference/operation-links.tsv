@@ -1,0 +1,447 @@
+operation_id	method	path	path_id_entity	primary_record	other_records	result_contract
+get_addresses	GET	/addresses		address		*Record_address
+get_addresses_id	GET	/addresses/{id}	address	address		Record_address
+get_adjustments	GET	/adjustments		adjustment		*Record_adjustment
+get_adjustments_id	GET	/adjustments/{id}	adjustment	adjustment		Record_adjustment
+get_allocations	GET	/allocations		allocation		*Record_allocation
+get_allocations_id	GET	/allocations/{id}	allocation	allocation		Record_allocation
+get_answers	GET	/answers		answer		*Record_answer
+get_answers_id	GET	/answers/{id}	answer	answer		Record_answer
+get_appointments	GET	/appointments		appointment		*Record_appointment
+get_appointments_id	GET	/appointments/{id}	appointment	appointment		Record_appointment
+get_approvals	GET	/approvals		approval		*Record_approval
+get_approvals_id	GET	/approvals/{id}	approval	approval		Record_approval
+get_attachments	GET	/attachments		attachment		*Record_attachment
+get_attachments_id	GET	/attachments/{id}	attachment	attachment		Record_attachment
+get_attendance	GET	/attendance		attendance		*Record_attendance
+get_attendance_id	GET	/attendance/{id}	attendance	attendance		Record_attendance
+get_audit_events	GET	/audit-events		audit_event		*Record_audit_event
+get_audit_events_id	GET	/audit-events/{id}	audit_event	audit_event		Record_audit_event
+get_auth_me	GET	/auth/me		principal	session_record role grant_rule	actor_id:u roles:a permissions:a expires_at:d
+get_auth_sessions	GET	/auth/sessions		session_record		*session_record.id,device,created_at,expires_at,mfa_at
+get_bundle_items	GET	/bundle-items		bundle_item		*Record_bundle_item
+get_bundle_items_id	GET	/bundle-items/{id}	bundle_item	bundle_item		Record_bundle_item
+get_cash_batches	GET	/cash-batches		cash_batch		*Record_cash_batch
+get_cash_batches_id	GET	/cash-batches/{id}	cash_batch	cash_batch		Record_cash_batch
+get_cash_batches_id_summary	GET	/cash-batches/{id}/summary	cash_batch	cash_batch		cash_batch.id,day,state
+get_catalog	GET	/catalog		service	eligibility	*service.id,code,category,name_en,name_ar,description_en,description_ar,priority,methods,price_mode,low,high,minutes,intake
+get_catalog_id_questions	GET	/catalog/{id}/questions	service	question	service template	*question.id,code,label_en,label_ar,position,kind,required,options,condition
+get_catalog_lookups	GET	/catalog/lookups		lookup		*lookup.id,code,label_en,label_ar,parent
+get_claims	GET	/claims		claim		*Record_claim
+get_claims_id	GET	/claims/{id}	claim	claim		Record_claim
+get_compatibilities	GET	/compatibilities		compatibility		*Record_compatibility
+get_compatibilities_id	GET	/compatibilities/{id}	compatibility	compatibility		Record_compatibility
+get_consumptions	GET	/consumptions		consumption		*Record_consumption
+get_consumptions_id	GET	/consumptions/{id}	consumption	consumption		Record_consumption
+get_custodies	GET	/custodies		custody		*Record_custody
+get_custodies_id	GET	/custodies/{id}	custody	custody		Record_custody
+get_custodies_id_release_check	GET	/custodies/{id}/release-check	custody	custody	job invoice qc_report release_exception	allowed:b blockers:a jobs:ids
+get_customers	GET	/customers		customer		*Record_customer
+get_customers_id	GET	/customers/{id}	customer	customer		Record_customer
+get_customers_id_contact	GET	/customers/{id}/contact	customer	customer	principal	customer.id,full_name phone:phone email:t?
+get_delays	GET	/delays		delay		*Record_delay
+get_delays_id	GET	/delays/{id}	delay	delay		Record_delay
+get_delegations	GET	/delegations		delegation		*Record_delegation
+get_delegations_id	GET	/delegations/{id}	delegation	delegation		Record_delegation
+get_deliveries	GET	/deliveries		delivery		*Record_delivery
+get_deliveries_id	GET	/deliveries/{id}	delivery	delivery		Record_delivery
+get_departments	GET	/departments		department		*Record_department
+get_departments_id	GET	/departments/{id}	department	department		Record_department
+get_devices	GET	/devices		push_device		*push_device.id,platform,created_at
+get_diagnoses	GET	/diagnoses		diagnosis		*Record_diagnosis
+get_diagnoses_id	GET	/diagnoses/{id}	diagnosis	diagnosis		Record_diagnosis
+get_diagnoses_id_cost	GET	/diagnoses/{id}/cost	diagnosis	diagnosis		diagnosis.id,labor
+get_diagnoses_id_technical_review	GET	/diagnoses/{id}/technical-review	diagnosis	diagnosis		diagnosis.id,work,findings,components,proposed,severity,state
+get_dispatches	GET	/dispatches		dispatch		*Record_dispatch
+get_dispatches_id	GET	/dispatches/{id}	dispatch	dispatch		Record_dispatch
+get_districts	GET	/districts		district		*Record_district
+get_districts_id	GET	/districts/{id}	district	district		Record_district
+get_districts_id_eligible	GET	/districts/{id}/eligible	district	team	district	*team.id,name,skills,status
+get_eligibilities	GET	/eligibilities		eligibility		*Record_eligibility
+get_eligibilities_id	GET	/eligibilities/{id}	eligibility	eligibility		Record_eligibility
+get_emergency_id_questionnaire	GET	/emergency/{id}/questionnaire	request	question	template request	*question.id,code,label_en,label_ar,kind,options,required,condition
+get_evaluations	GET	/evaluations		evaluation		*Record_evaluation
+get_evaluations_id	GET	/evaluations/{id}	evaluation	evaluation		Record_evaluation
+get_exception_records	GET	/exception-records		exception_record		*Record_exception_record
+get_exception_records_id	GET	/exception-records/{id}	exception_record	exception_record		Record_exception_record
+get_expenses	GET	/expenses		expense		*Record_expense
+get_expenses_id	GET	/expenses/{id}	expense	expense		Record_expense
+get_exports_id_status	GET	/exports/{id}/status	export_job	export_job	asset	export_job.id,state,asset,expires
+get_fee_components	GET	/fee-components		fee_component		*Record_fee_component
+get_fee_components_id	GET	/fee-components/{id}	fee_component	fee_component		Record_fee_component
+get_fee_offers	GET	/fee-offers		fee_offer		*Record_fee_offer
+get_fee_offers_id	GET	/fee-offers/{id}	fee_offer	fee_offer		Record_fee_offer
+get_fee_offers_id_summary	GET	/fee-offers/{id}/summary	fee_offer	fee_offer		fee_offer.id,revision,purpose,fees,deposit,state components:charges
+get_field_assignments	GET	/field/assignments		dispatch		*dispatch.id,job,origin,destination,route,eta,state
+get_field_assignments_id_brief	GET	/field/assignments/{id}/brief	dispatch	dispatch	job request vehicle	job:u vehicle:car contact:t phone:phone issue:t hazard:b checklist_ids:ids
+get_field_assignments_id_work	GET	/field/assignments/{id}/work	dispatch	work_order	dispatch	*work_order.id,item,scope,state,due
+get_field_legs	GET	/field/legs		leg	dispatch	*leg.id,job,kind,mode,origin,destination,planned,state
+get_field_reports	GET	/field-reports		field_report		*Record_field_report
+get_field_reports_id	GET	/field-reports/{id}	field_report	field_report		Record_field_report
+get_files_id_access	GET	/files/{id}/access	asset	asset		url:t expires_at:d
+get_files_id_status	GET	/files/{id}/status	asset	asset		asset.id,state
+get_fleet_events	GET	/fleet-events		fleet_event		*Record_fleet_event
+get_fleet_events_id	GET	/fleet-events/{id}	fleet_event	fleet_event		Record_fleet_event
+get_fleet_map	GET	/fleet/map		position	tracking fleet_unit	*live
+get_fleet_units	GET	/fleet-units		fleet_unit		*Record_fleet_unit
+get_fleet_units_id	GET	/fleet-units/{id}	fleet_unit	fleet_unit		Record_fleet_unit
+get_grant_rules	GET	/grant-rules		grant_rule		*Record_grant_rule
+get_grant_rules_id	GET	/grant-rules/{id}	grant_rule	grant_rule		Record_grant_rule
+get_handovers	GET	/handovers		handover		*Record_handover
+get_handovers_id	GET	/handovers/{id}	handover	handover		Record_handover
+get_handovers_id_packet	GET	/handovers/{id}/packet	handover	handover		handover.id,state,kind,location,captured,pin_at digest:t
+get_handovers_id_summary	GET	/handovers/{id}/summary	handover	handover		handover.id,kind,location,captured,mileage,fuel_pct,exterior,interior,damage,belongings,keys,state digest:t evidence:ids
+get_interactions	GET	/interactions		interaction		*Record_interaction
+get_interactions_id	GET	/interactions/{id}	interaction	interaction		Record_interaction
+get_invoice_lines	GET	/invoice-lines		invoice_line		*Record_invoice_line
+get_invoice_lines_id	GET	/invoice-lines/{id}	invoice_line	invoice_line		Record_invoice_line
+get_invoices	GET	/invoices		invoice		*Record_invoice
+get_invoices_id	GET	/invoices/{id}	invoice	invoice		Record_invoice
+get_invoices_id_receipt	GET	/invoices/{id}/receipt	invoice	invoice	allocation payment	invoice.id,ref,revision,total,currency payments:receipt_lines
+get_invoices_id_summary	GET	/invoices/{id}/summary	invoice	invoice	invoice_line allocation	invoice.id,ref,job,revision,issued,currency,discount,taxes,total,state paid:m outstanding:m lines:bill
+get_job_holds	GET	/job-holds		job_hold		*Record_job_hold
+get_job_holds_id	GET	/job-holds/{id}	job_hold	job_hold		Record_job_hold
+get_jobs	GET	/jobs		job		*Record_job
+get_jobs_id	GET	/jobs/{id}	job	job		Record_job
+get_jobs_id_callback_window	GET	/jobs/{id}/callback-window	job	callback_window	job	begins:d? ends:d? priority:b
+get_jobs_id_documents	GET	/jobs/{id}/documents	job	job	quotation invoice handover asset survey warranty release_exception	quotes:ids invoices:ids handovers:ids assets:ids surveys:ids warranties:ids disclosures:ids
+get_jobs_id_estimates	GET	/jobs/{id}/estimates	job	diagnosis	job	*diagnosis.id,work,labor,state
+get_jobs_id_handovers	GET	/jobs/{id}/handovers	job	handover	custody job	*handover.id,kind,state,captured
+get_jobs_id_location	GET	/jobs/{id}/location	job	position	tracking vehicle job	live
+get_jobs_id_quote_revisions	GET	/jobs/{id}/quote-revisions	job	quotation	job	*quotation.id,ref,revision,kind,state,expires
+get_jobs_id_service_report	GET	/jobs/{id}/service-report	job	job	work_order qc_report consumption repair_log	job.id,ref,closed_at completed_services:service_results documents:ids
+get_jobs_id_sourcing	GET	/jobs/{id}/sourcing	job	supplier_offer	job	*supplier_offer.id,part,provider,cost,available,valid_until
+get_jobs_id_timeline	GET	/jobs/{id}/timeline	job	milestone	job	*milestone.id,code,message_ar,message_en,eta,published
+get_jobs_id_warranties	GET	/jobs/{id}/warranties	job	warranty	job	*warranty.id,line,terms,starts,ends,start_event,exclusions
+get_leave_requests	GET	/leave-requests		leave_request		*Record_leave_request
+get_leave_requests_id	GET	/leave-requests/{id}	leave_request	leave_request		Record_leave_request
+get_legs	GET	/legs		leg		*Record_leg
+get_legs_id	GET	/legs/{id}	leg	leg		Record_leg
+get_lookups	GET	/lookups		lookup		*Record_lookup
+get_lookups_id	GET	/lookups/{id}	lookup	lookup		Record_lookup
+get_me_attendance	GET	/me/attendance		attendance	shift	*attendance.id,shift,check_in,check_out,state
+get_me_cases	GET	/me/cases		support_case		*support_case.id,ref,kind,opened,state
+get_me_deletion	GET	/me/deletion		support_case	customer	support_case.id,ref,state,opened
+get_me_jobs	GET	/me/jobs		job		*job.id,ref,vehicle,closed_at
+get_me_notifications	GET	/me/notifications		notification		*notification.id,template_code,milestone,state,sent,read_at
+get_me_profile	GET	/me/profile		customer	principal	full_name:t phone:phone email:t?
+get_me_representations	GET	/me/representations		representative		*representative.id,request,pickup,collection,can_request
+get_me_requests	GET	/me/requests		request		*request.id,ref,priority,method,state,preferred_at
+get_me_roster	GET	/me/roster		shift		*shift.id,starts,ends,state
+get_me_training	GET	/me/training		training		*training.id,category,skill,completed,expires,state
+get_me_vehicles	GET	/me/vehicles		vehicle	ownership	*vehicle.id,make,model,model_year,plate,color,mileage
+get_movements	GET	/movements		movement		*Record_movement
+get_movements_id	GET	/movements/{id}	movement	movement		Record_movement
+get_ownerships	GET	/ownerships		ownership		*Record_ownership
+get_ownerships_id	GET	/ownerships/{id}	ownership	ownership		Record_ownership
+get_part_requests	GET	/part-requests		part_request		*Record_part_request
+get_part_requests_id	GET	/part-requests/{id}	part_request	part_request		Record_part_request
+get_partners_availability	GET	/partners/availability		provider		*provider.id,kind,capabilities,availability
+get_payments	GET	/payments		payment		*Record_payment
+get_payments_id	GET	/payments/{id}	payment	payment		Record_payment
+get_payments_id_status	GET	/payments/{id}/status	payment	payment		payment.id,method,amount,state,rejection,received
+get_policies	GET	/policies		policy		*Record_policy
+get_policies_id	GET	/policies/{id}	policy	policy		Record_policy
+get_providers	GET	/providers		provider		*Record_provider
+get_providers_id	GET	/providers/{id}	provider	provider		Record_provider
+get_providers_id_commercial	GET	/providers/{id}/commercial	provider	provider		provider.id,pricing,terms,contract
+get_purchase_lines	GET	/purchase-lines		purchase_line		*Record_purchase_line
+get_purchase_lines_id	GET	/purchase-lines/{id}	purchase_line	purchase_line		Record_purchase_line
+get_purchase_lines_id_balance	GET	/purchase-lines/{id}/balance	purchase_line	purchase_line	movement	received:q issued:q returned:q available:q
+get_purchases	GET	/purchases		purchase	purchase_line	*Record_purchase
+get_purchases_id	GET	/purchases/{id}	purchase	purchase	purchase_line	Record_purchase
+get_purchases_id_manager_view	GET	/purchases/{id}/manager-view	purchase	purchase	purchase_line	purchase.id,kind,provider,job,department,state lines:orders
+get_qc_items	GET	/qc-items		qc_item		*Record_qc_item
+get_qc_items_id	GET	/qc-items/{id}	qc_item	qc_item		Record_qc_item
+get_qc_reports	GET	/qc-reports		qc_report		*Record_qc_report
+get_qc_reports_id	GET	/qc-reports/{id}	qc_report	qc_report		Record_qc_report
+get_questions	GET	/questions		question		*Record_question
+get_questions_id	GET	/questions/{id}	question	question		Record_question
+get_quotations	GET	/quotations		quotation		*Record_quotation
+get_quotations_id	GET	/quotations/{id}	quotation	quotation		Record_quotation
+get_quotations_id_customer_view	GET	/quotations/{id}/customer-view	quotation	quotation	quote_line	quotation.id,ref,job,revision,kind,expires,terms,currency,total,deposit,digest,state lines:public_lines evidence:ids
+get_quotations_id_publication	GET	/quotations/{id}/publication	quotation	quotation		quotation.id,job,revision,state,expires
+get_quote_lines	GET	/quote-lines		quote_line		*Record_quote_line
+get_quote_lines_id	GET	/quote-lines/{id}	quote_line	quote_line		Record_quote_line
+get_records_id_version	GET	/records/{id}/version	by target_type	by target_type	audit_event	version:i
+get_reference_family	GET	/reference/{family}		lookup		*lookup.id,code,parent,label_en,label_ar
+get_release_exceptions	GET	/release-exceptions		release_exception		*Record_release_exception
+get_release_exceptions_id	GET	/release-exceptions/{id}	release_exception	release_exception		Record_release_exception
+get_release_exceptions_id_summary	GET	/release-exceptions/{id}/summary	release_exception	release_exception		release_exception.id,findings,state
+get_repair_logs	GET	/repair-logs		repair_log		*Record_repair_log
+get_repair_logs_id	GET	/repair-logs/{id}	repair_log	repair_log		Record_repair_log
+get_reports_report	GET	/reports/{report}		job	invoice work_order task dispatch	*metric
+get_request_items	GET	/request-items		request_item		*Record_request_item
+get_request_items_id	GET	/request-items/{id}	request_item	request_item		Record_request_item
+get_requests	GET	/requests		request		*Record_request
+get_requests_id	GET	/requests/{id}	request	request		Record_request
+get_requests_id_appointment	GET	/requests/{id}/appointment	request	appointment	request	appointment.id,requested,confirmed,method,location,state
+get_requests_id_conversion	GET	/requests/{id}/conversion	request	request	job job_hold	request.id,state job_id:u? blockers:a
+get_requests_id_items	GET	/requests/{id}/items	request	request_item	request	*request_item.id,request,service,form
+get_requests_id_offer	GET	/requests/{id}/offer	request	fee_offer	fee_component request	fee_offer.id,revision,purpose,fees,deposit,state components:charges
+get_requests_id_status	GET	/requests/{id}/status	request	request		request.id,ref,state offer_id:u?
+get_reservations	GET	/reservations		reservation		*Record_reservation
+get_reservations_id	GET	/reservations/{id}	reservation	reservation		Record_reservation
+get_resources	GET	/resources		resource		*Record_resource
+get_resources_id	GET	/resources/{id}	resource	resource		Record_resource
+get_roles	GET	/roles		role		*Record_role
+get_roles_id	GET	/roles/{id}	role	role		Record_role
+get_services	GET	/services		service		*Record_service
+get_services_id	GET	/services/{id}	service	service		Record_service
+get_settlements	GET	/settlements		settlement		*Record_settlement
+get_settlements_id	GET	/settlements/{id}	settlement	settlement		Record_settlement
+get_shifts	GET	/shifts		shift		*Record_shift
+get_shifts_id	GET	/shifts/{id}	shift	shift		Record_shift
+get_signatures	GET	/signatures		signature		*Record_signature
+get_signatures_id	GET	/signatures/{id}	signature	signature		Record_signature
+get_staff	GET	/staff		staff		*Record_staff
+get_staff_id	GET	/staff/{id}	staff	staff		Record_staff
+get_staff_roles	GET	/staff-roles		staff_role		*Record_staff_role
+get_staff_roles_id	GET	/staff-roles/{id}	staff_role	staff_role		Record_staff_role
+get_submissions	GET	/submissions		submission		*Record_submission
+get_submissions_id	GET	/submissions/{id}	submission	submission		Record_submission
+get_supplier_offers	GET	/supplier-offers		supplier_offer		*Record_supplier_offer
+get_supplier_offers_id	GET	/supplier-offers/{id}	supplier_offer	supplier_offer		Record_supplier_offer
+get_support_cases	GET	/support-cases		support_case		*Record_support_case
+get_support_cases_id	GET	/support-cases/{id}	support_case	support_case		Record_support_case
+get_support_cases_id_customer_view	GET	/support-cases/{id}/customer-view	support_case	support_case		support_case.id,ref,opened,kind,state message:t?
+get_surveys	GET	/surveys		survey		*Record_survey
+get_surveys_id	GET	/surveys/{id}	survey	survey		Record_survey
+get_tasks	GET	/tasks		task		*Record_task
+get_tasks_id	GET	/tasks/{id}	task	task		Record_task
+get_team_members	GET	/team-members		team_member		*Record_team_member
+get_team_members_id	GET	/team-members/{id}	team_member	team_member		Record_team_member
+get_teams	GET	/teams		team		*Record_team
+get_teams_id	GET	/teams/{id}	team	team		Record_team
+get_templates	GET	/templates		template		*Record_template
+get_templates_id	GET	/templates/{id}	template	template		Record_template
+get_templates_id_fields	GET	/templates/{id}/fields	template	template		*question.id,code,position,label_en,label_ar,kind,options,condition,required,critical
+get_tracking	GET	/tracking		tracking		*Record_tracking
+get_tracking_id	GET	/tracking/{id}	tracking	tracking		Record_tracking
+get_tracking_id_positions	GET	/tracking/{id}/positions	tracking	position	tracking	*position.id,captured,lat,lon,accuracy_m
+get_trainings	GET	/trainings		training		*Record_training
+get_trainings_id	GET	/trainings/{id}	training	training		Record_training
+get_transitions	GET	/transitions		transition		*Record_transition
+get_transitions_id	GET	/transitions/{id}	transition	transition		Record_transition
+get_triages	GET	/triages		triage		*Record_triage
+get_triages_id	GET	/triages/{id}	triage	triage		Record_triage
+get_vehicles	GET	/vehicles		vehicle		*Record_vehicle
+get_vehicles_id	GET	/vehicles/{id}	vehicle	vehicle		Record_vehicle
+get_vehicles_id_history	GET	/vehicles/{id}/history	vehicle	job	ownership history_share vehicle	*job.id,ref,state,closed_at
+get_vehicles_id_technical	GET	/vehicles/{id}/technical	vehicle	vehicle		vehicle.id,notes,mileage,vin
+get_warranties	GET	/warranties		warranty		*Record_warranty
+get_warranties_id	GET	/warranties/{id}	warranty	warranty		Record_warranty
+get_work_orders	GET	/work-orders		work_order		*Record_work_order
+get_work_orders_id	GET	/work-orders/{id}	work_order	work_order		Record_work_order
+get_work_orders_id_feedback	GET	/work-orders/{id}/feedback	work_order	internal_feedback	work_order	*Record_internal_feedback
+get_work_orders_id_qc_result	GET	/work-orders/{id}/qc-result	work_order	qc_report	work_order	*qc_report.id,result,critical,findings
+get_work_orders_id_specification	GET	/work-orders/{id}/specification	work_order	quote_line	work_order	*quote_line.id,work,part,description,qty,unit,brand,condition
+patch_me_profile	PATCH	/me/profile		customer	principal	Receipt
+patch_records_id_metadata	PATCH	/records/{id}/metadata	by target_type	by target_type	audit_event	Receipt
+patch_vehicles_id	PATCH	/vehicles/{id}	vehicle	vehicle		Receipt
+post_addresses	POST	/addresses		address		Receipt
+post_addresses_id_archive	POST	/addresses/{id}/archive	address	address		Receipt
+post_adjustments	POST	/adjustments		adjustment		Receipt
+post_adjustments_id_apply	POST	/adjustments/{id}/apply	adjustment	adjustment		Receipt
+post_appointments_id_complete	POST	/appointments/{id}/complete	appointment	appointment		Receipt
+post_appointments_id_confirm	POST	/appointments/{id}/confirm	appointment	appointment		Receipt
+post_appointments_id_reschedule	POST	/appointments/{id}/reschedule	appointment	appointment		Receipt
+post_approvals	POST	/approvals		approval		Receipt
+post_attachments	POST	/attachments		attachment		Receipt
+post_attendance_id_check_out	POST	/attendance/{id}/check-out	attendance	attendance		Receipt
+post_attendance_id_correct	POST	/attendance/{id}/correct	attendance	attendance		Receipt
+post_attendance_id_review	POST	/attendance/{id}/review	attendance	attendance		Receipt
+post_auth_activate	POST	/auth/activate		principal	invitation	enrollment:t
+post_auth_activation_factor	POST	/auth/activation-factor		principal	invitation	activated:b
+post_auth_challenges	POST	/auth/challenges		challenge		challenge_id:u expires_at:d
+post_auth_logout	POST	/auth/logout		session_record		Receipt
+post_auth_mfa_enroll	POST	/auth/mfa/enroll		principal		Receipt
+post_auth_recover	POST	/auth/recover		invitation		Receipt
+post_auth_refresh	POST	/auth/refresh		session_record		token:t? expires_at:d
+post_auth_reset	POST	/auth/reset		principal	invitation	Receipt
+post_auth_sessions_id_revoke	POST	/auth/sessions/{id}/revoke	session_record	session_record		Receipt
+post_auth_staff	POST	/auth/staff		session_record	principal staff	token:t? expires_at:d
+post_auth_verify	POST	/auth/verify		session_record	challenge principal customer	token:t expires_at:d
+post_bundle_items	POST	/bundle-items		bundle_item		Receipt
+post_call_center_emergencies	POST	/call-center/emergencies		request	triage request_item vehicle	Receipt
+post_cash_batches	POST	/cash-batches		cash_batch		Receipt
+post_cash_batches_id_settle	POST	/cash-batches/{id}/settle	cash_batch	cash_batch		Receipt
+post_claims	POST	/claims		claim		Receipt
+post_claims_id_decide	POST	/claims/{id}/decide	claim	claim		Receipt
+post_claims_id_review	POST	/claims/{id}/review	claim	claim		Receipt
+post_compatibilities	POST	/compatibilities		compatibility		Receipt
+post_consumptions	POST	/consumptions		consumption		Receipt
+post_custodies_id_handovers	POST	/custodies/{id}/handovers	custody	handover	custody	Receipt
+post_customers	POST	/customers		customer		Receipt
+post_customers_id_deactivate	POST	/customers/{id}/deactivate	customer	customer	principal session_record	Receipt
+post_delays	POST	/delays		delay		Receipt
+post_delegations	POST	/delegations		delegation		Receipt
+post_deliveries	POST	/deliveries		delivery		Receipt
+post_deliveries_id_outcome	POST	/deliveries/{id}/outcome	delivery	delivery		Receipt
+post_departments	POST	/departments		department		Receipt
+post_devices_id_unregister	POST	/devices/{id}/unregister	push_device	push_device		Receipt
+post_devices_register	POST	/devices/register		push_device		Receipt
+post_diagnoses	POST	/diagnoses		diagnosis		Receipt
+post_diagnoses_id_decide	POST	/diagnoses/{id}/decide	diagnosis	diagnosis		Receipt
+post_diagnoses_id_revise	POST	/diagnoses/{id}/revise	diagnosis	diagnosis		Receipt
+post_diagnoses_id_submit	POST	/diagnoses/{id}/submit	diagnosis	diagnosis		Receipt
+post_dispatches_id_status	POST	/dispatches/{id}/status	dispatch	dispatch		Receipt
+post_districts	POST	/districts		district		Receipt
+post_eligibilities	POST	/eligibilities		eligibility		Receipt
+post_emergency	POST	/emergency		request	triage request_item vehicle challenge	id:u version:i challenge_id:u ref:t
+post_emergency_id_contact	POST	/emergency/{id}/contact	request	request	challenge	capability:t expires_at:d
+post_emergency_id_evidence	POST	/emergency/{id}/evidence	request	attachment	request asset	Receipt
+post_emergency_id_resend	POST	/emergency/{id}/resend	request	challenge	request	challenge_id:u expires_at:d
+post_evaluations	POST	/evaluations		evaluation		Receipt
+post_exception_records	POST	/exception-records		exception_record		Receipt
+post_exception_records_id_apply	POST	/exception-records/{id}/apply	exception_record	exception_record		Receipt
+post_expenses	POST	/expenses		expense		Receipt
+post_expenses_id_approve	POST	/expenses/{id}/approve	expense	expense		Receipt
+post_expenses_id_dispute	POST	/expenses/{id}/dispute	expense	expense		Receipt
+post_expenses_id_void	POST	/expenses/{id}/void	expense	expense		Receipt
+post_exports	POST	/exports		export_job	asset	Receipt
+post_fee_offers_id_accept	POST	/fee-offers/{id}/accept	fee_offer	fee_offer	challenge request job	Receipt
+post_fee_offers_id_decline	POST	/fee-offers/{id}/decline	fee_offer	fee_offer		Receipt
+post_fee_offers_id_publish	POST	/fee-offers/{id}/publish	fee_offer	fee_offer		Receipt
+post_fee_offers_id_review	POST	/fee-offers/{id}/review	fee_offer	fee_offer		Receipt
+post_field_reports	POST	/field-reports		field_report		Receipt
+post_field_reports_id_tow_decision	POST	/field-reports/{id}/tow-decision	field_report	field_report		Receipt
+post_files_id_complete	POST	/files/{id}/complete	asset	asset		Receipt
+post_files_start	POST	/files/start		asset		asset_id:u upload_url:t expires_at:d
+post_fleet_events	POST	/fleet-events		fleet_event		Receipt
+post_fleet_units	POST	/fleet-units		fleet_unit		Receipt
+post_forms	POST	/forms		submission	answer	Receipt
+post_forms_id_link	POST	/forms/{id}/link	submission	submission	answer	Receipt
+post_grant_rules	POST	/grant-rules		grant_rule		Receipt
+post_handovers_id_sign	POST	/handovers/{id}/sign	handover	signature	handover	Receipt
+post_handovers_id_submit	POST	/handovers/{id}/submit	handover	handover		Receipt
+post_handovers_id_verify	POST	/handovers/{id}/verify	handover	handover	custody signature job invoice	Receipt
+post_identities	POST	/identities		principal	invitation	Receipt
+post_identities_id_disable	POST	/identities/{id}/disable	principal	principal	invitation	Receipt
+post_interactions	POST	/interactions		interaction		Receipt
+post_interactions_id_complete	POST	/interactions/{id}/complete	interaction	interaction		Receipt
+post_invoices_id_issue	POST	/invoices/{id}/issue	invoice	invoice		Receipt
+post_job_holds_id_clear	POST	/job-holds/{id}/clear	job_hold	job_hold		Receipt
+post_jobs_id_close	POST	/jobs/{id}/close	job	job	survey callback_window	Receipt
+post_jobs_id_custody	POST	/jobs/{id}/custody	job	custody	job	Receipt
+post_jobs_id_dispatch	POST	/jobs/{id}/dispatch	job	dispatch	team fleet_unit job	Receipt
+post_jobs_id_estimate_inputs	POST	/jobs/{id}/estimate-inputs	job	task	diagnosis supplier_offer job	Receipt
+post_jobs_id_hold	POST	/jobs/{id}/hold	job	job_hold	job	Receipt
+post_jobs_id_invoices	POST	/jobs/{id}/invoices	job	invoice	invoice_line job	Receipt
+post_jobs_id_linked	POST	/jobs/{id}/linked	job	request	request_item job	Receipt
+post_jobs_id_milestones	POST	/jobs/{id}/milestones	job	milestone	outbox job	Receipt
+post_jobs_id_quotes	POST	/jobs/{id}/quotes	job	quotation	quote_line job	Receipt
+post_jobs_id_reclassify	POST	/jobs/{id}/reclassify	job	request_item	quotation job	Receipt
+post_jobs_id_release	POST	/jobs/{id}/release	job	job	invoice qc_report	Receipt
+post_jobs_id_reopen	POST	/jobs/{id}/reopen	job	job		Receipt
+post_jobs_id_terminate	POST	/jobs/{id}/terminate	job	job		Receipt
+post_jobs_id_work_orders	POST	/jobs/{id}/work-orders	job	work_order	job	Receipt
+post_leave_requests	POST	/leave-requests		leave_request		Receipt
+post_leave_requests_id_decide	POST	/leave-requests/{id}/decide	leave_request	leave_request		Receipt
+post_leave_requests_id_withdraw	POST	/leave-requests/{id}/withdraw	leave_request	leave_request		Receipt
+post_legs	POST	/legs		leg		Receipt
+post_legs_id_transition	POST	/legs/{id}/transition	leg	leg		Receipt
+post_lookups	POST	/lookups		lookup		Receipt
+post_me_deletion	POST	/me/deletion		support_case	customer	Receipt
+post_me_phone	POST	/me/phone		principal	challenge	Receipt
+post_notifications_id_read	POST	/notifications/{id}/read	notification	notification		Receipt
+post_part_requests	POST	/part-requests		part_request		Receipt
+post_part_requests_id_availability	POST	/part-requests/{id}/availability	part_request	part_request		Receipt
+post_part_requests_id_cancel	POST	/part-requests/{id}/cancel	part_request	part_request		Receipt
+post_payments	POST	/payments		payment		Receipt
+post_payments_id_allocate	POST	/payments/{id}/allocate	payment	payment	allocation	Receipt
+post_payments_id_verify	POST	/payments/{id}/verify	payment	payment	allocation request job	Receipt
+post_policies	POST	/policies		policy		Receipt
+post_policies_id_approve	POST	/policies/{id}/approve	policy	policy		Receipt
+post_policies_id_retire	POST	/policies/{id}/retire	policy	policy		Receipt
+post_providers	POST	/providers		provider		Receipt
+post_purchase_lines_id_movements	POST	/purchase-lines/{id}/movements	purchase_line	movement	purchase_line	Receipt
+post_purchases	POST	/purchases		purchase	purchase_line	Receipt
+post_purchases_id_authorize	POST	/purchases/{id}/authorize	purchase	purchase	purchase_line	Receipt
+post_purchases_id_cancel	POST	/purchases/{id}/cancel	purchase	purchase	purchase_line	Receipt
+post_purchases_id_close	POST	/purchases/{id}/close	purchase	purchase	purchase_line	Receipt
+post_purchases_id_order	POST	/purchases/{id}/order	purchase	purchase	purchase_line	Receipt
+post_purchases_id_revise	POST	/purchases/{id}/revise	purchase	purchase	purchase_line	Receipt
+post_qc_reports_id_decide	POST	/qc-reports/{id}/decide	qc_report	qc_report	work_order task	Receipt
+post_qc_reports_id_disclose	POST	/qc-reports/{id}/disclose	qc_report	release_exception	qc_report	Receipt
+post_qc_reports_id_route	POST	/qc-reports/{id}/route	qc_report	work_order	task qc_report	corrective_work:u task:u
+post_questions	POST	/questions		question		Receipt
+post_quotations_id_accept	POST	/quotations/{id}/accept	quotation	quotation	quote_acceptance challenge	Receipt
+post_quotations_id_decline	POST	/quotations/{id}/decline	quotation	quotation		Receipt
+post_quotations_id_discount	POST	/quotations/{id}/discount	quotation	quotation		Receipt
+post_quotations_id_expire	POST	/quotations/{id}/expire	quotation	quotation		Receipt
+post_quotations_id_invalidate	POST	/quotations/{id}/invalidate	quotation	quotation		Receipt
+post_quotations_id_publish	POST	/quotations/{id}/publish	quotation	quotation		Receipt
+post_quotations_id_review	POST	/quotations/{id}/review	quotation	quotation		Receipt
+post_quotations_id_submit	POST	/quotations/{id}/submit	quotation	quotation		Receipt
+post_records_id_archive	POST	/records/{id}/archive	by target_type	by target_type	audit_event	Receipt
+post_references_id_merge	POST	/references/{id}/merge	lookup	lookup		Receipt
+post_release_exceptions_id_respond	POST	/release-exceptions/{id}/respond	release_exception	release_exception		Receipt
+post_repair_logs	POST	/repair-logs		repair_log		Receipt
+post_representatives_id_revoke	POST	/representatives/{id}/revoke	representative	representative		Receipt
+post_representatives_prepare	POST	/representatives/prepare		delegation_intent		authorization:u
+post_requests	POST	/requests		request		Receipt
+post_requests_id_appointments	POST	/requests/{id}/appointments	request	appointment	request	Receipt
+post_requests_id_cancel	POST	/requests/{id}/cancel	request	request		Receipt
+post_requests_id_classify	POST	/requests/{id}/classify	request	request	request_item district task	Receipt
+post_requests_id_confirm	POST	/requests/{id}/confirm	request	request	job work_order	Receipt
+post_requests_id_decide	POST	/requests/{id}/decide	request	request		Receipt
+post_requests_id_delegate	POST	/requests/{id}/delegate	request	representative	request	Receipt
+post_requests_id_offers	POST	/requests/{id}/offers	request	fee_offer	fee_component request	Receipt
+post_requests_id_payment_proof	POST	/requests/{id}/payment-proof	request	payment	asset request	Receipt
+post_requests_id_triage	POST	/requests/{id}/triage	request	triage	request	Receipt
+post_requests_id_verify_contact	POST	/requests/{id}/verify-contact	request	request		Receipt
+post_reservations	POST	/reservations		reservation		Receipt
+post_reservations_id_cancel	POST	/reservations/{id}/cancel	reservation	reservation		Receipt
+post_reservations_id_release	POST	/reservations/{id}/release	reservation	reservation		Receipt
+post_resources	POST	/resources		resource		Receipt
+post_roles	POST	/roles		role		Receipt
+post_roles_id_permissions	POST	/roles/{id}/permissions	role	role	grant_rule	Receipt
+post_services	POST	/services		service		Receipt
+post_services_id_activate	POST	/services/{id}/activate	service	service		Receipt
+post_services_id_retire	POST	/services/{id}/retire	service	service		Receipt
+post_settlements	POST	/settlements		settlement		Receipt
+post_settlements_id_approve	POST	/settlements/{id}/approve	settlement	settlement		Receipt
+post_settlements_id_pay	POST	/settlements/{id}/pay	settlement	settlement		Receipt
+post_settlements_id_reverse	POST	/settlements/{id}/reverse	settlement	settlement		Receipt
+post_shifts	POST	/shifts		shift		Receipt
+post_shifts_id_cancel	POST	/shifts/{id}/cancel	shift	shift		Receipt
+post_shifts_id_check_in	POST	/shifts/{id}/check-in	shift	attendance	shift	Receipt
+post_staff	POST	/staff		staff		Receipt
+post_staff_id_suspend	POST	/staff/{id}/suspend	staff	staff	session_record task	Receipt
+post_staff_roles	POST	/staff-roles		staff_role		Receipt
+post_supplier_offers	POST	/supplier-offers		supplier_offer		Receipt
+post_support_cases	POST	/support-cases		support_case		Receipt
+post_support_cases_id_assess	POST	/support-cases/{id}/assess	support_case	support_case		Receipt
+post_support_cases_id_close	POST	/support-cases/{id}/close	support_case	support_case		Receipt
+post_support_cases_id_resolve	POST	/support-cases/{id}/resolve	support_case	support_case		Receipt
+post_surveys_id_respond	POST	/surveys/{id}/respond	survey	survey		Receipt
+post_sync_field	POST	/sync/field		sync_item	asset	results:sync_results
+post_tasks_id_cancel	POST	/tasks/{id}/cancel	task	task		Receipt
+post_tasks_id_claim	POST	/tasks/{id}/claim	task	task		Receipt
+post_tasks_id_parallel	POST	/tasks/{id}/parallel	task	task_link	task	Receipt
+post_tasks_id_reassign	POST	/tasks/{id}/reassign	task	task		Receipt
+post_tasks_id_route	POST	/tasks/{id}/route	task	task		Receipt
+post_tasks_id_submit	POST	/tasks/{id}/submit	task	task		Receipt
+post_team_members	POST	/team-members		team_member		Receipt
+post_teams	POST	/teams		team		Receipt
+post_teams_id_availability	POST	/teams/{id}/availability	team	team		Receipt
+post_teams_id_district	POST	/teams/{id}/district	team	team		Receipt
+post_teams_id_members	POST	/teams/{id}/members	team	team_member	team	Receipt
+post_templates	POST	/templates		template		Receipt
+post_templates_id_publish	POST	/templates/{id}/publish	template	template		Receipt
+post_templates_id_retire	POST	/templates/{id}/retire	template	template		Receipt
+post_track_sources_id_authorize	POST	/track-sources/{id}/authorize	by kind	location_authority	vehicle fleet_unit	Receipt
+post_tracking	POST	/tracking		tracking		Receipt
+post_tracking_id_end	POST	/tracking/{id}/end	tracking	tracking		Receipt
+post_tracking_id_positions	POST	/tracking/{id}/positions	tracking	tracking	position	Receipt
+post_trainings	POST	/trainings		training		Receipt
+post_trainings_id_complete	POST	/trainings/{id}/complete	training	training		Receipt
+post_trainings_id_verify	POST	/trainings/{id}/verify	training	training		Receipt
+post_vehicles	POST	/vehicles		vehicle		Receipt
+post_vehicles_id_transfer	POST	/vehicles/{id}/transfer	vehicle	ownership	vehicle history_share	Receipt
+post_warranties	POST	/warranties		warranty		Receipt
+post_work_orders_id_assign	POST	/work-orders/{id}/assign	work_order	work_order		Receipt
+post_work_orders_id_feedback	POST	/work-orders/{id}/feedback	work_order	internal_feedback	work_order	Receipt
+post_work_orders_id_qc	POST	/work-orders/{id}/qc	work_order	qc_report	qc_item work_order	Receipt
+post_work_orders_id_transition	POST	/work-orders/{id}/transition	work_order	work_order		Receipt

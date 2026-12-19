@@ -1,0 +1,35 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=LR,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"lookup" [shape=record,label="{lookup|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lfamily  text\lcode  text\lparent  uuid ?\llabel_en  text\llabel_ar  text\lactive  boolean\l}"];
+"policy" [shape=record,label="{policy|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lfamily  text\lscope  text\lrevision  integer\lvalues  jsonb\leffective_at  timestamptz ?\lapproved_by  uuid ?\lstate  text\l}"];
+"service" [shape=record,label="{service|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lcode  text\lrevision  integer\lcategory  uuid\lname_en  text\lname_ar  text\ldescription_en  text\ldescription_ar  text\lpriority  text\lmethods  jsonb\lprice_mode  text\llow  bigint ?\lhigh  bigint ?\lminutes  integer ?\lworkflow  uuid\lintake  uuid\ldiagnosis  uuid ?\lqc  uuid\lpricing  uuid\lactive  boolean\l}"];
+"eligibility" [shape=record,label="{eligibility|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lservice  uuid\lmake  uuid\lmodel  uuid ?\lfrom_year  integer ?\lto_year  integer ?\l}"];
+"bundle_item" [shape=record,label="{bundle_item|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lbundle  uuid\lservice  uuid\l}"];
+"template" [shape=record,label="{template|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lkind  text\lcode  text\lrevision  integer\lrules  jsonb\lstate  text\l}"];
+"question" [shape=record,label="{question|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\ltemplate  uuid\lcode  text\lposition  integer\llabel_en  text\llabel_ar  text\lkind  text\lrequired  boolean\loptions  jsonb ?\lcondition  jsonb ?\lcritical  boolean\l}"];
+"submission" [shape=record,label="{submission|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\ltemplate  uuid\lrequest  uuid ?\lwork  uuid ?\lhandover  uuid ?\lauthor  uuid ?\lcaptured  timestamptz\l}"];
+"answer" [shape=record,label="{answer|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lsubmission  uuid\lquestion  uuid\lstatus  text\lvalue  jsonb ?\lnote  text ?\l}"];
+"lookup" -> "lookup" [label="parent",style=dashed];
+"policy" -> "staff" [label="approved_by",style=dashed];
+"service" -> "lookup" [label="category",style=solid];
+"service" -> "template" [label="workflow",style=solid];
+"service" -> "template" [label="intake",style=solid];
+"service" -> "template" [label="diagnosis",style=dashed];
+"service" -> "template" [label="qc",style=solid];
+"service" -> "policy" [label="pricing",style=solid];
+"eligibility" -> "service" [label="service",style=solid];
+"eligibility" -> "lookup" [label="make",style=solid];
+"eligibility" -> "lookup" [label="model",style=dashed];
+"bundle_item" -> "lookup" [label="bundle",style=solid];
+"bundle_item" -> "service" [label="service",style=solid];
+"question" -> "template" [label="template",style=solid];
+"submission" -> "template" [label="template",style=solid];
+"submission" -> "request" [label="request",style=dashed];
+"submission" -> "work_order" [label="work",style=dashed];
+"submission" -> "handover" [label="handover",style=dashed];
+"submission" -> "principal" [label="author",style=dashed];
+"answer" -> "submission" [label="submission",style=solid];
+"answer" -> "question" [label="question",style=solid];
+}

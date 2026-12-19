@@ -1,0 +1,372 @@
+[
+  {
+    "operation": "post_emergency",
+    "section": "body",
+    "valid": false,
+    "payload": {
+      "phone": "+201000000000",
+      "name": "Example Owner",
+      "vehicle": {
+        "make": "00000000-0000-4000-8000-000000000001",
+        "model": "00000000-0000-4000-8000-000000000002",
+        "model_year": 2021,
+        "plate": "TEST-41"
+      },
+      "issue": "Car will not start",
+      "service_ids": [
+        "00000000-0000-4000-8000-000000000003"
+      ],
+      "triage": {
+        "starts": "no",
+        "smoke": "no",
+        "leak": "unknown",
+        "hot": "unknown",
+        "fuel_smell": "no",
+        "road_hazard": "no",
+        "preference": "onsite"
+      }
+    }
+  },
+  {
+    "operation": "post_emergency",
+    "section": "body",
+    "valid": false,
+    "payload": {
+      "phone": "+201000000000",
+      "name": "Example Owner",
+      "vehicle": {
+        "make": "00000000-0000-4000-8000-000000000001",
+        "model": "00000000-0000-4000-8000-000000000002",
+        "model_year": 2021,
+        "plate": "TEST-41"
+      },
+      "issue": "Car will not start",
+      "service_ids": [
+        "00000000-0000-4000-8000-000000000003"
+      ],
+      "triage": {
+        "starts": "no",
+        "smoke": "no",
+        "leak": "unknown",
+        "hot": "unknown",
+        "fuel_smell": "no",
+        "road_hazard": "no",
+        "preference": "onsite"
+      },
+      "lat": 31.2
+    }
+  },
+  {
+    "operation": "post_emergency",
+    "section": "body",
+    "valid": true,
+    "payload": {
+      "phone": "+201000000000",
+      "name": "Example Owner",
+      "vehicle": {
+        "make": "00000000-0000-4000-8000-000000000001",
+        "model": "00000000-0000-4000-8000-000000000002",
+        "model_year": 2021,
+        "plate": "TEST-41"
+      },
+      "issue": "Car will not start",
+      "service_ids": [
+        "00000000-0000-4000-8000-000000000003"
+      ],
+      "triage": {
+        "starts": "no",
+        "smoke": "no",
+        "leak": "unknown",
+        "hot": "unknown",
+        "fuel_smell": "no",
+        "road_hazard": "no",
+        "preference": "onsite"
+      },
+      "lat": 31.2,
+      "lon": 29.9
+    }
+  },
+  {
+    "operation": "post_emergency",
+    "section": "result",
+    "valid": true,
+    "payload": {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "version": 1,
+      "challenge_id": "00000000-0000-4000-8000-000000000005",
+      "ref": "TEST-REQ-41"
+    }
+  },
+  {
+    "operation": "post_emergency_id_contact",
+    "section": "body",
+    "valid": true,
+    "payload": {
+      "challenge_id": "00000000-0000-4000-8000-000000000005",
+      "code": "000000"
+    }
+  },
+  {
+    "operation": "post_emergency_id_contact",
+    "section": "result",
+    "valid": true,
+    "payload": {
+      "capability": "TEST-ONLY",
+      "expires_at": "2026-12-19T14:00:00Z"
+    }
+  },
+  {
+    "operation": "post_auth_challenges",
+    "section": "body",
+    "valid": false,
+    "payload": {
+      "phone": "+201000000000",
+      "purpose": "dispatch"
+    }
+  },
+  {
+    "operation": "post_auth_challenges",
+    "section": "body",
+    "valid": true,
+    "payload": {
+      "phone": "+201000000000",
+      "purpose": "dispatch",
+      "target": "00000000-0000-4000-8000-000000000006",
+      "revision": 1
+    }
+  },
+  {
+    "operation": "post_fee_offers_id_accept",
+    "section": "body",
+    "valid": true,
+    "payload": {
+      "revision": 1,
+      "challenge_id": "00000000-0000-4000-8000-000000000007",
+      "code": "111111"
+    }
+  },
+  {
+    "operation": "post_requests_id_payment_proof",
+    "section": "body",
+    "valid": true,
+    "payload": {
+      "amount": 15000,
+      "transaction_ref": "TEST-REF",
+      "proof": "00000000-0000-4000-8000-000000000008"
+    }
+  },
+  {
+    "operation": "post_payments_id_verify",
+    "section": "body",
+    "valid": true,
+    "payload": {
+      "decision": "verify",
+      "allocations": [
+        {
+          "component": "00000000-0000-4000-8000-000000000009",
+          "amount": 15000
+        }
+      ]
+    }
+  },
+  {
+    "operation": "post_payments_id_verify",
+    "section": "body",
+    "valid": false,
+    "payload": {
+      "decision": "verify",
+      "allocations": [
+        {
+          "component": "00000000-0000-4000-8000-000000000009",
+          "invoice_line": "00000000-0000-4000-8000-000000000010",
+          "amount": 15000
+        }
+      ]
+    }
+  },
+  {
+    "operation": "get_requests_id_conversion",
+    "section": "result",
+    "valid": true,
+    "payload": {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "state": "confirmed",
+      "job_id": "00000000-0000-4000-8000-000000000011",
+      "blockers": []
+    }
+  },
+  {
+    "operation": "post_tracking",
+    "section": "body",
+    "valid": false,
+    "payload": {
+      "device": "TEST-GPS",
+      "authority": "00000000-0000-4000-8000-000000000012",
+      "vehicle": "00000000-0000-4000-8000-000000000013",
+      "unit": "00000000-0000-4000-8000-000000000014",
+      "job": "00000000-0000-4000-8000-000000000011"
+    }
+  },
+  {
+    "operation": "post_tracking",
+    "section": "body",
+    "valid": true,
+    "payload": {
+      "device": "TEST-GPS",
+      "authority": "00000000-0000-4000-8000-000000000012",
+      "vehicle": "00000000-0000-4000-8000-000000000013",
+      "job": "00000000-0000-4000-8000-000000000011"
+    }
+  },
+  {
+    "operation": "post_tracking_id_positions",
+    "section": "body",
+    "valid": true,
+    "payload": {
+      "points": [
+        {
+          "event_key": "TEST-90",
+          "lat": 31.2,
+          "lon": 29.9,
+          "accuracy_m": 8,
+          "captured": "2026-12-19T14:00:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "operation": "post_auth_challenges",
+    "section": "body",
+    "valid": true,
+    "payload": {
+      "phone": "+201000000000",
+      "purpose": "quote",
+      "target": "00000000-0000-4000-8000-000000000015",
+      "revision": 2
+    }
+  },
+  {
+    "operation": "post_quotations_id_accept",
+    "section": "body",
+    "valid": false,
+    "payload": {
+      "revision": 2,
+      "challenge_id": "00000000-0000-4000-8000-000000000016",
+      "code": "222222"
+    }
+  },
+  {
+    "operation": "post_quotations_id_accept",
+    "section": "body",
+    "valid": true,
+    "payload": {
+      "revision": 2,
+      "challenge_id": "00000000-0000-4000-8000-000000000016",
+      "code": "222222",
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "operation": "post_quotations_id_accept",
+    "section": "result",
+    "valid": true,
+    "payload": {
+      "id": "00000000-0000-4000-8000-000000000015",
+      "version": 5,
+      "state": "accepted",
+      "correlation": "00000000-0000-4000-8000-000000000017"
+    }
+  },
+  {
+    "operation": "post_quotations_id_accept",
+    "section": "412",
+    "valid": true,
+    "payload": {
+      "code": "STALE_REVISION",
+      "message": "Refresh the current quotation.",
+      "correlation": "00000000-0000-4000-8000-000000000018",
+      "current_version": 6
+    }
+  },
+  {
+    "operation": "post_payments",
+    "section": "body",
+    "valid": false,
+    "payload": {
+      "request": "00000000-0000-4000-8000-000000000004",
+      "job": "00000000-0000-4000-8000-000000000011",
+      "method": "instapay",
+      "amount": 20000,
+      "payer": "Example Owner",
+      "received": "2026-12-19T14:00:00Z"
+    }
+  },
+  {
+    "operation": "post_payments",
+    "section": "body",
+    "valid": true,
+    "payload": {
+      "request": "00000000-0000-4000-8000-000000000004",
+      "job": "00000000-0000-4000-8000-000000000011",
+      "method": "instapay",
+      "amount": 20000,
+      "payer": "Example Owner",
+      "received": "2026-12-19T14:00:00Z",
+      "proof": "00000000-0000-4000-8000-000000000019",
+      "transaction_ref": "TEST-OTHER"
+    }
+  },
+  {
+    "operation": "get_custodies_id_release_check",
+    "section": "result",
+    "valid": true,
+    "payload": {
+      "allowed": false,
+      "jobs": [
+        "00000000-0000-4000-8000-000000000011",
+        "00000000-0000-4000-8000-000000000020"
+      ],
+      "blockers": [
+        "LINKED_BALANCE"
+      ]
+    }
+  },
+  {
+    "operation": "post_handovers_id_sign",
+    "section": "body",
+    "valid": true,
+    "payload": {
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "proof": "00000000-0000-4000-8000-000000000021"
+    }
+  },
+  {
+    "operation": "post_handovers_id_verify",
+    "section": "422",
+    "valid": true,
+    "payload": {
+      "code": "LINKED_BALANCE",
+      "message": "Settlement remains incomplete.",
+      "correlation": "00000000-0000-4000-8000-000000000022"
+    }
+  },
+  {
+    "operation": "post_handovers_id_verify",
+    "section": "body",
+    "valid": true,
+    "payload": {
+      "decision": "approve"
+    }
+  },
+  {
+    "operation": "post_support_cases",
+    "section": "body",
+    "valid": true,
+    "payload": {
+      "kind": "callback",
+      "job": "00000000-0000-4000-8000-000000000011",
+      "vehicle": "00000000-0000-4000-8000-000000000013",
+      "summary": "Earlier symptom returned."
+    }
+  }
+]

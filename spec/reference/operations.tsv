@@ -1,0 +1,447 @@
+module	verb	path	roles	operation_id	input	output	guard_or_purpose
+01	POST	/auth/activate	public	post_auth_activate	invitation:t password:t	enrollment:t	Single-use activation and optional MFA enrollment where required
+01	POST	/auth/activation-factor	public	post_auth_activation_factor	enrollment:t code:t	activated:b	Consume one activation-only proof and bind staff factor before normal sign-in
+01	POST	/auth/challenges	public,Customer,Guest	post_auth_challenges	phone:phone purpose:login/register/dispatch/quote/step_up target:u? revision:i?	challenge_id:u expires_at:d	Require customer session for quote or step_up. Dispatch requires scoped guest or owner. Public login and registration only
+01	POST	/auth/logout	self	post_auth_logout	-	Receipt	Revoke current session
+01	GET	/auth/me	self	get_auth_me	-	actor_id:u roles:a permissions:a expires_at:d	Return effective permissions and session expiry
+01	POST	/auth/mfa/enroll	self	post_auth_mfa_enroll	enrollment:t code:t	Receipt	Verify second factor before privileged access
+01	POST	/auth/recover	public	post_auth_recover	login:t	Receipt	Generic response and controlled recovery challenge
+01	POST	/auth/refresh	self	post_auth_refresh	-	token:t? expires_at:d	Rotate current session and invalidate previous token
+01	POST	/auth/reset	public	post_auth_reset	recovery:t password:t	Receipt	Invalidate prior sessions, preserve MFA requirements
+01	GET	/auth/sessions	self	get_auth_sessions	cursor:t? limit:i? updated_after:d?	*session_record.id,device,created_at,expires_at,mfa_at	Own active sessions only. Suppress token material
+01	POST	/auth/sessions/{id}/revoke	self	post_auth_sessions_id_revoke	-	Receipt	Revoke selected own session and linked push registration
+01	POST	/auth/staff	public	post_auth_staff	login:t password:t second_factor:t?	token:t? expires_at:d	Check employment, password and required MFA. Issue staff cookie on web
+01	POST	/auth/verify	public	post_auth_verify	challenge_id:u code:t full_name:t?	token:t expires_at:d	Login or register only. Consume once, bind matching phone requests and rotate session
+01	GET	/departments	SA	get_departments	cursor:t? limit:i? updated_after:d?	*Record_department	Page scoped department. Organization and queue boundary
+01	POST	/departments	SA	post_departments	code:t name_ar:t name_en:t active:b	Receipt	Create validated department. Organization and queue boundary
+01	GET	/departments/{id}	SA	get_departments_id	-	Record_department	Read scoped department. Organization and queue boundary
+01	GET	/grant-rules	SA	get_grant_rules	cursor:t? limit:i? updated_after:d? role:@role?	*Record_grant_rule	Page scoped grant rule. Allowed operation within a role scope
+01	POST	/grant-rules	SA	post_grant_rules	role:@role operation:t scope:own/assigned/department/related/organization active:b	Receipt	Create validated grant rule. Allowed operation within a role scope
+01	GET	/grant-rules/{id}	SA	get_grant_rules_id	-	Record_grant_rule	Read scoped grant rule. Allowed operation within a role scope
+01	POST	/identities	SA	post_identities	login:t email:t kind:staff/contractor	Receipt	Create inactive identity with invitation. No default password
+01	GET	/roles	SA	get_roles	cursor:t? limit:i? updated_after:d? department:@department?	*Record_role	Page scoped role. Predefined role with configurable permissions
+01	POST	/roles	SA	post_roles	code:t department:@department? label:t active:b	Receipt	Create validated role. Predefined role with configurable permissions
+01	GET	/roles/{id}	SA	get_roles_id	-	Record_role	Read scoped role. Predefined role with configurable permissions
+01	POST	/roles/{id}/permissions	SA	post_roles_id_permissions	grants:ids reason:t	Receipt	Replace grant set atomically, revoke affected sessions, audit old and new scopes
+01	GET	/staff-roles	SA	get_staff_roles	cursor:t? limit:i? updated_after:d? staff:@staff? role:@role?	*Record_staff_role	Page scoped staff role. Effective role within one department
+01	POST	/staff-roles	SA	post_staff_roles	staff:@staff role:@role starts:d ends:d?	Receipt	Create validated staff role. Effective role within one department
+01	GET	/staff-roles/{id}	SA	get_staff_roles_id	-	Record_staff_role	Read scoped staff role. Effective role within one department
+02	GET	/attendance	Manager,HR	get_attendance	cursor:t? limit:i? updated_after:d? shift:@shift? reviewer:@staff? state:open/submitted/approved/returned?	*Record_attendance	Page scoped attendance. Reviewed work interval
+02	GET	/attendance/{id}	Manager,HR	get_attendance_id	-	Record_attendance	Read scoped attendance. Reviewed work interval
+02	POST	/attendance/{id}/check-out	Employee	post_attendance_id_check_out	-	Receipt	Close own open interval for review
+02	POST	/attendance/{id}/correct	Employee	post_attendance_id_correct	check_in:d check_out:d reason:t	Receipt	Correct returned attendance only and resubmit to manager
+02	POST	/attendance/{id}/review	Manager	post_attendance_id_review	decision:approve/return reason:t?	Receipt	Check direct management relationship
+02	GET	/delegations	SA	get_delegations	cursor:t? limit:i? updated_after:d? department:@department? manager:@staff? delegate:@staff?	*Record_delegation	Page scoped delegation. Time limited acting manager assignment
+02	POST	/delegations	SA	post_delegations	department:@department manager:@staff delegate:@staff starts:d ends:d reason:t	Receipt	Create validated delegation. Time limited acting manager assignment
+02	GET	/delegations/{id}	SA	get_delegations_id	-	Record_delegation	Read scoped delegation. Time limited acting manager assignment
+02	GET	/evaluations	Manager	get_evaluations	cursor:t? limit:i? updated_after:d? staff:@staff? reviewer:@staff?	*Record_evaluation	Page scoped evaluation. Manager assessment tied to measured throughput
+02	POST	/evaluations	Manager	post_evaluations	staff:@staff starts:date ends:date comments:t	Receipt	Create validated evaluation. Manager assessment tied to measured throughput
+02	GET	/evaluations/{id}	Manager	get_evaluations_id	-	Record_evaluation	Read scoped evaluation. Manager assessment tied to measured throughput
+02	GET	/leave-requests	Employee	get_leave_requests	cursor:t? limit:i? updated_after:d? staff:@staff? reviewer:@staff? state:pending/approved/rejected/cancelled?	*Record_leave_request	Page scoped leave request. Absence blocks scheduling when approved
+02	POST	/leave-requests	Employee	post_leave_requests	staff:@staff starts:d ends:d category:t reason:t?	Receipt	Create validated leave request. Absence blocks scheduling when approved
+02	GET	/leave-requests/{id}	Employee	get_leave_requests_id	-	Record_leave_request	Read scoped leave request. Absence blocks scheduling when approved
+02	POST	/leave-requests/{id}/decide	Manager	post_leave_requests_id_decide	decision:approve/reject reason:t?	Receipt	Recheck active assignments and notify manager
+02	POST	/leave-requests/{id}/withdraw	Employee	post_leave_requests_id_withdraw	reason:t	Receipt	Only own pending request
+02	GET	/me/attendance	Employee	get_me_attendance	cursor:t? limit:i? updated_after:d?	*attendance.id,shift,check_in,check_out,state	Read own intervals for checkout
+02	GET	/me/roster	Employee	get_me_roster	starts:d ends:d cursor:t? limit:i? updated_after:d?	*shift.id,starts,ends,state	Only current employee including assigned field staff
+02	GET	/me/training	Employee	get_me_training	cursor:t? limit:i? updated_after:d?	*training.id,category,skill,completed,expires,state	Assigned training only
+02	GET	/shifts	HR,Manager	get_shifts	cursor:t? limit:i? updated_after:d? staff:@staff? state:planned/active/completed/cancelled?	*Record_shift	Page scoped shift. Employee availability window
+02	POST	/shifts	HR,Manager	post_shifts	staff:@staff starts:d ends:d	Receipt	Create validated shift. Employee availability window
+02	GET	/shifts/{id}	HR,Manager	get_shifts_id	-	Record_shift	Read scoped shift. Employee availability window
+02	POST	/shifts/{id}/cancel	HR,Manager	post_shifts_id_cancel	reason:t	Receipt	Check conflicts and return assigned work for reassignment
+02	POST	/shifts/{id}/check-in	Employee	post_shifts_id_check_in	-	Receipt	Derive attendance from own shift and server clock
+02	GET	/staff	HR	get_staff	cursor:t? limit:i? updated_after:d? actor:@principal? department:@department? manager:@staff?	*Record_staff	Page scoped staff. Personnel and restricted field contractors
+02	POST	/staff	HR	post_staff	actor:@principal employee_no:t full_name:t phone:phone contact:t? department:@department manager:@staff? job_title:t employment:employee/contractor start_date:date end_date:date? active:b	Receipt	Create validated staff. Personnel and restricted field contractors
+02	GET	/staff/{id}	HR	get_staff_id	-	Record_staff	Read scoped staff. Personnel and restricted field contractors
+02	POST	/staff/{id}/suspend	HR,SA	post_staff_id_suspend	reason:t	Receipt	Revoke sessions, clear assignments and requeue claimed tasks
+02	GET	/trainings	HR	get_trainings	cursor:t? limit:i? updated_after:d? staff:@staff? proof:@asset? verifier:@staff? state:assigned/completed/verified/expired?	*Record_training	Page scoped training. Onboarding, competency and certification history
+02	POST	/trainings	HR	post_trainings	staff:@staff category:onboarding/training/certificate/qualification skill:t trainer:t? completed:d? expires:d? proof:@asset?	Receipt	Create validated training. Onboarding, competency and certification history
+02	GET	/trainings/{id}	HR	get_trainings_id	-	Record_training	Read scoped training. Onboarding, competency and certification history
+02	POST	/trainings/{id}/complete	Employee	post_trainings_id_complete	proof:u? completed:d	Receipt	Record own completion pending independent verification
+02	POST	/trainings/{id}/verify	HR	post_trainings_id_verify	-	Receipt	Check proof and expiry
+03	GET	/addresses	Customer	get_addresses	cursor:t? limit:i? updated_after:d? customer:@customer?	*Record_address	Page scoped address. Saved contact or preferred destination
+03	POST	/addresses	Customer	post_addresses	customer:@customer label:t detail:t contact:t? phone:phone? lat:lat? lon:lon? preferred:b	Receipt	Create validated address. Saved contact or preferred destination
+03	GET	/addresses/{id}	Customer	get_addresses_id	-	Record_address	Read scoped address. Saved contact or preferred destination
+03	POST	/addresses/{id}/archive	Customer	post_addresses_id_archive	-	Receipt	Remove own saved address from future selection
+03	GET	/customers	CS,Ops	get_customers	cursor:t? limit:i? updated_after:d? actor:@principal?	*Record_customer	Page scoped customer. Registered vehicle owner profile
+03	POST	/customers	CS	post_customers	full_name:t phone:phone email:t? challenge_id:u	Receipt	Customer completes OTP directly. Create or return existing identity, never expose credentials to agent
+03	GET	/customers/{id}	CS,Ops	get_customers_id	-	Record_customer	Read scoped customer. Registered vehicle owner profile
+03	GET	/customers/{id}/contact	CS,Ops	get_customers_id_contact	-	customer.id,full_name phone:phone email:t?	Authorized customer service and assigned Operations only
+03	POST	/customers/{id}/deactivate	SA	post_customers_id_deactivate	case_id:u	Receipt	Require approved review with resolved jobs and balances. Revoke access while preserving protected history
+03	GET	/interactions	CS,Ops	get_interactions	cursor:t? limit:i? updated_after:d? customer:@customer? request:@request? job:@job? agent:@staff?	*Record_interaction	Page scoped interaction. CRM log and follow-up queue
+03	POST	/interactions	CS,Ops	post_interactions	customer:@customer? request:@request? job:@job? channel:phone/app/whatsapp direction:inbound/outbound occurred:d summary:t outcome:t follow_up:d? visibility:team/related	Receipt	Create validated interaction. CRM log and follow-up queue
+03	GET	/interactions/{id}	CS,Ops	get_interactions_id	-	Record_interaction	Read scoped interaction. CRM log and follow-up queue
+03	POST	/interactions/{id}/complete	CS	post_interactions_id_complete	outcome:t	Receipt	Close scheduled follow-up
+03	GET	/me/deletion	Customer	get_me_deletion	-	support_case.id,ref,state,opened	Show current deletion request without review notes
+03	POST	/me/deletion	Customer	post_me_deletion	reason:t?	Receipt	Create support case for administrative review
+03	POST	/me/phone	Customer	post_me_phone	new_phone:phone old_challenge:u old_code:t new_challenge:u new_code:t	Receipt	Validate current and new phones, unique match and revoke prior sessions
+03	GET	/me/profile	Customer	get_me_profile	-	full_name:t phone:phone email:t?	Current owner only
+03	PATCH	/me/profile	Customer	patch_me_profile	full_name:t? email:t?	Receipt	Phone change requires separate reverification
+03	GET	/me/representations	Rep	get_me_representations	cursor:t? limit:i? updated_after:d?	*representative.id,request,pickup,collection,can_request	Limited to revocable current authorization
+03	GET	/me/vehicles	Customer	get_me_vehicles	cursor:t? limit:i? updated_after:d?	*vehicle.id,make,model,model_year,plate,color,mileage	Active ownership only
+03	GET	/ownerships	CS,SA	get_ownerships	cursor:t? limit:i? updated_after:d? customer:@customer? vehicle:@vehicle? verified_by:@staff? consent:@asset?	*Record_ownership	Page scoped ownership. Effective relationship with consent evidence
+03	GET	/ownerships/{id}	CS,SA	get_ownerships_id	-	Record_ownership	Read scoped ownership. Effective relationship with consent evidence
+03	POST	/references/{id}/merge	SA	post_references_id_merge	family:t survivor:u reason:t	Receipt	Check unique keys and preserve all financial history
+03	POST	/representatives/{id}/revoke	Customer	post_representatives_id_revoke	-	Receipt	Immediately disable further representative actions
+03	POST	/requests/{id}/delegate	Customer	post_requests_id_delegate	name:t phone:phone can_request:b pickup:b collection:b	Receipt	Bind one representative to request and resulting job
+03	GET	/vehicles	CS,Technical	get_vehicles	cursor:t? limit:i? updated_after:d? make:@lookup? model:@lookup? color:@lookup?	*Record_vehicle	Page scoped vehicle. One record per normalized registration plate
+03	POST	/vehicles	Customer,CS	post_vehicles	make:u model:u model_year:i plate:t color:u? vin:t? mileage:i? declaration:b customer_id:u?	Receipt	Register declared ownership or return duplicate without revealing owner
+03	GET	/vehicles/{id}	CS,Technical	get_vehicles_id	-	Record_vehicle	Read scoped vehicle. One record per normalized registration plate
+03	PATCH	/vehicles/{id}	Customer,Technical	patch_vehicles_id	color:u? vin:t? mileage:i? notes:t?	Receipt	Technical notes restricted to staff. Verify current owner relationship
+03	GET	/vehicles/{id}/history	Customer,Rep	get_vehicles_id_history	cursor:t? limit:i? updated_after:d?	*job.id,ref,state,closed_at	Owner or consenting transfer history. Delegate limited to assigned job
+03	GET	/vehicles/{id}/technical	Technical	get_vehicles_id_technical	-	vehicle.id,notes,mileage,vin	Assigned technical staff only
+03	POST	/vehicles/{id}/transfer	SA	post_vehicles_id_transfer	new_customer:u consent:u shared_jobs:ids effective_at:d	Receipt	Preserve previous financial identity and evidence
+04	GET	/answers	CS,Technical,Ops,QC	get_answers	cursor:t? limit:i? updated_after:d? submission:@submission? question:@question?	*Record_answer	Page scoped answer. One typed response including unknown and inapplicable
+04	GET	/answers/{id}	CS,Technical,Ops,QC	get_answers_id	-	Record_answer	Read scoped answer. One typed response including unknown and inapplicable
+04	GET	/bundle-items	SA	get_bundle_items	cursor:t? limit:i? updated_after:d? bundle:@lookup? service:@service?	*Record_bundle_item	Page scoped bundle item. Catalog grouping only
+04	POST	/bundle-items	SA	post_bundle_items	bundle:@lookup service:@service	Receipt	Create validated bundle item. Catalog grouping only
+04	GET	/bundle-items/{id}	SA	get_bundle_items_id	-	Record_bundle_item	Read scoped bundle item. Catalog grouping only
+04	GET	/catalog	public	get_catalog	make:u? model:u? year:i? cursor:t? limit:i? updated_after:d?	*service.id,code,category,name_en,name_ar,description_en,description_ar,priority,methods,price_mode,low,high,minutes,intake	Filter enabled services and eligibility, suppress provider identities
+04	GET	/catalog/lookups	public	get_catalog_lookups	family:make/model/color/category parent:u? cursor:t? limit:i? updated_after:d?	*lookup.id,code,label_en,label_ar,parent	Enabled public dropdown values only
+04	GET	/catalog/{id}/questions	public	get_catalog_id_questions	cursor:t? limit:i? updated_after:d?	*question.id,code,label_en,label_ar,position,kind,required,options,condition	Published intake only
+04	GET	/eligibilities	SA	get_eligibilities	cursor:t? limit:i? updated_after:d? service:@service? make:@lookup? model:@lookup?	*Record_eligibility	Page scoped eligibility. Allowed vehicle family and year range
+04	POST	/eligibilities	SA	post_eligibilities	service:@service make:@lookup model:@lookup? from_year:i? to_year:i?	Receipt	Create validated eligibility. Allowed vehicle family and year range
+04	GET	/eligibilities/{id}	SA	get_eligibilities_id	-	Record_eligibility	Read scoped eligibility. Allowed vehicle family and year range
+04	GET	/emergency/{id}/questionnaire	Guest	get_emergency_id_questionnaire	cursor:t? limit:i? updated_after:d?	*question.id,code,label_en,label_ar,kind,options,required,condition	Authorized emergency form for current request
+04	POST	/forms	Customer,Rep,CS,Engineer,Tech,Driver,QC,Workshop,Technical,Ops	post_forms	template:u request:u? work:u? handover:u? answers:answers captured:d	Receipt	Validate against pinned accessible revision. Restricted forms cannot be submitted by customer
+04	POST	/forms/{id}/link	Customer,Rep,CS,Technical,Driver,QC,Ops	post_forms_id_link	item:u? handover:u? work:u?	Receipt	Check pinned template, parent and answer schema before final use
+01	POST	/identities/{id}/disable	SA	post_identities_id_disable	reason:t	Receipt	Revoke roles and sessions and requeue tasks
+04	GET	/lookups	SA	get_lookups	cursor:t? limit:i? updated_after:d? parent:@lookup?	*Record_lookup	Page scoped lookup. Bilingual reference option with parent hierarchy
+04	POST	/lookups	SA	post_lookups	family:t code:t parent:@lookup? label_en:t label_ar:t active:b	Receipt	Create validated lookup. Bilingual reference option with parent hierarchy
+04	GET	/lookups/{id}	SA	get_lookups_id	-	Record_lookup	Read scoped lookup. Bilingual reference option with parent hierarchy
+04	GET	/policies	Finance,SA	get_policies	cursor:t? limit:i? updated_after:d? approved_by:@staff? state:draft/approved/retired?	*Record_policy	Page scoped policy. Approved configuration revision including fees and thresholds
+04	POST	/policies	SA,Finance	post_policies	family:t scope:t revision:i values:j effective_at:d?	Receipt	Create validated policy. Approved configuration revision including fees and thresholds
+04	GET	/policies/{id}	Finance,SA	get_policies_id	-	Record_policy	Read scoped policy. Approved configuration revision including fees and thresholds
+04	POST	/policies/{id}/approve	SA,Finance	post_policies_id_approve	reason:t	Receipt	Check authority and decision evidence before activation
+04	POST	/policies/{id}/retire	SA	post_policies_id_retire	reason:t	Receipt	Block affected new offers until a replacement is approved
+04	GET	/questions	SA	get_questions	cursor:t? limit:i? updated_after:d? template:@template?	*Record_question	Page scoped question. Typed field or checklist criterion
+04	POST	/questions	SA	post_questions	template:@template code:t position:i label_en:t label_ar:t kind:text/number/choice/boolean/photo/date/location required:b options:a? condition:j? critical:b	Receipt	Create validated question. Typed field or checklist criterion
+04	GET	/questions/{id}	SA	get_questions_id	-	Record_question	Read scoped question. Typed field or checklist criterion
+04	GET	/reference/{family}	public	get_reference_family	parent:u? cursor:t? limit:i? updated_after:d?	*lookup.id,code,parent,label_en,label_ar	Public families only. Filter active, published options
+03	POST	/representatives/prepare	Customer	post_representatives_prepare	vehicle:u name:t phone:phone pickup:b collection:b	authorization:u	Scope one preauthorization to one future request, link on consumption
+04	GET	/services	SA	get_services	cursor:t? limit:i? updated_after:d? category:@lookup? workflow:@template? intake:@template? diagnosis:@template? qc:@template? pricing:@policy?	*Record_service	Page scoped service. One version of an offered service
+04	POST	/services	SA	post_services	code:t revision:i category:@lookup name_en:t name_ar:t description_en:t description_ar:t priority:emergency/scheduled/either methods:a price_mode:fixed/range/review low:m? high:m? minutes:i? workflow:@template intake:@template diagnosis:@template? qc:@template pricing:@policy	Receipt	Create validated service. One version of an offered service
+04	GET	/services/{id}	SA	get_services_id	-	Record_service	Read scoped service. One version of an offered service
+04	POST	/services/{id}/activate	SA	post_services_id_activate	-	Receipt	Require published forms, workflow, QC and effective pricing
+04	POST	/services/{id}/retire	SA	post_services_id_retire	reason:t	Receipt	Disable new requests without modifying approved scope
+04	GET	/submissions	CS,Technical,Ops,QC	get_submissions	cursor:t? limit:i? updated_after:d? template:@template? request:@request? work:@work_order? handover:@handover? author:@principal?	*Record_submission	Page scoped submission. Pinned form response with capture attribution
+04	GET	/submissions/{id}	CS,Technical,Ops,QC	get_submissions_id	-	Record_submission	Read scoped submission. Pinned form response with capture attribution
+04	GET	/templates	SA	get_templates	cursor:t? limit:i? updated_after:d? state:draft/published/retired?	*Record_template	Page scoped template. Immutable published workflow or form revision
+04	POST	/templates	SA	post_templates	kind:intake/condition/diagnosis/qc/workflow code:t revision:i rules:j	Receipt	Create validated template. Immutable published workflow or form revision
+04	GET	/templates/{id}	SA	get_templates_id	-	Record_template	Read scoped template. Immutable published workflow or form revision
+04	GET	/templates/{id}/fields	Employee	get_templates_id_fields	cursor:t? limit:i? updated_after:d?	*question.id,code,position,label_en,label_ar,kind,options,condition,required,critical	Require assignment to authorized task and template revision
+04	POST	/templates/{id}/publish	SA	post_templates_id_publish	-	Receipt	Freeze revision after validating conditions and option dependencies
+04	POST	/templates/{id}/retire	SA	post_templates_id_retire	reason:t	Receipt	Block active dependencies and retain published evidence
+05	GET	/appointments	CS,Ops	get_appointments	cursor:t? limit:i? updated_after:d? request:@request? assigned:@staff? state:requested/confirmed/rescheduled/cancelled/completed?	*Record_appointment	Page scoped appointment. Preferred and confirmed visit with capacity decision
+05	GET	/appointments/{id}	CS,Ops	get_appointments_id	-	Record_appointment	Read scoped appointment. Preferred and confirmed visit with capacity decision
+05	POST	/appointments/{id}/complete	Ops	post_appointments_id_complete	-	Receipt	Verify the scheduled visit took place
+05	POST	/appointments/{id}/confirm	Ops	post_appointments_id_confirm	confirmed:d assigned:u?	Receipt	Revalidate shift and conflicts
+05	POST	/appointments/{id}/reschedule	Customer,Ops	post_appointments_id_reschedule	requested:d reason:t	Receipt	Apply cancellation cut-off to self-service
+05	POST	/call-center/emergencies	CS	post_call_center_emergencies	phone:phone name:t vehicle:car issue:t address:t? lat:lat? lon:lon? service_ids:ids triage:risk	Receipt	Require address or complete pin. Verify contact separately. Never confirm fees on behalf of the caller
+05	POST	/emergency	public	post_emergency	phone:phone name:t vehicle:car issue:t address:t? lat:lat? lon:lon? service_ids:ids triage:risk	id:u version:i challenge_id:u ref:t	Require complete pin or address. Issue request-scoped challenge and opaque reference. Require verified contact before dispatch
+05	POST	/emergency/{id}/contact	public	post_emergency_id_contact	challenge_id:u code:t	capability:t expires_at:d	Consume phone OTP and issue request-only capability. No account activation
+05	POST	/emergency/{id}/evidence	Guest	post_emergency_id_evidence	assets:ids	Receipt	Attach only cleaned assets uploaded for this intake by its current capability
+05	POST	/emergency/{id}/resend	public	post_emergency_id_resend	phone:phone	challenge_id:u expires_at:d	Limit resends to matching stored phone. Return indistinguishable result for unknown request
+05	GET	/fee-components	Ops,Finance	get_fee_components	cursor:t? limit:i? updated_after:d? offer:@fee_offer? service:@service?	*Record_fee_component	Page scoped fee component. Disclosed charge item
+05	GET	/fee-components/{id}	Ops,Finance	get_fee_components_id	-	Record_fee_component	Read scoped fee component. Disclosed charge item
+05	GET	/fee-offers	Ops,Finance	get_fee_offers	cursor:t? limit:i? updated_after:d? request:@request? policy:@policy? proposed_by:@staff? approved_by:@staff? accepted_by:@principal? challenge:@challenge? state:draft/approved/published/accepted/rejected/superseded?	*Record_fee_offer	Page scoped fee offer. Versioned charge before dispatch or later transport
+05	GET	/fee-offers/{id}	Ops,Finance	get_fee_offers_id	-	Record_fee_offer	Read scoped fee offer. Versioned charge before dispatch or later transport
+05	POST	/fee-offers/{id}/accept	Guest,Customer	post_fee_offers_id_accept	challenge_id:u? code:t? revision:i	Receipt	Initial guest OTP only. Later transport requires registered user. Reevaluate conversion
+05	POST	/fee-offers/{id}/decline	Guest,Customer	post_fee_offers_id_decline	revision:i reason:t?	Receipt	Own initial guest offer only. Registered owner for later offers. Stop related movement
+05	POST	/fee-offers/{id}/publish	Ops	post_fee_offers_id_publish	-	Receipt	Publish only approved version
+05	POST	/fee-offers/{id}/review	Finance	post_fee_offers_id_review	decision:approve/return charges:charges? deposit:m? reason:t?	Receipt	Preserve proposed values. Revision on edit
+05	GET	/fee-offers/{id}/summary	Guest,Customer	get_fee_offers_id_summary	-	fee_offer.id,revision,purpose,fees,deposit,state components:charges	Guest capability confined to own initial offer
+05	GET	/job-holds	Ops,Technical,Finance,Proc	get_job_holds	cursor:t? limit:i? updated_after:d? request:@request? job:@job? work:@work_order? department:@department? cleared_by:@staff?	*Record_job_hold	Page scoped job hold. Independent blocker with reason and clearing authority
+05	GET	/job-holds/{id}	Ops,Technical,Finance,Proc	get_job_holds_id	-	Record_job_hold	Read scoped job hold. Independent blocker with reason and clearing authority
+05	POST	/job-holds/{id}/clear	Ops,Proc,Finance,QC,Technical	post_job_holds_id_clear	evidence:t	Receipt	Owning department only after prerequisites revalidated
+05	GET	/jobs	Ops,CS,Finance,Technical,QC	get_jobs	cursor:t? limit:i? updated_after:d? request:@request? vehicle:@vehicle? owner:@customer? coordinator:@staff? initial_offer:@fee_offer? custody:@custody? state:confirmed/active/ready/released/closed/terminated?	*Record_job	Page scoped job. Confirmed engagement with separate commercial records
+05	GET	/jobs/{id}	Ops,CS,Finance,Technical,QC	get_jobs_id	-	Record_job	Read scoped job. Confirmed engagement with separate commercial records
+12	GET	/jobs/{id}/callback-window	Customer	get_jobs_id_callback_window	-	begins:d? ends:d? priority:b	Display separately from warranty
+05	POST	/jobs/{id}/close	Ops	post_jobs_id_close	-	Receipt	Check work, QC, funds and applicable return. Trigger feedback invitation
+05	GET	/jobs/{id}/documents	Customer	get_jobs_id_documents	-	quotes:ids invoices:ids handovers:ids assets:ids surveys:ids warranties:ids disclosures:ids	Authorized released documents only
+05	POST	/jobs/{id}/hold	Ops,Proc,Finance,QC,Technical	post_jobs_id_hold	reason:t next_action:t work:u?	Receipt	Independent blocker with owning department
+05	POST	/jobs/{id}/linked	Ops	post_jobs_id_linked	service_ids:ids reason:t	Receipt	Create linked request with existing vehicle and ownership. Separate commercials
+05	POST	/jobs/{id}/reclassify	Ops	post_jobs_id_reclassify	item:u service:u reason:t	Receipt	Same request with history. Requote affected scope
+05	POST	/jobs/{id}/reopen	Manager	post_jobs_id_reopen	exception_id:u	Receipt	Require applied D04 authorization and preserve prior closing snapshot
+05	GET	/jobs/{id}/service-report	Customer	get_jobs_id_service_report	-	job.id,ref,closed_at completed_services:service_results documents:ids	Released work only. Exclude internal costs, comments and workshop names
+05	POST	/jobs/{id}/terminate	Ops	post_jobs_id_terminate	reason:t	Receipt	Stop future work and route to Finance and custody resolution
+12	GET	/jobs/{id}/warranties	Customer	get_jobs_id_warranties	cursor:t? limit:i? updated_after:d?	*warranty.id,line,terms,starts,ends,start_event,exclusions	Omit confidential supplier directory
+05	POST	/jobs/{id}/work-orders	Ops	post_jobs_id_work_orders	item:u scope:t workshop:u? due:d?	Receipt	Pending only, link selected service and preserve item lineage
+05	GET	/me/jobs	Customer	get_me_jobs	cursor:t? limit:i? updated_after:d?	*job.id,ref,vehicle,closed_at	Owner only. Use timeline for published status
+05	GET	/me/requests	Customer	get_me_requests	cursor:t? limit:i? updated_after:d?	*request.id,ref,priority,method,state,preferred_at	Suppress staff notes and unrelated vehicle data
+12	GET	/release-exceptions/{id}/summary	Customer	get_release_exceptions_id_summary	-	release_exception.id,findings,state	Owner only
+05	GET	/request-items	CS,Ops	get_request_items	cursor:t? limit:i? updated_after:d? request:@request? service:@service? form:@submission?	*Record_request_item	Page scoped request item. Selected service and pinned intake definition
+05	GET	/request-items/{id}	CS,Ops	get_request_items_id	-	Record_request_item	Read scoped request item. Selected service and pinned intake definition
+05	GET	/requests	CS,Ops,Finance	get_requests	cursor:t? limit:i? updated_after:d? owner:@customer? vehicle:@vehicle? district:@district? creator:@principal? parent_job:@job? state:submitted/review/fees/held/confirmed/declined/cancelled?	*Record_request	Page scoped request. Intake before commercial confirmation
+05	POST	/requests	Customer,Rep,CS	post_requests	customer:u? vehicle:u service_ids:ids issue:t priority:emergency/scheduled method:roadside/onsite/pickup/dropoff/tow/undecided address:t? lat:lat? lon:lon? preferred_at:d? triage:risk? authorization:u?	Receipt	Require owner or delegate and address or complete pin. Warn on suspected duplicate
+05	GET	/requests/{id}	CS,Ops,Finance	get_requests_id	-	Record_request	Read scoped request. Intake before commercial confirmation
+05	GET	/requests/{id}/appointment	Customer	get_requests_id_appointment	-	appointment.id,requested,confirmed,method,location,state	Own preferred and confirmed time
+05	POST	/requests/{id}/appointments	Customer,CS	post_requests_id_appointments	method:pickup/dropoff/onsite requested:d location:t	Receipt	Record preferred time before confirmation
+05	POST	/requests/{id}/cancel	Customer,Ops	post_requests_id_cancel	reason:t	Receipt	Before pickup or dispatch only. Terminate an existing confirmed job with settlement review. After dispatch Operations uses job termination
+05	POST	/requests/{id}/classify	CS	post_requests_id_classify	district:u hazard:b service_ids:ids note:t	Receipt	Save intake and submit departmental task
+05	POST	/requests/{id}/confirm	Ops	post_requests_id_confirm	-	Receipt	Retry idempotent conversion after all gates. Never bypass verification
+05	GET	/requests/{id}/conversion	Ops,Finance	get_requests_id_conversion	-	request.id,state job_id:u? blockers:a	Never disclose restricted payment details to Operations
+05	POST	/requests/{id}/decide	Ops	post_requests_id_decide	decision:accept/decline reason:t?	Receipt	Check technical readiness and coverage
+05	GET	/requests/{id}/items	Customer,Rep,CS,Ops	get_requests_id_items	cursor:t? limit:i? updated_after:d?	*request_item.id,request,service,form	Authorized request only. Link form submissions to the returned item ID
+05	GET	/requests/{id}/offer	Customer	get_requests_id_offer	-	fee_offer.id,revision,purpose,fees,deposit,state components:charges	Current published offer for authenticated owner
+05	POST	/requests/{id}/offers	Ops	post_requests_id_offers	purpose:initial/transport distance_km:q? fees:charges deposit:m policy:u	Receipt	Create next draft with disclosed items
+05	POST	/requests/{id}/payment-proof	Guest	post_requests_id_payment_proof	amount:m transaction_ref:t proof:u	Receipt	Initial required deposit only for matching request. Queue Finance review
+05	GET	/requests/{id}/status	Guest,Customer	get_requests_id_status	-	request.id,ref,state offer_id:u?	Guest limited to fee decision and deposit instructions before registration
+05	POST	/requests/{id}/triage	Ops	post_requests_id_triage	verification:required/complete/unneeded hazard:b notes:t	Receipt	Retain contact outcome and flags
+05	POST	/requests/{id}/verify-contact	CS,Ops	post_requests_id_verify_contact	method:manual/otp evidence:t	Receipt	Manual only for call-center emergency. Does not activate account
+05	GET	/triages	Ops,CS	get_triages	cursor:t? limit:i? updated_after:d? request:@request? verifier:@staff?	*Record_triage	Page scoped triage. Breakdown-specific risk report and operational verification
+05	GET	/triages/{id}	Ops,CS	get_triages_id	-	Record_triage	Read scoped triage. Breakdown-specific risk report and operational verification
+05	GET	/work-orders	Workshop,Ops,Technical,QC	get_work_orders	cursor:t? limit:i? updated_after:d? job:@job? item:@request_item? workshop:@provider? correction_of:@work_order? failed_qc:@qc_report? state:pending/authorized/in_progress/completed/cancelled?	*Record_work_order	Page scoped work order. Executable service or corrective scope
+05	GET	/work-orders/{id}	Workshop,Ops,Technical,QC	get_work_orders_id	-	Record_work_order	Read scoped work order. Executable service or corrective scope
+06	GET	/approvals	Manager,SA	get_approvals	cursor:t? limit:i? updated_after:d? department:@department? voter:@staff?	*Record_approval	Page scoped approval. Immutable vote on a specific record revision
+06	POST	/approvals	Manager,SA,Finance,Technical,Ops,QC	post_approvals	target_type:t target:u revision:i action:t decision:approve/reject reason:t?	Receipt	Resolve server-side capacity, require different principals for sensitive action
+06	GET	/approvals/{id}	Manager,SA	get_approvals_id	-	Record_approval	Read scoped approval. Immutable vote on a specific record revision
+06	GET	/exception-records	Manager,SA	get_exception_records	cursor:t? limit:i? updated_after:d? requester:@staff? evidence:@asset? state:pending/approved/rejected/applied?	*Record_exception_record	Page scoped exception record. Override request or controlled privileged operation
+06	POST	/exception-records	Manager,SA	post_exception_records	target_type:t target:u revision:i action:t reason:t evidence:@asset?	Receipt	Create validated exception record. Override request or controlled privileged operation
+06	GET	/exception-records/{id}	Manager,SA	get_exception_records_id	-	Record_exception_record	Read scoped exception record. Override request or controlled privileged operation
+06	POST	/exception-records/{id}/apply	Manager,SA	post_exception_records_id_apply	-	Receipt	Require relevant manager for missing pin or photo. D04 sensitive actions require two independent votes. Apply once
+06	POST	/records/{id}/archive	SA	post_records_id_archive	target_type:t reason:t	Receipt	Supported master data only. Block broken active references
+06	PATCH	/records/{id}/metadata	Employee	patch_records_id_metadata	target_type:t changes:j	Receipt	Allow-listed directory labels and contact details only. No workflow state, prices or grants
+06	GET	/tasks	Employee	get_tasks	cursor:t? limit:i? updated_after:d? department:@department? role:@role? request:@request? job:@job? work:@work_order? owner:@staff? state:queued/claimed/submitted/approved/returned/cancelled?	*Record_task	Page scoped task. Department queue item with exclusive claimant
+06	GET	/tasks/{id}	Employee	get_tasks_id	-	Record_task	Read scoped task. Department queue item with exclusive claimant
+06	POST	/tasks/{id}/cancel	Manager	post_tasks_id_cancel	reason:t	Receipt	Stop invalid task and its dependent route while preserving completed evidence
+06	POST	/tasks/{id}/claim	Employee	post_tasks_id_claim	-	Receipt	Atomic exclusive claim within eligible role, workload and availability
+06	POST	/tasks/{id}/parallel	Ops	post_tasks_id_parallel	successor:u	Receipt	Record parallel authorization without bypassing dependencies
+06	POST	/tasks/{id}/reassign	Manager	post_tasks_id_reassign	staff:u reason:t	Receipt	Eligible employee of same department
+06	POST	/tasks/{id}/route	Manager,SA	post_tasks_id_route	decision:approve/return reason:t?	Receipt	Validate acting authority. Return to queue or emit successor once
+06	POST	/tasks/{id}/submit	Employee	post_tasks_id_submit	result_id:u	Receipt	Current claimant only
+06	GET	/transitions	Manager	get_transitions	cursor:t? limit:i? updated_after:d? actor:@principal?	*Record_transition	Page scoped transition. State change history and elapsed time reporting
+06	GET	/transitions/{id}	Manager	get_transitions_id	-	Record_transition	Read scoped transition. State change history and elapsed time reporting
+07	GET	/delays	Ops	get_delays	cursor:t? limit:i? updated_after:d? job:@job? dispatch:@dispatch?	*Record_delay	Page scoped delay. Documented service delay
+07	POST	/delays	Ops	post_delays	job:@job dispatch:@dispatch? source:customer/company/provider/other starts:d ends:d? reason:t	Receipt	Create validated delay. Documented service delay
+07	GET	/delays/{id}	Ops	get_delays_id	-	Record_delay	Read scoped delay. Documented service delay
+07	GET	/dispatches	Ops,Fleet	get_dispatches	cursor:t? limit:i? updated_after:d? job:@job? team:@team? district:@district? engineer:@staff? technician:@staff? driver:@staff? unit:@fleet_unit? tow_provider:@provider? state:assigned/accepted/arrived/completed/failed/cancelled?	*Record_dispatch	Page scoped dispatch. One assignment attempt including resource readiness
+07	GET	/dispatches/{id}	Ops,Fleet	get_dispatches_id	-	Record_dispatch	Read scoped dispatch. One assignment attempt including resource readiness
+07	POST	/dispatches/{id}/status	Engineer,Tech,Driver,Ops	post_dispatches_id_status	event:accept/arrive/finish/fail/cancel reason:t? captured:d	Receipt	Own active assignment. Failure preserves attempt and returns to Operations
+07	GET	/districts	SA,Ops	get_districts	cursor:t? limit:i? updated_after:d?	*Record_district	Page scoped district. Alexandria dispatch boundary
+07	POST	/districts	SA	post_districts	code:t name:t boundary:j active:b	Receipt	Create validated district. Alexandria dispatch boundary
+07	GET	/districts/{id}	SA,Ops	get_districts_id	-	Record_district	Read scoped district. Alexandria dispatch boundary
+07	GET	/districts/{id}/eligible	Ops,Fleet	get_districts_id_eligible	job:u cursor:t? limit:i? updated_after:d?	*team.id,name,skills,status	Only available, qualified same-district teams
+07	GET	/field-reports	Engineer,Tech	get_field_reports	cursor:t? limit:i? updated_after:d? dispatch:@dispatch? work:@work_order? author:@staff?	*Record_field_report	Page scoped field report. Roadside inspection and recommendations
+07	POST	/field-reports	Engineer,Tech	post_field_reports	dispatch:@dispatch work:@work_order symptoms:t findings:t recommendation:repair/tow/escalate risks:t? estimate:m? tests:t? completed:d?	Receipt	Create validated field report. Roadside inspection and recommendations
+07	GET	/field-reports/{id}	Engineer,Tech	get_field_reports_id	-	Record_field_report	Read scoped field report. Roadside inspection and recommendations
+07	POST	/field-reports/{id}/tow-decision	Ops	post_field_reports_id_tow_decision	decision:approve/reject reason:t	Receipt	Recommendation required. Wait for separate transport approval
+07	GET	/field/assignments	Engineer,Tech,Driver	get_field_assignments	cursor:t? limit:i? updated_after:d?	*dispatch.id,job,origin,destination,route,eta,state	Own assignments only
+07	GET	/field/assignments/{id}/brief	Engineer,Tech,Driver	get_field_assignments_id_brief	-	job:u vehicle:car contact:t phone:phone issue:t hazard:b checklist_ids:ids	Restricted contractor sees assigned brief only
+07	GET	/field/assignments/{id}/work	Engineer,Tech,Driver	get_field_assignments_id_work	cursor:t? limit:i? updated_after:d?	*work_order.id,item,scope,state,due	Assigned authorized work only. No commercial internals
+07	GET	/fleet-events	Fleet	get_fleet_events	cursor:t? limit:i? updated_after:d? unit:@fleet_unit? expense:@expense?	*Record_fleet_event	Page scoped fleet event. Fuel, scheduled maintenance, failure and cost history
+07	POST	/fleet-events	Fleet	post_fleet_events	unit:@fleet_unit kind:fuel/maintenance/breakdown/registration/insurance occurred:d meter:i? liters:q? next_due:d? expense:@expense? notes:t?	Receipt	Create validated fleet event. Fuel, scheduled maintenance, failure and cost history
+07	GET	/fleet-events/{id}	Fleet	get_fleet_events_id	-	Record_fleet_event	Read scoped fleet event. Fuel, scheduled maintenance, failure and cost history
+07	GET	/fleet-units	Fleet	get_fleet_units	cursor:t? limit:i? updated_after:d? team:@team? driver:@staff?	*Record_fleet_unit	Page scoped fleet unit. Company service vehicle
+07	POST	/fleet-units	Fleet	post_fleet_units	plate:t kind:t capacity:t team:@team? driver:@staff? odometer:i	Receipt	Create validated fleet unit. Company service vehicle
+07	GET	/fleet-units/{id}	Fleet	get_fleet_units_id	-	Record_fleet_unit	Read scoped fleet unit. Company service vehicle
+07	POST	/jobs/{id}/dispatch	Ops	post_jobs_id_dispatch	team:u engineer:u? technician:u? driver:u? unit:u? tow_provider:u? eta:d origin:t destination:t? route:t? readiness:j	Receipt	Lock district and resources. Reject cross-district dispatch, conflicting shift or missing equipment
+07	GET	/team-members	Ops	get_team_members	cursor:t? limit:i? updated_after:d? team:@team? staff:@staff?	*Record_team_member	Page scoped team member. Effective staff assignment
+07	POST	/team-members	Ops	post_team_members	team:@team staff:@staff starts:d ends:d?	Receipt	Create validated team member. Effective staff assignment
+07	GET	/team-members/{id}	Ops	get_team_members_id	-	Record_team_member	Read scoped team member. Effective staff assignment
+07	GET	/teams	Ops	get_teams	cursor:t? limit:i? updated_after:d? district:@district?	*Record_team	Page scoped team. Single assigned service district
+07	POST	/teams	Ops	post_teams	district:@district name:t skills:a	Receipt	Create validated team. Single assigned service district
+07	GET	/teams/{id}	Ops	get_teams_id	-	Record_team	Read scoped team. Single assigned service district
+07	POST	/teams/{id}/availability	Ops	post_teams_id_availability	status:available/busy/returning/unavailable reason:t?	Receipt	Return to available only after outstanding work accounted for
+07	POST	/teams/{id}/district	Ops	post_teams_id_district	district:u starts:d	Receipt	Only effective authorized configuration, no live dispatch bypass
+07	POST	/teams/{id}/members	Ops	post_teams_id_members	staff:u starts:d ends:d?	Receipt	Validate single active district and no conflicting schedule
+08	GET	/custodies	Ops,CS	get_custodies	cursor:t? limit:i? updated_after:d? vehicle:@vehicle? state:pending/held/returned?	*Record_custody	Page scoped custody. One possession chain may cover several jobs
+08	GET	/custodies/{id}	Ops,CS	get_custodies_id	-	Record_custody	Read scoped custody. One possession chain may cover several jobs
+08	POST	/custodies/{id}/handovers	Driver,Engineer,Ops	post_custodies_id_handovers	job:u kind:pickup/workshop/partner/internal/return from_party:t to_party:t location:t captured:d lat:lat? lon:lon? pin_at:d? mileage:i? fuel_pct:i? exterior:t? interior:t? damage:t? belongings:t? keys:t? note:t? evidence:ids? exception:u?	Receipt	Create draft. Validate checklist on submission and freeze hash before signing
+08	GET	/field/legs	Driver,Engineer	get_field_legs	cursor:t? limit:i? updated_after:d?	*leg.id,job,kind,mode,origin,destination,planned,state	Assigned journey only
+08	GET	/fleet/map	Ops,Fleet	get_fleet_map	district:u? cursor:t? limit:i? updated_after:d?	*live	Field locations with freshness and availability
+08	GET	/handovers	Ops	get_handovers	cursor:t? limit:i? updated_after:d? custody:@custody? job:@job? verifier:@staff? exception:@exception_record? state:draft/pending/verified/returned?	*Record_handover	Page scoped handover. Transfer and fresh location evidence
+08	GET	/handovers/{id}	Ops	get_handovers_id	-	Record_handover	Read scoped handover. Transfer and fresh location evidence
+08	GET	/handovers/{id}/packet	Ops,Engineer,Driver	get_handovers_id_packet	-	handover.id,state,kind,location,captured,pin_at digest:t	Return applied packet revision
+08	POST	/handovers/{id}/sign	Customer,Driver,Engineer,Workshop	post_handovers_id_sign	digest:t proof:u	Receipt	Derive role from authenticated signer. No proxy signing
+08	POST	/handovers/{id}/submit	Driver,Engineer,Ops	post_handovers_id_submit	evidence:ids pin_at:d? lat:lat? lon:lon? exception:u?	Receipt	Seal handover packet and move to pending
+08	GET	/handovers/{id}/summary	Customer,Driver,Engineer,Rep	get_handovers_id_summary	-	handover.id,kind,location,captured,mileage,fuel_pct,exterior,interior,damage,belongings,keys,state digest:t evidence:ids	Authorize participant and approved evidence only
+08	POST	/handovers/{id}/verify	Ops	post_handovers_id_verify	decision:approve/return reason:t? exception:u?	Receipt	Check fresh pin, evidence, signature separation and D05 for return
+08	POST	/jobs/{id}/custody	Ops,Driver	post_jobs_id_custody	vehicle:u	Receipt	Reuse existing chain for linked jobs
+08	GET	/jobs/{id}/handovers	Customer,Driver,Engineer,Ops	get_jobs_id_handovers	cursor:t? limit:i? updated_after:d?	*handover.id,kind,state,captured	Owner and assigned participants discover pending packets including unsigned return
+08	GET	/jobs/{id}/location	Customer,Ops,Fleet	get_jobs_id_location	-	live	Only linked vehicle, last known time, stale status. No unauthorized field unit feed
+08	GET	/legs	Ops	get_legs	cursor:t? limit:i? updated_after:d? job:@job? custody:@custody? dispatch:@dispatch? offer:@fee_offer? departure:@handover? arrival:@handover? state:planned/authorized/moving/arrived/completed/cancelled?	*Record_leg	Page scoped leg. One pickup, transfer or delivery movement
+08	POST	/legs	Ops	post_legs	job:@job custody:@custody dispatch:@dispatch? kind:pickup/transfer/delivery mode:drive/tow/transporter origin:t destination:t offer:@fee_offer? planned:d	Receipt	Create validated leg. One pickup, transfer or delivery movement
+08	GET	/legs/{id}	Ops	get_legs_id	-	Record_leg	Read scoped leg. One pickup, transfer or delivery movement
+08	POST	/legs/{id}/transition	Ops,Driver	post_legs_id_transition	event:authorize/depart/arrive/complete/cancel handover:u? reason:t?	Receipt	Verify authorization, custody and required pin at endpoint
+08	GET	/signatures	Ops	get_signatures	cursor:t? limit:i? updated_after:d? handover:@handover? signer:@principal? proof:@asset?	*Record_signature	Page scoped signature. Individual confirmation of a fixed evidence digest
+08	GET	/signatures/{id}	Ops	get_signatures_id	-	Record_signature	Read scoped signature. Individual confirmation of a fixed evidence digest
+08	POST	/track-sources/{id}/authorize	Ops	post_track_sources_id_authorize	kind:vehicle/unit device:t authority:t	Receipt	Record approved tracking authority on target vehicle or fleet unit
+08	GET	/tracking	Ops,Fleet	get_tracking	cursor:t? limit:i? updated_after:d? job:@job? vehicle:@vehicle? unit:@fleet_unit? authority:@location_authority? state:active/interrupted/ended?	*Record_tracking	Page scoped tracking. Explicit GPS source association for unit or customer vehicle
+08	POST	/tracking	Ops,Fleet	post_tracking	job:u? vehicle:u? unit:u? device:t authority:u	Receipt	Verify source, approved scope and service association. Exactly one tracked subject
+08	GET	/tracking/{id}	Ops,Fleet	get_tracking_id	-	Record_tracking	Read scoped tracking. Explicit GPS source association for unit or customer vehicle
+08	POST	/tracking/{id}/end	Ops,Fleet	post_tracking_id_end	reason:t	Receipt	End source binding and reject later samples
+08	GET	/tracking/{id}/positions	Ops,Fleet	get_tracking_id_positions	from:d until:d cursor:t? limit:i? updated_after:d?	*position.id,captured,lat,lon,accuracy_m	Approved range, subject and duty scope only
+08	POST	/tracking/{id}/positions	Device	post_tracking_id_positions	points:points	Receipt	Authenticate bound device and active session. Deduplicate event key
+09	GET	/compatibilities	Proc	get_compatibilities	cursor:t? limit:i? updated_after:d? provider:@provider? make:@lookup? model:@lookup? category:@lookup?	*Record_compatibility	Page scoped compatibility. Supplier and vehicle make index
+09	POST	/compatibilities	Proc	post_compatibilities	provider:@provider make:@lookup model:@lookup? category:@lookup? specification:t?	Receipt	Create validated compatibility. Supplier and vehicle make index
+09	GET	/compatibilities/{id}	Proc	get_compatibilities_id	-	Record_compatibility	Read scoped compatibility. Supplier and vehicle make index
+09	GET	/diagnoses	Technical,Workshop	get_diagnoses	cursor:t? limit:i? updated_after:d? work:@work_order? workshop:@provider? author:@staff? form:@submission? state:draft/submitted/validated/returned/reassigned?	*Record_diagnosis	Page scoped diagnosis. Versioned findings before scope approval
+09	POST	/diagnoses	Technical,Workshop	post_diagnoses	work:@work_order workshop:@provider? form:@submission symptoms:t findings:t components:a proposed:t labor:m severity:t eta:d notes:t?	Receipt	Create validated diagnosis. Versioned findings before scope approval
+09	GET	/diagnoses/{id}	Technical,Workshop	get_diagnoses_id	-	Record_diagnosis	Read scoped diagnosis. Versioned findings before scope approval
+09	GET	/diagnoses/{id}/cost	Technical,Finance	get_diagnoses_id_cost	-	diagnosis.id,labor	Department-relevant labor only
+09	POST	/diagnoses/{id}/decide	Technical,Ops	post_diagnoses_id_decide	decision:validate/return/reassign reason:t?	Receipt	Authorized supervisor only. Return for correction or workshop selection
+09	POST	/diagnoses/{id}/revise	Technical,Workshop	post_diagnoses_id_revise	form:u findings:t proposed:t labor:m reason:t	Receipt	Preserve returned version before resubmission
+09	POST	/diagnoses/{id}/submit	Technical	post_diagnoses_id_submit	-	Receipt	Freeze findings for supervisor validation
+09	GET	/diagnoses/{id}/technical-review	Ops	get_diagnoses_id_technical_review	-	diagnosis.id,work,findings,components,proposed,severity,state	Authorized supervisor only. Suppress labor cost
+09	GET	/jobs/{id}/sourcing	Finance,Proc	get_jobs_id_sourcing	cursor:t? limit:i? updated_after:d?	*supplier_offer.id,part,provider,cost,available,valid_until	Authorized linked offers for pricing with no margin
+09	GET	/partners/availability	Workshop,Ops,Technical	get_partners_availability	make:u? cursor:t? limit:i? updated_after:d?	*provider.id,kind,capabilities,availability	Search authorized capabilities without financial terms
+09	GET	/providers	Proc,Ops	get_providers	cursor:t? limit:i? updated_after:d? contract:@asset?	*Record_provider	Page scoped provider. Directory only for internal and external fulfillment
+09	POST	/providers	Proc	post_providers	name:t kind:workshop/supplier/tow internal:b phone:phone address:t lat:lat? lon:lon? contacts:j capabilities:a pricing:t? terms:t? contract:@asset? availability:t? active:b	Receipt	Create validated provider. Directory only for internal and external fulfillment
+09	GET	/providers/{id}	Proc,Ops	get_providers_id	-	Record_provider	Read scoped provider. Directory only for internal and external fulfillment
+09	GET	/providers/{id}/commercial	Finance,Proc	get_providers_id_commercial	-	provider.id,pricing,terms,contract	Authorized supplier or payable scope only
+09	GET	/repair-logs	Tech,Workshop	get_repair_logs	cursor:t? limit:i? updated_after:d? work:@work_order? technician:@staff? provider:@provider?	*Record_repair_log	Page scoped repair log. Actual work, functional tests and outcome
+09	POST	/repair-logs	Tech,Workshop	post_repair_logs	work:@work_order provider:@provider? performed:t tests:t result:pass/fail/na completed:d rating:i? outcome:t?	Receipt	Create validated repair log. Actual work, functional tests and outcome
+09	GET	/repair-logs/{id}	Tech,Workshop	get_repair_logs_id	-	Record_repair_log	Read scoped repair log. Actual work, functional tests and outcome
+09	GET	/reservations	Workshop	get_reservations	cursor:t? limit:i? updated_after:d? work:@work_order? resource:@resource? state:booked/released/cancelled?	*Record_reservation	Page scoped reservation. Exclusive time allocation for an internal work order
+09	POST	/reservations	Workshop	post_reservations	work:@work_order resource:@resource starts:d ends:d priority:i	Receipt	Create validated reservation. Exclusive time allocation for an internal work order
+09	GET	/reservations/{id}	Workshop	get_reservations_id	-	Record_reservation	Read scoped reservation. Exclusive time allocation for an internal work order
+09	POST	/reservations/{id}/cancel	Workshop	post_reservations_id_cancel	reason:t	Receipt	Cancel unused booking and free associated capacity
+09	POST	/reservations/{id}/release	Workshop	post_reservations_id_release	reason:t	Receipt	End occupancy without cancelling work
+09	GET	/resources	Workshop	get_resources	cursor:t? limit:i? updated_after:d? workshop:@provider? staff:@staff?	*Record_resource	Page scoped resource. Workshop bay, technician or tool
+09	POST	/resources	Workshop	post_resources	workshop:@provider kind:bay/technician/equipment staff:@staff? label:t specialty:t available:b	Receipt	Create validated resource. Workshop bay, technician or tool
+09	GET	/resources/{id}	Workshop	get_resources_id	-	Record_resource	Read scoped resource. Workshop bay, technician or tool
+09	POST	/work-orders/{id}/assign	Ops	post_work_orders_id_assign	workshop:u reason:t?	Receipt	Record assignment and prior workshop. Coordinate sequential transfer
+09	GET	/work-orders/{id}/feedback	OpsManager,Ops,SA	get_work_orders_id_feedback	cursor:t? limit:i? updated_after:d? job:@job? item:@request_item? workshop:@provider? correction_of:@work_order? failed_qc:@qc_report? state:pending/authorized/in_progress/completed/cancelled?	*Record_internal_feedback	Designated Operations readers or authorized Super Admin oversight only
+09	POST	/work-orders/{id}/feedback	Workshop,Technical	post_work_orders_id_feedback	workshop:u findings:t recommendations:t? evidence:ids?	Receipt	Restricted submission. No read privilege implied
+09	GET	/work-orders/{id}/specification	Workshop,Technical,Proc	get_work_orders_id_specification	cursor:t? limit:i? updated_after:d?	*quote_line.id,work,part,description,qty,unit,brand,condition	Only authorized work scope. No margin
+09	POST	/work-orders/{id}/transition	Workshop,Tech,Ops	post_work_orders_id_transition	event:authorize/start/complete/cancel evidence:ids? reason:t?	Receipt	Check exact scope, approvals, holds and tests. Completion queues QC
+10	POST	/jobs/{id}/estimate-inputs	Technical,Proc	post_jobs_id_estimate_inputs	work:u diagnosis:u? supplier_offers:ids?	Receipt	Route approved scope and indicative costs to Finance
+10	GET	/jobs/{id}/estimates	Finance	get_jobs_id_estimates	cursor:t? limit:i? updated_after:d?	*diagnosis.id,work,labor,state	Validated job estimates only
+10	GET	/jobs/{id}/quote-revisions	Technical,Ops,Finance	get_jobs_id_quote_revisions	cursor:t? limit:i? updated_after:d?	*quotation.id,ref,revision,kind,state,expires	Route drafts without exposing confidential costs
+10	POST	/jobs/{id}/quotes	Finance	post_jobs_id_quotes	kind:repair/roadside/diagnostic/addon/transport/substitution previous:u? offer:u? policy:u terms:t expires:d deposit:m lines:lines	Receipt	Freeze cost and selling snapshot from authorized inputs. Recalculate totals
+11	POST	/purchases/{id}/revise	Proc	post_purchases_id_revise	lines:orders reason:t	Receipt	Cost changes require renewed review
+10	GET	/quotations	Finance	get_quotations	cursor:t? limit:i? updated_after:d? job:@job? previous:@quotation? policy:@policy? offer:@fee_offer? state:draft/review/approved/published/accepted/declined/expired/invalidated?	*Record_quotation	Page scoped quotation. Commercial version approved by customer OTP
+10	GET	/quotations/{id}	Finance	get_quotations_id	-	Record_quotation	Read scoped quotation. Commercial version approved by customer OTP
+10	POST	/quotations/{id}/accept	Customer	post_quotations_id_accept	revision:i digest:t challenge_id:u code:t	Receipt	Verify ownership and consume quote OTP in same transaction as acceptance
+10	GET	/quotations/{id}/customer-view	Customer	get_quotations_id_customer_view	-	quotation.id,ref,job,revision,kind,expires,terms,currency,total,deposit,digest,state lines:public_lines evidence:ids	No cost, margin, provider names or restricted notes
+10	POST	/quotations/{id}/decline	Customer	post_quotations_id_decline	revision:i reason:t?	Receipt	Hold dependent scope, preserve independent approved work
+10	POST	/quotations/{id}/discount	SA	post_quotations_id_discount	amount:m reason:t	Receipt	Every discount needs approval. Supersede published quotes
+10	POST	/quotations/{id}/expire	Ops	post_quotations_id_expire	-	Receipt	Idempotent expiry check, same as scheduled worker
+10	POST	/quotations/{id}/invalidate	Ops,Technical,Finance,Proc	post_quotations_id_invalidate	reason:t	Receipt	Invalidate pending version for changed availability, price or scope
+10	GET	/quotations/{id}/publication	Ops,Technical	get_quotations_id_publication	-	quotation.id,job,revision,state,expires	Publish routing only. No internal margin
+10	POST	/quotations/{id}/publish	Ops	post_quotations_id_publish	-	Receipt	Check validity and freeze quote digest
+10	POST	/quotations/{id}/review	Finance	post_quotations_id_review	decision:approve/return reason:t?	Receipt	Require submitted version, cost evidence and supervisor approvals
+10	POST	/quotations/{id}/submit	Technical,Finance	post_quotations_id_submit	-	Receipt	Check diagnosis, parts offers and departmental approvals
+10	GET	/quote-lines	Finance	get_quote_lines	cursor:t? limit:i? updated_after:d? quote:@quotation? work:@work_order? part:@part_request?	*Record_quote_line	Page scoped quote line. Selling and internal cost fields separated by projection
+10	GET	/quote-lines/{id}	Finance	get_quote_lines_id	-	Record_quote_line	Read scoped quote line. Selling and internal cost fields separated by projection
+11	GET	/consumptions	Workshop,Tech	get_consumptions	cursor:t? limit:i? updated_after:d? work:@work_order? movement:@movement? technician:@staff?	*Record_consumption	Page scoped consumption. Actual use by technical or field staff
+11	POST	/consumptions	Workshop,Tech	post_consumptions	work:@work_order movement:@movement? description:t qty:q unit:t	Receipt	Create validated consumption. Actual use by technical or field staff
+11	GET	/consumptions/{id}	Workshop,Tech	get_consumptions_id	-	Record_consumption	Read scoped consumption. Actual use by technical or field staff
+11	GET	/movements	Proc	get_movements	cursor:t? limit:i? updated_after:d? line:@purchase_line? work:@work_order? receiver:@staff? original:@movement?	*Record_movement	Page scoped movement. Immutable quantity receipt, issue, supplier return or replacement
+11	GET	/movements/{id}	Proc	get_movements_id	-	Record_movement	Read scoped movement. Immutable quantity receipt, issue, supplier return or replacement
+11	GET	/part-requests	Proc,Technical	get_part_requests	cursor:t? limit:i? updated_after:d? work:@work_order? requested_by:@staff? state:requested/sourcing/unavailable/available/ordered/issued/cancelled?	*Record_part_request	Page scoped part request. Free-text requirement with work-order context
+11	POST	/part-requests	Technical	post_part_requests	work:@work_order description:t qty:q unit:t specification:t condition:t brand:t? notes:t? needed:d?	Receipt	Create validated part request. Free-text requirement with work-order context
+11	GET	/part-requests/{id}	Proc,Technical	get_part_requests_id	-	Record_part_request	Read scoped part request. Free-text requirement with work-order context
+11	POST	/part-requests/{id}/availability	Proc	post_part_requests_id_availability	state:unavailable/available offer:u?	Receipt	Apply or release parts hold only for valid specification
+11	POST	/part-requests/{id}/cancel	Proc,Technical	post_part_requests_id_cancel	reason:t	Receipt	Stop uncommitted sourcing. Resolve delivered goods separately
+11	GET	/purchase-lines	Proc,Finance	get_purchase_lines	cursor:t? limit:i? updated_after:d? purchase:@purchase? quote_line:@quote_line?	*Record_purchase_line	Page scoped purchase line. Ordered item linked to a quote for job buying
+11	GET	/purchase-lines/{id}	Proc,Finance	get_purchase_lines_id	-	Record_purchase_line	Read scoped purchase line. Ordered item linked to a quote for job buying
+11	GET	/purchase-lines/{id}/balance	Proc,Workshop	get_purchase_lines_id_balance	-	received:q issued:q returned:q available:q	Matched job only. Quantity excludes reversed issues
+11	POST	/purchase-lines/{id}/movements	Proc	post_purchase_lines_id_movements	kind:receive/issue/return/replacement/reverse_issue qty:q work:u? source:t destination:t original:u? reason:t? evidence:ids?	Receipt	Serialize quantity changes, enforce approved work and no negative balances
+11	GET	/purchases	Proc,Finance	get_purchases	cursor:t? limit:i? updated_after:d? job:@job? department:@department? provider:@provider? state:draft/approved/ordered/partial/received/closed/cancelled?	*Record_purchase	Page scoped purchase. Separate job and company-use orders
+11	POST	/purchases	Proc	post_purchases	kind:job/internal job:u? department:u? provider:u location:t terms:t lines:orders	Receipt	Separate internal expenses from job buying
+11	GET	/purchases/{id}	Proc,Finance	get_purchases_id	-	Record_purchase	Read scoped purchase. Separate job and company-use orders
+11	POST	/purchases/{id}/authorize	ProcManager	post_purchases_id_authorize	-	Receipt	Validate scope and cost against approved lines, require reapproval on overrun
+11	POST	/purchases/{id}/cancel	ProcManager	post_purchases_id_cancel	reason:t	Receipt	Uncommitted draft only. No supplier payment or movement reversal
+11	POST	/purchases/{id}/close	Proc	post_purchases_id_close	reason:t?	Receipt	Reconcile receipts and outstanding returns
+11	GET	/purchases/{id}/manager-view	ProcManager	get_purchases_id_manager_view	-	purchase.id,kind,provider,job,department,state lines:orders	Purchase cost and authority before review
+11	POST	/purchases/{id}/order	Proc	post_purchases_id_order	-	Receipt	Recheck PO, customer OTP and deposit gates for job purchases
+11	GET	/supplier-offers	Proc	get_supplier_offers	cursor:t? limit:i? updated_after:d? part:@part_request? provider:@provider?	*Record_supplier_offer	Page scoped supplier offer. Nonbinding cost and availability
+11	POST	/supplier-offers	Proc	post_supplier_offers	part:@part_request provider:@provider cost:m available:q valid_until:d? terms:t?	Receipt	Create validated supplier offer. Nonbinding cost and availability
+11	GET	/supplier-offers/{id}	Proc	get_supplier_offers_id	-	Record_supplier_offer	Read scoped supplier offer. Nonbinding cost and availability
+12	GET	/claims	CS	get_claims	cursor:t? limit:i? updated_after:d? support:@support_case? coverage:@warranty? reviewer:@staff? corrective_job:@job?	*Record_claim	Page scoped claim. Manual warranty assessment
+12	POST	/claims	CS	post_claims	support:@support_case coverage:@warranty? issue:t	Receipt	Create validated claim. Manual warranty assessment
+12	GET	/claims/{id}	CS	get_claims_id	-	Record_claim	Read scoped claim. Manual warranty assessment
+12	POST	/claims/{id}/decide	Manager	post_claims_id_decide	decision:accept/reject eligibility:t resolution:t corrective_job:u?	Receipt	Provider terms control eligibility
+12	POST	/claims/{id}/review	Manager	post_claims_id_review	eligibility:t	Receipt	Verify proof and actual provider terms
+12	GET	/custodies/{id}/release-check	Ops,Finance,CS	get_custodies_id_release_check	-	allowed:b blockers:a jobs:ids	Preview only. Recheck under lock at verification
+12	GET	/deliveries	CS,Ops	get_deliveries	cursor:t? limit:i? updated_after:d? custody:@custody? job:@job? leg:@leg? return_event:@handover? state:planned/rescheduled/failed/completed?	*Record_delivery	Page scoped delivery. Delivery appointment and physical outcome
+12	POST	/deliveries	CS,Ops	post_deliveries	custody:@custody job:@job method:collection/home location:t recipient:t planned:d leg:@leg?	Receipt	Create validated delivery. Delivery appointment and physical outcome
+12	GET	/deliveries/{id}	CS,Ops	get_deliveries_id	-	Record_delivery	Read scoped delivery. Delivery appointment and physical outcome
+12	POST	/deliveries/{id}/outcome	CS,Ops	post_deliveries_id_outcome	event:reschedule/fail/complete planned:d? handover:u? reason:t?	Receipt	Require verified return for completion. Retain custody on failed delivery
+12	POST	/jobs/{id}/release	Ops	post_jobs_id_release	-	Receipt	Non-custody service only after QC and settlement. Custody uses verified return
+12	GET	/me/cases	Customer	get_me_cases	cursor:t? limit:i? updated_after:d?	*support_case.id,ref,kind,opened,state	Owner only. Suppress internal notes
+12	GET	/qc-items	QC,Technical	get_qc_items	cursor:t? limit:i? updated_after:d? report:@qc_report? criterion:@question?	*Record_qc_item	Page scoped qc item. Result for one criterion
+12	GET	/qc-items/{id}	QC,Technical	get_qc_items_id	-	Record_qc_item	Read scoped qc item. Result for one criterion
+12	GET	/qc-reports	QC,Ops,Technical	get_qc_reports	cursor:t? limit:i? updated_after:d? work:@work_order? form:@submission? reviewer:@staff?	*Record_qc_report	Page scoped qc report. Independent inspection and rework decision
+12	GET	/qc-reports/{id}	QC,Ops,Technical	get_qc_reports_id	-	Record_qc_report	Read scoped qc report. Independent inspection and rework decision
+12	POST	/qc-reports/{id}/decide	QCManager	post_qc_reports_id_decide	result:pass/fail/conditional	Receipt	Approved failure creates corrective order and Operations task once
+12	POST	/qc-reports/{id}/disclose	QC	post_qc_reports_id_disclose	findings:t	Receipt	Noncritical documented issue only
+12	POST	/qc-reports/{id}/route	QCManager	post_qc_reports_id_route	-	corrective_work:u task:u	Replay or retrieve automatic assignment on failed QC without duplication
+12	GET	/release-exceptions	QC,Technical,Ops	get_release_exceptions	cursor:t? limit:i? updated_after:d? report:@qc_report? owner:@customer? state:pending/accepted/declined?	*Record_release_exception	Page scoped release exception. Noncritical disclosure and owner consent
+12	GET	/release-exceptions/{id}	QC,Technical,Ops	get_release_exceptions_id	-	Record_release_exception	Read scoped release exception. Noncritical disclosure and owner consent
+12	POST	/release-exceptions/{id}/respond	Customer	post_release_exceptions_id_respond	decision:accept/decline	Receipt	Requires Technical and Operations consent on same disclosure
+12	GET	/support-cases	CS,Ops	get_support_cases	cursor:t? limit:i? updated_after:d? customer:@customer? job:@job? vehicle:@vehicle? handover:@handover? owner:@staff? state:open/review/resolved/closed?	*Record_support_case	Page scoped support case. CRM issue, incident, deletion, dispute or callback
+12	POST	/support-cases	Customer,CS,Ops,Finance	post_support_cases	kind:complaint/incident/deletion/ownership/dispute/callback/warranty/other job:u? customer:u? vehicle:u? handover:u? summary:t evidence:ids?	Receipt	Match reported recurrence, preserve related job and priority determination
+12	GET	/support-cases/{id}	CS,Ops	get_support_cases_id	-	Record_support_case	Read scoped support case. CRM issue, incident, deletion, dispute or callback
+12	POST	/support-cases/{id}/assess	CS,Ops	post_support_cases_id_assess	original_job:u recurring:b notes:t	Receipt	Confirm relevance and route to priority review without granting warranty
+12	POST	/support-cases/{id}/close	CS,Manager	post_support_cases_id_close	outcome:t	Receipt	Require resolved case and communication record
+12	GET	/support-cases/{id}/customer-view	Customer	get_support_cases_id_customer_view	-	support_case.id,ref,opened,kind,state message:t?	Own public outcome only
+12	POST	/support-cases/{id}/resolve	CS,Manager,Finance	post_support_cases_id_resolve	resolution:t	Receipt	Validate ownership, deletion or dispute dependencies
+12	GET	/surveys	CS	get_surveys	cursor:t? limit:i? updated_after:d? job:@job?	*Record_survey	Page scoped survey. Required invitation with voluntary response
+12	GET	/surveys/{id}	CS	get_surveys_id	-	Record_survey	Read scoped survey. Required invitation with voluntary response
+12	POST	/surveys/{id}/respond	Customer	post_surveys_id_respond	score:i comments:t?	Receipt	One voluntary response to own invitation
+12	GET	/warranties	Technical,CS	get_warranties	cursor:t? limit:i? updated_after:d? line:@quote_line? provider:@provider? evidence:@asset?	*Record_warranty	Page scoped warranty. Actual documented provider coverage
+12	POST	/warranties	Technical,CS	post_warranties	line:@quote_line provider:@provider terms:t starts:d? ends:d? start_event:t exclusions:t? evidence:@asset?	Receipt	Create validated warranty. Actual documented provider coverage
+12	GET	/warranties/{id}	Technical,CS	get_warranties_id	-	Record_warranty	Read scoped warranty. Actual documented provider coverage
+12	POST	/work-orders/{id}/qc	QC	post_work_orders_id_qc	form:u method:remote/physical items:checks findings:t evidence:ids	Receipt	Independent reviewer records service checklist including criticality
+12	GET	/work-orders/{id}/qc-result	Ops,Workshop,Technical	get_work_orders_id_qc_result	cursor:t? limit:i? updated_after:d?	*qc_report.id,result,critical,findings	Latest independent inspection and corrective reference via work order
+13	GET	/adjustments	FinanceManager,SA	get_adjustments	cursor:t? limit:i? updated_after:d? invoice:@invoice? payment:@payment? evidence:@asset? state:requested/approved/paid/applied/rejected?	*Record_adjustment	Page scoped adjustment. Dual-authorized debit, credit or refund
+13	POST	/adjustments	Finance	post_adjustments	kind:refund/credit/debit payment:u? invoice:u? amount:m reason:t destination:t?	Receipt	Initiate dual review. Verify original payment account for refund
+13	GET	/adjustments/{id}	FinanceManager,SA	get_adjustments_id	-	Record_adjustment	Read scoped adjustment. Dual-authorized debit, credit or refund
+13	POST	/adjustments/{id}/apply	Finance	post_adjustments_id_apply	proof:u?	Receipt	Lock matching balance and check D04 and required customer approvals
+13	GET	/allocations	Finance	get_allocations	cursor:t? limit:i? updated_after:d? payment:@payment? invoice_line:@invoice_line? component:@fee_component? quote:@quotation? reversed_by:@allocation?	*Record_allocation	Page scoped allocation. Verified funds applied to one source
+13	GET	/allocations/{id}	Finance	get_allocations_id	-	Record_allocation	Read scoped allocation. Verified funds applied to one source
+13	GET	/cash-batches	Finance	get_cash_batches	cursor:t? limit:i? updated_after:d? agent:@staff? reviewer:@staff? state:submitted/disputed/settled?	*Record_cash_batch	Page scoped cash batch. Daily field cashier settlement
+13	POST	/cash-batches	Collector	post_cash_batches	day:date receipts:ids actual:m reason:t?	Receipt	Record expected against actual with discrepancy
+13	GET	/cash-batches/{id}	Finance	get_cash_batches_id	-	Record_cash_batch	Read scoped cash batch. Daily field cashier settlement
+13	POST	/cash-batches/{id}/settle	Finance	post_cash_batches_id_settle	decision:settle/dispute reason:t?	Receipt	Reconcile daily batch separately from customer payment
+13	GET	/cash-batches/{id}/summary	Collector	get_cash_batches_id_summary	-	cash_batch.id,day,state	Agent may inspect own cash settlement state
+13	GET	/invoice-lines	Finance	get_invoice_lines	cursor:t? limit:i? updated_after:d? invoice:@invoice? quote_line:@quote_line? component:@fee_component?	*Record_invoice_line	Page scoped invoice line. Approved customer charge origin and snapshot
+13	GET	/invoice-lines/{id}	Finance	get_invoice_lines_id	-	Record_invoice_line	Read scoped invoice line. Approved customer charge origin and snapshot
+13	GET	/invoices	Finance	get_invoices	cursor:t? limit:i? updated_after:d? job:@job? previous:@invoice? state:draft/issued/superseded/settled?	*Record_invoice	Page scoped invoice. Versioned operational statement per job
+13	GET	/invoices/{id}	Finance	get_invoices_id	-	Record_invoice	Read scoped invoice. Versioned operational statement per job
+13	POST	/invoices/{id}/issue	Finance	post_invoices_id_issue	-	Receipt	Freeze invoice version. Deduct allocated verified funds once
+13	GET	/invoices/{id}/receipt	Customer,Finance	get_invoices_id_receipt	-	invoice.id,ref,revision,total,currency payments:receipt_lines	Verified settled amounts only for authorized holder
+13	GET	/invoices/{id}/summary	Customer,Finance	get_invoices_id_summary	-	invoice.id,ref,job,revision,issued,currency,discount,taxes,total,state paid:m outstanding:m lines:bill	Own statement and payment reconciliation
+13	POST	/jobs/{id}/invoices	Finance	post_jobs_id_invoices	previous:u? source_lines:ids fee_components:ids reason:t?	Receipt	Rebuild authorized charges, validate uniqueness and calculate outstanding
+13	GET	/payments	Finance	get_payments	cursor:t? limit:i? updated_after:d? request:@request? job:@job? receiver:@staff? proof:@asset? verifier:@staff? state:pending/verified/rejected?	*Record_payment	Page scoped payment. Cash or manually verified InstaPay tender
+13	POST	/payments	Customer,Finance,Cashier,Collector	post_payments	request:u job:u? method:cash/instapay amount:m payer:t transaction_ref:t? proof:u? received:d	Receipt	Cash restricted to authorized collectors. Require proof and reference for InstaPay
+13	GET	/payments/{id}	Finance	get_payments_id	-	Record_payment	Read scoped payment. Cash or manually verified InstaPay tender
+13	POST	/payments/{id}/allocate	Finance	post_payments_id_allocate	allocations:allocs	Receipt	Reconcile approved charges and residual credit without duplicating deposit
+13	GET	/payments/{id}/status	Customer	get_payments_id_status	-	payment.id,method,amount,state,rejection,received	Own proof outcome only
+13	POST	/payments/{id}/verify	Finance	post_payments_id_verify	decision:verify/reject reason:t? allocations:allocs?	Receipt	Check original transaction, duplicate warnings and allocation sums. Recompute conversion gate
+14	GET	/expenses	Finance	get_expenses	cursor:t? limit:i? updated_after:d? job:@job? purchase:@purchase? provider:@provider? category:@lookup? evidence:@asset? state:draft/approved/disputed/void?	*Record_expense	Page scoped expense. Incurred direct cost or internal expense
+14	POST	/expenses	Finance	post_expenses	job:@job? purchase:@purchase? provider:@provider? payee:t category:@lookup amount:m incurred:d due:d? document:t? evidence:@asset?	Receipt	Create validated expense. Incurred direct cost or internal expense
+14	GET	/expenses/{id}	Finance	get_expenses_id	-	Record_expense	Read scoped expense. Incurred direct cost or internal expense
+14	POST	/expenses/{id}/approve	FinanceManager	post_expenses_id_approve	-	Receipt	Validate evidence, prevent duplicate recognition
+14	POST	/expenses/{id}/dispute	Finance	post_expenses_id_dispute	reason:t	Receipt	Place unapproved evidence under review
+14	POST	/expenses/{id}/void	FinanceManager	post_expenses_id_void	reason:t	Receipt	Void unapproved or disputed expense only and preserve history
+14	GET	/settlements	Finance	get_settlements	cursor:t? limit:i? updated_after:d? provider:@provider? proof:@asset? state:pending/approved/paid/reversed?	*Record_settlement	Page scoped settlement. Payment or advance to a partner
+14	POST	/settlements	Finance	post_settlements	provider:u? payee:t amount:m method:t reference:t items:matches?	Receipt	Create advance or payable settlement
+14	GET	/settlements/{id}	Finance	get_settlements_id	-	Record_settlement	Read scoped settlement. Payment or advance to a partner
+14	POST	/settlements/{id}/approve	FinanceManager	post_settlements_id_approve	-	Receipt	Require matched obligations or approved advance
+14	POST	/settlements/{id}/pay	Finance	post_settlements_id_pay	proof:u paid_at:d	Receipt	Check manager authorization, amount and supporting evidence
+14	POST	/settlements/{id}/reverse	FinanceManager	post_settlements_id_reverse	exception_id:u proof:u reason:t	Receipt	Require D04 on paid reversal. Preserve original payment and evidence
+15	GET	/attachments	Employee,Customer	get_attachments	cursor:t? limit:i? updated_after:d? asset:@asset?	*Record_attachment	Page scoped attachment. Authorized association and visibility
+15	POST	/attachments	Employee,Customer	post_attachments	asset:@asset target_type:t target:u purpose:t visibility:private/related/customer/operations	Receipt	Create validated attachment. Authorized association and visibility
+15	GET	/attachments/{id}	Employee,Customer	get_attachments_id	-	Record_attachment	Read scoped attachment. Authorized association and visibility
+15	GET	/audit-events	SA	get_audit_events	cursor:t? limit:i? updated_after:d? actor:@principal?	*Record_audit_event	Page scoped audit event. Critical redacted history
+15	GET	/audit-events/{id}	SA	get_audit_events_id	-	Record_audit_event	Read scoped audit event. Critical redacted history
+15	GET	/devices	self	get_devices	cursor:t? limit:i? updated_after:d?	*push_device.id,platform,created_at	Own devices. No raw token
+15	POST	/devices/register	Customer,Employee	post_devices_register	platform:ios/android push_token:t	Receipt	Associate revocable delivery destination with current session
+15	POST	/devices/{id}/unregister	self	post_devices_id_unregister	-	Receipt	Revoke caller device association and suppress future sends
+15	POST	/exports	Executive,Manager,Finance	post_exports	report:t filters:j format:pdf/xlsx	Receipt	Validate allowed fields and recheck scope before download
+15	GET	/exports/{id}/status	Executive,Manager,Finance	get_exports_id_status	-	export_job.id,state,asset,expires	Requester only subject to current grants
+15	POST	/files/start	Customer,Employee,Guest	post_files_start	media_type:t bytes:l checksum:t previous:u? purpose:t target:u?	asset_id:u upload_url:t expires_at:d	Restrict guest upload to own intake or required initial deposit proof. Generate private upload grant
+15	GET	/files/{id}/access	Customer,Employee	get_files_id_access	-	url:t expires_at:d	Check current attachment scope and clean status
+15	POST	/files/{id}/complete	Customer,Employee,Guest	post_files_id_complete	checksum:t	Receipt	Verify bytes and quarantine until scan succeeds
+15	GET	/files/{id}/status	Employee,Guest,Customer	get_files_id_status	-	asset.id,state	Owner or authorized uploader only
+15	POST	/jobs/{id}/milestones	Ops	post_jobs_id_milestones	code:t message_ar:t message_en:t eta:d? evidence:ids?	Receipt	Assigned Operations approves and publishes. Emit deduplicated notification atomically
+15	GET	/jobs/{id}/timeline	Customer,Rep	get_jobs_id_timeline	cursor:t? limit:i? updated_after:d?	*milestone.id,code,message_ar,message_en,eta,published	Only authorized published milestones
+15	GET	/me/notifications	Customer	get_me_notifications	cursor:t? limit:i? updated_after:d?	*notification.id,template_code,milestone,state,sent,read_at	Registered customer only
+15	POST	/notifications/{id}/read	Customer	post_notifications_id_read	-	Receipt	Mark own item read
+15	GET	/records/{id}/version	Employee,Customer,Guest,Rep,Device	get_records_id_version	target_type:t	version:i	Scoped version lookup for If-Match. Only on existing read or command grant
+15	GET	/reports/{report}	Executive,Manager,Finance	get_reports_report	starts:d ends:d department:u? cursor:t? limit:i? updated_after:d?	*metric	Allow-listed report keys and permission-filtered drill-down
+15	POST	/sync/field	Employee	post_sync_field	events:syncs	results:sync_results	Replay assigned evidence references only with per-item conflicts. No offline approvals

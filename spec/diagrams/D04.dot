@@ -1,0 +1,16 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=TB,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"Invoice" [shape=cylinder,fillcolor="#F1F5FA",color="#6085A7"];
+"Payables" [shape=cylinder,fillcolor="#F1F5FA",color="#6085A7"];
+"Offer" -> "Invoice" [label="Accepted service and\ntransport charges"];
+"Quotation" -> "Invoice" [label="Authorized work and\nadd-ons"];
+"Payment" -> "Allocation" [label="Verified receipts only"];
+"Allocation" -> "Invoice" [label="Credit once against\nmatching source"];
+"Invoice" -> "Release" [label="Outstanding by\napplicable job"];
+"Expense" -> "Payables" [label="Approved provider costs"];
+"Settlement" -> "Payables" [label="Advances and partial\nsettlements"];
+"Expense" -> "Reporting" [label="Incurred job costs"];
+"Invoice" -> "Reporting" [label="Revenue and approved\ncorrections"];
+}

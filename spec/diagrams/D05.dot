@@ -1,0 +1,17 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=TB,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"Private report" [shape=cylinder,fillcolor="#F1F5FA",color="#6085A7"];
+"Super Admin" [style="filled",fillcolor="#07203E",fontcolor="white",color="#07203E"];
+"Outbox" [shape=cylinder,fillcolor="#F1F5FA",color="#6085A7"];
+"Customer" [style="filled",fillcolor="#07203E",fontcolor="white",color="#07203E"];
+"Workshop" -> "Private report" [label="Maintenance findings"];
+"Private report" -> "Restricted Operations" [label="Designated readers only"];
+"Private report" -> "Super Admin" [label="Authorized oversight"];
+"Operations" -> "Publication" [label="Approved milestone and\nETA"];
+"Publication" -> "Outbox" [label="Committed milestone ID"];
+"Outbox" -> "Notification" [label="Deduplicated delivery"];
+"Notification" -> "Customer" [label="Safe message and\ntimeline"];
+"Customer" -> "Support" [label="Feedback or recurrence"];
+}

@@ -1,0 +1,1278 @@
+module	entity	column	sql_type	nullable	parent_id	key	meaning_or_domain
+01	principal	id	uuid	NO		PK	Primary key, server UUID
+01	principal	version	integer	NO			Compare on write, starts at 1
+01	principal	created_at	timestamptz	NO			Creation instant, server clock
+01	principal	updated_at	timestamptz	NO			Last write instant
+01	principal	kind	text	NO			customer, staff, contractor
+01	principal	phone	varchar(16)	YES		UNIQUE	Normalized E.164 number
+01	principal	login	text	YES		UNIQUE	Login
+01	principal	email	text	YES			Email
+01	principal	password_hash	text	YES			Password hash
+01	principal	mfa_secret_cipher	text	YES			Mfa secret cipher
+01	principal	verified_at	timestamptz	YES			Instant with zone, stored UTC
+01	principal	state	text	NO			pending, active, suspended, closed
+01	session_record	id	uuid	NO		PK	Primary key, server UUID
+01	session_record	version	integer	NO			Compare on write, starts at 1
+01	session_record	created_at	timestamptz	NO			Creation instant, server clock
+01	session_record	updated_at	timestamptz	NO			Last write instant
+01	session_record	actor	uuid	NO	principal		References principal.id
+01	session_record	device	text	NO			Device
+01	session_record	token_hash	text	NO		UNIQUE	Token hash
+01	session_record	expires_at	timestamptz	NO			Instant with zone, stored UTC
+01	session_record	revoked_at	timestamptz	YES			Instant with zone, stored UTC
+01	session_record	mfa_at	timestamptz	YES			Instant with zone, stored UTC
+01	challenge	id	uuid	NO		PK	Primary key, server UUID
+01	challenge	version	integer	NO			Compare on write, starts at 1
+01	challenge	created_at	timestamptz	NO			Creation instant, server clock
+01	challenge	updated_at	timestamptz	NO			Last write instant
+01	challenge	actor	uuid	YES	principal		References principal.id
+01	challenge	phone	varchar(16)	NO			Normalized E.164 number
+01	challenge	purpose	text	NO			contact, login, register, dispatch, quote, step_up
+01	challenge	target	uuid	YES			UUID resolved by target_type or purpose
+01	challenge	revision	integer	YES			Nonnegative integer
+01	challenge	digest	text	YES			Hash of immutable authorized content
+01	challenge	code_hash	text	NO			Code hash
+01	challenge	expires_at	timestamptz	NO			Instant with zone, stored UTC
+01	challenge	attempts	integer	NO			Nonnegative integer
+01	challenge	consumed_at	timestamptz	YES			Instant with zone, stored UTC
+01	department	id	uuid	NO		PK	Primary key, server UUID
+01	department	version	integer	NO			Compare on write, starts at 1
+01	department	created_at	timestamptz	NO			Creation instant, server clock
+01	department	updated_at	timestamptz	NO			Last write instant
+01	department	code	text	NO		UNIQUE	Code
+01	department	name_ar	text	NO			Name ar
+01	department	name_en	text	NO			Name en
+01	department	active	boolean	NO			True or false
+01	role	id	uuid	NO		PK	Primary key, server UUID
+01	role	version	integer	NO			Compare on write, starts at 1
+01	role	created_at	timestamptz	NO			Creation instant, server clock
+01	role	updated_at	timestamptz	NO			Last write instant
+01	role	code	text	NO		UNIQUE	Code
+01	role	department	uuid	YES	department		References department.id
+01	role	label	text	NO			Label
+01	role	active	boolean	NO			True or false
+01	grant_rule	id	uuid	NO		PK	Primary key, server UUID
+01	grant_rule	version	integer	NO			Compare on write, starts at 1
+01	grant_rule	created_at	timestamptz	NO			Creation instant, server clock
+01	grant_rule	updated_at	timestamptz	NO			Last write instant
+01	grant_rule	role	uuid	NO	role		References role.id
+01	grant_rule	operation	text	NO			Operation
+01	grant_rule	scope	text	NO			own, assigned, department, related, organization
+01	grant_rule	active	boolean	NO			True or false
+01	staff_role	id	uuid	NO		PK	Primary key, server UUID
+01	staff_role	version	integer	NO			Compare on write, starts at 1
+01	staff_role	created_at	timestamptz	NO			Creation instant, server clock
+01	staff_role	updated_at	timestamptz	NO			Last write instant
+01	staff_role	staff	uuid	NO	staff		References staff.id
+01	staff_role	role	uuid	NO	role		References role.id
+01	staff_role	starts	timestamptz	NO			Instant with zone, stored UTC
+01	staff_role	ends	timestamptz	YES			Instant with zone, stored UTC
+02	staff	id	uuid	NO		PK	Primary key, server UUID
+02	staff	version	integer	NO			Compare on write, starts at 1
+02	staff	created_at	timestamptz	NO			Creation instant, server clock
+02	staff	updated_at	timestamptz	NO			Last write instant
+02	staff	actor	uuid	NO	principal	UNIQUE	References principal.id
+02	staff	employee_no	text	NO		UNIQUE	Employee no
+02	staff	full_name	text	NO			Full name
+02	staff	phone	varchar(16)	NO			Normalized E.164 number
+02	staff	contact	text	YES			Contact
+02	staff	department	uuid	NO	department		References department.id
+02	staff	manager	uuid	YES	staff		References staff.id
+02	staff	job_title	text	NO			Job title
+02	staff	employment	text	NO			employee, contractor
+02	staff	start_date	date	NO			Cairo calendar date
+02	staff	end_date	date	YES			Cairo calendar date
+02	staff	active	boolean	NO			True or false
+02	shift	id	uuid	NO		PK	Primary key, server UUID
+02	shift	version	integer	NO			Compare on write, starts at 1
+02	shift	created_at	timestamptz	NO			Creation instant, server clock
+02	shift	updated_at	timestamptz	NO			Last write instant
+02	shift	staff	uuid	NO	staff		References staff.id
+02	shift	starts	timestamptz	NO			Instant with zone, stored UTC
+02	shift	ends	timestamptz	NO			Instant with zone, stored UTC
+02	shift	state	text	NO			planned, active, completed, cancelled
+02	attendance	id	uuid	NO		PK	Primary key, server UUID
+02	attendance	version	integer	NO			Compare on write, starts at 1
+02	attendance	created_at	timestamptz	NO			Creation instant, server clock
+02	attendance	updated_at	timestamptz	NO			Last write instant
+02	attendance	shift	uuid	NO	shift		References shift.id
+02	attendance	check_in	timestamptz	NO			Instant with zone, stored UTC
+02	attendance	check_out	timestamptz	YES			Instant with zone, stored UTC
+02	attendance	reviewer	uuid	YES	staff		References staff.id
+02	attendance	state	text	NO			open, submitted, approved, returned
+02	leave_request	id	uuid	NO		PK	Primary key, server UUID
+02	leave_request	version	integer	NO			Compare on write, starts at 1
+02	leave_request	created_at	timestamptz	NO			Creation instant, server clock
+02	leave_request	updated_at	timestamptz	NO			Last write instant
+02	leave_request	staff	uuid	NO	staff		References staff.id
+02	leave_request	starts	timestamptz	NO			Instant with zone, stored UTC
+02	leave_request	ends	timestamptz	NO			Instant with zone, stored UTC
+02	leave_request	category	text	NO			Category
+02	leave_request	reason	text	YES			Reason
+02	leave_request	reviewer	uuid	YES	staff		References staff.id
+02	leave_request	state	text	NO			pending, approved, rejected, cancelled
+02	training	id	uuid	NO		PK	Primary key, server UUID
+02	training	version	integer	NO			Compare on write, starts at 1
+02	training	created_at	timestamptz	NO			Creation instant, server clock
+02	training	updated_at	timestamptz	NO			Last write instant
+02	training	staff	uuid	NO	staff		References staff.id
+02	training	category	text	NO			onboarding, training, certificate, qualification
+02	training	skill	text	NO			Skill
+02	training	trainer	text	YES			Trainer
+02	training	completed	timestamptz	YES			Instant with zone, stored UTC
+02	training	expires	timestamptz	YES			Instant with zone, stored UTC
+02	training	proof	uuid	YES	asset		References asset.id
+02	training	verifier	uuid	YES	staff		References staff.id
+02	training	state	text	NO			assigned, completed, verified, expired
+02	evaluation	id	uuid	NO		PK	Primary key, server UUID
+02	evaluation	version	integer	NO			Compare on write, starts at 1
+02	evaluation	created_at	timestamptz	NO			Creation instant, server clock
+02	evaluation	updated_at	timestamptz	NO			Last write instant
+02	evaluation	staff	uuid	NO	staff		References staff.id
+02	evaluation	reviewer	uuid	NO	staff		References staff.id
+02	evaluation	starts	date	NO			Cairo calendar date
+02	evaluation	ends	date	NO			Cairo calendar date
+02	evaluation	task_count	integer	NO			Nonnegative integer
+02	evaluation	comments	text	NO			Comments
+02	delegation	id	uuid	NO		PK	Primary key, server UUID
+02	delegation	version	integer	NO			Compare on write, starts at 1
+02	delegation	created_at	timestamptz	NO			Creation instant, server clock
+02	delegation	updated_at	timestamptz	NO			Last write instant
+02	delegation	department	uuid	NO	department		References department.id
+02	delegation	manager	uuid	NO	staff		References staff.id
+02	delegation	delegate	uuid	NO	staff		References staff.id
+02	delegation	starts	timestamptz	NO			Instant with zone, stored UTC
+02	delegation	ends	timestamptz	NO			Instant with zone, stored UTC
+02	delegation	reason	text	NO			Reason
+03	customer	id	uuid	NO		PK	Primary key, server UUID
+03	customer	version	integer	NO			Compare on write, starts at 1
+03	customer	created_at	timestamptz	NO			Creation instant, server clock
+03	customer	updated_at	timestamptz	NO			Last write instant
+03	customer	actor	uuid	NO	principal	UNIQUE	References principal.id
+03	customer	full_name	text	NO			Full name
+03	customer	source	text	NO			app, call_center, field
+03	customer	registered_at	timestamptz	NO			Instant with zone, stored UTC
+03	address	id	uuid	NO		PK	Primary key, server UUID
+03	address	version	integer	NO			Compare on write, starts at 1
+03	address	created_at	timestamptz	NO			Creation instant, server clock
+03	address	updated_at	timestamptz	NO			Last write instant
+03	address	customer	uuid	NO	customer		References customer.id
+03	address	label	text	NO			Label
+03	address	detail	text	NO			Detail
+03	address	contact	text	YES			Contact
+03	address	phone	varchar(16)	YES			Normalized E.164 number
+03	address	lat	numeric(9,6)	YES			WGS84 degrees -90 to 90
+03	address	lon	numeric(9,6)	YES			WGS84 degrees -180 to 180
+03	address	preferred	boolean	NO			True or false
+03	vehicle	id	uuid	NO		PK	Primary key, server UUID
+03	vehicle	version	integer	NO			Compare on write, starts at 1
+03	vehicle	created_at	timestamptz	NO			Creation instant, server clock
+03	vehicle	updated_at	timestamptz	NO			Last write instant
+03	vehicle	make	uuid	NO	lookup		References lookup.id
+03	vehicle	model	uuid	NO	lookup		References lookup.id
+03	vehicle	model_year	integer	NO			Nonnegative integer
+03	vehicle	plate	text	NO			Plate
+03	vehicle	normalized_plate	text	NO		UNIQUE	Canonical plate, globally unique
+03	vehicle	color	uuid	YES	lookup		References lookup.id
+03	vehicle	vin	text	YES			Vin
+03	vehicle	mileage	integer	YES			Nonnegative integer
+03	vehicle	notes	text	YES			Notes
+03	ownership	id	uuid	NO		PK	Primary key, server UUID
+03	ownership	version	integer	NO			Compare on write, starts at 1
+03	ownership	created_at	timestamptz	NO			Creation instant, server clock
+03	ownership	updated_at	timestamptz	NO			Last write instant
+03	ownership	customer	uuid	NO	customer		References customer.id
+03	ownership	vehicle	uuid	NO	vehicle		References vehicle.id
+03	ownership	starts	timestamptz	NO			Instant with zone, stored UTC
+03	ownership	ends	timestamptz	YES			Instant with zone, stored UTC
+03	ownership	declaration	timestamptz	NO			Instant with zone, stored UTC
+03	ownership	verified_by	uuid	YES	staff		References staff.id
+03	ownership	consent	uuid	YES	asset		References asset.id
+03	history_share	id	uuid	NO		PK	Primary key, server UUID
+03	history_share	version	integer	NO			Compare on write, starts at 1
+03	history_share	created_at	timestamptz	NO			Creation instant, server clock
+03	history_share	updated_at	timestamptz	NO			Last write instant
+03	history_share	ownership	uuid	NO	ownership		References ownership.id
+03	history_share	original_job	uuid	NO	job		References job.id
+03	history_share	consent	uuid	NO	asset		References asset.id
+03	representative	id	uuid	NO		PK	Primary key, server UUID
+03	representative	version	integer	NO			Compare on write, starts at 1
+03	representative	created_at	timestamptz	NO			Creation instant, server clock
+03	representative	updated_at	timestamptz	NO			Last write instant
+03	representative	owner	uuid	NO	customer		References customer.id
+03	representative	request	uuid	NO	request		References request.id
+03	representative	name	text	NO			Name
+03	representative	phone	varchar(16)	NO			Normalized E.164 number
+03	representative	delegate	uuid	YES	principal		References principal.id
+03	representative	can_request	boolean	NO			True or false
+03	representative	pickup	boolean	NO			True or false
+03	representative	collection	boolean	NO			True or false
+03	representative	authorized_at	timestamptz	NO			Instant with zone, stored UTC
+03	representative	revoked_at	timestamptz	YES			Instant with zone, stored UTC
+03	interaction	id	uuid	NO		PK	Primary key, server UUID
+03	interaction	version	integer	NO			Compare on write, starts at 1
+03	interaction	created_at	timestamptz	NO			Creation instant, server clock
+03	interaction	updated_at	timestamptz	NO			Last write instant
+03	interaction	customer	uuid	YES	customer		References customer.id
+03	interaction	request	uuid	YES	request		References request.id
+03	interaction	job	uuid	YES	job		References job.id
+03	interaction	agent	uuid	NO	staff		References staff.id
+03	interaction	channel	text	NO			phone, app, whatsapp
+03	interaction	direction	text	NO			inbound, outbound
+03	interaction	occurred	timestamptz	NO			Instant with zone, stored UTC
+03	interaction	summary	text	NO			Summary
+03	interaction	outcome	text	NO			Outcome
+03	interaction	follow_up	timestamptz	YES			Instant with zone, stored UTC
+03	interaction	visibility	text	NO			team, related
+03	interaction	completed	timestamptz	YES			Instant with zone, stored UTC
+04	lookup	id	uuid	NO		PK	Primary key, server UUID
+04	lookup	version	integer	NO			Compare on write, starts at 1
+04	lookup	created_at	timestamptz	NO			Creation instant, server clock
+04	lookup	updated_at	timestamptz	NO			Last write instant
+04	lookup	family	text	NO			Family
+04	lookup	code	text	NO			Code
+04	lookup	parent	uuid	YES	lookup		References lookup.id
+04	lookup	label_en	text	NO			Label en
+04	lookup	label_ar	text	NO			Label ar
+04	lookup	active	boolean	NO			True or false
+04	policy	id	uuid	NO		PK	Primary key, server UUID
+04	policy	version	integer	NO			Compare on write, starts at 1
+04	policy	created_at	timestamptz	NO			Creation instant, server clock
+04	policy	updated_at	timestamptz	NO			Last write instant
+04	policy	family	text	NO			Family
+04	policy	scope	text	NO			Effective resource boundary
+04	policy	revision	integer	NO			Nonnegative integer
+04	policy	values	jsonb	NO			Versioned, typed policy values
+04	policy	effective_at	timestamptz	YES			Instant with zone, stored UTC
+04	policy	approved_by	uuid	YES	staff		References staff.id
+04	policy	state	text	NO			draft, approved, retired
+04	service	id	uuid	NO		PK	Primary key, server UUID
+04	service	version	integer	NO			Compare on write, starts at 1
+04	service	created_at	timestamptz	NO			Creation instant, server clock
+04	service	updated_at	timestamptz	NO			Last write instant
+04	service	code	text	NO			Code
+04	service	revision	integer	NO			Nonnegative integer
+04	service	category	uuid	NO	lookup		References lookup.id
+04	service	name_en	text	NO			Name en
+04	service	name_ar	text	NO			Name ar
+04	service	description_en	text	NO			Description en
+04	service	description_ar	text	NO			Description ar
+04	service	priority	text	NO			emergency, scheduled, either
+04	service	methods	jsonb	NO			Fulfillment method codes
+04	service	price_mode	text	NO			fixed, range, review
+04	service	low	bigint	YES			EGP minor units, >= 0
+04	service	high	bigint	YES			EGP minor units, >= 0
+04	service	minutes	integer	YES			Nonnegative integer
+04	service	workflow	uuid	NO	template		References template.id
+04	service	intake	uuid	NO	template		References template.id
+04	service	diagnosis	uuid	YES	template		References template.id
+04	service	qc	uuid	NO	template		References template.id
+04	service	pricing	uuid	NO	policy		References policy.id
+04	service	active	boolean	NO			True or false
+04	eligibility	id	uuid	NO		PK	Primary key, server UUID
+04	eligibility	version	integer	NO			Compare on write, starts at 1
+04	eligibility	created_at	timestamptz	NO			Creation instant, server clock
+04	eligibility	updated_at	timestamptz	NO			Last write instant
+04	eligibility	service	uuid	NO	service		References service.id
+04	eligibility	make	uuid	NO	lookup		References lookup.id
+04	eligibility	model	uuid	YES	lookup		References lookup.id
+04	eligibility	from_year	integer	YES			Nonnegative integer
+04	eligibility	to_year	integer	YES			Nonnegative integer
+04	bundle_item	id	uuid	NO		PK	Primary key, server UUID
+04	bundle_item	version	integer	NO			Compare on write, starts at 1
+04	bundle_item	created_at	timestamptz	NO			Creation instant, server clock
+04	bundle_item	updated_at	timestamptz	NO			Last write instant
+04	bundle_item	bundle	uuid	NO	lookup		References lookup.id
+04	bundle_item	service	uuid	NO	service		References service.id
+04	template	id	uuid	NO		PK	Primary key, server UUID
+04	template	version	integer	NO			Compare on write, starts at 1
+04	template	created_at	timestamptz	NO			Creation instant, server clock
+04	template	updated_at	timestamptz	NO			Last write instant
+04	template	kind	text	NO			intake, condition, diagnosis, qc, workflow
+04	template	code	text	NO			Code
+04	template	revision	integer	NO			Nonnegative integer
+04	template	rules	jsonb	NO			Versioned workflow steps or checklist logic
+04	template	state	text	NO			draft, published, retired
+04	question	id	uuid	NO		PK	Primary key, server UUID
+04	question	version	integer	NO			Compare on write, starts at 1
+04	question	created_at	timestamptz	NO			Creation instant, server clock
+04	question	updated_at	timestamptz	NO			Last write instant
+04	question	template	uuid	NO	template		References template.id
+04	question	code	text	NO			Code
+04	question	position	integer	NO			Nonnegative integer
+04	question	label_en	text	NO			Label en
+04	question	label_ar	text	NO			Label ar
+04	question	kind	text	NO			text, number, choice, boolean, photo, date, location
+04	question	required	boolean	NO			True or false
+04	question	options	jsonb	YES			Ordered allowed answer codes
+04	question	condition	jsonb	YES			Applicability rule or part condition
+04	question	critical	boolean	NO			True or false
+04	submission	id	uuid	NO		PK	Primary key, server UUID
+04	submission	version	integer	NO			Compare on write, starts at 1
+04	submission	created_at	timestamptz	NO			Creation instant, server clock
+04	submission	updated_at	timestamptz	NO			Last write instant
+04	submission	template	uuid	NO	template		References template.id
+04	submission	request	uuid	YES	request		References request.id
+04	submission	work	uuid	YES	work_order		References work_order.id
+04	submission	handover	uuid	YES	handover		References handover.id
+04	submission	author	uuid	YES	principal		References principal.id
+04	submission	captured	timestamptz	NO			Instant with zone, stored UTC
+04	answer	id	uuid	NO		PK	Primary key, server UUID
+04	answer	version	integer	NO			Compare on write, starts at 1
+04	answer	created_at	timestamptz	NO			Creation instant, server clock
+04	answer	updated_at	timestamptz	NO			Last write instant
+04	answer	submission	uuid	NO	submission		References submission.id
+04	answer	question	uuid	NO	question		References question.id
+04	answer	status	text	NO			answered, unknown, na
+04	answer	value	jsonb	YES			Typed response according to question
+04	answer	note	text	YES			Note
+05	request	id	uuid	NO		PK	Primary key, server UUID
+05	request	version	integer	NO			Compare on write, starts at 1
+05	request	created_at	timestamptz	NO			Creation instant, server clock
+05	request	updated_at	timestamptz	NO			Last write instant
+05	request	ref	text	NO		UNIQUE	Stable business document reference
+05	request	owner	uuid	YES	customer		References customer.id
+05	request	guest_phone	varchar(16)	NO			Normalized E.164 number
+05	request	contact_name	text	NO			Contact name
+05	request	verified_at	timestamptz	YES			Instant with zone, stored UTC
+05	request	verification	text	NO			otp, manual, pending
+05	request	vehicle	uuid	NO	vehicle		References vehicle.id
+05	request	channel	text	NO			app, call_center, internal
+05	request	priority	text	NO			emergency, scheduled
+05	request	hazard	boolean	NO			True or false
+05	request	issue	text	NO			Issue
+05	request	district	uuid	YES	district		References district.id
+05	request	address	text	YES			Address
+05	request	lat	numeric(9,6)	YES			WGS84 degrees -90 to 90
+05	request	lon	numeric(9,6)	YES			WGS84 degrees -180 to 180
+05	request	preferred_at	timestamptz	YES			Instant with zone, stored UTC
+05	request	method	text	NO			roadside, onsite, pickup, dropoff, tow, undecided
+05	request	creator	uuid	YES	principal		References principal.id
+05	request	parent_job	uuid	YES	job		References job.id
+05	request	state	text	NO			submitted, review, fees, held, confirmed, declined, cancelled
+05	request_item	id	uuid	NO		PK	Primary key, server UUID
+05	request_item	version	integer	NO			Compare on write, starts at 1
+05	request_item	created_at	timestamptz	NO			Creation instant, server clock
+05	request_item	updated_at	timestamptz	NO			Last write instant
+05	request_item	request	uuid	NO	request		References request.id
+05	request_item	service	uuid	NO	service		References service.id
+05	request_item	detail	text	YES			Detail
+05	request_item	form	uuid	YES	submission		References submission.id
+05	triage	id	uuid	NO		PK	Primary key, server UUID
+05	triage	version	integer	NO			Compare on write, starts at 1
+05	triage	created_at	timestamptz	NO			Creation instant, server clock
+05	triage	updated_at	timestamptz	NO			Last write instant
+05	triage	request	uuid	NO	request	UNIQUE	References request.id
+05	triage	starts	text	NO			yes, no, unknown, na
+05	triage	smoke	text	NO			yes, no, unknown, na
+05	triage	leak	text	NO			yes, no, unknown, na
+05	triage	hot	text	NO			yes, no, unknown, na
+05	triage	fuel_smell	text	NO			yes, no, unknown, na
+05	triage	road_hazard	text	NO			yes, no, unknown, na
+05	triage	preference	text	NO			onsite, tow, unknown, na
+05	triage	notes	text	YES			Notes
+05	triage	verification	text	NO			unassessed, required, complete, unneeded
+05	triage	verifier	uuid	YES	staff		References staff.id
+05	triage	verified_at	timestamptz	YES			Instant with zone, stored UTC
+05	fee_offer	id	uuid	NO		PK	Primary key, server UUID
+05	fee_offer	version	integer	NO			Compare on write, starts at 1
+05	fee_offer	created_at	timestamptz	NO			Creation instant, server clock
+05	fee_offer	updated_at	timestamptz	NO			Last write instant
+05	fee_offer	request	uuid	NO	request		References request.id
+05	fee_offer	revision	integer	NO			Nonnegative integer
+05	fee_offer	purpose	text	NO			initial, transport
+05	fee_offer	distance_km	numeric(16,4)	YES			Decimal quantity, scale 4
+05	fee_offer	fees	bigint	NO			EGP minor units, >= 0
+05	fee_offer	deposit	bigint	NO			EGP minor units, >= 0
+05	fee_offer	reason	text	YES			Reason
+05	fee_offer	policy	uuid	NO	policy		References policy.id
+05	fee_offer	proposed_by	uuid	NO	staff		References staff.id
+05	fee_offer	approved_by	uuid	YES	staff		References staff.id
+05	fee_offer	accepted_by	uuid	YES	principal		References principal.id
+05	fee_offer	accepted_at	timestamptz	YES			Instant with zone, stored UTC
+05	fee_offer	challenge	uuid	YES	challenge		References challenge.id
+05	fee_offer	state	text	NO			draft, approved, published, accepted, rejected, superseded
+05	fee_component	id	uuid	NO		PK	Primary key, server UUID
+05	fee_component	version	integer	NO			Compare on write, starts at 1
+05	fee_component	created_at	timestamptz	NO			Creation instant, server clock
+05	fee_component	updated_at	timestamptz	NO			Last write instant
+05	fee_component	offer	uuid	NO	fee_offer		References fee_offer.id
+05	fee_component	service	uuid	YES	service		References service.id
+05	fee_component	description	text	NO			Description
+05	fee_component	amount	bigint	NO			EGP minor units, >= 0
+05	job	id	uuid	NO		PK	Primary key, server UUID
+05	job	version	integer	NO			Compare on write, starts at 1
+05	job	created_at	timestamptz	NO			Creation instant, server clock
+05	job	updated_at	timestamptz	NO			Last write instant
+05	job	ref	text	NO		UNIQUE	Stable business document reference
+05	job	request	uuid	NO	request	UNIQUE	References request.id
+05	job	vehicle	uuid	NO	vehicle		References vehicle.id
+05	job	owner	uuid	YES	customer		References customer.id
+05	job	coordinator	uuid	NO	staff		References staff.id
+05	job	initial_offer	uuid	YES	fee_offer		References fee_offer.id
+05	job	custody	uuid	YES	custody		References custody.id
+05	job	state	text	NO			confirmed, active, ready, released, closed, terminated
+05	job	closed_at	timestamptz	YES			Instant with zone, stored UTC
+05	work_order	id	uuid	NO		PK	Primary key, server UUID
+05	work_order	version	integer	NO			Compare on write, starts at 1
+05	work_order	created_at	timestamptz	NO			Creation instant, server clock
+05	work_order	updated_at	timestamptz	NO			Last write instant
+05	work_order	ref	text	NO		UNIQUE	Stable business document reference
+05	work_order	job	uuid	NO	job		References job.id
+05	work_order	item	uuid	NO	request_item		References request_item.id
+05	work_order	workshop	uuid	YES	provider		References provider.id
+05	work_order	correction_of	uuid	YES	work_order		References work_order.id
+05	work_order	failed_qc	uuid	YES	qc_report	UNIQUE	References qc_report.id
+05	work_order	scope	text	NO			Effective resource boundary
+05	work_order	due	timestamptz	YES			Instant with zone, stored UTC
+05	work_order	notes	text	YES			Notes
+05	work_order	state	text	NO			pending, authorized, in_progress, completed, cancelled
+05	job_hold	id	uuid	NO		PK	Primary key, server UUID
+05	job_hold	version	integer	NO			Compare on write, starts at 1
+05	job_hold	created_at	timestamptz	NO			Creation instant, server clock
+05	job_hold	updated_at	timestamptz	NO			Last write instant
+05	job_hold	request	uuid	NO	request		References request.id
+05	job_hold	job	uuid	YES	job		References job.id
+05	job_hold	work	uuid	YES	work_order		References work_order.id
+05	job_hold	department	uuid	NO	department		References department.id
+05	job_hold	reason	text	NO			Reason
+05	job_hold	next_action	text	NO			Next action
+05	job_hold	opened	timestamptz	NO			Instant with zone, stored UTC
+05	job_hold	cleared	timestamptz	YES			Instant with zone, stored UTC
+05	job_hold	cleared_by	uuid	YES	staff		References staff.id
+05	appointment	id	uuid	NO		PK	Primary key, server UUID
+05	appointment	version	integer	NO			Compare on write, starts at 1
+05	appointment	created_at	timestamptz	NO			Creation instant, server clock
+05	appointment	updated_at	timestamptz	NO			Last write instant
+05	appointment	request	uuid	NO	request		References request.id
+05	appointment	method	text	NO			pickup, dropoff, onsite
+05	appointment	requested	timestamptz	NO			Instant with zone, stored UTC
+05	appointment	confirmed	timestamptz	YES			Instant with zone, stored UTC
+05	appointment	location	text	NO			Location
+05	appointment	assigned	uuid	YES	staff		References staff.id
+05	appointment	capacity	text	NO			pending, available, unavailable
+05	appointment	reason	text	YES			Reason
+05	appointment	state	text	NO			requested, confirmed, rescheduled, cancelled, completed
+06	task	id	uuid	NO		PK	Primary key, server UUID
+06	task	version	integer	NO			Compare on write, starts at 1
+06	task	created_at	timestamptz	NO			Creation instant, server clock
+06	task	updated_at	timestamptz	NO			Last write instant
+06	task	department	uuid	NO	department		References department.id
+06	task	role	uuid	NO	role		References role.id
+06	task	request	uuid	YES	request		References request.id
+06	task	job	uuid	YES	job		References job.id
+06	task	work	uuid	YES	work_order		References work_order.id
+06	task	kind	text	NO			Kind
+06	task	target_type	text	NO			Allow-listed entity name
+06	task	target	uuid	NO			UUID resolved by target_type or purpose
+06	task	owner	uuid	YES	staff		References staff.id
+06	task	claimed	timestamptz	YES			Instant with zone, stored UTC
+06	task	due	timestamptz	YES			Instant with zone, stored UTC
+06	task	finished	timestamptz	YES			Instant with zone, stored UTC
+06	task	state	text	NO			queued, claimed, submitted, approved, returned, cancelled
+06	task_link	id	uuid	NO		PK	Primary key, server UUID
+06	task_link	version	integer	NO			Compare on write, starts at 1
+06	task_link	created_at	timestamptz	NO			Creation instant, server clock
+06	task_link	updated_at	timestamptz	NO			Last write instant
+06	task_link	predecessor	uuid	NO	task		References task.id
+06	task_link	successor	uuid	NO	task		References task.id
+06	task_link	mode	text	NO			required, parallel
+06	task_link	authorized_by	uuid	YES	staff		References staff.id
+06	approval	id	uuid	NO		PK	Primary key, server UUID
+06	approval	version	integer	NO			Compare on write, starts at 1
+06	approval	created_at	timestamptz	NO			Creation instant, server clock
+06	approval	updated_at	timestamptz	NO			Last write instant
+06	approval	target_type	text	NO			Allow-listed entity name
+06	approval	target	uuid	NO			UUID resolved by target_type or purpose
+06	approval	revision	integer	NO			Nonnegative integer
+06	approval	action	text	NO			Action
+06	approval	department	uuid	NO	department		References department.id
+06	approval	voter	uuid	NO	staff		References staff.id
+06	approval	capacity	text	NO			manager, acting, super, technical, finance, operations, qc
+06	approval	decision	text	NO			approve, reject
+06	approval	reason	text	YES			Reason
+06	approval	voted_at	timestamptz	NO			Instant with zone, stored UTC
+06	exception_record	id	uuid	NO		PK	Primary key, server UUID
+06	exception_record	version	integer	NO			Compare on write, starts at 1
+06	exception_record	created_at	timestamptz	NO			Creation instant, server clock
+06	exception_record	updated_at	timestamptz	NO			Last write instant
+06	exception_record	target_type	text	NO			Allow-listed entity name
+06	exception_record	target	uuid	NO			UUID resolved by target_type or purpose
+06	exception_record	revision	integer	NO			Nonnegative integer
+06	exception_record	action	text	NO			Action
+06	exception_record	requester	uuid	NO	staff		References staff.id
+06	exception_record	reason	text	NO			Reason
+06	exception_record	evidence	uuid	YES	asset		References asset.id
+06	exception_record	state	text	NO			pending, approved, rejected, applied
+06	transition	id	uuid	NO		PK	Primary key, server UUID
+06	transition	version	integer	NO			Compare on write, starts at 1
+06	transition	created_at	timestamptz	NO			Creation instant, server clock
+06	transition	updated_at	timestamptz	NO			Last write instant
+06	transition	target_type	text	NO			Allow-listed entity name
+06	transition	target	uuid	NO			UUID resolved by target_type or purpose
+06	transition	previous	text	YES			Previous
+06	transition	current	text	NO			Current
+06	transition	reason	text	YES			Reason
+06	transition	actor	uuid	YES	principal		References principal.id
+06	transition	occurred	timestamptz	NO			Instant with zone, stored UTC
+06	transition	correlation	uuid	NO			UUID identifier
+07	district	id	uuid	NO		PK	Primary key, server UUID
+07	district	version	integer	NO			Compare on write, starts at 1
+07	district	created_at	timestamptz	NO			Creation instant, server clock
+07	district	updated_at	timestamptz	NO			Last write instant
+07	district	code	text	NO		UNIQUE	Code
+07	district	name	text	NO			Name
+07	district	boundary	jsonb	NO			District GeoJSON polygon
+07	district	active	boolean	NO			True or false
+07	team	id	uuid	NO		PK	Primary key, server UUID
+07	team	version	integer	NO			Compare on write, starts at 1
+07	team	created_at	timestamptz	NO			Creation instant, server clock
+07	team	updated_at	timestamptz	NO			Last write instant
+07	team	district	uuid	NO	district		References district.id
+07	team	name	text	NO			Name
+07	team	skills	jsonb	NO			Ordered list of codes
+07	team	status	text	NO			available, busy, returning, unavailable
+07	team_member	id	uuid	NO		PK	Primary key, server UUID
+07	team_member	version	integer	NO			Compare on write, starts at 1
+07	team_member	created_at	timestamptz	NO			Creation instant, server clock
+07	team_member	updated_at	timestamptz	NO			Last write instant
+07	team_member	team	uuid	NO	team		References team.id
+07	team_member	staff	uuid	NO	staff		References staff.id
+07	team_member	starts	timestamptz	NO			Instant with zone, stored UTC
+07	team_member	ends	timestamptz	YES			Instant with zone, stored UTC
+07	fleet_unit	id	uuid	NO		PK	Primary key, server UUID
+07	fleet_unit	version	integer	NO			Compare on write, starts at 1
+07	fleet_unit	created_at	timestamptz	NO			Creation instant, server clock
+07	fleet_unit	updated_at	timestamptz	NO			Last write instant
+07	fleet_unit	plate	text	NO		UNIQUE	Plate
+07	fleet_unit	kind	text	NO			Kind
+07	fleet_unit	capacity	text	NO			Capacity
+07	fleet_unit	team	uuid	YES	team		References team.id
+07	fleet_unit	driver	uuid	YES	staff		References staff.id
+07	fleet_unit	odometer	integer	NO			Nonnegative integer
+07	fleet_unit	status	text	NO			available, busy, returning, maintenance
+07	fleet_event	id	uuid	NO		PK	Primary key, server UUID
+07	fleet_event	version	integer	NO			Compare on write, starts at 1
+07	fleet_event	created_at	timestamptz	NO			Creation instant, server clock
+07	fleet_event	updated_at	timestamptz	NO			Last write instant
+07	fleet_event	unit	uuid	NO	fleet_unit		References fleet_unit.id
+07	fleet_event	kind	text	NO			fuel, maintenance, breakdown, registration, insurance
+07	fleet_event	occurred	timestamptz	NO			Instant with zone, stored UTC
+07	fleet_event	meter	integer	YES			Nonnegative integer
+07	fleet_event	liters	numeric(16,4)	YES			Decimal quantity, scale 4
+07	fleet_event	next_due	timestamptz	YES			Instant with zone, stored UTC
+07	fleet_event	expense	uuid	YES	expense		References expense.id
+07	fleet_event	notes	text	YES			Notes
+07	dispatch	id	uuid	NO		PK	Primary key, server UUID
+07	dispatch	version	integer	NO			Compare on write, starts at 1
+07	dispatch	created_at	timestamptz	NO			Creation instant, server clock
+07	dispatch	updated_at	timestamptz	NO			Last write instant
+07	dispatch	job	uuid	NO	job		References job.id
+07	dispatch	team	uuid	NO	team		References team.id
+07	dispatch	district	uuid	NO	district		References district.id
+07	dispatch	engineer	uuid	YES	staff		References staff.id
+07	dispatch	technician	uuid	YES	staff		References staff.id
+07	dispatch	driver	uuid	YES	staff		References staff.id
+07	dispatch	unit	uuid	YES	fleet_unit		References fleet_unit.id
+07	dispatch	tow_provider	uuid	YES	provider		References provider.id
+07	dispatch	origin	text	NO			Origin
+07	dispatch	destination	text	YES			Destination
+07	dispatch	route	text	YES			Route
+07	dispatch	eta	timestamptz	YES			Instant with zone, stored UTC
+07	dispatch	readiness	jsonb	NO			Equipment, supplies and qualification checks
+07	dispatch	assigned	timestamptz	NO			Instant with zone, stored UTC
+07	dispatch	accepted	timestamptz	YES			Instant with zone, stored UTC
+07	dispatch	arrived	timestamptz	YES			Instant with zone, stored UTC
+07	dispatch	finished	timestamptz	YES			Instant with zone, stored UTC
+07	dispatch	reason	text	YES			Reason
+07	dispatch	state	text	NO			assigned, accepted, arrived, completed, failed, cancelled
+07	delay	id	uuid	NO		PK	Primary key, server UUID
+07	delay	version	integer	NO			Compare on write, starts at 1
+07	delay	created_at	timestamptz	NO			Creation instant, server clock
+07	delay	updated_at	timestamptz	NO			Last write instant
+07	delay	job	uuid	NO	job		References job.id
+07	delay	dispatch	uuid	YES	dispatch		References dispatch.id
+07	delay	source	text	NO			customer, company, provider, other
+07	delay	starts	timestamptz	NO			Instant with zone, stored UTC
+07	delay	ends	timestamptz	YES			Instant with zone, stored UTC
+07	delay	reason	text	NO			Reason
+07	field_report	id	uuid	NO		PK	Primary key, server UUID
+07	field_report	version	integer	NO			Compare on write, starts at 1
+07	field_report	created_at	timestamptz	NO			Creation instant, server clock
+07	field_report	updated_at	timestamptz	NO			Last write instant
+07	field_report	dispatch	uuid	NO	dispatch		References dispatch.id
+07	field_report	work	uuid	NO	work_order		References work_order.id
+07	field_report	author	uuid	NO	staff		References staff.id
+07	field_report	symptoms	text	NO			Symptoms
+07	field_report	findings	text	NO			Findings
+07	field_report	recommendation	text	NO			repair, tow, escalate
+07	field_report	risks	text	YES			Risks
+07	field_report	estimate	bigint	YES			EGP minor units, >= 0
+07	field_report	tests	text	YES			Tests
+07	field_report	completed	timestamptz	YES			Instant with zone, stored UTC
+08	tracking	id	uuid	NO		PK	Primary key, server UUID
+08	tracking	version	integer	NO			Compare on write, starts at 1
+08	tracking	created_at	timestamptz	NO			Creation instant, server clock
+08	tracking	updated_at	timestamptz	NO			Last write instant
+08	tracking	job	uuid	YES	job		References job.id
+08	tracking	vehicle	uuid	YES	vehicle		References vehicle.id
+08	tracking	unit	uuid	YES	fleet_unit		References fleet_unit.id
+08	tracking	device	text	NO			Device
+08	tracking	authority	uuid	NO	location_authority		References location_authority.id
+08	tracking	starts	timestamptz	NO			Instant with zone, stored UTC
+08	tracking	ends	timestamptz	YES			Instant with zone, stored UTC
+08	tracking	state	text	NO			active, interrupted, ended
+08	position	id	uuid	NO		PK	Primary key, server UUID
+08	position	version	integer	NO			Compare on write, starts at 1
+08	position	created_at	timestamptz	NO			Creation instant, server clock
+08	position	updated_at	timestamptz	NO			Last write instant
+08	position	tracking	uuid	NO	tracking		References tracking.id
+08	position	event_key	text	NO			Event key
+08	position	captured	timestamptz	NO			Instant with zone, stored UTC
+08	position	received	timestamptz	NO			Instant with zone, stored UTC
+08	position	lat	numeric(9,6)	NO			WGS84 degrees -90 to 90
+08	position	lon	numeric(9,6)	NO			WGS84 degrees -180 to 180
+08	position	accuracy_m	numeric(16,4)	YES			Decimal quantity, scale 4
+08	position	source	text	NO			Source
+08	custody	id	uuid	NO		PK	Primary key, server UUID
+08	custody	version	integer	NO			Compare on write, starts at 1
+08	custody	created_at	timestamptz	NO			Creation instant, server clock
+08	custody	updated_at	timestamptz	NO			Last write instant
+08	custody	vehicle	uuid	NO	vehicle		References vehicle.id
+08	custody	opened	timestamptz	NO			Instant with zone, stored UTC
+08	custody	returned	timestamptz	YES			Instant with zone, stored UTC
+08	custody	state	text	NO			pending, held, returned
+08	handover	id	uuid	NO		PK	Primary key, server UUID
+08	handover	version	integer	NO			Compare on write, starts at 1
+08	handover	created_at	timestamptz	NO			Creation instant, server clock
+08	handover	updated_at	timestamptz	NO			Last write instant
+08	handover	custody	uuid	NO	custody		References custody.id
+08	handover	job	uuid	NO	job		References job.id
+08	handover	kind	text	NO			pickup, workshop, partner, internal, return
+08	handover	from_party	text	NO			From party
+08	handover	to_party	text	NO			To party
+08	handover	location	text	NO			Location
+08	handover	captured	timestamptz	NO			Instant with zone, stored UTC
+08	handover	lat	numeric(9,6)	YES			WGS84 degrees -90 to 90
+08	handover	lon	numeric(9,6)	YES			WGS84 degrees -180 to 180
+08	handover	pin_at	timestamptz	YES			Instant with zone, stored UTC
+08	handover	mileage	integer	YES			Nonnegative integer
+08	handover	fuel_pct	integer	YES			Nonnegative integer
+08	handover	exterior	text	YES			Exterior
+08	handover	interior	text	YES			Interior
+08	handover	damage	text	YES			Damage
+08	handover	belongings	text	YES			Belongings
+08	handover	keys	text	YES			Keys
+08	handover	note	text	YES			Note
+08	handover	verifier	uuid	YES	staff		References staff.id
+08	handover	verified_at	timestamptz	YES			Instant with zone, stored UTC
+08	handover	digest	text	YES			Hash of immutable authorized content
+08	handover	exception	uuid	YES	exception_record		References exception_record.id
+08	handover	state	text	NO			draft, pending, verified, returned
+08	signature	id	uuid	NO		PK	Primary key, server UUID
+08	signature	version	integer	NO			Compare on write, starts at 1
+08	signature	created_at	timestamptz	NO			Creation instant, server clock
+08	signature	updated_at	timestamptz	NO			Last write instant
+08	signature	handover	uuid	NO	handover		References handover.id
+08	signature	signer	uuid	YES	principal		References principal.id
+08	signature	party	text	NO			Party
+08	signature	capacity	text	NO			customer, field, custodian, representative
+08	signature	proof	uuid	NO	asset		References asset.id
+08	signature	digest	text	NO			Hash of immutable authorized content
+08	signature	signed_at	timestamptz	NO			Instant with zone, stored UTC
+08	leg	id	uuid	NO		PK	Primary key, server UUID
+08	leg	version	integer	NO			Compare on write, starts at 1
+08	leg	created_at	timestamptz	NO			Creation instant, server clock
+08	leg	updated_at	timestamptz	NO			Last write instant
+08	leg	job	uuid	NO	job		References job.id
+08	leg	custody	uuid	NO	custody		References custody.id
+08	leg	dispatch	uuid	YES	dispatch		References dispatch.id
+08	leg	kind	text	NO			pickup, transfer, delivery
+08	leg	mode	text	NO			drive, tow, transporter
+08	leg	origin	text	NO			Origin
+08	leg	destination	text	NO			Destination
+08	leg	offer	uuid	YES	fee_offer		References fee_offer.id
+08	leg	departure	uuid	YES	handover		References handover.id
+08	leg	arrival	uuid	YES	handover		References handover.id
+08	leg	planned	timestamptz	NO			Instant with zone, stored UTC
+08	leg	started	timestamptz	YES			Instant with zone, stored UTC
+08	leg	finished	timestamptz	YES			Instant with zone, stored UTC
+08	leg	state	text	NO			planned, authorized, moving, arrived, completed, cancelled
+09	provider	id	uuid	NO		PK	Primary key, server UUID
+09	provider	version	integer	NO			Compare on write, starts at 1
+09	provider	created_at	timestamptz	NO			Creation instant, server clock
+09	provider	updated_at	timestamptz	NO			Last write instant
+09	provider	name	text	NO			Name
+09	provider	kind	text	NO			workshop, supplier, tow
+09	provider	internal	boolean	NO			True or false
+09	provider	phone	varchar(16)	NO			Normalized E.164 number
+09	provider	address	text	NO			Address
+09	provider	lat	numeric(9,6)	YES			WGS84 degrees -90 to 90
+09	provider	lon	numeric(9,6)	YES			WGS84 degrees -180 to 180
+09	provider	contacts	jsonb	NO			Provider contact array
+09	provider	capabilities	jsonb	NO			Ordered list of codes
+09	provider	pricing	text	YES			Pricing
+09	provider	terms	text	YES			Terms
+09	provider	contract	uuid	YES	asset		References asset.id
+09	provider	availability	text	YES			Availability
+09	provider	rating	numeric(16,4)	YES			Decimal quantity, scale 4
+09	provider	active	boolean	NO			True or false
+09	compatibility	id	uuid	NO		PK	Primary key, server UUID
+09	compatibility	version	integer	NO			Compare on write, starts at 1
+09	compatibility	created_at	timestamptz	NO			Creation instant, server clock
+09	compatibility	updated_at	timestamptz	NO			Last write instant
+09	compatibility	provider	uuid	NO	provider		References provider.id
+09	compatibility	make	uuid	NO	lookup		References lookup.id
+09	compatibility	model	uuid	YES	lookup		References lookup.id
+09	compatibility	category	uuid	YES	lookup		References lookup.id
+09	compatibility	specification	text	YES			Specification
+09	resource	id	uuid	NO		PK	Primary key, server UUID
+09	resource	version	integer	NO			Compare on write, starts at 1
+09	resource	created_at	timestamptz	NO			Creation instant, server clock
+09	resource	updated_at	timestamptz	NO			Last write instant
+09	resource	workshop	uuid	NO	provider		References provider.id
+09	resource	kind	text	NO			bay, technician, equipment
+09	resource	staff	uuid	YES	staff		References staff.id
+09	resource	label	text	NO			Label
+09	resource	specialty	text	NO			Specialty
+09	resource	available	boolean	NO			True or false
+09	reservation	id	uuid	NO		PK	Primary key, server UUID
+09	reservation	version	integer	NO			Compare on write, starts at 1
+09	reservation	created_at	timestamptz	NO			Creation instant, server clock
+09	reservation	updated_at	timestamptz	NO			Last write instant
+09	reservation	work	uuid	NO	work_order		References work_order.id
+09	reservation	resource	uuid	NO	resource		References resource.id
+09	reservation	starts	timestamptz	NO			Instant with zone, stored UTC
+09	reservation	ends	timestamptz	NO			Instant with zone, stored UTC
+09	reservation	priority	integer	NO			Nonnegative integer
+09	reservation	state	text	NO			booked, released, cancelled
+09	diagnosis	id	uuid	NO		PK	Primary key, server UUID
+09	diagnosis	version	integer	NO			Compare on write, starts at 1
+09	diagnosis	created_at	timestamptz	NO			Creation instant, server clock
+09	diagnosis	updated_at	timestamptz	NO			Last write instant
+09	diagnosis	work	uuid	NO	work_order		References work_order.id
+09	diagnosis	workshop	uuid	YES	provider		References provider.id
+09	diagnosis	author	uuid	NO	staff		References staff.id
+09	diagnosis	form	uuid	NO	submission		References submission.id
+09	diagnosis	symptoms	text	NO			Symptoms
+09	diagnosis	findings	text	NO			Findings
+09	diagnosis	components	jsonb	NO			Ordered list of codes
+09	diagnosis	proposed	text	NO			Proposed
+09	diagnosis	labor	bigint	NO			EGP minor units, >= 0
+09	diagnosis	severity	text	NO			Severity
+09	diagnosis	eta	timestamptz	NO			Instant with zone, stored UTC
+09	diagnosis	notes	text	YES			Notes
+09	diagnosis	state	text	NO			draft, submitted, validated, returned, reassigned
+09	repair_log	id	uuid	NO		PK	Primary key, server UUID
+09	repair_log	version	integer	NO			Compare on write, starts at 1
+09	repair_log	created_at	timestamptz	NO			Creation instant, server clock
+09	repair_log	updated_at	timestamptz	NO			Last write instant
+09	repair_log	work	uuid	NO	work_order		References work_order.id
+09	repair_log	technician	uuid	NO	staff		References staff.id
+09	repair_log	provider	uuid	YES	provider		References provider.id
+09	repair_log	performed	text	NO			Performed
+09	repair_log	tests	text	NO			Tests
+09	repair_log	result	text	NO			pass, fail, na
+09	repair_log	completed	timestamptz	NO			Instant with zone, stored UTC
+09	repair_log	rating	integer	YES			Nonnegative integer
+09	repair_log	outcome	text	YES			Outcome
+09	internal_feedback	id	uuid	NO		PK	Primary key, server UUID
+09	internal_feedback	version	integer	NO			Compare on write, starts at 1
+09	internal_feedback	created_at	timestamptz	NO			Creation instant, server clock
+09	internal_feedback	updated_at	timestamptz	NO			Last write instant
+09	internal_feedback	work	uuid	NO	work_order		References work_order.id
+09	internal_feedback	workshop	uuid	NO	provider		References provider.id
+09	internal_feedback	author	uuid	NO	staff		References staff.id
+09	internal_feedback	findings	text	NO			Findings
+09	internal_feedback	recommendations	text	YES			Recommendations
+09	internal_feedback	recorded	timestamptz	NO			Instant with zone, stored UTC
+10	quotation	id	uuid	NO		PK	Primary key, server UUID
+10	quotation	version	integer	NO			Compare on write, starts at 1
+10	quotation	created_at	timestamptz	NO			Creation instant, server clock
+10	quotation	updated_at	timestamptz	NO			Last write instant
+10	quotation	job	uuid	NO	job		References job.id
+10	quotation	ref	text	NO			Stable business document reference
+10	quotation	revision	integer	NO			Nonnegative integer
+10	quotation	previous	uuid	YES	quotation		References quotation.id
+10	quotation	kind	text	NO			repair, roadside, diagnostic, addon, transport, substitution
+10	quotation	policy	uuid	NO	policy		References policy.id
+10	quotation	offer	uuid	YES	fee_offer		References fee_offer.id
+10	quotation	expires	timestamptz	NO			Instant with zone, stored UTC
+10	quotation	issued	timestamptz	YES			Instant with zone, stored UTC
+10	quotation	terms	text	NO			Terms
+10	quotation	currency	char(3)	NO			EGP
+10	quotation	cost_basis	bigint	NO			EGP minor units, >= 0
+10	quotation	fixed	bigint	NO			EGP minor units, >= 0
+10	quotation	rate	numeric(12,8)	NO			Decimal multiplier, scale 8
+10	quotation	minimum	bigint	NO			EGP minor units, >= 0
+10	quotation	company_fee	bigint	NO			EGP minor units, >= 0
+10	quotation	discount	bigint	NO			EGP minor units, >= 0
+10	quotation	total	bigint	NO			EGP minor units, >= 0
+10	quotation	deposit	bigint	NO			EGP minor units, >= 0
+10	quotation	digest	text	YES			Hash of immutable authorized content
+10	quotation	state	text	NO			draft, review, approved, published, accepted, declined, expired, invalidated
+10	quote_line	id	uuid	NO		PK	Primary key, server UUID
+10	quote_line	version	integer	NO			Compare on write, starts at 1
+10	quote_line	created_at	timestamptz	NO			Creation instant, server clock
+10	quote_line	updated_at	timestamptz	NO			Last write instant
+10	quote_line	quote	uuid	NO	quotation		References quotation.id
+10	quote_line	work	uuid	NO	work_order		References work_order.id
+10	quote_line	part	uuid	YES	part_request		References part_request.id
+10	quote_line	kind	text	NO			labor, part, transport, service, fee
+10	quote_line	description	text	NO			Description
+10	quote_line	qty	numeric(16,4)	NO			Decimal quantity, scale 4
+10	quote_line	unit	text	NO			Unit
+10	quote_line	cost	bigint	NO			EGP minor units, >= 0
+10	quote_line	selling	bigint	NO			EGP minor units, >= 0
+10	quote_line	discount	bigint	NO			EGP minor units, >= 0
+10	quote_line	fee	bigint	NO			EGP minor units, >= 0
+10	quote_line	total	bigint	NO			EGP minor units, >= 0
+10	quote_line	brand	text	YES			Brand
+10	quote_line	condition	text	YES			Applicability rule or part condition
+10	quote_line	warranty	text	YES			Warranty
+10	quote_acceptance	id	uuid	NO		PK	Primary key, server UUID
+10	quote_acceptance	version	integer	NO			Compare on write, starts at 1
+10	quote_acceptance	created_at	timestamptz	NO			Creation instant, server clock
+10	quote_acceptance	updated_at	timestamptz	NO			Last write instant
+10	quote_acceptance	quote	uuid	NO	quotation	UNIQUE	References quotation.id
+10	quote_acceptance	customer	uuid	NO	customer		References customer.id
+10	quote_acceptance	challenge	uuid	NO	challenge	UNIQUE	References challenge.id
+10	quote_acceptance	digest	text	NO			Hash of immutable authorized content
+10	quote_acceptance	accepted	timestamptz	NO			Instant with zone, stored UTC
+11	part_request	id	uuid	NO		PK	Primary key, server UUID
+11	part_request	version	integer	NO			Compare on write, starts at 1
+11	part_request	created_at	timestamptz	NO			Creation instant, server clock
+11	part_request	updated_at	timestamptz	NO			Last write instant
+11	part_request	work	uuid	NO	work_order		References work_order.id
+11	part_request	description	text	NO			Description
+11	part_request	qty	numeric(16,4)	NO			Decimal quantity, scale 4
+11	part_request	unit	text	NO			Unit
+11	part_request	specification	text	NO			Specification
+11	part_request	condition	text	NO			Applicability rule or part condition
+11	part_request	brand	text	YES			Brand
+11	part_request	notes	text	YES			Notes
+11	part_request	requested_by	uuid	NO	staff		References staff.id
+11	part_request	needed	timestamptz	YES			Instant with zone, stored UTC
+11	part_request	state	text	NO			requested, sourcing, unavailable, available, ordered, issued, cancelled
+11	supplier_offer	id	uuid	NO		PK	Primary key, server UUID
+11	supplier_offer	version	integer	NO			Compare on write, starts at 1
+11	supplier_offer	created_at	timestamptz	NO			Creation instant, server clock
+11	supplier_offer	updated_at	timestamptz	NO			Last write instant
+11	supplier_offer	part	uuid	NO	part_request		References part_request.id
+11	supplier_offer	provider	uuid	NO	provider		References provider.id
+11	supplier_offer	cost	bigint	NO			EGP minor units, >= 0
+11	supplier_offer	available	numeric(16,4)	NO			Decimal quantity, scale 4
+11	supplier_offer	valid_until	timestamptz	YES			Instant with zone, stored UTC
+11	supplier_offer	terms	text	YES			Terms
+11	purchase	id	uuid	NO		PK	Primary key, server UUID
+11	purchase	version	integer	NO			Compare on write, starts at 1
+11	purchase	created_at	timestamptz	NO			Creation instant, server clock
+11	purchase	updated_at	timestamptz	NO			Last write instant
+11	purchase	ref	text	NO		UNIQUE	Stable business document reference
+11	purchase	kind	text	NO			job, internal
+11	purchase	job	uuid	YES	job		References job.id
+11	purchase	department	uuid	YES	department		References department.id
+11	purchase	provider	uuid	NO	provider		References provider.id
+11	purchase	location	text	NO			Location
+11	purchase	terms	text	NO			Terms
+11	purchase	total	bigint	NO			EGP minor units, >= 0
+11	purchase	revision	integer	NO			Nonnegative integer
+11	purchase	state	text	NO			draft, approved, ordered, partial, received, closed, cancelled
+11	purchase_line	id	uuid	NO		PK	Primary key, server UUID
+11	purchase_line	version	integer	NO			Compare on write, starts at 1
+11	purchase_line	created_at	timestamptz	NO			Creation instant, server clock
+11	purchase_line	updated_at	timestamptz	NO			Last write instant
+11	purchase_line	purchase	uuid	NO	purchase		References purchase.id
+11	purchase_line	quote_line	uuid	YES	quote_line		References quote_line.id
+11	purchase_line	description	text	NO			Description
+11	purchase_line	qty	numeric(16,4)	NO			Decimal quantity, scale 4
+11	purchase_line	unit	text	NO			Unit
+11	purchase_line	cost	bigint	NO			EGP minor units, >= 0
+11	movement	id	uuid	NO		PK	Primary key, server UUID
+11	movement	version	integer	NO			Compare on write, starts at 1
+11	movement	created_at	timestamptz	NO			Creation instant, server clock
+11	movement	updated_at	timestamptz	NO			Last write instant
+11	movement	line	uuid	NO	purchase_line		References purchase_line.id
+11	movement	work	uuid	YES	work_order		References work_order.id
+11	movement	kind	text	NO			receive, issue, return, replacement, reverse_issue
+11	movement	qty	numeric(16,4)	NO			Decimal quantity, scale 4
+11	movement	source	text	NO			Source
+11	movement	destination	text	NO			Destination
+11	movement	receiver	uuid	NO	staff		References staff.id
+11	movement	occurred	timestamptz	NO			Instant with zone, stored UTC
+11	movement	reason	text	YES			Reason
+11	movement	original	uuid	YES	movement		References movement.id
+11	consumption	id	uuid	NO		PK	Primary key, server UUID
+11	consumption	version	integer	NO			Compare on write, starts at 1
+11	consumption	created_at	timestamptz	NO			Creation instant, server clock
+11	consumption	updated_at	timestamptz	NO			Last write instant
+11	consumption	work	uuid	NO	work_order		References work_order.id
+11	consumption	movement	uuid	YES	movement		References movement.id
+11	consumption	description	text	NO			Description
+11	consumption	qty	numeric(16,4)	NO			Decimal quantity, scale 4
+11	consumption	unit	text	NO			Unit
+11	consumption	technician	uuid	NO	staff		References staff.id
+12	qc_report	id	uuid	NO		PK	Primary key, server UUID
+12	qc_report	version	integer	NO			Compare on write, starts at 1
+12	qc_report	created_at	timestamptz	NO			Creation instant, server clock
+12	qc_report	updated_at	timestamptz	NO			Last write instant
+12	qc_report	work	uuid	NO	work_order		References work_order.id
+12	qc_report	form	uuid	NO	submission		References submission.id
+12	qc_report	method	text	NO			remote, physical
+12	qc_report	reviewer	uuid	NO	staff		References staff.id
+12	qc_report	findings	text	NO			Findings
+12	qc_report	critical	boolean	NO			True or false
+12	qc_report	result	text	NO			draft, pass, fail, conditional
+12	qc_report	decided	timestamptz	YES			Instant with zone, stored UTC
+12	qc_item	id	uuid	NO		PK	Primary key, server UUID
+12	qc_item	version	integer	NO			Compare on write, starts at 1
+12	qc_item	created_at	timestamptz	NO			Creation instant, server clock
+12	qc_item	updated_at	timestamptz	NO			Last write instant
+12	qc_item	report	uuid	NO	qc_report		References qc_report.id
+12	qc_item	criterion	uuid	NO	question		References question.id
+12	qc_item	result	text	NO			pass, fail, na
+12	qc_item	critical	boolean	NO			True or false
+12	qc_item	note	text	YES			Note
+12	qc_item	corrective	text	YES			Corrective
+12	release_exception	id	uuid	NO		PK	Primary key, server UUID
+12	release_exception	version	integer	NO			Compare on write, starts at 1
+12	release_exception	created_at	timestamptz	NO			Creation instant, server clock
+12	release_exception	updated_at	timestamptz	NO			Last write instant
+12	release_exception	report	uuid	NO	qc_report	UNIQUE	References qc_report.id
+12	release_exception	findings	text	NO			Findings
+12	release_exception	owner	uuid	NO	customer		References customer.id
+12	release_exception	accepted	timestamptz	YES			Instant with zone, stored UTC
+12	release_exception	state	text	NO			pending, accepted, declined
+12	delivery	id	uuid	NO		PK	Primary key, server UUID
+12	delivery	version	integer	NO			Compare on write, starts at 1
+12	delivery	created_at	timestamptz	NO			Creation instant, server clock
+12	delivery	updated_at	timestamptz	NO			Last write instant
+12	delivery	custody	uuid	NO	custody		References custody.id
+12	delivery	job	uuid	NO	job		References job.id
+12	delivery	method	text	NO			collection, home
+12	delivery	location	text	NO			Location
+12	delivery	recipient	text	NO			Recipient
+12	delivery	planned	timestamptz	NO			Instant with zone, stored UTC
+12	delivery	leg	uuid	YES	leg		References leg.id
+12	delivery	return_event	uuid	YES	handover		References handover.id
+12	delivery	reason	text	YES			Reason
+12	delivery	state	text	NO			planned, rescheduled, failed, completed
+12	warranty	id	uuid	NO		PK	Primary key, server UUID
+12	warranty	version	integer	NO			Compare on write, starts at 1
+12	warranty	created_at	timestamptz	NO			Creation instant, server clock
+12	warranty	updated_at	timestamptz	NO			Last write instant
+12	warranty	line	uuid	NO	quote_line		References quote_line.id
+12	warranty	provider	uuid	NO	provider		References provider.id
+12	warranty	terms	text	NO			Terms
+12	warranty	starts	timestamptz	YES			Instant with zone, stored UTC
+12	warranty	ends	timestamptz	YES			Instant with zone, stored UTC
+12	warranty	start_event	text	NO			Start event
+12	warranty	exclusions	text	YES			Exclusions
+12	warranty	evidence	uuid	YES	asset		References asset.id
+12	support_case	id	uuid	NO		PK	Primary key, server UUID
+12	support_case	version	integer	NO			Compare on write, starts at 1
+12	support_case	created_at	timestamptz	NO			Creation instant, server clock
+12	support_case	updated_at	timestamptz	NO			Last write instant
+12	support_case	ref	text	NO		UNIQUE	Stable business document reference
+12	support_case	customer	uuid	YES	customer		References customer.id
+12	support_case	job	uuid	YES	job		References job.id
+12	support_case	vehicle	uuid	YES	vehicle		References vehicle.id
+12	support_case	handover	uuid	YES	handover		References handover.id
+12	support_case	kind	text	NO			complaint, incident, deletion, ownership, dispute, callback, warranty, other
+12	support_case	summary	text	NO			Summary
+12	support_case	priority	boolean	NO			True or false
+12	support_case	opened	timestamptz	NO			Instant with zone, stored UTC
+12	support_case	owner	uuid	YES	staff		References staff.id
+12	support_case	resolution	text	YES			Resolution
+12	support_case	state	text	NO			open, review, resolved, closed
+12	claim	id	uuid	NO		PK	Primary key, server UUID
+12	claim	version	integer	NO			Compare on write, starts at 1
+12	claim	created_at	timestamptz	NO			Creation instant, server clock
+12	claim	updated_at	timestamptz	NO			Last write instant
+12	claim	support	uuid	NO	support_case	UNIQUE	References support_case.id
+12	claim	coverage	uuid	YES	warranty		References warranty.id
+12	claim	issue	text	NO			Issue
+12	claim	reviewer	uuid	YES	staff		References staff.id
+12	claim	eligibility	text	YES			Eligibility
+12	claim	decision	text	NO			pending, accepted, rejected
+12	claim	corrective_job	uuid	YES	job		References job.id
+12	claim	resolution	text	YES			Resolution
+12	survey	id	uuid	NO		PK	Primary key, server UUID
+12	survey	version	integer	NO			Compare on write, starts at 1
+12	survey	created_at	timestamptz	NO			Creation instant, server clock
+12	survey	updated_at	timestamptz	NO			Last write instant
+12	survey	job	uuid	NO	job	UNIQUE	References job.id
+12	survey	invited	timestamptz	NO			Instant with zone, stored UTC
+12	survey	score	integer	YES			Nonnegative integer
+12	survey	comments	text	YES			Comments
+12	survey	responded	timestamptz	YES			Instant with zone, stored UTC
+13	invoice	id	uuid	NO		PK	Primary key, server UUID
+13	invoice	version	integer	NO			Compare on write, starts at 1
+13	invoice	created_at	timestamptz	NO			Creation instant, server clock
+13	invoice	updated_at	timestamptz	NO			Last write instant
+13	invoice	ref	text	NO			Stable business document reference
+13	invoice	revision	integer	NO			Nonnegative integer
+13	invoice	job	uuid	NO	job		References job.id
+13	invoice	previous	uuid	YES	invoice		References invoice.id
+13	invoice	issued	timestamptz	YES			Instant with zone, stored UTC
+13	invoice	currency	char(3)	NO			EGP
+13	invoice	discount	bigint	NO			EGP minor units, >= 0
+13	invoice	taxes	bigint	NO			EGP minor units, >= 0
+13	invoice	total	bigint	NO			EGP minor units, >= 0
+13	invoice	state	text	NO			draft, issued, superseded, settled
+13	invoice_line	id	uuid	NO		PK	Primary key, server UUID
+13	invoice_line	version	integer	NO			Compare on write, starts at 1
+13	invoice_line	created_at	timestamptz	NO			Creation instant, server clock
+13	invoice_line	updated_at	timestamptz	NO			Last write instant
+13	invoice_line	invoice	uuid	NO	invoice		References invoice.id
+13	invoice_line	quote_line	uuid	YES	quote_line		References quote_line.id
+13	invoice_line	component	uuid	YES	fee_component		References fee_component.id
+13	invoice_line	description	text	NO			Description
+13	invoice_line	qty	numeric(16,4)	NO			Decimal quantity, scale 4
+13	invoice_line	price	bigint	NO			EGP minor units, >= 0
+13	invoice_line	discount	bigint	NO			EGP minor units, >= 0
+13	invoice_line	total	bigint	NO			EGP minor units, >= 0
+13	payment	id	uuid	NO		PK	Primary key, server UUID
+13	payment	version	integer	NO			Compare on write, starts at 1
+13	payment	created_at	timestamptz	NO			Creation instant, server clock
+13	payment	updated_at	timestamptz	NO			Last write instant
+13	payment	request	uuid	NO	request		References request.id
+13	payment	job	uuid	YES	job		References job.id
+13	payment	method	text	NO			cash, instapay
+13	payment	amount	bigint	NO			EGP minor units, >= 0
+13	payment	currency	char(3)	NO			EGP
+13	payment	payer	text	NO			Payer
+13	payment	receiver	uuid	YES	staff		References staff.id
+13	payment	transaction_ref	text	YES			Transaction ref
+13	payment	proof	uuid	YES	asset		References asset.id
+13	payment	received	timestamptz	NO			Instant with zone, stored UTC
+13	payment	verifier	uuid	YES	staff		References staff.id
+13	payment	verified	timestamptz	YES			Instant with zone, stored UTC
+13	payment	rejection	text	YES			Rejection
+13	payment	state	text	NO			pending, verified, rejected
+13	allocation	id	uuid	NO		PK	Primary key, server UUID
+13	allocation	version	integer	NO			Compare on write, starts at 1
+13	allocation	created_at	timestamptz	NO			Creation instant, server clock
+13	allocation	updated_at	timestamptz	NO			Last write instant
+13	allocation	payment	uuid	NO	payment		References payment.id
+13	allocation	invoice_line	uuid	YES	invoice_line		References invoice_line.id
+13	allocation	component	uuid	YES	fee_component		References fee_component.id
+13	allocation	quote	uuid	YES	quotation		References quotation.id
+13	allocation	amount	bigint	NO			EGP minor units, >= 0
+13	allocation	reversed_by	uuid	YES	allocation		References allocation.id
+13	adjustment	id	uuid	NO		PK	Primary key, server UUID
+13	adjustment	version	integer	NO			Compare on write, starts at 1
+13	adjustment	created_at	timestamptz	NO			Creation instant, server clock
+13	adjustment	updated_at	timestamptz	NO			Last write instant
+13	adjustment	invoice	uuid	YES	invoice		References invoice.id
+13	adjustment	payment	uuid	YES	payment		References payment.id
+13	adjustment	kind	text	NO			refund, credit, debit
+13	adjustment	amount	bigint	NO			EGP minor units, >= 0
+13	adjustment	reason	text	NO			Reason
+13	adjustment	destination	text	YES			Destination
+13	adjustment	evidence	uuid	YES	asset		References asset.id
+13	adjustment	state	text	NO			requested, approved, paid, applied, rejected
+13	cash_batch	id	uuid	NO		PK	Primary key, server UUID
+13	cash_batch	version	integer	NO			Compare on write, starts at 1
+13	cash_batch	created_at	timestamptz	NO			Creation instant, server clock
+13	cash_batch	updated_at	timestamptz	NO			Last write instant
+13	cash_batch	agent	uuid	NO	staff		References staff.id
+13	cash_batch	day	date	NO			Cairo calendar date
+13	cash_batch	expected	bigint	NO			EGP minor units, >= 0
+13	cash_batch	actual	bigint	NO			EGP minor units, >= 0
+13	cash_batch	variance	bigint	NO			Signed EGP minor units
+13	cash_batch	reviewer	uuid	YES	staff		References staff.id
+13	cash_batch	reason	text	YES			Reason
+13	cash_batch	state	text	NO			submitted, disputed, settled
+13	cash_entry	id	uuid	NO		PK	Primary key, server UUID
+13	cash_entry	version	integer	NO			Compare on write, starts at 1
+13	cash_entry	created_at	timestamptz	NO			Creation instant, server clock
+13	cash_entry	updated_at	timestamptz	NO			Last write instant
+13	cash_entry	batch	uuid	NO	cash_batch		References cash_batch.id
+13	cash_entry	payment	uuid	NO	payment	UNIQUE	References payment.id
+14	expense	id	uuid	NO		PK	Primary key, server UUID
+14	expense	version	integer	NO			Compare on write, starts at 1
+14	expense	created_at	timestamptz	NO			Creation instant, server clock
+14	expense	updated_at	timestamptz	NO			Last write instant
+14	expense	job	uuid	YES	job		References job.id
+14	expense	purchase	uuid	YES	purchase		References purchase.id
+14	expense	provider	uuid	YES	provider		References provider.id
+14	expense	payee	text	NO			Payee
+14	expense	category	uuid	NO	lookup		References lookup.id
+14	expense	amount	bigint	NO			EGP minor units, >= 0
+14	expense	incurred	timestamptz	NO			Instant with zone, stored UTC
+14	expense	due	timestamptz	YES			Instant with zone, stored UTC
+14	expense	document	text	YES			Document
+14	expense	evidence	uuid	YES	asset		References asset.id
+14	expense	state	text	NO			draft, approved, disputed, void
+14	settlement	id	uuid	NO		PK	Primary key, server UUID
+14	settlement	version	integer	NO			Compare on write, starts at 1
+14	settlement	created_at	timestamptz	NO			Creation instant, server clock
+14	settlement	updated_at	timestamptz	NO			Last write instant
+14	settlement	provider	uuid	YES	provider		References provider.id
+14	settlement	payee	text	NO			Payee
+14	settlement	amount	bigint	NO			EGP minor units, >= 0
+14	settlement	method	text	NO			Method
+14	settlement	paid_at	timestamptz	YES			Instant with zone, stored UTC
+14	settlement	proof	uuid	YES	asset		References asset.id
+14	settlement	reference	text	NO			Reference
+14	settlement	state	text	NO			pending, approved, paid, reversed
+14	settlement_item	id	uuid	NO		PK	Primary key, server UUID
+14	settlement_item	version	integer	NO			Compare on write, starts at 1
+14	settlement_item	created_at	timestamptz	NO			Creation instant, server clock
+14	settlement_item	updated_at	timestamptz	NO			Last write instant
+14	settlement_item	settlement	uuid	NO	settlement		References settlement.id
+14	settlement_item	expense	uuid	NO	expense		References expense.id
+14	settlement_item	amount	bigint	NO			EGP minor units, >= 0
+15	asset	id	uuid	NO		PK	Primary key, server UUID
+15	asset	version	integer	NO			Compare on write, starts at 1
+15	asset	created_at	timestamptz	NO			Creation instant, server clock
+15	asset	updated_at	timestamptz	NO			Last write instant
+15	asset	owner	uuid	YES	principal		References principal.id
+15	asset	object_key	text	NO		UNIQUE	Object key
+15	asset	media_type	text	NO			Media type
+15	asset	bytes	bigint	NO			Nonnegative 64-bit count
+15	asset	checksum	text	NO			Checksum
+15	asset	captured	timestamptz	YES			Instant with zone, stored UTC
+15	asset	previous	uuid	YES	asset		References asset.id
+15	asset	state	text	NO			pending, quarantined, clean, rejected, archived
+15	attachment	id	uuid	NO		PK	Primary key, server UUID
+15	attachment	version	integer	NO			Compare on write, starts at 1
+15	attachment	created_at	timestamptz	NO			Creation instant, server clock
+15	attachment	updated_at	timestamptz	NO			Last write instant
+15	attachment	asset	uuid	NO	asset		References asset.id
+15	attachment	target_type	text	NO			Allow-listed entity name
+15	attachment	target	uuid	NO			UUID resolved by target_type or purpose
+15	attachment	purpose	text	NO			Purpose
+15	attachment	visibility	text	NO			private, related, customer, operations
+15	milestone	id	uuid	NO		PK	Primary key, server UUID
+15	milestone	version	integer	NO			Compare on write, starts at 1
+15	milestone	created_at	timestamptz	NO			Creation instant, server clock
+15	milestone	updated_at	timestamptz	NO			Last write instant
+15	milestone	job	uuid	NO	job		References job.id
+15	milestone	code	text	NO			Code
+15	milestone	message_ar	text	NO			Message ar
+15	milestone	message_en	text	NO			Message en
+15	milestone	eta	timestamptz	YES			Instant with zone, stored UTC
+15	milestone	publisher	uuid	NO	staff		References staff.id
+15	milestone	published	timestamptz	NO			Instant with zone, stored UTC
+15	notification	id	uuid	NO		PK	Primary key, server UUID
+15	notification	version	integer	NO			Compare on write, starts at 1
+15	notification	created_at	timestamptz	NO			Creation instant, server clock
+15	notification	updated_at	timestamptz	NO			Last write instant
+15	notification	customer	uuid	YES	customer		References customer.id
+15	notification	request	uuid	YES	request		References request.id
+15	notification	milestone	uuid	YES	milestone		References milestone.id
+15	notification	channel	text	NO			in_app, push, sms, whatsapp
+15	notification	dedupe	text	NO		UNIQUE	Dedupe
+15	notification	template_code	text	NO			Template code
+15	notification	state	text	NO			pending, sent, failed, read
+15	notification	sent	timestamptz	YES			Instant with zone, stored UTC
+15	notification	read_at	timestamptz	YES			Instant with zone, stored UTC
+15	audit_event	id	uuid	NO		PK	Primary key, server UUID
+15	audit_event	version	integer	NO			Compare on write, starts at 1
+15	audit_event	created_at	timestamptz	NO			Creation instant, server clock
+15	audit_event	updated_at	timestamptz	NO			Last write instant
+15	audit_event	actor	uuid	YES	principal		References principal.id
+15	audit_event	action	text	NO			Action
+15	audit_event	target_type	text	NO			Allow-listed entity name
+15	audit_event	target	uuid	NO			UUID resolved by target_type or purpose
+15	audit_event	before_data	jsonb	YES			Redacted previous values
+15	audit_event	after_data	jsonb	YES			Redacted changed values
+15	audit_event	reason	text	YES			Reason
+15	audit_event	correlation	uuid	NO			UUID identifier
+15	audit_event	occurred	timestamptz	NO			Instant with zone, stored UTC
+15	outbox	id	uuid	NO		PK	Primary key, server UUID
+15	outbox	version	integer	NO			Compare on write, starts at 1
+15	outbox	created_at	timestamptz	NO			Creation instant, server clock
+15	outbox	updated_at	timestamptz	NO			Last write instant
+15	outbox	topic	text	NO			Topic
+15	outbox	aggregate	uuid	NO			UUID identifier
+15	outbox	revision	integer	NO			Nonnegative integer
+15	outbox	payload	jsonb	NO			Event-specific reference envelope
+15	outbox	dedupe	text	NO		UNIQUE	Dedupe
+15	outbox	attempts	integer	NO			Nonnegative integer
+15	outbox	available	timestamptz	NO			Instant with zone, stored UTC
+15	outbox	delivered	timestamptz	YES			Instant with zone, stored UTC
+15	outbox	error	text	YES			Error
+15	dedup	id	uuid	NO		PK	Primary key, server UUID
+15	dedup	version	integer	NO			Compare on write, starts at 1
+15	dedup	created_at	timestamptz	NO			Creation instant, server clock
+15	dedup	updated_at	timestamptz	NO			Last write instant
+15	dedup	scope	text	NO			Effective resource boundary
+15	dedup	key	text	NO			Key
+15	dedup	request_hash	text	NO			Request hash
+15	dedup	result	jsonb	YES			Redacted replay receipt
+15	dedup	expires	timestamptz	NO			Instant with zone, stored UTC
+15	export_job	id	uuid	NO		PK	Primary key, server UUID
+15	export_job	version	integer	NO			Compare on write, starts at 1
+15	export_job	created_at	timestamptz	NO			Creation instant, server clock
+15	export_job	updated_at	timestamptz	NO			Last write instant
+15	export_job	staff	uuid	NO	staff		References staff.id
+15	export_job	report	text	NO			Report
+15	export_job	filters	jsonb	NO			Validated report predicates
+15	export_job	format	text	NO			pdf, xlsx
+15	export_job	asset	uuid	YES	asset		References asset.id
+15	export_job	expires	timestamptz	YES			Instant with zone, stored UTC
+15	export_job	state	text	NO			queued, running, ready, failed, expired
+15	push_device	id	uuid	NO		PK	Primary key, server UUID
+15	push_device	version	integer	NO			Compare on write, starts at 1
+15	push_device	created_at	timestamptz	NO			Creation instant, server clock
+15	push_device	updated_at	timestamptz	NO			Last write instant
+15	push_device	actor	uuid	NO	principal		References principal.id
+15	push_device	session	uuid	NO	session_record		References session_record.id
+15	push_device	platform	text	NO			ios, android
+15	push_device	token_cipher	text	NO			Token cipher
+15	push_device	revoked_at	timestamptz	YES			Instant with zone, stored UTC
+15	sync_item	id	uuid	NO		PK	Primary key, server UUID
+15	sync_item	version	integer	NO			Compare on write, starts at 1
+15	sync_item	created_at	timestamptz	NO			Creation instant, server clock
+15	sync_item	updated_at	timestamptz	NO			Last write instant
+15	sync_item	staff	uuid	NO	staff		References staff.id
+15	sync_item	device	text	NO			Device
+15	sync_item	client_id	uuid	NO			UUID identifier
+15	sync_item	target	uuid	NO			UUID resolved by target_type or purpose
+15	sync_item	version_seen	integer	NO			Nonnegative integer
+15	sync_item	captured	timestamptz	NO			Instant with zone, stored UTC
+15	sync_item	outcome	text	NO			applied, conflict, rejected
+03	delegation_intent	id	uuid	NO		PK	Primary key, server UUID
+03	delegation_intent	version	integer	NO			Compare on write, starts at 1
+03	delegation_intent	created_at	timestamptz	NO			Creation instant, server clock
+03	delegation_intent	updated_at	timestamptz	NO			Last write instant
+03	delegation_intent	owner	uuid	NO	customer		References customer.id
+03	delegation_intent	vehicle	uuid	NO	vehicle		References vehicle.id
+03	delegation_intent	name	text	NO			Name
+03	delegation_intent	phone	varchar(16)	NO			Normalized E.164 number
+03	delegation_intent	pickup	boolean	NO			True or false
+03	delegation_intent	collection	boolean	NO			True or false
+03	delegation_intent	request	uuid	YES	request	UNIQUE	References request.id
+03	delegation_intent	revoked	timestamptz	YES			Instant with zone, stored UTC
+08	location_authority	id	uuid	NO		PK	Primary key, server UUID
+08	location_authority	version	integer	NO			Compare on write, starts at 1
+08	location_authority	created_at	timestamptz	NO			Creation instant, server clock
+08	location_authority	updated_at	timestamptz	NO			Last write instant
+08	location_authority	vehicle	uuid	YES	vehicle		References vehicle.id
+08	location_authority	unit	uuid	YES	fleet_unit		References fleet_unit.id
+08	location_authority	device	text	NO			Device
+08	location_authority	authority	text	NO			Authority
+08	location_authority	authorized_by	uuid	NO	staff		References staff.id
+08	location_authority	start_at	timestamptz	NO			Instant with zone, stored UTC
+08	location_authority	end_at	timestamptz	YES			Instant with zone, stored UTC
+12	callback_window	id	uuid	NO		PK	Primary key, server UUID
+12	callback_window	version	integer	NO			Compare on write, starts at 1
+12	callback_window	created_at	timestamptz	NO			Creation instant, server clock
+12	callback_window	updated_at	timestamptz	NO			Last write instant
+12	callback_window	job	uuid	NO	job	UNIQUE	References job.id
+12	callback_window	begins	timestamptz	NO			Instant with zone, stored UTC
+12	callback_window	ends	timestamptz	NO			Instant with zone, stored UTC
+12	callback_window	trigger	text	NO			handover, closure
+12	callback_window	policy	uuid	YES	policy		References policy.id
+01	invitation	id	uuid	NO		PK	Primary key, server UUID
+01	invitation	version	integer	NO			Compare on write, starts at 1
+01	invitation	created_at	timestamptz	NO			Creation instant, server clock
+01	invitation	updated_at	timestamptz	NO			Last write instant
+01	invitation	actor	uuid	NO	principal		References principal.id
+01	invitation	purpose	text	NO			activation, recovery
+01	invitation	token_hash	text	NO		UNIQUE	Token hash
+01	invitation	expires_at	timestamptz	NO			Instant with zone, stored UTC
+01	invitation	used_at	timestamptz	YES			Instant with zone, stored UTC

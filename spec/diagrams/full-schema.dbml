@@ -1,0 +1,1763 @@
+Table principal {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "kind" text [not null]
+  "phone" varchar(16) [unique]
+  "login" text [unique]
+  "email" text
+  "password_hash" text
+  "mfa_secret_cipher" text
+  "verified_at" timestamptz
+  "state" text [not null]
+}
+Table session_record {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "actor" uuid [not null]
+  "device" text [not null]
+  "token_hash" text [not null, unique]
+  "expires_at" timestamptz [not null]
+  "revoked_at" timestamptz
+  "mfa_at" timestamptz
+}
+Table challenge {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "actor" uuid
+  "phone" varchar(16) [not null]
+  "purpose" text [not null]
+  "target" uuid
+  "revision" integer
+  "digest" text
+  "code_hash" text [not null]
+  "expires_at" timestamptz [not null]
+  "attempts" integer [not null]
+  "consumed_at" timestamptz
+}
+Table department {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "code" text [not null, unique]
+  "name_ar" text [not null]
+  "name_en" text [not null]
+  "active" boolean [not null]
+}
+Table role {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "code" text [not null, unique]
+  "department" uuid
+  "label" text [not null]
+  "active" boolean [not null]
+}
+Table grant_rule {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "role" uuid [not null]
+  "operation" text [not null]
+  "scope" text [not null]
+  "active" boolean [not null]
+}
+Table staff_role {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "staff" uuid [not null]
+  "role" uuid [not null]
+  "starts" timestamptz [not null]
+  "ends" timestamptz
+}
+Table staff {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "actor" uuid [not null, unique]
+  "employee_no" text [not null, unique]
+  "full_name" text [not null]
+  "phone" varchar(16) [not null]
+  "contact" text
+  "department" uuid [not null]
+  "manager" uuid
+  "job_title" text [not null]
+  "employment" text [not null]
+  "start_date" date [not null]
+  "end_date" date
+  "active" boolean [not null]
+}
+Table shift {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "staff" uuid [not null]
+  "starts" timestamptz [not null]
+  "ends" timestamptz [not null]
+  "state" text [not null]
+}
+Table attendance {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "shift" uuid [not null]
+  "check_in" timestamptz [not null]
+  "check_out" timestamptz
+  "reviewer" uuid
+  "state" text [not null]
+}
+Table leave_request {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "staff" uuid [not null]
+  "starts" timestamptz [not null]
+  "ends" timestamptz [not null]
+  "category" text [not null]
+  "reason" text
+  "reviewer" uuid
+  "state" text [not null]
+}
+Table training {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "staff" uuid [not null]
+  "category" text [not null]
+  "skill" text [not null]
+  "trainer" text
+  "completed" timestamptz
+  "expires" timestamptz
+  "proof" uuid
+  "verifier" uuid
+  "state" text [not null]
+}
+Table evaluation {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "staff" uuid [not null]
+  "reviewer" uuid [not null]
+  "starts" date [not null]
+  "ends" date [not null]
+  "task_count" integer [not null]
+  "comments" text [not null]
+}
+Table delegation {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "department" uuid [not null]
+  "manager" uuid [not null]
+  "delegate" uuid [not null]
+  "starts" timestamptz [not null]
+  "ends" timestamptz [not null]
+  "reason" text [not null]
+}
+Table customer {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "actor" uuid [not null, unique]
+  "full_name" text [not null]
+  "source" text [not null]
+  "registered_at" timestamptz [not null]
+}
+Table address {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "customer" uuid [not null]
+  "label" text [not null]
+  "detail" text [not null]
+  "contact" text
+  "phone" varchar(16)
+  "lat" numeric(9,6)
+  "lon" numeric(9,6)
+  "preferred" boolean [not null]
+}
+Table vehicle {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "make" uuid [not null]
+  "model" uuid [not null]
+  "model_year" integer [not null]
+  "plate" text [not null]
+  "normalized_plate" text [not null, unique]
+  "color" uuid
+  "vin" text
+  "mileage" integer
+  "notes" text
+}
+Table ownership {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "customer" uuid [not null]
+  "vehicle" uuid [not null]
+  "starts" timestamptz [not null]
+  "ends" timestamptz
+  "declaration" timestamptz [not null]
+  "verified_by" uuid
+  "consent" uuid
+}
+Table history_share {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "ownership" uuid [not null]
+  "original_job" uuid [not null]
+  "consent" uuid [not null]
+}
+Table representative {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "owner" uuid [not null]
+  "request" uuid [not null]
+  "name" text [not null]
+  "phone" varchar(16) [not null]
+  "delegate" uuid
+  "can_request" boolean [not null]
+  "pickup" boolean [not null]
+  "collection" boolean [not null]
+  "authorized_at" timestamptz [not null]
+  "revoked_at" timestamptz
+}
+Table interaction {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "customer" uuid
+  "request" uuid
+  "job" uuid
+  "agent" uuid [not null]
+  "channel" text [not null]
+  "direction" text [not null]
+  "occurred" timestamptz [not null]
+  "summary" text [not null]
+  "outcome" text [not null]
+  "follow_up" timestamptz
+  "visibility" text [not null]
+  "completed" timestamptz
+}
+Table lookup {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "family" text [not null]
+  "code" text [not null]
+  "parent" uuid
+  "label_en" text [not null]
+  "label_ar" text [not null]
+  "active" boolean [not null]
+}
+Table policy {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "family" text [not null]
+  "scope" text [not null]
+  "revision" integer [not null]
+  "values" jsonb [not null]
+  "effective_at" timestamptz
+  "approved_by" uuid
+  "state" text [not null]
+}
+Table service {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "code" text [not null]
+  "revision" integer [not null]
+  "category" uuid [not null]
+  "name_en" text [not null]
+  "name_ar" text [not null]
+  "description_en" text [not null]
+  "description_ar" text [not null]
+  "priority" text [not null]
+  "methods" jsonb [not null]
+  "price_mode" text [not null]
+  "low" bigint
+  "high" bigint
+  "minutes" integer
+  "workflow" uuid [not null]
+  "intake" uuid [not null]
+  "diagnosis" uuid
+  "qc" uuid [not null]
+  "pricing" uuid [not null]
+  "active" boolean [not null]
+}
+Table eligibility {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "service" uuid [not null]
+  "make" uuid [not null]
+  "model" uuid
+  "from_year" integer
+  "to_year" integer
+}
+Table bundle_item {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "bundle" uuid [not null]
+  "service" uuid [not null]
+}
+Table template {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "kind" text [not null]
+  "code" text [not null]
+  "revision" integer [not null]
+  "rules" jsonb [not null]
+  "state" text [not null]
+}
+Table question {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "template" uuid [not null]
+  "code" text [not null]
+  "position" integer [not null]
+  "label_en" text [not null]
+  "label_ar" text [not null]
+  "kind" text [not null]
+  "required" boolean [not null]
+  "options" jsonb
+  "condition" jsonb
+  "critical" boolean [not null]
+}
+Table submission {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "template" uuid [not null]
+  "request" uuid
+  "work" uuid
+  "handover" uuid
+  "author" uuid
+  "captured" timestamptz [not null]
+}
+Table answer {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "submission" uuid [not null]
+  "question" uuid [not null]
+  "status" text [not null]
+  "value" jsonb
+  "note" text
+}
+Table request {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "ref" text [not null, unique]
+  "owner" uuid
+  "guest_phone" varchar(16) [not null]
+  "contact_name" text [not null]
+  "verified_at" timestamptz
+  "verification" text [not null]
+  "vehicle" uuid [not null]
+  "channel" text [not null]
+  "priority" text [not null]
+  "hazard" boolean [not null]
+  "issue" text [not null]
+  "district" uuid
+  "address" text
+  "lat" numeric(9,6)
+  "lon" numeric(9,6)
+  "preferred_at" timestamptz
+  "method" text [not null]
+  "creator" uuid
+  "parent_job" uuid
+  "state" text [not null]
+}
+Table request_item {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "request" uuid [not null]
+  "service" uuid [not null]
+  "detail" text
+  "form" uuid
+}
+Table triage {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "request" uuid [not null, unique]
+  "starts" text [not null]
+  "smoke" text [not null]
+  "leak" text [not null]
+  "hot" text [not null]
+  "fuel_smell" text [not null]
+  "road_hazard" text [not null]
+  "preference" text [not null]
+  "notes" text
+  "verification" text [not null]
+  "verifier" uuid
+  "verified_at" timestamptz
+}
+Table fee_offer {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "request" uuid [not null]
+  "revision" integer [not null]
+  "purpose" text [not null]
+  "distance_km" numeric(16,4)
+  "fees" bigint [not null]
+  "deposit" bigint [not null]
+  "reason" text
+  "policy" uuid [not null]
+  "proposed_by" uuid [not null]
+  "approved_by" uuid
+  "accepted_by" uuid
+  "accepted_at" timestamptz
+  "challenge" uuid
+  "state" text [not null]
+}
+Table fee_component {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "offer" uuid [not null]
+  "service" uuid
+  "description" text [not null]
+  "amount" bigint [not null]
+}
+Table job {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "ref" text [not null, unique]
+  "request" uuid [not null, unique]
+  "vehicle" uuid [not null]
+  "owner" uuid
+  "coordinator" uuid [not null]
+  "initial_offer" uuid
+  "custody" uuid
+  "state" text [not null]
+  "closed_at" timestamptz
+}
+Table work_order {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "ref" text [not null, unique]
+  "job" uuid [not null]
+  "item" uuid [not null]
+  "workshop" uuid
+  "correction_of" uuid
+  "failed_qc" uuid [unique]
+  "scope" text [not null]
+  "due" timestamptz
+  "notes" text
+  "state" text [not null]
+}
+Table job_hold {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "request" uuid [not null]
+  "job" uuid
+  "work" uuid
+  "department" uuid [not null]
+  "reason" text [not null]
+  "next_action" text [not null]
+  "opened" timestamptz [not null]
+  "cleared" timestamptz
+  "cleared_by" uuid
+}
+Table appointment {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "request" uuid [not null]
+  "method" text [not null]
+  "requested" timestamptz [not null]
+  "confirmed" timestamptz
+  "location" text [not null]
+  "assigned" uuid
+  "capacity" text [not null]
+  "reason" text
+  "state" text [not null]
+}
+Table task {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "department" uuid [not null]
+  "role" uuid [not null]
+  "request" uuid
+  "job" uuid
+  "work" uuid
+  "kind" text [not null]
+  "target_type" text [not null]
+  "target" uuid [not null]
+  "owner" uuid
+  "claimed" timestamptz
+  "due" timestamptz
+  "finished" timestamptz
+  "state" text [not null]
+}
+Table task_link {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "predecessor" uuid [not null]
+  "successor" uuid [not null]
+  "mode" text [not null]
+  "authorized_by" uuid
+}
+Table approval {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "target_type" text [not null]
+  "target" uuid [not null]
+  "revision" integer [not null]
+  "action" text [not null]
+  "department" uuid [not null]
+  "voter" uuid [not null]
+  "capacity" text [not null]
+  "decision" text [not null]
+  "reason" text
+  "voted_at" timestamptz [not null]
+}
+Table exception_record {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "target_type" text [not null]
+  "target" uuid [not null]
+  "revision" integer [not null]
+  "action" text [not null]
+  "requester" uuid [not null]
+  "reason" text [not null]
+  "evidence" uuid
+  "state" text [not null]
+}
+Table transition {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "target_type" text [not null]
+  "target" uuid [not null]
+  "previous" text
+  "current" text [not null]
+  "reason" text
+  "actor" uuid
+  "occurred" timestamptz [not null]
+  "correlation" uuid [not null]
+}
+Table district {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "code" text [not null, unique]
+  "name" text [not null]
+  "boundary" jsonb [not null]
+  "active" boolean [not null]
+}
+Table team {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "district" uuid [not null]
+  "name" text [not null]
+  "skills" jsonb [not null]
+  "status" text [not null]
+}
+Table team_member {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "team" uuid [not null]
+  "staff" uuid [not null]
+  "starts" timestamptz [not null]
+  "ends" timestamptz
+}
+Table fleet_unit {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "plate" text [not null, unique]
+  "kind" text [not null]
+  "capacity" text [not null]
+  "team" uuid
+  "driver" uuid
+  "odometer" integer [not null]
+  "status" text [not null]
+}
+Table fleet_event {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "unit" uuid [not null]
+  "kind" text [not null]
+  "occurred" timestamptz [not null]
+  "meter" integer
+  "liters" numeric(16,4)
+  "next_due" timestamptz
+  "expense" uuid
+  "notes" text
+}
+Table dispatch {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "job" uuid [not null]
+  "team" uuid [not null]
+  "district" uuid [not null]
+  "engineer" uuid
+  "technician" uuid
+  "driver" uuid
+  "unit" uuid
+  "tow_provider" uuid
+  "origin" text [not null]
+  "destination" text
+  "route" text
+  "eta" timestamptz
+  "readiness" jsonb [not null]
+  "assigned" timestamptz [not null]
+  "accepted" timestamptz
+  "arrived" timestamptz
+  "finished" timestamptz
+  "reason" text
+  "state" text [not null]
+}
+Table delay {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "job" uuid [not null]
+  "dispatch" uuid
+  "source" text [not null]
+  "starts" timestamptz [not null]
+  "ends" timestamptz
+  "reason" text [not null]
+}
+Table field_report {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "dispatch" uuid [not null]
+  "work" uuid [not null]
+  "author" uuid [not null]
+  "symptoms" text [not null]
+  "findings" text [not null]
+  "recommendation" text [not null]
+  "risks" text
+  "estimate" bigint
+  "tests" text
+  "completed" timestamptz
+}
+Table tracking {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "job" uuid
+  "vehicle" uuid
+  "unit" uuid
+  "device" text [not null]
+  "authority" uuid [not null]
+  "starts" timestamptz [not null]
+  "ends" timestamptz
+  "state" text [not null]
+}
+Table position {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "tracking" uuid [not null]
+  "event_key" text [not null]
+  "captured" timestamptz [not null]
+  "received" timestamptz [not null]
+  "lat" numeric(9,6) [not null]
+  "lon" numeric(9,6) [not null]
+  "accuracy_m" numeric(16,4)
+  "source" text [not null]
+}
+Table custody {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "vehicle" uuid [not null]
+  "opened" timestamptz [not null]
+  "returned" timestamptz
+  "state" text [not null]
+}
+Table handover {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "custody" uuid [not null]
+  "job" uuid [not null]
+  "kind" text [not null]
+  "from_party" text [not null]
+  "to_party" text [not null]
+  "location" text [not null]
+  "captured" timestamptz [not null]
+  "lat" numeric(9,6)
+  "lon" numeric(9,6)
+  "pin_at" timestamptz
+  "mileage" integer
+  "fuel_pct" integer
+  "exterior" text
+  "interior" text
+  "damage" text
+  "belongings" text
+  "keys" text
+  "note" text
+  "verifier" uuid
+  "verified_at" timestamptz
+  "digest" text
+  "exception" uuid
+  "state" text [not null]
+}
+Table signature {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "handover" uuid [not null]
+  "signer" uuid
+  "party" text [not null]
+  "capacity" text [not null]
+  "proof" uuid [not null]
+  "digest" text [not null]
+  "signed_at" timestamptz [not null]
+}
+Table leg {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "job" uuid [not null]
+  "custody" uuid [not null]
+  "dispatch" uuid
+  "kind" text [not null]
+  "mode" text [not null]
+  "origin" text [not null]
+  "destination" text [not null]
+  "offer" uuid
+  "departure" uuid
+  "arrival" uuid
+  "planned" timestamptz [not null]
+  "started" timestamptz
+  "finished" timestamptz
+  "state" text [not null]
+}
+Table provider {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "name" text [not null]
+  "kind" text [not null]
+  "internal" boolean [not null]
+  "phone" varchar(16) [not null]
+  "address" text [not null]
+  "lat" numeric(9,6)
+  "lon" numeric(9,6)
+  "contacts" jsonb [not null]
+  "capabilities" jsonb [not null]
+  "pricing" text
+  "terms" text
+  "contract" uuid
+  "availability" text
+  "rating" numeric(16,4)
+  "active" boolean [not null]
+}
+Table compatibility {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "provider" uuid [not null]
+  "make" uuid [not null]
+  "model" uuid
+  "category" uuid
+  "specification" text
+}
+Table resource {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "workshop" uuid [not null]
+  "kind" text [not null]
+  "staff" uuid
+  "label" text [not null]
+  "specialty" text [not null]
+  "available" boolean [not null]
+}
+Table reservation {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "work" uuid [not null]
+  "resource" uuid [not null]
+  "starts" timestamptz [not null]
+  "ends" timestamptz [not null]
+  "priority" integer [not null]
+  "state" text [not null]
+}
+Table diagnosis {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "work" uuid [not null]
+  "workshop" uuid
+  "author" uuid [not null]
+  "form" uuid [not null]
+  "symptoms" text [not null]
+  "findings" text [not null]
+  "components" jsonb [not null]
+  "proposed" text [not null]
+  "labor" bigint [not null]
+  "severity" text [not null]
+  "eta" timestamptz [not null]
+  "notes" text
+  "state" text [not null]
+}
+Table repair_log {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "work" uuid [not null]
+  "technician" uuid [not null]
+  "provider" uuid
+  "performed" text [not null]
+  "tests" text [not null]
+  "result" text [not null]
+  "completed" timestamptz [not null]
+  "rating" integer
+  "outcome" text
+}
+Table internal_feedback {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "work" uuid [not null]
+  "workshop" uuid [not null]
+  "author" uuid [not null]
+  "findings" text [not null]
+  "recommendations" text
+  "recorded" timestamptz [not null]
+}
+Table quotation {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "job" uuid [not null]
+  "ref" text [not null]
+  "revision" integer [not null]
+  "previous" uuid
+  "kind" text [not null]
+  "policy" uuid [not null]
+  "offer" uuid
+  "expires" timestamptz [not null]
+  "issued" timestamptz
+  "terms" text [not null]
+  "currency" char(3) [not null]
+  "cost_basis" bigint [not null]
+  "fixed" bigint [not null]
+  "rate" numeric(12,8) [not null]
+  "minimum" bigint [not null]
+  "company_fee" bigint [not null]
+  "discount" bigint [not null]
+  "total" bigint [not null]
+  "deposit" bigint [not null]
+  "digest" text
+  "state" text [not null]
+}
+Table quote_line {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "quote" uuid [not null]
+  "work" uuid [not null]
+  "part" uuid
+  "kind" text [not null]
+  "description" text [not null]
+  "qty" numeric(16,4) [not null]
+  "unit" text [not null]
+  "cost" bigint [not null]
+  "selling" bigint [not null]
+  "discount" bigint [not null]
+  "fee" bigint [not null]
+  "total" bigint [not null]
+  "brand" text
+  "condition" text
+  "warranty" text
+}
+Table quote_acceptance {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "quote" uuid [not null, unique]
+  "customer" uuid [not null]
+  "challenge" uuid [not null, unique]
+  "digest" text [not null]
+  "accepted" timestamptz [not null]
+}
+Table part_request {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "work" uuid [not null]
+  "description" text [not null]
+  "qty" numeric(16,4) [not null]
+  "unit" text [not null]
+  "specification" text [not null]
+  "condition" text [not null]
+  "brand" text
+  "notes" text
+  "requested_by" uuid [not null]
+  "needed" timestamptz
+  "state" text [not null]
+}
+Table supplier_offer {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "part" uuid [not null]
+  "provider" uuid [not null]
+  "cost" bigint [not null]
+  "available" numeric(16,4) [not null]
+  "valid_until" timestamptz
+  "terms" text
+}
+Table purchase {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "ref" text [not null, unique]
+  "kind" text [not null]
+  "job" uuid
+  "department" uuid
+  "provider" uuid [not null]
+  "location" text [not null]
+  "terms" text [not null]
+  "total" bigint [not null]
+  "revision" integer [not null]
+  "state" text [not null]
+}
+Table purchase_line {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "purchase" uuid [not null]
+  "quote_line" uuid
+  "description" text [not null]
+  "qty" numeric(16,4) [not null]
+  "unit" text [not null]
+  "cost" bigint [not null]
+}
+Table movement {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "line" uuid [not null]
+  "work" uuid
+  "kind" text [not null]
+  "qty" numeric(16,4) [not null]
+  "source" text [not null]
+  "destination" text [not null]
+  "receiver" uuid [not null]
+  "occurred" timestamptz [not null]
+  "reason" text
+  "original" uuid
+}
+Table consumption {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "work" uuid [not null]
+  "movement" uuid
+  "description" text [not null]
+  "qty" numeric(16,4) [not null]
+  "unit" text [not null]
+  "technician" uuid [not null]
+}
+Table qc_report {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "work" uuid [not null]
+  "form" uuid [not null]
+  "method" text [not null]
+  "reviewer" uuid [not null]
+  "findings" text [not null]
+  "critical" boolean [not null]
+  "result" text [not null]
+  "decided" timestamptz
+}
+Table qc_item {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "report" uuid [not null]
+  "criterion" uuid [not null]
+  "result" text [not null]
+  "critical" boolean [not null]
+  "note" text
+  "corrective" text
+}
+Table release_exception {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "report" uuid [not null, unique]
+  "findings" text [not null]
+  "owner" uuid [not null]
+  "accepted" timestamptz
+  "state" text [not null]
+}
+Table delivery {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "custody" uuid [not null]
+  "job" uuid [not null]
+  "method" text [not null]
+  "location" text [not null]
+  "recipient" text [not null]
+  "planned" timestamptz [not null]
+  "leg" uuid
+  "return_event" uuid
+  "reason" text
+  "state" text [not null]
+}
+Table warranty {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "line" uuid [not null]
+  "provider" uuid [not null]
+  "terms" text [not null]
+  "starts" timestamptz
+  "ends" timestamptz
+  "start_event" text [not null]
+  "exclusions" text
+  "evidence" uuid
+}
+Table support_case {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "ref" text [not null, unique]
+  "customer" uuid
+  "job" uuid
+  "vehicle" uuid
+  "handover" uuid
+  "kind" text [not null]
+  "summary" text [not null]
+  "priority" boolean [not null]
+  "opened" timestamptz [not null]
+  "owner" uuid
+  "resolution" text
+  "state" text [not null]
+}
+Table claim {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "support" uuid [not null, unique]
+  "coverage" uuid
+  "issue" text [not null]
+  "reviewer" uuid
+  "eligibility" text
+  "decision" text [not null]
+  "corrective_job" uuid
+  "resolution" text
+}
+Table survey {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "job" uuid [not null, unique]
+  "invited" timestamptz [not null]
+  "score" integer
+  "comments" text
+  "responded" timestamptz
+}
+Table invoice {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "ref" text [not null]
+  "revision" integer [not null]
+  "job" uuid [not null]
+  "previous" uuid
+  "issued" timestamptz
+  "currency" char(3) [not null]
+  "discount" bigint [not null]
+  "taxes" bigint [not null]
+  "total" bigint [not null]
+  "state" text [not null]
+}
+Table invoice_line {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "invoice" uuid [not null]
+  "quote_line" uuid
+  "component" uuid
+  "description" text [not null]
+  "qty" numeric(16,4) [not null]
+  "price" bigint [not null]
+  "discount" bigint [not null]
+  "total" bigint [not null]
+}
+Table payment {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "request" uuid [not null]
+  "job" uuid
+  "method" text [not null]
+  "amount" bigint [not null]
+  "currency" char(3) [not null]
+  "payer" text [not null]
+  "receiver" uuid
+  "transaction_ref" text
+  "proof" uuid
+  "received" timestamptz [not null]
+  "verifier" uuid
+  "verified" timestamptz
+  "rejection" text
+  "state" text [not null]
+}
+Table allocation {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "payment" uuid [not null]
+  "invoice_line" uuid
+  "component" uuid
+  "quote" uuid
+  "amount" bigint [not null]
+  "reversed_by" uuid
+}
+Table adjustment {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "invoice" uuid
+  "payment" uuid
+  "kind" text [not null]
+  "amount" bigint [not null]
+  "reason" text [not null]
+  "destination" text
+  "evidence" uuid
+  "state" text [not null]
+}
+Table cash_batch {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "agent" uuid [not null]
+  "day" date [not null]
+  "expected" bigint [not null]
+  "actual" bigint [not null]
+  "variance" bigint [not null]
+  "reviewer" uuid
+  "reason" text
+  "state" text [not null]
+}
+Table cash_entry {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "batch" uuid [not null]
+  "payment" uuid [not null, unique]
+}
+Table expense {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "job" uuid
+  "purchase" uuid
+  "provider" uuid
+  "payee" text [not null]
+  "category" uuid [not null]
+  "amount" bigint [not null]
+  "incurred" timestamptz [not null]
+  "due" timestamptz
+  "document" text
+  "evidence" uuid
+  "state" text [not null]
+}
+Table settlement {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "provider" uuid
+  "payee" text [not null]
+  "amount" bigint [not null]
+  "method" text [not null]
+  "paid_at" timestamptz
+  "proof" uuid
+  "reference" text [not null]
+  "state" text [not null]
+}
+Table settlement_item {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "settlement" uuid [not null]
+  "expense" uuid [not null]
+  "amount" bigint [not null]
+}
+Table asset {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "owner" uuid
+  "object_key" text [not null, unique]
+  "media_type" text [not null]
+  "bytes" bigint [not null]
+  "checksum" text [not null]
+  "captured" timestamptz
+  "previous" uuid
+  "state" text [not null]
+}
+Table attachment {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "asset" uuid [not null]
+  "target_type" text [not null]
+  "target" uuid [not null]
+  "purpose" text [not null]
+  "visibility" text [not null]
+}
+Table milestone {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "job" uuid [not null]
+  "code" text [not null]
+  "message_ar" text [not null]
+  "message_en" text [not null]
+  "eta" timestamptz
+  "publisher" uuid [not null]
+  "published" timestamptz [not null]
+}
+Table notification {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "customer" uuid
+  "request" uuid
+  "milestone" uuid
+  "channel" text [not null]
+  "dedupe" text [not null, unique]
+  "template_code" text [not null]
+  "state" text [not null]
+  "sent" timestamptz
+  "read_at" timestamptz
+}
+Table audit_event {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "actor" uuid
+  "action" text [not null]
+  "target_type" text [not null]
+  "target" uuid [not null]
+  "before_data" jsonb
+  "after_data" jsonb
+  "reason" text
+  "correlation" uuid [not null]
+  "occurred" timestamptz [not null]
+}
+Table outbox {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "topic" text [not null]
+  "aggregate" uuid [not null]
+  "revision" integer [not null]
+  "payload" jsonb [not null]
+  "dedupe" text [not null, unique]
+  "attempts" integer [not null]
+  "available" timestamptz [not null]
+  "delivered" timestamptz
+  "error" text
+}
+Table dedup {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "scope" text [not null]
+  "key" text [not null]
+  "request_hash" text [not null]
+  "result" jsonb
+  "expires" timestamptz [not null]
+}
+Table export_job {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "staff" uuid [not null]
+  "report" text [not null]
+  "filters" jsonb [not null]
+  "format" text [not null]
+  "asset" uuid
+  "expires" timestamptz
+  "state" text [not null]
+}
+Table push_device {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "actor" uuid [not null]
+  "session" uuid [not null]
+  "platform" text [not null]
+  "token_cipher" text [not null]
+  "revoked_at" timestamptz
+}
+Table sync_item {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "staff" uuid [not null]
+  "device" text [not null]
+  "client_id" uuid [not null]
+  "target" uuid [not null]
+  "version_seen" integer [not null]
+  "captured" timestamptz [not null]
+  "outcome" text [not null]
+}
+Table delegation_intent {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "owner" uuid [not null]
+  "vehicle" uuid [not null]
+  "name" text [not null]
+  "phone" varchar(16) [not null]
+  "pickup" boolean [not null]
+  "collection" boolean [not null]
+  "request" uuid [unique]
+  "revoked" timestamptz
+}
+Table location_authority {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "vehicle" uuid
+  "unit" uuid
+  "device" text [not null]
+  "authority" text [not null]
+  "authorized_by" uuid [not null]
+  "start_at" timestamptz [not null]
+  "end_at" timestamptz
+}
+Table callback_window {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "job" uuid [not null, unique]
+  "begins" timestamptz [not null]
+  "ends" timestamptz [not null]
+  "trigger" text [not null]
+  "policy" uuid
+}
+Table invitation {
+  "id" uuid [pk]
+  "version" integer [not null]
+  "created_at" timestamptz [not null]
+  "updated_at" timestamptz [not null]
+  "actor" uuid [not null]
+  "purpose" text [not null]
+  "token_hash" text [not null, unique]
+  "expires_at" timestamptz [not null]
+  "used_at" timestamptz
+}
+Ref: session_record."actor" > principal.id
+Ref: challenge."actor" > principal.id
+Ref: role."department" > department.id
+Ref: grant_rule."role" > role.id
+Ref: staff_role."staff" > staff.id
+Ref: staff_role."role" > role.id
+Ref: staff."actor" - principal.id
+Ref: staff."department" > department.id
+Ref: staff."manager" > staff.id
+Ref: shift."staff" > staff.id
+Ref: attendance."shift" > shift.id
+Ref: attendance."reviewer" > staff.id
+Ref: leave_request."staff" > staff.id
+Ref: leave_request."reviewer" > staff.id
+Ref: training."staff" > staff.id
+Ref: training."proof" > asset.id
+Ref: training."verifier" > staff.id
+Ref: evaluation."staff" > staff.id
+Ref: evaluation."reviewer" > staff.id
+Ref: delegation."department" > department.id
+Ref: delegation."manager" > staff.id
+Ref: delegation."delegate" > staff.id
+Ref: customer."actor" - principal.id
+Ref: address."customer" > customer.id
+Ref: vehicle."make" > lookup.id
+Ref: vehicle."model" > lookup.id
+Ref: vehicle."color" > lookup.id
+Ref: ownership."customer" > customer.id
+Ref: ownership."vehicle" > vehicle.id
+Ref: ownership."verified_by" > staff.id
+Ref: ownership."consent" > asset.id
+Ref: history_share."ownership" > ownership.id
+Ref: history_share."original_job" > job.id
+Ref: history_share."consent" > asset.id
+Ref: representative."owner" > customer.id
+Ref: representative."request" > request.id
+Ref: representative."delegate" > principal.id
+Ref: interaction."customer" > customer.id
+Ref: interaction."request" > request.id
+Ref: interaction."job" > job.id
+Ref: interaction."agent" > staff.id
+Ref: lookup."parent" > lookup.id
+Ref: policy."approved_by" > staff.id
+Ref: service."category" > lookup.id
+Ref: service."workflow" > template.id
+Ref: service."intake" > template.id
+Ref: service."diagnosis" > template.id
+Ref: service."qc" > template.id
+Ref: service."pricing" > policy.id
+Ref: eligibility."service" > service.id
+Ref: eligibility."make" > lookup.id
+Ref: eligibility."model" > lookup.id
+Ref: bundle_item."bundle" > lookup.id
+Ref: bundle_item."service" > service.id
+Ref: question."template" > template.id
+Ref: submission."template" > template.id
+Ref: submission."request" > request.id
+Ref: submission."work" > work_order.id
+Ref: submission."handover" > handover.id
+Ref: submission."author" > principal.id
+Ref: answer."submission" > submission.id
+Ref: answer."question" > question.id
+Ref: request."owner" > customer.id
+Ref: request."vehicle" > vehicle.id
+Ref: request."district" > district.id
+Ref: request."creator" > principal.id
+Ref: request."parent_job" > job.id
+Ref: request_item."request" > request.id
+Ref: request_item."service" > service.id
+Ref: request_item."form" > submission.id
+Ref: triage."request" - request.id
+Ref: triage."verifier" > staff.id
+Ref: fee_offer."request" > request.id
+Ref: fee_offer."policy" > policy.id
+Ref: fee_offer."proposed_by" > staff.id
+Ref: fee_offer."approved_by" > staff.id
+Ref: fee_offer."accepted_by" > principal.id
+Ref: fee_offer."challenge" > challenge.id
+Ref: fee_component."offer" > fee_offer.id
+Ref: fee_component."service" > service.id
+Ref: job."request" - request.id
+Ref: job."vehicle" > vehicle.id
+Ref: job."owner" > customer.id
+Ref: job."coordinator" > staff.id
+Ref: job."initial_offer" > fee_offer.id
+Ref: job."custody" > custody.id
+Ref: work_order."job" > job.id
+Ref: work_order."item" > request_item.id
+Ref: work_order."workshop" > provider.id
+Ref: work_order."correction_of" > work_order.id
+Ref: work_order."failed_qc" - qc_report.id
+Ref: job_hold."request" > request.id
+Ref: job_hold."job" > job.id
+Ref: job_hold."work" > work_order.id
+Ref: job_hold."department" > department.id
+Ref: job_hold."cleared_by" > staff.id
+Ref: appointment."request" > request.id
+Ref: appointment."assigned" > staff.id
+Ref: task."department" > department.id
+Ref: task."role" > role.id
+Ref: task."request" > request.id
+Ref: task."job" > job.id
+Ref: task."work" > work_order.id
+Ref: task."owner" > staff.id
+Ref: task_link."predecessor" > task.id
+Ref: task_link."successor" > task.id
+Ref: task_link."authorized_by" > staff.id
+Ref: approval."department" > department.id
+Ref: approval."voter" > staff.id
+Ref: exception_record."requester" > staff.id
+Ref: exception_record."evidence" > asset.id
+Ref: transition."actor" > principal.id
+Ref: team."district" > district.id
+Ref: team_member."team" > team.id
+Ref: team_member."staff" > staff.id
+Ref: fleet_unit."team" > team.id
+Ref: fleet_unit."driver" > staff.id
+Ref: fleet_event."unit" > fleet_unit.id
+Ref: fleet_event."expense" > expense.id
+Ref: dispatch."job" > job.id
+Ref: dispatch."team" > team.id
+Ref: dispatch."district" > district.id
+Ref: dispatch."engineer" > staff.id
+Ref: dispatch."technician" > staff.id
+Ref: dispatch."driver" > staff.id
+Ref: dispatch."unit" > fleet_unit.id
+Ref: dispatch."tow_provider" > provider.id
+Ref: delay."job" > job.id
+Ref: delay."dispatch" > dispatch.id
+Ref: field_report."dispatch" > dispatch.id
+Ref: field_report."work" > work_order.id
+Ref: field_report."author" > staff.id
+Ref: tracking."job" > job.id
+Ref: tracking."vehicle" > vehicle.id
+Ref: tracking."unit" > fleet_unit.id
+Ref: tracking."authority" > location_authority.id
+Ref: position."tracking" > tracking.id
+Ref: custody."vehicle" > vehicle.id
+Ref: handover."custody" > custody.id
+Ref: handover."job" > job.id
+Ref: handover."verifier" > staff.id
+Ref: handover."exception" > exception_record.id
+Ref: signature."handover" > handover.id
+Ref: signature."signer" > principal.id
+Ref: signature."proof" > asset.id
+Ref: leg."job" > job.id
+Ref: leg."custody" > custody.id
+Ref: leg."dispatch" > dispatch.id
+Ref: leg."offer" > fee_offer.id
+Ref: leg."departure" > handover.id
+Ref: leg."arrival" > handover.id
+Ref: provider."contract" > asset.id
+Ref: compatibility."provider" > provider.id
+Ref: compatibility."make" > lookup.id
+Ref: compatibility."model" > lookup.id
+Ref: compatibility."category" > lookup.id
+Ref: resource."workshop" > provider.id
+Ref: resource."staff" > staff.id
+Ref: reservation."work" > work_order.id
+Ref: reservation."resource" > resource.id
+Ref: diagnosis."work" > work_order.id
+Ref: diagnosis."workshop" > provider.id
+Ref: diagnosis."author" > staff.id
+Ref: diagnosis."form" > submission.id
+Ref: repair_log."work" > work_order.id
+Ref: repair_log."technician" > staff.id
+Ref: repair_log."provider" > provider.id
+Ref: internal_feedback."work" > work_order.id
+Ref: internal_feedback."workshop" > provider.id
+Ref: internal_feedback."author" > staff.id
+Ref: quotation."job" > job.id
+Ref: quotation."previous" > quotation.id
+Ref: quotation."policy" > policy.id
+Ref: quotation."offer" > fee_offer.id
+Ref: quote_line."quote" > quotation.id
+Ref: quote_line."work" > work_order.id
+Ref: quote_line."part" > part_request.id
+Ref: quote_acceptance."quote" - quotation.id
+Ref: quote_acceptance."customer" > customer.id
+Ref: quote_acceptance."challenge" - challenge.id
+Ref: part_request."work" > work_order.id
+Ref: part_request."requested_by" > staff.id
+Ref: supplier_offer."part" > part_request.id
+Ref: supplier_offer."provider" > provider.id
+Ref: purchase."job" > job.id
+Ref: purchase."department" > department.id
+Ref: purchase."provider" > provider.id
+Ref: purchase_line."purchase" > purchase.id
+Ref: purchase_line."quote_line" > quote_line.id
+Ref: movement."line" > purchase_line.id
+Ref: movement."work" > work_order.id
+Ref: movement."receiver" > staff.id
+Ref: movement."original" > movement.id
+Ref: consumption."work" > work_order.id
+Ref: consumption."movement" > movement.id
+Ref: consumption."technician" > staff.id
+Ref: qc_report."work" > work_order.id
+Ref: qc_report."form" > submission.id
+Ref: qc_report."reviewer" > staff.id
+Ref: qc_item."report" > qc_report.id
+Ref: qc_item."criterion" > question.id
+Ref: release_exception."report" - qc_report.id
+Ref: release_exception."owner" > customer.id
+Ref: delivery."custody" > custody.id
+Ref: delivery."job" > job.id
+Ref: delivery."leg" > leg.id
+Ref: delivery."return_event" > handover.id
+Ref: warranty."line" > quote_line.id
+Ref: warranty."provider" > provider.id
+Ref: warranty."evidence" > asset.id
+Ref: support_case."customer" > customer.id
+Ref: support_case."job" > job.id
+Ref: support_case."vehicle" > vehicle.id
+Ref: support_case."handover" > handover.id
+Ref: support_case."owner" > staff.id
+Ref: claim."support" - support_case.id
+Ref: claim."coverage" > warranty.id
+Ref: claim."reviewer" > staff.id
+Ref: claim."corrective_job" > job.id
+Ref: survey."job" - job.id
+Ref: invoice."job" > job.id
+Ref: invoice."previous" > invoice.id
+Ref: invoice_line."invoice" > invoice.id
+Ref: invoice_line."quote_line" > quote_line.id
+Ref: invoice_line."component" > fee_component.id
+Ref: payment."request" > request.id
+Ref: payment."job" > job.id
+Ref: payment."receiver" > staff.id
+Ref: payment."proof" > asset.id
+Ref: payment."verifier" > staff.id
+Ref: allocation."payment" > payment.id
+Ref: allocation."invoice_line" > invoice_line.id
+Ref: allocation."component" > fee_component.id
+Ref: allocation."quote" > quotation.id
+Ref: allocation."reversed_by" > allocation.id
+Ref: adjustment."invoice" > invoice.id
+Ref: adjustment."payment" > payment.id
+Ref: adjustment."evidence" > asset.id
+Ref: cash_batch."agent" > staff.id
+Ref: cash_batch."reviewer" > staff.id
+Ref: cash_entry."batch" > cash_batch.id
+Ref: cash_entry."payment" - payment.id
+Ref: expense."job" > job.id
+Ref: expense."purchase" > purchase.id
+Ref: expense."provider" > provider.id
+Ref: expense."category" > lookup.id
+Ref: expense."evidence" > asset.id
+Ref: settlement."provider" > provider.id
+Ref: settlement."proof" > asset.id
+Ref: settlement_item."settlement" > settlement.id
+Ref: settlement_item."expense" > expense.id
+Ref: asset."owner" > principal.id
+Ref: asset."previous" > asset.id
+Ref: attachment."asset" > asset.id
+Ref: milestone."job" > job.id
+Ref: milestone."publisher" > staff.id
+Ref: notification."customer" > customer.id
+Ref: notification."request" > request.id
+Ref: notification."milestone" > milestone.id
+Ref: audit_event."actor" > principal.id
+Ref: export_job."staff" > staff.id
+Ref: export_job."asset" > asset.id
+Ref: push_device."actor" > principal.id
+Ref: push_device."session" > session_record.id
+Ref: sync_item."staff" > staff.id
+Ref: delegation_intent."owner" > customer.id
+Ref: delegation_intent."vehicle" > vehicle.id
+Ref: delegation_intent."request" - request.id
+Ref: location_authority."vehicle" > vehicle.id
+Ref: location_authority."unit" > fleet_unit.id
+Ref: location_authority."authorized_by" > staff.id
+Ref: callback_window."job" - job.id
+Ref: callback_window."policy" > policy.id
+Ref: invitation."actor" > principal.id

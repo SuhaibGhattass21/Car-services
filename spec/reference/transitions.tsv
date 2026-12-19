@@ -1,0 +1,178 @@
+table	from	to	guard
+request	submitted	review	intake received
+request	review	fees	Operations accepts
+request	review	declined	unserviceable
+request	fees	held	deposit pending
+request	held	fees	recheck current terms
+request	fees	confirmed	all gates satisfied
+request	held	confirmed	funds verified and gates satisfied
+request	submitted	cancelled	pre-dispatch cancellation
+request	review	cancelled	customer cancels
+request	fees	cancelled	customer cancels
+request	held	cancelled	authorized termination
+job	confirmed	active	execution begins
+job	active	ready	independent QC clearance
+job	ready	active	corrective work needed
+job	ready	released	settlement and applicable handover
+job	released	closed	record completion
+job	confirmed	terminated	authorized stop
+job	active	terminated	authorized stop and settlement
+job	closed	active	D04 reopen
+task	queued	claimed	eligible claimant
+task	claimed	submitted	evidence attached
+task	submitted	returned	manager rejects
+task	returned	claimed	correction claim
+task	submitted	approved	manager accepts
+task	claimed	queued	suspension or reassignment
+task	queued	cancelled	scope cancelled
+quotation	draft	review	submit scope
+quotation	review	draft	correction
+quotation	review	approved	Finance approves
+quotation	approved	published	Operations publishes
+quotation	published	accepted	exact OTP confirmation
+quotation	published	declined	owner declines
+quotation	published	expired	validity elapsed
+quotation	published	invalidated	scope price or availability changes
+work_order	pending	authorized	accepted scope and gates
+work_order	authorized	in_progress	start approved work
+work_order	in_progress	completed	tests recorded
+work_order	pending	cancelled	declined scope
+work_order	authorized	cancelled	authorized stop
+work_order	in_progress	cancelled	controlled termination
+dispatch	assigned	accepted	agent confirms
+dispatch	accepted	arrived	arrival recorded
+dispatch	arrived	completed	evidence submitted
+dispatch	assigned	failed	no show
+dispatch	accepted	failed	unable to arrive
+dispatch	assigned	cancelled	withdrawn
+dispatch	arrived	failed	unsafe or unsuccessful
+handover	draft	pending	evidence sealed
+handover	pending	verified	all gates and review
+handover	pending	returned	missing or changed evidence
+handover	returned	draft	prepare corrected packet
+leg	planned	authorized	fees and custody
+leg	authorized	moving	approved departure
+leg	moving	arrived	location recorded
+leg	arrived	completed	receipt verified
+leg	planned	cancelled	withdrawn
+leg	authorized	cancelled	authorized stop
+purchase	draft	approved	authorized order
+purchase	approved	ordered	supplier commitment
+purchase	ordered	partial	partial receipts
+purchase	partial	received	complete quantities
+purchase	ordered	received	complete delivery
+purchase	received	closed	reconciliation
+purchase	draft	cancelled	withdrawn
+purchase	approved	draft	revision and review
+qc_report	draft	pass	criteria satisfied
+qc_report	draft	fail	corrective order and hold
+qc_report	draft	conditional	noncritical findings only
+invoice	draft	issued	Finance issues
+invoice	issued	settled	verified balance zero
+invoice	issued	superseded	authorized replacement
+payment	pending	verified	Finance validates
+payment	pending	rejected	bad proof or duplicate
+adjustment	requested	approved	two distinct approvals
+adjustment	requested	rejected	review refused
+adjustment	approved	paid	refund proof
+adjustment	approved	applied	credit or debit posted
+support_case	open	review	assigned assessment
+support_case	review	resolved	decision recorded
+support_case	resolved	closed	outcome communicated
+tracking	active	interrupted	signal unavailable
+tracking	interrupted	active	fresh reading
+tracking	active	ended	authorized end
+tracking	interrupted	ended	scope ended
+principal	pending	active	verified activation
+principal	active	suspended	suspend staff
+principal	active	closed	reviewed deactivation
+principal	suspended	closed	confirmed separation
+shift	planned	active	valid check-in
+shift	active	completed	close shift
+shift	planned	cancelled	cancel or reassign
+attendance	open	submitted	check-out
+attendance	submitted	approved	manager review
+attendance	submitted	returned	correction requested
+attendance	returned	submitted	employee correction
+leave_request	pending	approved	manager accepts
+leave_request	pending	rejected	reason recorded
+leave_request	pending	cancelled	staff withdraws
+training	assigned	completed	evidence submitted
+training	completed	verified	HR validates
+training	verified	expired	expiry reached
+policy	draft	approved	authorized sign-off
+policy	approved	retired	superseded or deactivated
+policy	draft	retired	abandoned
+template	draft	published	validate fields and version
+template	published	retired	replace or deactivate
+template	draft	retired	abandoned
+fee_offer	draft	approved	Finance approval
+fee_offer	draft	rejected	return to Operations
+fee_offer	draft	superseded	Finance revises
+fee_offer	approved	published	Operations publishes
+fee_offer	approved	superseded	replaces pending terms
+fee_offer	published	accepted	customer authorization
+fee_offer	published	superseded	new revision
+fee_offer	published	rejected	customer decline
+appointment	requested	confirmed	Operations confirms
+appointment	confirmed	rescheduled	change requested
+appointment	rescheduled	confirmed	Operations reconfirms
+appointment	requested	cancelled	withdrawn
+appointment	confirmed	cancelled	before dispatch
+appointment	rescheduled	cancelled	withdrawn
+appointment	confirmed	completed	visit completed
+exception_record	pending	approved	required votes received
+exception_record	pending	rejected	approval refused
+exception_record	approved	applied	recheck exact action
+custody	pending	held	verified receipt
+custody	held	returned	verified final handover
+reservation	booked	released	resource freed
+reservation	booked	cancelled	scope changed
+diagnosis	draft	submitted	findings ready
+diagnosis	submitted	validated	technical approval
+diagnosis	submitted	returned	correction required
+diagnosis	returned	draft	revise findings
+diagnosis	submitted	reassigned	new workshop
+part_request	requested	sourcing	Procurement starts
+part_request	sourcing	available	compatible offer
+part_request	sourcing	unavailable	no valid offer
+part_request	unavailable	available	supply confirmed
+part_request	available	unavailable	offer withdrawn
+part_request	available	ordered	all approvals valid
+part_request	ordered	issued	receipt and issue
+part_request	requested	cancelled	scope removed
+part_request	sourcing	cancelled	scope removed
+part_request	available	cancelled	scope removed
+part_request	unavailable	cancelled	scope removed
+release_exception	pending	accepted	triple consent
+release_exception	pending	declined	consent refused
+delivery	planned	rescheduled	new appointment
+delivery	planned	failed	refused or unreachable
+delivery	failed	rescheduled	retained and rebooked
+delivery	rescheduled	failed	new attempt fails
+delivery	planned	completed	verified return
+delivery	rescheduled	completed	verified return
+cash_batch	submitted	settled	matched by Finance
+cash_batch	submitted	disputed	discrepancy
+cash_batch	disputed	settled	reconciled with proof
+expense	draft	approved	evidence approved
+expense	draft	disputed	inconsistent proof
+expense	disputed	approved	discrepancy resolved
+expense	disputed	void	withdrawn
+expense	draft	void	abandoned
+settlement	pending	approved	manager approves
+settlement	approved	paid	payment evidenced
+settlement	paid	reversed	approved reversal
+asset	pending	quarantined	upload verified
+asset	pending	rejected	checksum mismatch
+asset	quarantined	clean	scan passed
+asset	quarantined	rejected	unsafe file
+asset	clean	archived	superseded and retained
+notification	pending	sent	provider accepted
+notification	pending	failed	delivery error
+notification	failed	pending	retry authorized
+notification	sent	read	customer opens
+export_job	queued	running	worker starts
+export_job	running	ready	authorized artifact
+export_job	running	failed	generation error
+export_job	ready	expired	grant expires

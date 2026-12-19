@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant P0 as Worker
+    participant P1 as Queue
+    participant P2 as Policy
+    participant P3 as Manager
+    participant P4 as Successor
+    P0->>P1: Claim task with replay key and version
+    P1->>P2: Validate employment, role and workload
+    P2->>P1: Eligible claim or deny
+    P1->>P0: Single lock winner or conflict
+    P0->>P3: Submit output and supporting evidence
+    P3->>P1: If rejected, return to original queue with reason
+    P1->>P0: Correct and resubmit
+    P3->>P1: Approve exact revision
+    P1->>P4: Route after prerequisites, once per dependency

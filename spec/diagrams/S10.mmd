@@ -1,0 +1,14 @@
+sequenceDiagram
+    autonumber
+    participant P0 as Operations
+    participant P1 as CRM
+    participant P2 as Owner
+    participant P3 as Reviewer
+    P0->>P1: Record verified return or non-custody closure
+    P1->>P2: Feedback invitation and priority window
+    P2->>P1: Report recurring issue
+    P1->>P0: Route matched priority callback within 14 days
+    P0->>P3: Assess terms of actual provider coverage
+    P3->>P1: Record eligibility and decision
+    P1->>P0: If required create linked corrective job
+    P0->>P2: Publish any new billable scope for consent

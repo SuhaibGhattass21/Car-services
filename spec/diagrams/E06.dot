@@ -1,0 +1,24 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=LR,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"task" [shape=record,label="{task|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\ldepartment  uuid\lrole  uuid\lrequest  uuid ?\ljob  uuid ?\lwork  uuid ?\lkind  text\ltarget_type  text\ltarget  uuid\lowner  uuid ?\lclaimed  timestamptz ?\ldue  timestamptz ?\lfinished  timestamptz ?\lstate  text\l}"];
+"task_link" [shape=record,label="{task_link|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lpredecessor  uuid\lsuccessor  uuid\lmode  text\lauthorized_by  uuid ?\l}"];
+"approval" [shape=record,label="{approval|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\ltarget_type  text\ltarget  uuid\lrevision  integer\laction  text\ldepartment  uuid\lvoter  uuid\lcapacity  text\ldecision  text\lreason  text ?\lvoted_at  timestamptz\l}"];
+"exception_record" [shape=record,label="{exception_record|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\ltarget_type  text\ltarget  uuid\lrevision  integer\laction  text\lrequester  uuid\lreason  text\levidence  uuid ?\lstate  text\l}"];
+"transition" [shape=record,label="{transition|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\ltarget_type  text\ltarget  uuid\lprevious  text ?\lcurrent  text\lreason  text ?\lactor  uuid ?\loccurred  timestamptz\lcorrelation  uuid\l}"];
+"task" -> "department" [label="department",style=solid];
+"task" -> "role" [label="role",style=solid];
+"task" -> "request" [label="request",style=dashed];
+"task" -> "job" [label="job",style=dashed];
+"task" -> "work_order" [label="work",style=dashed];
+"task" -> "staff" [label="owner",style=dashed];
+"task_link" -> "task" [label="predecessor",style=solid];
+"task_link" -> "task" [label="successor",style=solid];
+"task_link" -> "staff" [label="authorized_by",style=dashed];
+"approval" -> "department" [label="department",style=solid];
+"approval" -> "staff" [label="voter",style=solid];
+"exception_record" -> "staff" [label="requester",style=solid];
+"exception_record" -> "asset" [label="evidence",style=dashed];
+"transition" -> "principal" [label="actor",style=dashed];
+}

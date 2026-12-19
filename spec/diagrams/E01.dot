@@ -1,0 +1,20 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=LR,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"principal" [shape=record,label="{principal|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lkind  text\lphone  varchar(16) ?\llogin  text ?\lemail  text ?\lpassword_hash  text ?\lmfa_secret_cipher  text ?\lverified_at  timestamptz ?\lstate  text\l}"];
+"session_record" [shape=record,label="{session_record|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lactor  uuid\ldevice  text\ltoken_hash  text\lexpires_at  timestamptz\lrevoked_at  timestamptz ?\lmfa_at  timestamptz ?\l}"];
+"challenge" [shape=record,label="{challenge|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lactor  uuid ?\lphone  varchar(16)\lpurpose  text\ltarget  uuid ?\lrevision  integer ?\ldigest  text ?\lcode_hash  text\lexpires_at  timestamptz\lattempts  integer\lconsumed_at  timestamptz ?\l}"];
+"department" [shape=record,label="{department|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lcode  text\lname_ar  text\lname_en  text\lactive  boolean\l}"];
+"role" [shape=record,label="{role|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lcode  text\ldepartment  uuid ?\llabel  text\lactive  boolean\l}"];
+"grant_rule" [shape=record,label="{grant_rule|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lrole  uuid\loperation  text\lscope  text\lactive  boolean\l}"];
+"staff_role" [shape=record,label="{staff_role|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lstaff  uuid\lrole  uuid\lstarts  timestamptz\lends  timestamptz ?\l}"];
+"invitation" [shape=record,label="{invitation|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lactor  uuid\lpurpose  text\ltoken_hash  text\lexpires_at  timestamptz\lused_at  timestamptz ?\l}"];
+"session_record" -> "principal" [label="actor",style=solid];
+"challenge" -> "principal" [label="actor",style=dashed];
+"role" -> "department" [label="department",style=dashed];
+"grant_rule" -> "role" [label="role",style=solid];
+"staff_role" -> "staff" [label="staff",style=solid];
+"staff_role" -> "role" [label="role",style=solid];
+"invitation" -> "principal" [label="actor",style=solid];
+}

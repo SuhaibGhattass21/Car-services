@@ -1,0 +1,15 @@
+sequenceDiagram
+    autonumber
+    participant P0 as Owner
+    participant P1 as Support
+    participant P2 as Admin
+    participant P3 as Database
+    participant P4 as Access
+    participant P5 as New owner
+    P0->>P1: Submit ownership change and consent evidence
+    P1->>P2: Verify vehicle, current relationship and disputes
+    P2->>P3: Lock normalized vehicle and end old relationship
+    P2->>P3: Open new ownership and explicit history grants
+    P3->>P4: Revoke obsolete relationship access
+    P5->>P4: Request history
+    P4->>P5: Consented service information only

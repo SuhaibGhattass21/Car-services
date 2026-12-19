@@ -1,0 +1,14 @@
+stage	title	modules	first	proof
+00	Foundation	04	get_catalog_lookups	Fresh checkout, repeat migrations, HTTP/worker checks, grants and recovery
+01	Identity and authority	01	post_auth_staff	Separate user and staff paths, OTP replay, session expiry, denial, role and object access
+02	Core workflow and evidence	06 15	post_tasks_id_claim	Deduplication, atomic transitions, manager return, dual control, private assets, retryable outbox
+03	People and catalog	02 04	post_staff	Shift conflicts, translations, versioned forms, effective policy and denied inactive services
+04	Customer and vehicles	03	post_vehicles	Duplicate plate, one-job delegation, ownership history, retention review
+05	Initial commercial flow	05 13	post_emergency	Guest OTP, fee, deposit, hold, conversion and cancellation with no double posting
+06	Field and custody	07 08	post_jobs_id_dispatch	District, offline conflict, separate GPS, transfer, signing and failed tow
+07	Workshop and quotation	09 10	post_diagnoses	Scheduling conflict, non-invasive diagnosis, offer version OTP, add-on, rejection
+08	Procurement and work	11	post_purchases	Cost approval, missing quantity, substitution, receipt, return, issue and hold
+09	Quality and closing	12 13	post_work_orders_id_qc	Critical failure, corrective idempotency, noncritical consent, shared settlement and handover
+10	Support and reporting	14 15	post_exports	14-day callback, provider claim, ledgers, D04, accountant and redacted analytics
+11	Release candidate	-	-	22 acceptance journeys, all route evidence, isolation, load, restore, rollback, sign-off
+12	Production	-	-	Reviewed Terraform, immutable deployment, monitoring, smoke, alert and rollback drill

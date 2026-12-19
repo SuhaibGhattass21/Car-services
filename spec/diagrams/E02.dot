@@ -1,0 +1,28 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=LR,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"staff" [shape=record,label="{staff|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lactor  uuid\lemployee_no  text\lfull_name  text\lphone  varchar(16)\lcontact  text ?\ldepartment  uuid\lmanager  uuid ?\ljob_title  text\lemployment  text\lstart_date  date\lend_date  date ?\lactive  boolean\l}"];
+"shift" [shape=record,label="{shift|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lstaff  uuid\lstarts  timestamptz\lends  timestamptz\lstate  text\l}"];
+"attendance" [shape=record,label="{attendance|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lshift  uuid\lcheck_in  timestamptz\lcheck_out  timestamptz ?\lreviewer  uuid ?\lstate  text\l}"];
+"leave_request" [shape=record,label="{leave_request|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lstaff  uuid\lstarts  timestamptz\lends  timestamptz\lcategory  text\lreason  text ?\lreviewer  uuid ?\lstate  text\l}"];
+"training" [shape=record,label="{training|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lstaff  uuid\lcategory  text\lskill  text\ltrainer  text ?\lcompleted  timestamptz ?\lexpires  timestamptz ?\lproof  uuid ?\lverifier  uuid ?\lstate  text\l}"];
+"evaluation" [shape=record,label="{evaluation|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lstaff  uuid\lreviewer  uuid\lstarts  date\lends  date\ltask_count  integer\lcomments  text\l}"];
+"delegation" [shape=record,label="{delegation|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\ldepartment  uuid\lmanager  uuid\ldelegate  uuid\lstarts  timestamptz\lends  timestamptz\lreason  text\l}"];
+"staff" -> "principal" [label="actor",style=solid];
+"staff" -> "department" [label="department",style=solid];
+"staff" -> "staff" [label="manager",style=dashed];
+"shift" -> "staff" [label="staff",style=solid];
+"attendance" -> "shift" [label="shift",style=solid];
+"attendance" -> "staff" [label="reviewer",style=dashed];
+"leave_request" -> "staff" [label="staff",style=solid];
+"leave_request" -> "staff" [label="reviewer",style=dashed];
+"training" -> "staff" [label="staff",style=solid];
+"training" -> "asset" [label="proof",style=dashed];
+"training" -> "staff" [label="verifier",style=dashed];
+"evaluation" -> "staff" [label="staff",style=solid];
+"evaluation" -> "staff" [label="reviewer",style=solid];
+"delegation" -> "department" [label="department",style=solid];
+"delegation" -> "staff" [label="manager",style=solid];
+"delegation" -> "staff" [label="delegate",style=solid];
+}

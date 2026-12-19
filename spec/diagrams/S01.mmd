@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    participant P0 as Guest
+    participant P1 as Intake
+    participant P2 as Operations
+    participant P3 as Finance
+    participant P4 as Field
+    P0->>P1: Submit emergency request and optional observations
+    P1->>P0: Opaque request ID and contact challenge
+    P0->>P1: Verify phone for scoped capability
+    P1->>P2: Triage and technical verification if needed
+    P2->>P3: Propose arrival fee and deposit
+    P3->>P2: Approve version or return for change
+    P2->>P0: Publish initial charge
+    P0->>P1: Accept current fee by dispatch OTP
+    P0->>P3: Supply proof if deposit required
+    P3->>P1: Verify receipt or place on hold
+    P1->>P2: Convert once when all gates pass
+    P2->>P4: Assign eligible local team

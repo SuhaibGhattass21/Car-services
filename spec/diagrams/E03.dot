@@ -1,0 +1,35 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=LR,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"customer" [shape=record,label="{customer|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lactor  uuid\lfull_name  text\lsource  text\lregistered_at  timestamptz\l}"];
+"address" [shape=record,label="{address|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lcustomer  uuid\llabel  text\ldetail  text\lcontact  text ?\lphone  varchar(16) ?\llat  numeric(9,6) ?\llon  numeric(9,6) ?\lpreferred  boolean\l}"];
+"vehicle" [shape=record,label="{vehicle|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lmake  uuid\lmodel  uuid\lmodel_year  integer\lplate  text\lnormalized_plate  text\lcolor  uuid ?\lvin  text ?\lmileage  integer ?\lnotes  text ?\l}"];
+"ownership" [shape=record,label="{ownership|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lcustomer  uuid\lvehicle  uuid\lstarts  timestamptz\lends  timestamptz ?\ldeclaration  timestamptz\lverified_by  uuid ?\lconsent  uuid ?\l}"];
+"history_share" [shape=record,label="{history_share|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lownership  uuid\loriginal_job  uuid\lconsent  uuid\l}"];
+"representative" [shape=record,label="{representative|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lowner  uuid\lrequest  uuid\lname  text\lphone  varchar(16)\ldelegate  uuid ?\lcan_request  boolean\lpickup  boolean\lcollection  boolean\lauthorized_at  timestamptz\lrevoked_at  timestamptz ?\l}"];
+"interaction" [shape=record,label="{interaction|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lcustomer  uuid ?\lrequest  uuid ?\ljob  uuid ?\lagent  uuid\lchannel  text\ldirection  text\loccurred  timestamptz\lsummary  text\loutcome  text\lfollow_up  timestamptz ?\lvisibility  text\lcompleted  timestamptz ?\l}"];
+"delegation_intent" [shape=record,label="{delegation_intent|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lowner  uuid\lvehicle  uuid\lname  text\lphone  varchar(16)\lpickup  boolean\lcollection  boolean\lrequest  uuid ?\lrevoked  timestamptz ?\l}"];
+"customer" -> "principal" [label="actor",style=solid];
+"address" -> "customer" [label="customer",style=solid];
+"vehicle" -> "lookup" [label="make",style=solid];
+"vehicle" -> "lookup" [label="model",style=solid];
+"vehicle" -> "lookup" [label="color",style=dashed];
+"ownership" -> "customer" [label="customer",style=solid];
+"ownership" -> "vehicle" [label="vehicle",style=solid];
+"ownership" -> "staff" [label="verified_by",style=dashed];
+"ownership" -> "asset" [label="consent",style=dashed];
+"history_share" -> "ownership" [label="ownership",style=solid];
+"history_share" -> "job" [label="original_job",style=solid];
+"history_share" -> "asset" [label="consent",style=solid];
+"representative" -> "customer" [label="owner",style=solid];
+"representative" -> "request" [label="request",style=solid];
+"representative" -> "principal" [label="delegate",style=dashed];
+"interaction" -> "customer" [label="customer",style=dashed];
+"interaction" -> "request" [label="request",style=dashed];
+"interaction" -> "job" [label="job",style=dashed];
+"interaction" -> "staff" [label="agent",style=solid];
+"delegation_intent" -> "customer" [label="owner",style=solid];
+"delegation_intent" -> "vehicle" [label="vehicle",style=solid];
+"delegation_intent" -> "request" [label="request",style=dashed];
+}

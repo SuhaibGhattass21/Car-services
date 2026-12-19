@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    participant P0 as Workshop
+    participant P1 as QC
+    participant P2 as Operations
+    participant P3 as Owner
+    participant P4 as Finance
+    P0->>P1: Completed work and service-specific test evidence
+    P1->>P2: Failed report atomically creates corrective order
+    P2->>P0: Select original or other workshop
+    P0->>P1: Complete correction and submit for inspection
+    P1->>P2: Pass or documented non-critical review
+    P2->>P3: Obtain exception consent if applicable
+    P2->>P4: Lock chain and verify all linked job balances
+    P4->>P2: Block on any outstanding applicable amount
+    P3->>P2: Complete independent signatures after payment
+    P2->>P3: Verify evidence and release once

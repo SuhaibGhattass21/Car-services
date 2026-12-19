@@ -1,0 +1,18 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=LR,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"quotation" [shape=record,label="{quotation|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\ljob  uuid\lref  text\lrevision  integer\lprevious  uuid ?\lkind  text\lpolicy  uuid\loffer  uuid ?\lexpires  timestamptz\lissued  timestamptz ?\lterms  text\lcurrency  char(3)\lcost_basis  bigint\lfixed  bigint\lrate  numeric(12,8)\lminimum  bigint\lcompany_fee  bigint\ldiscount  bigint\ltotal  bigint\ldeposit  bigint\ldigest  text ?\lstate  text\l}"];
+"quote_line" [shape=record,label="{quote_line|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lquote  uuid\lwork  uuid\lpart  uuid ?\lkind  text\ldescription  text\lqty  numeric(16,4)\lunit  text\lcost  bigint\lselling  bigint\ldiscount  bigint\lfee  bigint\ltotal  bigint\lbrand  text ?\lcondition  text ?\lwarranty  text ?\l}"];
+"quote_acceptance" [shape=record,label="{quote_acceptance|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lquote  uuid\lcustomer  uuid\lchallenge  uuid\ldigest  text\laccepted  timestamptz\l}"];
+"quotation" -> "job" [label="job",style=solid];
+"quotation" -> "quotation" [label="previous",style=dashed];
+"quotation" -> "policy" [label="policy",style=solid];
+"quotation" -> "fee_offer" [label="offer",style=dashed];
+"quote_line" -> "quotation" [label="quote",style=solid];
+"quote_line" -> "work_order" [label="work",style=solid];
+"quote_line" -> "part_request" [label="part",style=dashed];
+"quote_acceptance" -> "quotation" [label="quote",style=solid];
+"quote_acceptance" -> "customer" [label="customer",style=solid];
+"quote_acceptance" -> "challenge" [label="challenge",style=solid];
+}

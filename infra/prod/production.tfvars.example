@@ -1,0 +1,7 @@
+account_id = "REPLACE_12_DIGITS"
+oidc_arn = "REPLACE_FROM_BOOTSTRAP"
+github_repository = "REPLACE_ORG/REPLACE_REPO"
+hostname = "api.example.invalid"
+alert_email = "oncall@example.invalid"
+budget_usd = 200
+certificate_ready = false

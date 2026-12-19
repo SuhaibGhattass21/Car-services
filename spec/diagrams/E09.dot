@@ -1,0 +1,31 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=LR,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"provider" [shape=record,label="{provider|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lname  text\lkind  text\linternal  boolean\lphone  varchar(16)\laddress  text\llat  numeric(9,6) ?\llon  numeric(9,6) ?\lcontacts  jsonb\lcapabilities  jsonb\lpricing  text ?\lterms  text ?\lcontract  uuid ?\lavailability  text ?\lrating  numeric(16,4) ?\lactive  boolean\l}"];
+"compatibility" [shape=record,label="{compatibility|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lprovider  uuid\lmake  uuid\lmodel  uuid ?\lcategory  uuid ?\lspecification  text ?\l}"];
+"resource" [shape=record,label="{resource|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lworkshop  uuid\lkind  text\lstaff  uuid ?\llabel  text\lspecialty  text\lavailable  boolean\l}"];
+"reservation" [shape=record,label="{reservation|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lwork  uuid\lresource  uuid\lstarts  timestamptz\lends  timestamptz\lpriority  integer\lstate  text\l}"];
+"diagnosis" [shape=record,label="{diagnosis|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lwork  uuid\lworkshop  uuid ?\lauthor  uuid\lform  uuid\lsymptoms  text\lfindings  text\lcomponents  jsonb\lproposed  text\llabor  bigint\lseverity  text\leta  timestamptz\lnotes  text ?\lstate  text\l}"];
+"repair_log" [shape=record,label="{repair_log|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lwork  uuid\ltechnician  uuid\lprovider  uuid ?\lperformed  text\ltests  text\lresult  text\lcompleted  timestamptz\lrating  integer ?\loutcome  text ?\l}"];
+"internal_feedback" [shape=record,label="{internal_feedback|id  uuid\lversion  integer\lcreated_at  timestamptz\lupdated_at  timestamptz\lwork  uuid\lworkshop  uuid\lauthor  uuid\lfindings  text\lrecommendations  text ?\lrecorded  timestamptz\l}"];
+"provider" -> "asset" [label="contract",style=dashed];
+"compatibility" -> "provider" [label="provider",style=solid];
+"compatibility" -> "lookup" [label="make",style=solid];
+"compatibility" -> "lookup" [label="model",style=dashed];
+"compatibility" -> "lookup" [label="category",style=dashed];
+"resource" -> "provider" [label="workshop",style=solid];
+"resource" -> "staff" [label="staff",style=dashed];
+"reservation" -> "work_order" [label="work",style=solid];
+"reservation" -> "resource" [label="resource",style=solid];
+"diagnosis" -> "work_order" [label="work",style=solid];
+"diagnosis" -> "provider" [label="workshop",style=dashed];
+"diagnosis" -> "staff" [label="author",style=solid];
+"diagnosis" -> "submission" [label="form",style=solid];
+"repair_log" -> "work_order" [label="work",style=solid];
+"repair_log" -> "staff" [label="technician",style=solid];
+"repair_log" -> "provider" [label="provider",style=dashed];
+"internal_feedback" -> "work_order" [label="work",style=solid];
+"internal_feedback" -> "provider" [label="workshop",style=solid];
+"internal_feedback" -> "staff" [label="author",style=solid];
+}

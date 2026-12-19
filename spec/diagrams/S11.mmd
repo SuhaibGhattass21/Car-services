@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant P0 as Workshop
+    participant P1 as Operations
+    participant P2 as API
+    participant P3 as Database
+    participant P4 as Worker
+    participant P5 as Provider
+    participant P6 as Owner
+    P0->>P1: Restricted report and ordinary job progress
+    P1->>P2: Approve and publish customer-safe milestone
+    P2->>P3: Commit milestone, audit and outbox
+    P3->>P4: Claim committed event
+    P4->>P5: Send approved template with dedupe key
+    P5->>P4: Receipt or transient error
+    P4->>P3: Record result or schedule controlled retry
+    P6->>P2: Poll timeline after last cursor
+    P2->>P6: Published projection only

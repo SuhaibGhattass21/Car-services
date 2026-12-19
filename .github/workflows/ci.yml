@@ -1,0 +1,70 @@
+name: backend-ci
+on: [push, pull_request, workflow_call]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check repository for secrets
+        run: docker run --rm -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.2 git /repo --redact --no-banner
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=high
+      - run: sha256sum -c ops/certs.sha256
+      - run: npm run check
+      - name: Require compatibility notes for changed existing contracts
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/contract-diff.mjs "$BASE"
+      - name: Validate contracts, field references and sample requests
+        run: |
+          python3 -m venv .agent/venv
+          .agent/venv/bin/pip install -q jsonschema==4.25.1
+          .agent/venv/bin/python spec/verify.py
+      - name: Create isolated databases
+        run: |
+          npm run setup
+          docker compose --profile app config -q
+          docker compose up -d --wait postgres redis
+      - name: Bootstrap, migrate twice and verify grants
+        run: |
+          npm run bootstrap
+          npm run migrate
+          npm run migrate
+          npm run grants
+      - run: npm run integration
+      - run: npm run e2e
+      - run: bash scripts/restore.sh
+      - name: Build and smoke-test the containers
+        run: |
+          docker compose --profile app up -d --build api worker
+          curl --fail --retry 15 --retry-delay 2 --retry-all-errors http://127.0.0.1:3000/api/v1/health/ready
+          docker compose exec -T worker node -e "fetch('http://127.0.0.1:3001/ready').then(r=>process.exit(r.ok?0:1))"
+      - if: always()
+        run: if test -f .env; then docker compose --profile app down -v; fi
+  infrastructure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+        with:
+          terraform_version: 1.13.5
+      - run: |
+          terraform fmt -check -recursive infra
+          for dir in infra/bootstrap infra/prod; do
+            terraform -chdir="$dir" init -backend=false -input=false -lockfile=readonly
+            terraform -chdir="$dir" validate
+          done
+          for script in scripts/*.sh; do bash -n "$script"; done

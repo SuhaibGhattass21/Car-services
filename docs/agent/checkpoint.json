@@ -1,0 +1,13 @@
+{
+  "task": "00.99",
+  "status": "active",
+  "done": "Consolidated: removed duplicate Implementation_Kit, 4 source PDFs in spec/source-pdfs, starter flattened to repo root. npm run check passes from root (446 ops, 5 unit tests).",
+  "next": "Install jsonschema and run spec/verify.py; run DB verify via Docker; run CI; close 00.99.",
+  "files": [
+    "README.md"
+  ],
+  "tokens": null,
+  "errors": [],
+  "at": "2026-12-19T01:51:28.055Z",
+  "base": "unavailable"
+}

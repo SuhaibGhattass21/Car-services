@@ -1,0 +1,72 @@
+import { Client, escapeLiteral } from 'pg'
+import { dbConfig, required } from '../platform/config'
+import { files } from './migrations'
+async function run(cmd: string) {
+  if (!['bootstrap', 'migrate', 'grants'].includes(cmd)) throw Error('Invalid database command')
+  const cfg = dbConfig(cmd === 'bootstrap' ? 'admin' : 'migrator')
+  const db = new Client({ ...cfg, connectionTimeoutMillis: 7000 })
+  await db.connect()
+  let step = cmd
+  try {
+    await db.query(
+      "BEGIN; SET LOCAL lock_timeout='10s'; SET LOCAL statement_timeout='120s'; SELECT pg_advisory_xact_lock(2470381)",
+    )
+    if (cmd === 'bootstrap') {
+      const app = required('DB_APP_PASSWORD'),
+        migration = required('DB_MIGRATOR_PASSWORD')
+      if (app === migration || app.length < 24 || migration.length < 24)
+        throw Error('Distinct role passwords required')
+      for (const [role, pwd] of [
+        ['auto_app', app],
+        ['auto_migrator', migration],
+      ]) {
+        if ((await db.query('select 1 from pg_roles where rolname=$1', [role])).rowCount === 0)
+          await db.query(
+            'CREATE ROLE ' +
+              role +
+              ' LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD ' +
+              escapeLiteral(pwd),
+          )
+      }
+      await db.query(
+        'REVOKE ALL ON DATABASE "' +
+          cfg.database +
+          '" FROM PUBLIC; GRANT CONNECT ON DATABASE "' +
+          cfg.database +
+          '" TO auto_app, auto_migrator; REVOKE ALL ON SCHEMA public FROM PUBLIC; GRANT USAGE, CREATE ON SCHEMA public TO auto_migrator; GRANT USAGE ON SCHEMA public TO auto_app',
+      )
+    } else if (cmd === 'migrate') {
+      await db.query(
+        'CREATE TABLE IF NOT EXISTS schema_history(name text primary key,digest text not null,applied_at timestamptz default now())',
+      )
+      const history = (await db.query('SELECT * FROM schema_history ORDER BY name')).rows
+      if (
+        !files.length ||
+        history.some((h, i) => h.name !== files[i]?.name || h.digest !== files[i]?.digest)
+      )
+        throw Error('Migration history drift')
+      for (const f of files.slice(history.length)) {
+        step = f.name
+        await db.query(f.sql)
+        await db.query('INSERT INTO schema_history(name,digest) VALUES($1,$2)', [f.name, f.digest])
+        console.log('Applied', step)
+      }
+    } else {
+      await db.query(
+        'GRANT SELECT,INSERT,UPDATE ON ALL TABLES IN SCHEMA public TO auto_app; GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO auto_app; REVOKE INSERT, UPDATE ON schema_history FROM auto_app; REVOKE UPDATE ON audit_event, approval, quote_acceptance, signature, movement, transition FROM auto_app',
+      )
+    }
+    await db.query('COMMIT')
+    console.log('Committed', cmd)
+  } catch (e) {
+    await db.query('ROLLBACK').catch(() => {})
+    console.error('Failed step', step)
+    throw e
+  } finally {
+    await db.end()
+  }
+}
+run(process.argv[2]).catch((e) => {
+  console.error('DB command failed', e.code || 'CONFIG_OR_HISTORY', e.position || '')
+  process.exitCode = 1
+})

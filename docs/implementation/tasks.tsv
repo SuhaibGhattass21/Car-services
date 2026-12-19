@@ -1,0 +1,189 @@
+id	module	folder	scope	operations	status	evidence
+00.01	04	catalog	catalog	get_catalog_lookups	tested	tests/e2e.test.cjs
+00.99	--	gate	Foundation	-	active	-
+01.01	01	identity	auth-staff	post_auth_staff	planned	-
+01.02	01	identity	auth-activate	post_auth_activate	planned	-
+01.03	01	identity	auth-activation-factor	post_auth_activation_factor	planned	-
+01.04	01	identity	auth-challenges	post_auth_challenges	planned	-
+01.05	01	identity	auth-enroll	post_auth_mfa_enroll	planned	-
+01.06	01	identity	auth-logout	post_auth_logout	planned	-
+01.07	01	identity	auth-me	get_auth_me	planned	-
+01.08	01	identity	auth-recover	post_auth_recover	planned	-
+01.09	01	identity	auth-refresh	post_auth_refresh	planned	-
+01.10	01	identity	auth-reset	post_auth_reset	planned	-
+01.11	01	identity	auth-revoke	post_auth_sessions_id_revoke	planned	-
+01.12	01	identity	auth-sessions	get_auth_sessions	planned	-
+01.13	01	identity	auth-verify	post_auth_verify	planned	-
+01.14	01	identity	departments	get_departments post_departments get_departments_id	planned	-
+01.15	01	identity	grant-rules	get_grant_rules post_grant_rules get_grant_rules_id	planned	-
+01.16	01	identity	identities	post_identities post_identities_id_disable	planned	-
+01.17	01	identity	roles	get_roles post_roles get_roles_id post_roles_id_permissions	planned	-
+01.18	01	identity	staff-roles	get_staff_roles post_staff_roles get_staff_roles_id	planned	-
+01.99	--	gate	Identity and authority	-	planned	-
+02.01	06	workflow	tasks	get_tasks get_tasks_id post_tasks_id_cancel post_tasks_id_claim post_tasks_id_parallel post_tasks_id_reassign post_tasks_id_route post_tasks_id_submit	planned	-
+02.02	06	workflow	approvals	get_approvals post_approvals get_approvals_id	planned	-
+02.03	06	workflow	exception-records	get_exception_records post_exception_records get_exception_records_id post_exception_records_id_apply	planned	-
+02.04	06	workflow	records	post_records_id_archive patch_records_id_metadata	planned	-
+02.05	06	workflow	transitions	get_transitions get_transitions_id	planned	-
+02.06	15	evidence	attachments	get_attachments post_attachments get_attachments_id	planned	-
+02.07	15	evidence	audit-events	get_audit_events get_audit_events_id	planned	-
+02.08	15	evidence	files	post_files_start get_files_id_access post_files_id_complete get_files_id_status	planned	-
+02.09	15	evidence	records	get_records_id_version	planned	-
+02.10	15	evidence	sync	post_sync_field	planned	-
+02.99	--	gate	Core workflow and evidence	-	planned	-
+03.01	02	workforce	staff	get_staff post_staff get_staff_id post_staff_id_suspend	planned	-
+03.02	02	workforce	attendance	get_attendance get_attendance_id post_attendance_id_check_out post_attendance_id_correct post_attendance_id_review	planned	-
+03.03	02	workforce	delegations	get_delegations post_delegations get_delegations_id	planned	-
+03.04	02	workforce	evaluations	get_evaluations post_evaluations get_evaluations_id	planned	-
+03.05	02	workforce	leave-requests	get_leave_requests post_leave_requests get_leave_requests_id post_leave_requests_id_decide post_leave_requests_id_withdraw	planned	-
+03.06	02	workforce	me-attendance	get_me_attendance	planned	-
+03.07	02	workforce	me-roster	get_me_roster	planned	-
+03.08	02	workforce	me-training	get_me_training	planned	-
+03.09	02	workforce	shifts	get_shifts post_shifts get_shifts_id post_shifts_id_cancel post_shifts_id_check_in	planned	-
+03.10	02	workforce	trainings	get_trainings post_trainings get_trainings_id post_trainings_id_complete post_trainings_id_verify	planned	-
+03.11	04	catalog	answers	get_answers get_answers_id	planned	-
+03.12	04	catalog	bundle-items	get_bundle_items post_bundle_items get_bundle_items_id	planned	-
+03.13	04	catalog	catalog	get_catalog get_catalog_id_questions	planned	-
+03.14	04	catalog	eligibilities	get_eligibilities post_eligibilities get_eligibilities_id	planned	-
+03.15	04	catalog	emergency	get_emergency_id_questionnaire	planned	-
+03.16	04	catalog	forms	post_forms post_forms_id_link	planned	-
+03.17	04	catalog	lookups	get_lookups post_lookups get_lookups_id	planned	-
+03.18	04	catalog	policies	get_policies post_policies get_policies_id post_policies_id_approve post_policies_id_retire	planned	-
+03.19	04	catalog	questions	get_questions post_questions get_questions_id	planned	-
+03.20	04	catalog	reference	get_reference_family	planned	-
+03.21	04	catalog	services	get_services post_services get_services_id post_services_id_activate post_services_id_retire	planned	-
+03.22	04	catalog	submissions	get_submissions get_submissions_id	planned	-
+03.23	04	catalog	templates	get_templates post_templates get_templates_id get_templates_id_fields post_templates_id_publish post_templates_id_retire	planned	-
+03.99	--	gate	People and catalog	-	planned	-
+04.01	03	customers	vehicles	get_vehicles post_vehicles get_vehicles_id patch_vehicles_id get_vehicles_id_history get_vehicles_id_technical post_vehicles_id_transfer	planned	-
+04.02	03	customers	addresses	get_addresses post_addresses get_addresses_id post_addresses_id_archive	planned	-
+04.03	03	customers	customers	get_customers post_customers get_customers_id get_customers_id_contact post_customers_id_deactivate	planned	-
+04.04	03	customers	interactions	get_interactions post_interactions get_interactions_id post_interactions_id_complete	planned	-
+04.05	03	customers	me-deletion	get_me_deletion post_me_deletion	planned	-
+04.06	03	customers	me-phone	post_me_phone	planned	-
+04.07	03	customers	me-profile	get_me_profile patch_me_profile	planned	-
+04.08	03	customers	me-representations	get_me_representations	planned	-
+04.09	03	customers	me-vehicles	get_me_vehicles	planned	-
+04.10	03	customers	ownerships	get_ownerships get_ownerships_id	planned	-
+04.11	03	customers	references	post_references_id_merge	planned	-
+04.12	03	customers	representatives	post_representatives_id_revoke post_representatives_prepare	planned	-
+04.13	03	customers	requests-delegate	post_requests_id_delegate	planned	-
+04.99	--	gate	Customer and vehicles	-	planned	-
+05.01	05	jobs	emergency	post_emergency post_emergency_id_contact post_emergency_id_evidence post_emergency_id_resend	planned	-
+05.02	05	jobs	appointments	get_appointments get_appointments_id post_appointments_id_complete post_appointments_id_confirm post_appointments_id_reschedule	planned	-
+05.03	05	jobs	call-center	post_call_center_emergencies	planned	-
+05.04	05	jobs	fee-components	get_fee_components get_fee_components_id	planned	-
+05.05	05	jobs	fee-offers	get_fee_offers get_fee_offers_id post_fee_offers_id_accept post_fee_offers_id_decline post_fee_offers_id_publish post_fee_offers_id_review get_fee_offers_id_summary	planned	-
+05.06	05	jobs	job-holds	get_job_holds get_job_holds_id post_job_holds_id_clear	planned	-
+05.07	05	jobs	jobs	get_jobs	planned	-
+05.08	05	jobs	jobs-close	post_jobs_id_close	planned	-
+05.09	05	jobs	jobs-detail	get_jobs_id	planned	-
+05.10	05	jobs	jobs-documents	get_jobs_id_documents	planned	-
+05.11	05	jobs	jobs-hold	post_jobs_id_hold	planned	-
+05.12	05	jobs	jobs-linked	post_jobs_id_linked	planned	-
+05.13	05	jobs	jobs-reclassify	post_jobs_id_reclassify	planned	-
+05.14	05	jobs	jobs-reopen	post_jobs_id_reopen	planned	-
+05.15	05	jobs	jobs-service-report	get_jobs_id_service_report	planned	-
+05.16	05	jobs	jobs-terminate	post_jobs_id_terminate	planned	-
+05.17	05	jobs	jobs-work-orders	post_jobs_id_work_orders	planned	-
+05.18	05	jobs	me-jobs	get_me_jobs	planned	-
+05.19	05	jobs	me-requests	get_me_requests	planned	-
+05.20	05	jobs	request-items	get_request_items get_request_items_id	planned	-
+05.21	05	jobs	requests	get_requests post_requests	planned	-
+05.22	05	jobs	requests-appointment	get_requests_id_appointment	planned	-
+05.23	05	jobs	requests-appointments	post_requests_id_appointments	planned	-
+05.24	05	jobs	requests-cancel	post_requests_id_cancel	planned	-
+05.25	05	jobs	requests-classify	post_requests_id_classify	planned	-
+05.26	05	jobs	requests-confirm	post_requests_id_confirm	planned	-
+05.27	05	jobs	requests-conversion	get_requests_id_conversion	planned	-
+05.28	05	jobs	requests-decide	post_requests_id_decide	planned	-
+05.29	05	jobs	requests-detail	get_requests_id	planned	-
+05.30	05	jobs	requests-items	get_requests_id_items	planned	-
+05.31	05	jobs	requests-offer	get_requests_id_offer	planned	-
+05.32	05	jobs	requests-offers	post_requests_id_offers	planned	-
+05.33	05	jobs	requests-payment-proof	post_requests_id_payment_proof	planned	-
+05.34	05	jobs	requests-status	get_requests_id_status	planned	-
+05.35	05	jobs	requests-triage	post_requests_id_triage	planned	-
+05.36	05	jobs	requests-verify-contact	post_requests_id_verify_contact	planned	-
+05.37	05	jobs	triages	get_triages get_triages_id	planned	-
+05.38	05	jobs	work-orders	get_work_orders get_work_orders_id	planned	-
+05.39	13	payments	payments	get_payments post_payments get_payments_id post_payments_id_allocate get_payments_id_status post_payments_id_verify	planned	-
+05.99	--	gate	Initial commercial flow	-	planned	-
+06.01	07	dispatch	jobs-dispatch	post_jobs_id_dispatch	planned	-
+06.02	07	dispatch	delays	get_delays post_delays get_delays_id	planned	-
+06.03	07	dispatch	dispatches	get_dispatches get_dispatches_id post_dispatches_id_status	planned	-
+06.04	07	dispatch	districts	get_districts post_districts get_districts_id get_districts_id_eligible	planned	-
+06.05	07	dispatch	field	get_field_assignments get_field_assignments_id_brief get_field_assignments_id_work	planned	-
+06.06	07	dispatch	field-reports	get_field_reports post_field_reports get_field_reports_id post_field_reports_id_tow_decision	planned	-
+06.07	07	dispatch	fleet-events	get_fleet_events post_fleet_events get_fleet_events_id	planned	-
+06.08	07	dispatch	fleet-units	get_fleet_units post_fleet_units get_fleet_units_id	planned	-
+06.09	07	dispatch	team-members	get_team_members post_team_members get_team_members_id	planned	-
+06.10	07	dispatch	teams	get_teams post_teams get_teams_id post_teams_id_availability post_teams_id_district post_teams_id_members	planned	-
+06.11	08	custody	custodies	get_custodies get_custodies_id post_custodies_id_handovers	planned	-
+06.12	08	custody	field	get_field_legs	planned	-
+06.13	08	custody	fleet	get_fleet_map	planned	-
+06.14	08	custody	handovers	get_handovers get_handovers_id get_handovers_id_packet post_handovers_id_sign post_handovers_id_submit get_handovers_id_summary post_handovers_id_verify	planned	-
+06.15	08	custody	jobs-custody	post_jobs_id_custody	planned	-
+06.16	08	custody	jobs-handovers	get_jobs_id_handovers	planned	-
+06.17	08	custody	jobs-location	get_jobs_id_location	planned	-
+06.18	08	custody	legs	get_legs post_legs get_legs_id post_legs_id_transition	planned	-
+06.19	08	custody	signatures	get_signatures get_signatures_id	planned	-
+06.20	08	custody	track-sources	post_track_sources_id_authorize	planned	-
+06.21	08	custody	tracking	get_tracking post_tracking get_tracking_id post_tracking_id_end get_tracking_id_positions post_tracking_id_positions	planned	-
+06.99	--	gate	Field and custody	-	planned	-
+07.01	09	workshop	diagnoses	get_diagnoses post_diagnoses get_diagnoses_id get_diagnoses_id_cost post_diagnoses_id_decide post_diagnoses_id_revise post_diagnoses_id_submit get_diagnoses_id_technical_review	planned	-
+07.02	09	workshop	compatibilities	get_compatibilities post_compatibilities get_compatibilities_id	planned	-
+07.03	09	workshop	jobs-sourcing	get_jobs_id_sourcing	planned	-
+07.04	09	workshop	partners	get_partners_availability	planned	-
+07.05	09	workshop	providers	get_providers post_providers get_providers_id get_providers_id_commercial	planned	-
+07.06	09	workshop	repair-logs	get_repair_logs post_repair_logs get_repair_logs_id	planned	-
+07.07	09	workshop	reservations	get_reservations post_reservations get_reservations_id post_reservations_id_cancel post_reservations_id_release	planned	-
+07.08	09	workshop	resources	get_resources post_resources get_resources_id	planned	-
+07.09	09	workshop	work-orders	post_work_orders_id_assign get_work_orders_id_feedback post_work_orders_id_feedback get_work_orders_id_specification post_work_orders_id_transition	planned	-
+07.10	10	quotes	jobs-estimate-inputs	post_jobs_id_estimate_inputs	planned	-
+07.11	10	quotes	jobs-estimates	get_jobs_id_estimates	planned	-
+07.12	10	quotes	jobs-quote-revisions	get_jobs_id_quote_revisions	planned	-
+07.13	10	quotes	jobs-quotes	post_jobs_id_quotes	planned	-
+07.14	10	quotes	quotations	get_quotations get_quotations_id post_quotations_id_accept get_quotations_id_customer_view post_quotations_id_decline post_quotations_id_discount post_quotations_id_expire post_quotations_id_invalidate get_quotations_id_publication post_quotations_id_publish post_quotations_id_review post_quotations_id_submit	planned	-
+07.15	10	quotes	quote-lines	get_quote_lines get_quote_lines_id	planned	-
+07.99	--	gate	Workshop and quotation	-	planned	-
+08.01	11	procurement	purchases	post_purchases_id_revise get_purchases post_purchases get_purchases_id post_purchases_id_authorize post_purchases_id_cancel post_purchases_id_close get_purchases_id_manager_view post_purchases_id_order	planned	-
+08.02	11	procurement	consumptions	get_consumptions post_consumptions get_consumptions_id	planned	-
+08.03	11	procurement	movements	get_movements get_movements_id	planned	-
+08.04	11	procurement	part-requests	get_part_requests post_part_requests get_part_requests_id post_part_requests_id_availability post_part_requests_id_cancel	planned	-
+08.05	11	procurement	purchase-lines	get_purchase_lines get_purchase_lines_id get_purchase_lines_id_balance post_purchase_lines_id_movements	planned	-
+08.06	11	procurement	supplier-offers	get_supplier_offers post_supplier_offers get_supplier_offers_id	planned	-
+08.99	--	gate	Procurement and work	-	planned	-
+09.01	12	quality	work-orders	post_work_orders_id_qc get_work_orders_id_qc_result	planned	-
+09.02	12	quality	custodies	get_custodies_id_release_check	planned	-
+09.03	12	quality	deliveries	get_deliveries post_deliveries get_deliveries_id post_deliveries_id_outcome	planned	-
+09.04	12	quality	jobs-release	post_jobs_id_release	planned	-
+09.05	12	quality	me-cases	get_me_cases	planned	-
+09.06	12	quality	qc-items	get_qc_items get_qc_items_id	planned	-
+09.07	12	quality	qc-reports	get_qc_reports get_qc_reports_id post_qc_reports_id_decide post_qc_reports_id_disclose post_qc_reports_id_route	planned	-
+09.08	12	quality	release-exceptions	get_release_exceptions_id_summary get_release_exceptions get_release_exceptions_id post_release_exceptions_id_respond	planned	-
+09.09	13	payments	adjustments	get_adjustments post_adjustments get_adjustments_id post_adjustments_id_apply	planned	-
+09.10	13	payments	allocations	get_allocations get_allocations_id	planned	-
+09.11	13	payments	cash-batches	get_cash_batches post_cash_batches get_cash_batches_id post_cash_batches_id_settle get_cash_batches_id_summary	planned	-
+09.12	13	payments	invoice-lines	get_invoice_lines get_invoice_lines_id	planned	-
+09.13	13	payments	invoices	get_invoices get_invoices_id post_invoices_id_issue get_invoices_id_receipt get_invoices_id_summary	planned	-
+09.14	13	payments	jobs-invoices	post_jobs_id_invoices	planned	-
+09.99	--	gate	Quality and closing	-	planned	-
+10.01	15	evidence	exports	post_exports get_exports_id_status	planned	-
+10.02	12	quality	claims	get_claims post_claims get_claims_id post_claims_id_decide post_claims_id_review	planned	-
+10.03	12	quality	jobs-callback-window	get_jobs_id_callback_window	planned	-
+10.04	12	quality	jobs-warranties	get_jobs_id_warranties	planned	-
+10.05	12	quality	support-cases	get_support_cases post_support_cases get_support_cases_id post_support_cases_id_assess post_support_cases_id_close get_support_cases_id_customer_view post_support_cases_id_resolve	planned	-
+10.06	12	quality	surveys	get_surveys get_surveys_id post_surveys_id_respond	planned	-
+10.07	12	quality	warranties	get_warranties post_warranties get_warranties_id	planned	-
+10.08	14	finance	expenses	get_expenses post_expenses get_expenses_id post_expenses_id_approve post_expenses_id_dispute post_expenses_id_void	planned	-
+10.09	14	finance	settlements	get_settlements post_settlements get_settlements_id post_settlements_id_approve post_settlements_id_pay post_settlements_id_reverse	planned	-
+10.10	15	evidence	devices	get_devices post_devices_register post_devices_id_unregister	planned	-
+10.11	15	evidence	jobs-milestones	post_jobs_id_milestones	planned	-
+10.12	15	evidence	jobs-timeline	get_jobs_id_timeline	planned	-
+10.13	15	evidence	me-notifications	get_me_notifications	planned	-
+10.14	15	evidence	notifications	post_notifications_id_read	planned	-
+10.15	15	evidence	reports	get_reports_report	planned	-
+10.99	--	gate	Support and reporting	-	planned	-
+11.99	--	gate	Release candidate	-	planned	-
+12.99	--	gate	Production	-	planned	-

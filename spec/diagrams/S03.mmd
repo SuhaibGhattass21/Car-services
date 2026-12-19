@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant P0 as Field
+    participant P1 as Operations
+    participant P2 as Owner
+    participant P3 as QC
+    participant P4 as Workshop
+    P0->>P1: Record inspection and risks
+    P1->>P2: If repairable, publish Finance-approved quote
+    P2->>P0: Confirm registered OTP acceptance via platform
+    P0->>P3: Approved on-site work and test evidence
+    P3->>P1: Check payment and close if no custody
+    P0->>P1: Alternative path when tow required
+    P1->>P2: Approve recommendation and publish transport fee
+    P2->>P0: Consent to transport and sign packet
+    P0->>P1: Separate field signature and fresh pin
+    P1->>P4: Verified transfer, intake and diagnosis
+    P4->>P2: New repair quote via Finance and Operations

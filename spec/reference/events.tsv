@@ -1,0 +1,15 @@
+trigger	event	consumer
+Request conversion	FeeAccepted, PaymentVerified	Lock and retry conversion. Unique request to job.
+Queue progression	TaskApproved, TaskReturned	Create successors once or notify manager and return evidence.
+Deposit overdue	DepositReviewDue	If outstanding, alert Operations only. Do not cancel.
+Publication	MilestonePublished	Generate one eligible customer delivery per channel.
+Quote expiry	QuoteExpiryDue	Invalidate only the still-published revision. Hold affected scope.
+Parts blocked	PartUnavailable, PartAvailable	Own hold reason and release only when specification is valid.
+QC refused	QCFailed	Corrective order is created in the decision transaction. Notify Operations only after commit.
+Telemetry	PositionReceived	Update projection if newer. Preserve capture time and source.
+Transfer	HandoverVerified	Refresh custody and location evidence. On return, finalize eligible tracking sessions.
+Closure	JobClosed	Request feedback once, maintain callback period and reconcile costs.
+Recurrence	CallbackReported	Route matching case to Customer Service and Operations without automatic financial approval.
+Identity denied	StaffSuspended	Revoke access and return claimed tasks transactionally. Notify supervisors.
+Reports	ExportRequested	Build scoped artifact, recheck access and expire grant.
+Evidence	UploadCompleted	Verify integrity and scan before association or download.

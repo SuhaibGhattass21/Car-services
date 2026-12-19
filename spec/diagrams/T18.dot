@@ -1,0 +1,10 @@
+digraph platform {
+graph [bgcolor="transparent",fontname="Carlito",rankdir=TB,nodesep=0.36,ranksep=0.50,pad=0.06, margin=0, splines=polyline];
+node [shape=box,style="rounded,filled",fillcolor="#E6F5F2",color="#16897E",fontcolor="#07203E",fontname="Carlito Bold",fontsize=15,margin="0.16,0.11"];
+edge [fontname="Carlito",fontsize=12,color="#617E95",fontcolor="#153C59",arrowsize=0.73,penwidth=1.15];
+"returned" [fillcolor="#FAEBDD",color="#B87538"];
+"open" -> "submitted" [label="check-out"];
+"submitted" -> "approved" [label="manager review"];
+"submitted" -> "returned" [label="correction requested"];
+"returned" -> "submitted" [label="employee correction"];
+}
