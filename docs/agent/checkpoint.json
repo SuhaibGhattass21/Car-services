@@ -1,13 +1,14 @@
 {
-  "task": "00.99",
-  "status": "active",
-  "done": "Consolidated: removed duplicate Implementation_Kit, 4 source PDFs in spec/source-pdfs, starter flattened to repo root. npm run check passes from root (446 ops, 5 unit tests).",
-  "next": "Install jsonschema and run spec/verify.py; run DB verify via Docker; run CI; close 00.99.",
+  "task": "01.01",
+  "status": "tested",
+  "done": "post_auth_staff done. Verify passed: 9 unit, 5 integration, 3 e2e. Role codes, TTL and lockout limits are proposals.",
+  "next": "Review 01.01 then 01.02",
   "files": [
-    "README.md"
+    "tests/identity.e2e.test.cjs",
+    "tests/identity.unit.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-19T01:51:28.055Z",
-  "base": "unavailable"
+  "at": "2026-12-19T02:10:01.420Z",
+  "base": "e18eb31"
 }

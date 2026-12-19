@@ -6,9 +6,12 @@ import { Connections } from './platform/connections'
 import { HealthController } from './modules/health/presentation/controller'
 import { CatalogController } from './modules/catalog/presentation/controller'
 import { ListLookups } from './modules/catalog/application/list-lookups'
+import { IdentityController } from './modules/identity/presentation/controller'
+import { StaffSignIn } from './modules/identity/application/staff-login'
+import { PostgresStaffAuth } from './modules/identity/infrastructure/postgres-staff-auth'
 import { PostgresDirectory } from './modules/catalog/infrastructure/postgres-directory'
 @Module({
-  controllers: [HealthController, CatalogController],
+  controllers: [HealthController, CatalogController, IdentityController],
   providers: [
     {
       provide: Connections,
@@ -22,6 +25,15 @@ import { PostgresDirectory } from './modules/catalog/infrastructure/postgres-dir
       provide: ListLookups,
       inject: [Connections],
       useFactory: (c: Connections) => new ListLookups(new PostgresDirectory(c.db)),
+    },
+    {
+      provide: StaffSignIn,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new StaffSignIn(
+          new PostgresStaffAuth(c.db, c.redis),
+          Number(process.env.SESSION_TTL_MINUTES || 480),
+        ),
     },
   ],
 })
