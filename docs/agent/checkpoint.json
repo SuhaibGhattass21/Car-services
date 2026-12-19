@@ -1,15 +1,15 @@
 {
-  "task": "03.11",
+  "task": "03.12",
   "status": "tested",
-  "done": "03.11 answers read-only: scope follows submission (author, assigned task, department task or author). Verify 9/5/31 x3",
-  "next": "03.12 bundle-items; bootstrap decision; gate evidence",
+  "done": "03.12 bundle items: SA only, bundle=active lookup family bundle, active service, unique pair under lock. Verify 9/5/32 x3",
+  "next": "03.13 catalog; bootstrap decision; gate evidence",
   "files": [
-    "tests/answers.e2e.test.cjs",
+    "tests/bundle-items.e2e.test.cjs",
     "src/main.ts",
-    "src/modules/catalog/infrastructure/postgres-answers.ts"
+    "src/modules/catalog/infrastructure/postgres-bundle-items.ts"
   ],
   "tokens": 0,
   "errors": [],
-  "at": "2026-12-19T07:21:51.934Z",
-  "base": "1a9d6d8"
+  "at": "2026-12-19T07:28:17.046Z",
+  "base": "92a8930"
 }

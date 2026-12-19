@@ -331,7 +331,12 @@ test('dispatch, quote and step_up challenges', { timeout: 60000 }, async () => {
     if (app) await app.close()
     const run = (sql, p) => q.query(sql, p).catch(() => {})
     const cid = (
-      await q.query('select id from challenge where phone=any($1)', [phones]).catch(() => ({ rows: [] }))
+      await q
+        .query('select id from challenge where phone=any($1) OR target=any($2)', [
+          phones,
+          [...ids.offers, ...ids.quotes],
+        ])
+        .catch(() => ({ rows: [] }))
     ).rows.map((x) => x.id)
     await run('delete from audit_event where target=any($1) OR actor=any($2)', [cid, made])
     await run('delete from challenge where id=any($1)', [cid])

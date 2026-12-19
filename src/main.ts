@@ -66,6 +66,9 @@ import { PostgresTrainings } from './modules/identity/infrastructure/postgres-tr
 import { AnswersController } from './modules/catalog/presentation/answers-controller'
 import { AnswerService } from './modules/catalog/application/answers'
 import { PostgresAnswers } from './modules/catalog/infrastructure/postgres-answers'
+import { BundleItemsController } from './modules/catalog/presentation/bundle-items-controller'
+import { BundleItemService } from './modules/catalog/application/bundle-items'
+import { PostgresBundleItems } from './modules/catalog/infrastructure/postgres-bundle-items'
 import { DepartmentsController } from './modules/identity/presentation/departments-controller'
 import { DepartmentService } from './modules/identity/application/departments'
 import { PostgresDepartments } from './modules/identity/infrastructure/postgres-departments'
@@ -115,6 +118,7 @@ let capabilities: Capabilities = new NoCapabilities()
     ShiftsController,
     TrainingsController,
     AnswersController,
+    BundleItemsController,
     RolesController,
     GrantRulesController,
     StaffRolesController,
@@ -204,6 +208,12 @@ let capabilities: Capabilities = new NoCapabilities()
       provide: EnrollMfa,
       inject: [Connections],
       useFactory: (c: Connections) => new EnrollMfa(new PostgresMfaEnrollments(c.db, c.redis)),
+    },
+    {
+      provide: BundleItemService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new BundleItemService(new PostgresBundleItems(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: AnswerService,
