@@ -53,6 +53,17 @@ export class PostgresAttendance implements AttendanceBook {
     )
     return rows.map(shape)
   }
+  async own(p: Parameters<AttendanceBook['own']>[0], self: string) {
+    const rows = await this.db.query(
+      `select a.id,a.shift,${ts('check_in')} check_in,${ts('check_out')} check_out,a.state,${ts('updated_at')} mark
+ from ${FROM} where w.actor=$1
+ AND ($2::timestamptz IS NULL OR a.updated_at>$2)
+ AND ($3::timestamptz IS NULL OR (a.updated_at,a.id)>($3,$4::uuid))
+ ORDER BY a.updated_at,a.id LIMIT $5`,
+      [self, p.updated_after ?? null, p.after?.[0] ?? null, p.after?.[1] ?? null, p.limit],
+    )
+    return rows.map(shape)
+  }
   async find(id: string, self: string, r: Parameters<AttendanceBook['find']>[2]) {
     const row = (
       await this.db.query(`select ${COLS} from ${FROM} where a.id=$6 AND ${REACH}`, [

@@ -50,6 +50,7 @@ import { PostgresEvaluations } from './modules/identity/infrastructure/postgres-
 import { LeaveRequestsController } from './modules/identity/presentation/leave-requests-controller'
 import { LeaveService } from './modules/identity/application/leave-requests'
 import { PostgresLeaveRequests } from './modules/identity/infrastructure/postgres-leave-requests'
+import { MeAttendanceController } from './modules/identity/presentation/me-attendance-controller'
 import { DepartmentsController } from './modules/identity/presentation/departments-controller'
 import { DepartmentService } from './modules/identity/application/departments'
 import { PostgresDepartments } from './modules/identity/infrastructure/postgres-departments'
@@ -90,6 +91,7 @@ let capabilities: Capabilities = new NoCapabilities()
     DepartmentsController,
     StaffController,
     AttendanceController,
+    MeAttendanceController,
     DelegationsController,
     EvaluationsController,
     LeaveRequestsController,

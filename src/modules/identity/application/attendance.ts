@@ -20,10 +20,13 @@ export interface AttendanceBook {
     r: Reach,
   ): Promise<(Attendance & { mark: string })[]>
   find(id: string, self: string, r: Reach): Promise<Attendance | null>
+  own(p: Page & { limit: number }, self: string): Promise<(OwnAttendance & { mark: string })[]>
   checkOut(i: Write): Promise<AttendanceOutcome>
   correct(i: Write & { check_in: string; check_out: string; reason: string }): Promise<AttendanceOutcome>
   review(i: Write & { decision: 'approve' | 'return'; reason?: string }): Promise<AttendanceOutcome>
 }
+/** What an employee sees of their own intervals. It carries no version: read the record to close it. */
+export type OwnAttendance = Pick<Attendance, 'id' | 'shift' | 'check_in' | 'check_out' | 'state'>
 type Write = {
   id: string
   version: number
@@ -77,6 +80,19 @@ export class AttendanceService {
       next_cursor:
         rows.length > items.length && last
           ? encodeCursor(attendanceListing(filters), page, last.mark, last.id)
+          : undefined,
+    }
+  }
+  async mine(actor: Actor, page: Page) {
+    await requireScope(this.auth, actor, 'get_me_attendance', 'own')
+    const rows = await this.store.own({ ...page, limit: page.limit + 1 }, actor.principal)
+    const items = rows.slice(0, page.limit),
+      last = items.at(-1)
+    return {
+      items: items.map(({ mark, ...a }) => a),
+      next_cursor:
+        rows.length > items.length && last
+          ? encodeCursor('me-attendance', page, last.mark, last.id)
           : undefined,
     }
   }
