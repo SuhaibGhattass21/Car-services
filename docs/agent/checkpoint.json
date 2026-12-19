@@ -1,14 +1,14 @@
 {
-  "task": "01.03",
-  "status": "tested",
-  "done": "post_auth_activation_factor done. Verify passed twice: 9 unit, 5 integration, 4 e2e. Phone code, 5 attempts, 15 min are proposals.",
-  "next": "Rework 01.01 second factor for phone codes with 01.04",
+  "task": "01.04",
+  "status": "active",
+  "done": "Public login and register challenges done and tested. Verify passed twice: 9 unit, 5 integration, 5 e2e. dispatch, quote, step_up return 401 until session and guest middleware exist.",
+  "next": "Build session middleware, then finish 01.04 paths and rework staff sign-in",
   "files": [
-    "tests/activate.e2e.test.cjs",
+    "tests/challenges.e2e.test.cjs",
     "src/main.ts"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-19T02:28:11.800Z",
-  "base": "16c2a98"
+  "at": "2026-12-19T02:31:30.906Z",
+  "base": "753aa6b"
 }

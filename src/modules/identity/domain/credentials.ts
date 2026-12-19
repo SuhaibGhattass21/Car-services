@@ -155,3 +155,40 @@ export const codeDigest = (challenge: string, code: string, key = process.env.MF
     .digest('hex')
 export const sameDigest = (a: string, b: string) =>
   a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b))
+
+export const PUBLIC_PURPOSES = ['login', 'register']
+const PURPOSES = ['login', 'register', 'dispatch', 'quote', 'step_up']
+export type ChallengeRequest = { phone: string; purpose: string; target?: string; revision?: number }
+export function challengeOf(body: unknown): ChallengeRequest {
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) throw new InvalidInput()
+  const b = body as Record<string, unknown>
+  if (Object.keys(b).some((k) => !['phone', 'purpose', 'target', 'revision'].includes(k)))
+    throw new InvalidInput()
+  const { phone, purpose, target, revision } = b
+  if (typeof phone !== 'string' || !/^\+[1-9][0-9]{6,14}$/.test(phone)) throw new InvalidInput()
+  if (typeof purpose !== 'string' || !PURPOSES.includes(purpose)) throw new InvalidInput()
+  if (
+    target !== undefined &&
+    !(
+      typeof target === 'string' &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(target)
+    )
+  )
+    throw new InvalidInput()
+  if (
+    revision !== undefined &&
+    !(Number.isInteger(revision) && (revision as number) >= 0 && (revision as number) <= 2147483647)
+  )
+    throw new InvalidInput()
+  if (
+    (purpose === 'dispatch' || purpose === 'quote') &&
+    (target === undefined || revision === undefined)
+  )
+    throw new InvalidInput()
+  return {
+    phone,
+    purpose,
+    target: target as string | undefined,
+    revision: revision as number | undefined,
+  }
+}

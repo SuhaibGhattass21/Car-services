@@ -13,6 +13,8 @@ import {
   UnavailableSender,
   type CodeSender,
 } from './modules/identity/application/activate-staff'
+import { IssueChallenge } from './modules/identity/application/issue-challenge'
+import { PostgresChallenges } from './modules/identity/infrastructure/postgres-challenges'
 import { ActivateFactor } from './modules/identity/application/activate-factor'
 import { PostgresFactors } from './modules/identity/infrastructure/postgres-factors'
 import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
@@ -45,6 +47,12 @@ let codeSender: CodeSender = new UnavailableSender()
       provide: ActivateFactor,
       inject: [Connections],
       useFactory: (c: Connections) => new ActivateFactor(new PostgresFactors(c.db)),
+    },
+    {
+      provide: IssueChallenge,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new IssueChallenge(new PostgresChallenges(c.db, c.redis), codeSender),
     },
     {
       provide: StaffSignIn,
