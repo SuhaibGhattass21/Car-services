@@ -1,15 +1,15 @@
 {
-  "task": "03.07",
+  "task": "03.08",
   "status": "tested",
-  "done": "03.07 me/roster: own shifts overlapping required window, by start, own-scope grant. Verify 9/5/27 x3",
-  "next": "03.08 me-training; bootstrap decision; gate 01.99 evidence",
+  "done": "03.08 me/training: own records, verified past expiry reads as expired, no trainer/proof fields. Verify 9/5/28 x3",
+  "next": "03.09 shifts; bootstrap decision; gate 01.99 evidence",
   "files": [
-    "tests/me-roster.e2e.test.cjs",
+    "tests/me-training.e2e.test.cjs",
     "src/main.ts",
-    "src/modules/identity/infrastructure/postgres-roster.ts"
+    "src/modules/identity/infrastructure/postgres-training.ts"
   ],
   "tokens": 0,
   "errors": [],
-  "at": "2026-12-19T06:40:28.076Z",
-  "base": "67bb99b"
+  "at": "2026-12-19T06:43:48.964Z",
+  "base": "c7fdff1"
 }
