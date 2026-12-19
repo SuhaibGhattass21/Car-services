@@ -111,6 +111,9 @@ import { PostgresTransitions } from './modules/workflow/infrastructure/postgres-
 import { AttachmentsController } from './modules/evidence/presentation/attachments-controller'
 import { AttachmentService } from './modules/evidence/application/attachments'
 import { PostgresAttachments } from './modules/evidence/infrastructure/postgres-attachments'
+import { AuditEventsController } from './modules/evidence/presentation/audit-events-controller'
+import { AuditEventService } from './modules/evidence/application/audit-events'
+import { PostgresAuditEvents } from './modules/evidence/infrastructure/postgres-audit-events'
 import { PostgresExceptionRecords } from './modules/workflow/infrastructure/postgres-exception-records'
 import { OfferingsController } from './modules/catalog/presentation/offerings-controller'
 import { OfferingService } from './modules/catalog/application/offerings'
@@ -173,6 +176,7 @@ let capabilities: Capabilities = new NoCapabilities()
     RecordsController,
     TransitionsController,
     AttachmentsController,
+    AuditEventsController,
     ApprovalsController,
     TasksController,
     TemplatesController,
@@ -364,6 +368,12 @@ let capabilities: Capabilities = new NoCapabilities()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new AttachmentService(new PostgresAttachments(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: AuditEventService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new AuditEventService(new PostgresAuditEvents(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: OfferingService,

@@ -1,15 +1,15 @@
 {
-  "task": "02.06",
+  "task": "02.07",
   "status": "tested",
-  "done": "02.06 attachments (new evidence module): create needs reach to record + clean owned asset; visibility private<related<operations<customer enforced on every read; customers own request/job only. Fixed evaluations test using UTC day vs Cairo day. Verify 9/5/50 x3",
-  "next": "02.07 audit-events; open decisions",
+  "done": "02.07 audit-events: Super Admin only read of audit history; secrets and contact keys redacted at any depth for display only; filter by actor; paged. Verify 9/5/51 x3",
+  "next": "02.08 files; open decisions",
   "files": [
-    "tests/attachments.e2e.test.cjs",
-    "tests/evaluations.e2e.test.cjs",
-    "src/modules/evidence/infrastructure/postgres-attachments.ts"
+    "tests/audit-events.e2e.test.cjs",
+    "src/modules/evidence/domain/audit-event.ts",
+    "src/modules/evidence/infrastructure/postgres-audit-events.ts"
   ],
   "tokens": 0,
   "errors": [],
-  "at": "2026-12-19T22:23:19.697Z",
-  "base": "fffa1ea"
+  "at": "2026-12-19T22:33:02.154Z",
+  "base": "b58b106"
 }
