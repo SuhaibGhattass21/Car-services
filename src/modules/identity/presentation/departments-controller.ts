@@ -1,35 +1,11 @@
-import {
-  BadRequestException,
-  Body,
-  Controller,
-  Get,
-  Headers,
-  HttpCode,
-  HttpException,
-  Param,
-  Post,
-  Query,
-  Req,
-  Res,
-} from '@nestjs/common'
+import { Body, Controller, Get, Headers, HttpCode, Param, Post, Query, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
 import { InvalidInput } from '../domain/credentials'
 import { departmentOf } from '../domain/department'
 import { isUuid, pageOf } from '../domain/paging'
 import { DepartmentService } from '../application/departments'
-import { requireActor, Unauthenticated, type Actor } from '../application/session'
-import { Denied } from '../application/staff-login'
-
-type Reply = { setHeader(name: string, value: string): void }
-const problem = (e: unknown, correlation: string): unknown => {
-  if (e instanceof Unauthenticated)
-    return new HttpException({ code: 'SESSION_REQUIRED', message: 'Sign in again', correlation }, 401)
-  if (e instanceof Denied)
-    return new HttpException({ code: e.code, message: e.message, correlation }, e.status)
-  return e
-}
-const bad = (code: string, message: string, correlation: string) =>
-  new BadRequestException({ code, message, correlation })
+import { requireActor, type Actor } from '../application/session'
+import { bad, problem, type Reply } from './http'
 
 @Controller('departments')
 export class DepartmentsController {

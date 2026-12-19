@@ -39,6 +39,9 @@ import { DepartmentsController } from './modules/identity/presentation/departmen
 import { DepartmentService } from './modules/identity/application/departments'
 import { PostgresDepartments } from './modules/identity/infrastructure/postgres-departments'
 import { PostgresAuthorizer } from './modules/identity/infrastructure/postgres-authorizer'
+import { RolesController } from './modules/identity/presentation/roles-controller'
+import { RoleService } from './modules/identity/application/roles'
+import { PostgresRoles } from './modules/identity/infrastructure/postgres-roles'
 import { ActivateFactor } from './modules/identity/application/activate-factor'
 import { PostgresFactors } from './modules/identity/infrastructure/postgres-factors'
 import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
@@ -47,7 +50,13 @@ import { PostgresDirectory } from './modules/catalog/infrastructure/postgres-dir
 // No SMS provider is activated. Delivery fails closed until an adapter is supplied.
 let codeSender: CodeSender = new UnavailableSender()
 @Module({
-  controllers: [HealthController, CatalogController, IdentityController, DepartmentsController],
+  controllers: [
+    HealthController,
+    CatalogController,
+    IdentityController,
+    DepartmentsController,
+    RolesController,
+  ],
   providers: [
     {
       provide: Connections,
@@ -133,6 +142,12 @@ let codeSender: CodeSender = new UnavailableSender()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new DepartmentService(new PostgresDepartments(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: RoleService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new RoleService(new PostgresRoles(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: StaffSignIn,
