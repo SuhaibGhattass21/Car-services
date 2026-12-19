@@ -18,7 +18,7 @@ id	module	folder	scope	operations	status	evidence
 01.15	01	identity	grant-rules	get_grant_rules post_grant_rules get_grant_rules_id	tested	tests/grant-rules.e2e.test.cjs
 01.16	01	identity	identities	post_identities post_identities_id_disable	planned	-
 01.17	01	identity	roles	get_roles post_roles get_roles_id post_roles_id_permissions	tested	tests/roles.e2e.test.cjs
-01.18	01	identity	staff-roles	get_staff_roles post_staff_roles get_staff_roles_id	planned	-
+01.18	01	identity	staff-roles	get_staff_roles post_staff_roles get_staff_roles_id	tested	tests/staff-roles.e2e.test.cjs
 01.99	--	gate	Identity and authority	-	planned	-
 02.01	06	workflow	tasks	get_tasks get_tasks_id post_tasks_id_cancel post_tasks_id_claim post_tasks_id_parallel post_tasks_id_reassign post_tasks_id_route post_tasks_id_submit	planned	-
 02.02	06	workflow	approvals	get_approvals post_approvals get_approvals_id	planned	-
