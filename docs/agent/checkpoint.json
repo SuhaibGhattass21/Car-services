@@ -1,15 +1,15 @@
 {
-  "task": "03.14",
+  "task": "03.15",
   "status": "tested",
-  "done": "03.14 eligibilities: SA only; make/model lookups, model child of make; year ranges per service/make/model may not overlap. Verify 9/5/34 x3; catalog test hit one 500 under load, not reproduced",
-  "next": "03.15 emergency; bootstrap decision; gate evidence",
+  "done": "03.15 emergency questionnaire: guest capability (x-request-capability) must match path request, else 401/404; open emergency requests only; published intake questions of request services; critical hidden. Verify 9/5/35 x2",
+  "next": "03.16 forms; bootstrap decision; gate evidence",
   "files": [
-    "tests/eligibilities.e2e.test.cjs",
+    "tests/emergency-form.e2e.test.cjs",
     "src/main.ts",
-    "src/modules/catalog/infrastructure/postgres-eligibilities.ts"
+    "src/modules/catalog/infrastructure/postgres-emergency-form.ts"
   ],
   "tokens": 0,
   "errors": [],
-  "at": "2026-12-19T07:51:32.920Z",
-  "base": "2f60f42"
+  "at": "2026-12-19T08:00:59.385Z",
+  "base": "b7eb680"
 }

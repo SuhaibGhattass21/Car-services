@@ -69,6 +69,9 @@ import { PostgresAnswers } from './modules/catalog/infrastructure/postgres-answe
 import { BundleItemsController } from './modules/catalog/presentation/bundle-items-controller'
 import { BundleItemService } from './modules/catalog/application/bundle-items'
 import { PostgresBundleItems } from './modules/catalog/infrastructure/postgres-bundle-items'
+import { EmergencyFormController } from './modules/catalog/presentation/emergency-form-controller'
+import { EmergencyFormService } from './modules/catalog/application/emergency-form'
+import { PostgresEmergencyForms } from './modules/catalog/infrastructure/postgres-emergency-form'
 import { OfferingsController } from './modules/catalog/presentation/offerings-controller'
 import { OfferingService } from './modules/catalog/application/offerings'
 import { PostgresOfferings } from './modules/catalog/infrastructure/postgres-offerings'
@@ -126,6 +129,7 @@ let capabilities: Capabilities = new NoCapabilities()
     AnswersController,
     BundleItemsController,
     OfferingsController,
+    EmergencyFormController,
     EligibilitiesController,
     RolesController,
     GrantRulesController,
@@ -222,6 +226,12 @@ let capabilities: Capabilities = new NoCapabilities()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new EligibilityService(new PostgresEligibilities(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: EmergencyFormService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new EmergencyFormService(new PostgresEmergencyForms(c.db), capabilities),
     },
     {
       provide: OfferingService,
