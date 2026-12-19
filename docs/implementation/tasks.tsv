@@ -22,7 +22,7 @@ id	module	folder	scope	operations	status	evidence
 01.99	--	gate	Identity and authority	-	planned	-
 02.01	06	workflow	tasks	get_tasks get_tasks_id post_tasks_id_cancel post_tasks_id_claim post_tasks_id_parallel post_tasks_id_reassign post_tasks_id_route post_tasks_id_submit	tested	tests/tasks.e2e.test.cjs
 02.02	06	workflow	approvals	get_approvals post_approvals get_approvals_id	tested	tests/approvals.e2e.test.cjs
-02.03	06	workflow	exception-records	get_exception_records post_exception_records get_exception_records_id post_exception_records_id_apply	planned	-
+02.03	06	workflow	exception-records	get_exception_records post_exception_records get_exception_records_id post_exception_records_id_apply	tested	tests/exception-records.e2e.test.cjs
 02.04	06	workflow	records	post_records_id_archive patch_records_id_metadata	planned	-
 02.05	06	workflow	transitions	get_transitions get_transitions_id	planned	-
 02.06	15	evidence	attachments	get_attachments post_attachments get_attachments_id	planned	-

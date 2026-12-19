@@ -3,12 +3,8 @@ import type { DataSource } from 'typeorm'
 import type { Receipt } from '../../identity/application/roles'
 import { claimKey, Stop, stopping } from '../../identity/infrastructure/idempotent'
 import type { ApprovalOutcome, ApprovalReach, Approvals } from '../application/approvals'
-import {
-  APPROVAL_TARGETS,
-  CAPACITY_BY_ROLE_CODE,
-  SENSITIVE_ACTIONS,
-  type Capacity,
-} from '../domain/approval'
+import { APPROVAL_TARGETS, SENSITIVE_ACTIONS } from '../domain/approval'
+import { capacityOf } from './capacity'
 
 type Refusal = Exclude<ApprovalOutcome['outcome'], 'done' | 'replay'>
 const stop = (outcome: Refusal) => new Stop<ApprovalOutcome>({ outcome } as ApprovalOutcome)
@@ -86,33 +82,10 @@ export class PostgresApprovals implements Approvals {
       if (!t) throw stop('unknown_target')
       if (t.version !== v.revision) throw stop('stale_revision')
       // Capacity comes from the voter's active roles, never from the request.
-      const codes = (
-        await m.query(
-          `select lower(ro.code) code from staff_role r join role ro on ro.id=r.role
- where r.staff=$1 AND ro.active AND r.starts<=now() AND (r.ends IS NULL OR r.ends>now())`,
-          [me.id],
-        )
-      ).map((r: { code: string }) => r.code)
-      const caps = new Set<Capacity>()
-      // A department's own variant keeps the capacity: manager-workshop votes as a manager.
-      for (const c of codes) {
-        const cap = CAPACITY_BY_ROLE_CODE[c.split('-')[0]]
-        if (cap) caps.add(cap)
-      }
-      let department: string = me.department
-      const acting = (
-        await m.query(
-          `select department from delegation where delegate=$1 AND starts<=now() AND ends>now() limit 1`,
-          [me.id],
-        )
-      )[0]
-      if (acting) {
-        caps.add('acting')
-        if (caps.size === 1) department = acting.department
-      }
-      if (caps.size === 0) throw stop('no_capacity')
-      if (caps.size > 1) throw stop('two_capacities')
-      const capacity = [...caps][0]
+      const found = await capacityOf(m, me)
+      if (found === null) throw stop('no_capacity')
+      if (found === 'many') throw stop('two_capacities')
+      const { capacity, department } = found
       if (SENSITIVE_ACTIONS.includes(v.action) && !['manager', 'acting', 'super'].includes(capacity))
         throw stop('capacity_not_allowed')
       // Work held by the voter is decided by someone else.

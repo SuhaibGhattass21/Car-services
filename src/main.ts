@@ -100,6 +100,9 @@ import { PostgresTasks } from './modules/workflow/infrastructure/postgres-tasks'
 import { ApprovalsController } from './modules/workflow/presentation/approvals-controller'
 import { ApprovalService } from './modules/workflow/application/approvals'
 import { PostgresApprovals } from './modules/workflow/infrastructure/postgres-approvals'
+import { ExceptionRecordsController } from './modules/workflow/presentation/exception-records-controller'
+import { ExceptionRecordService } from './modules/workflow/application/exception-records'
+import { PostgresExceptionRecords } from './modules/workflow/infrastructure/postgres-exception-records'
 import { OfferingsController } from './modules/catalog/presentation/offerings-controller'
 import { OfferingService } from './modules/catalog/application/offerings'
 import { PostgresOfferings } from './modules/catalog/infrastructure/postgres-offerings'
@@ -157,6 +160,7 @@ let capabilities: Capabilities = new NoCapabilities()
     AnswersController,
     BundleItemsController,
     OfferingsController,
+    ExceptionRecordsController,
     ApprovalsController,
     TasksController,
     TemplatesController,
@@ -324,6 +328,12 @@ let capabilities: Capabilities = new NoCapabilities()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new ApprovalService(new PostgresApprovals(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: ExceptionRecordService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new ExceptionRecordService(new PostgresExceptionRecords(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: OfferingService,
