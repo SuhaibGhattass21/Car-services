@@ -137,6 +137,18 @@ export function activationOf(body: unknown) {
   return { invitation, password }
 }
 
+export function resetOf(body: unknown) {
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) throw new InvalidInput()
+  const b = body as Record<string, unknown>
+  if (Object.keys(b).some((k) => !['recovery', 'password'].includes(k))) throw new InvalidInput()
+  const { recovery, password } = b
+  if (typeof recovery !== 'string' || recovery.length < 1 || recovery.length > 200)
+    throw new InvalidInput()
+  if (typeof password !== 'string' || password.length < MIN_PASSWORD || password.length > 256)
+    throw new InvalidInput()
+  return { recovery, password }
+}
+
 export function recoverOf(body: unknown) {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) throw new InvalidInput()
   const b = body as Record<string, unknown>

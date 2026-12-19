@@ -1,14 +1,14 @@
 {
   "task": "01.04",
   "status": "active",
-  "done": "post_auth_recover built and tested. Verify 9/5/12 x3",
-  "next": "01.10 reset consumes recovery token; then 01.04 purposes",
+  "done": "post_auth_reset built and tested. Verify 9/5/13 x3",
+  "next": "Finish 01.04 dispatch quote step_up guest capability; 01.05 enroll",
   "files": [
-    "tests/recover.e2e.test.cjs",
+    "tests/reset.e2e.test.cjs",
     "src/main.ts"
   ],
   "tokens": 0,
   "errors": [],
-  "at": "2026-12-19T05:21:19.719Z",
-  "base": "7958af4"
+  "at": "2026-12-19T05:23:59.106Z",
+  "base": "4c5cc1e"
 }

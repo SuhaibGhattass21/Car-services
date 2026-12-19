@@ -19,6 +19,7 @@ import { ReadMe } from '../application/me'
 import { Logout } from '../application/logout'
 import { ListSessions } from '../application/list-sessions'
 import { sessionQueryOf } from '../domain/session-query'
+import { ResetPassword } from '../application/reset-password'
 import { Recover } from '../application/recover'
 import { RevokeSession } from '../application/revoke-session'
 import { Refresh } from '../application/refresh'
@@ -32,6 +33,7 @@ import {
   loginOf,
   verifyOf,
   recoverOf,
+  resetOf,
 } from '../domain/credentials'
 import { Denied, StaffSignIn } from '../application/staff-login'
 import { IssueChallenge } from '../application/issue-challenge'
@@ -57,6 +59,7 @@ export class IdentityController {
     private readonly sessions: ListSessions,
     private readonly revoker: RevokeSession,
     private readonly recovery: Recover,
+    private readonly resetter: ResetPassword,
   ) {}
   @Get('me')
   async current(@Req() req: { actor?: Actor }, @Res({ passthrough: true }) res: Reply) {
@@ -278,6 +281,40 @@ export class IdentityController {
     try {
       const out = await this.recovery.execute(input, { key, correlation })
       res.setHeader('Cache-Control', 'no-store')
+      return out
+    } catch (e) {
+      throw unauthorized(e, correlation)
+    }
+  }
+  @Post('reset')
+  @HttpCode(200)
+  async reset(
+    @Body() body: unknown,
+    @Headers('idempotency-key') key: string | undefined,
+    @Res({ passthrough: true }) res: Reply,
+  ) {
+    const correlation = randomUUID()
+    let input
+    try {
+      input = resetOf(body)
+    } catch (e) {
+      if (!(e instanceof InvalidInput)) throw e
+      throw new BadRequestException({
+        code: 'INVALID_INPUT',
+        message: 'Check the reset fields',
+        correlation,
+      })
+    }
+    if (!key || key.length > 200)
+      throw new BadRequestException({
+        code: 'INVALID_INPUT',
+        message: 'Idempotency-Key is required',
+        correlation,
+      })
+    try {
+      const out = await this.resetter.execute(input, { key, correlation })
+      res.setHeader('Cache-Control', 'no-store')
+      res.setHeader('ETag', `"${out.version}"`)
       return out
     } catch (e) {
       throw unauthorized(e, correlation)
