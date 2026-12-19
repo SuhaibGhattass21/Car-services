@@ -338,7 +338,11 @@ test('dispatch, quote and step_up challenges', { timeout: 60000 }, async () => {
         ])
         .catch(() => ({ rows: [] }))
     ).rows.map((x) => x.id)
-    await run('delete from audit_event where target=any($1) OR actor=any($2)', [cid, made])
+    await run(
+      `delete from audit_event where target=any($1) OR actor=any($2)
+ OR (action='challenge_issue' AND after_data->>'target'=any($3))`,
+      [cid, made, [...ids.offers, ...ids.quotes]],
+    )
     await run('delete from challenge where id=any($1)', [cid])
     await run('delete from quotation where id=any($1)', [ids.quotes])
     await run('delete from job where id=any($1)', [ids.jobs])
