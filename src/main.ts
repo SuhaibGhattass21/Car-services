@@ -97,6 +97,9 @@ import { PostgresTemplates } from './modules/catalog/infrastructure/postgres-tem
 import { TasksController } from './modules/workflow/presentation/tasks-controller'
 import { TaskService } from './modules/workflow/application/tasks'
 import { PostgresTasks } from './modules/workflow/infrastructure/postgres-tasks'
+import { ApprovalsController } from './modules/workflow/presentation/approvals-controller'
+import { ApprovalService } from './modules/workflow/application/approvals'
+import { PostgresApprovals } from './modules/workflow/infrastructure/postgres-approvals'
 import { OfferingsController } from './modules/catalog/presentation/offerings-controller'
 import { OfferingService } from './modules/catalog/application/offerings'
 import { PostgresOfferings } from './modules/catalog/infrastructure/postgres-offerings'
@@ -154,6 +157,7 @@ let capabilities: Capabilities = new NoCapabilities()
     AnswersController,
     BundleItemsController,
     OfferingsController,
+    ApprovalsController,
     TasksController,
     TemplatesController,
     SubmissionsController,
@@ -314,6 +318,12 @@ let capabilities: Capabilities = new NoCapabilities()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new TaskService(new PostgresTasks(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: ApprovalService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new ApprovalService(new PostgresApprovals(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: OfferingService,
