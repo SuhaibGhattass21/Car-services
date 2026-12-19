@@ -21,6 +21,8 @@ import { ReadMe } from './modules/identity/application/me'
 import { PostgresProfiles } from './modules/identity/infrastructure/postgres-profiles'
 import { Logout } from './modules/identity/application/logout'
 import { PostgresRevocations } from './modules/identity/infrastructure/postgres-revocations'
+import { VerifyCustomer } from './modules/identity/application/verify-customer'
+import { PostgresCustomerVerification } from './modules/identity/infrastructure/postgres-customer-verification'
 import { ActivateFactor } from './modules/identity/application/activate-factor'
 import { PostgresFactors } from './modules/identity/infrastructure/postgres-factors'
 import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
@@ -69,6 +71,15 @@ let codeSender: CodeSender = new UnavailableSender()
       provide: Logout,
       inject: [Connections],
       useFactory: (c: Connections) => new Logout(new PostgresRevocations(c.db)),
+    },
+    {
+      provide: VerifyCustomer,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new VerifyCustomer(
+          new PostgresCustomerVerification(c.db),
+          Number(process.env.SESSION_TTL_MINUTES || 480),
+        ),
     },
     {
       provide: StaffSignIn,

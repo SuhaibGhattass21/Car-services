@@ -147,6 +147,23 @@ export function factorOf(body: unknown) {
   if (typeof code !== 'string' || !/^\d{6}$/.test(code)) throw new InvalidInput()
   return { enrollment, code }
 }
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+export function verifyOf(body: unknown) {
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) throw new InvalidInput()
+  const b = body as Record<string, unknown>
+  if (Object.keys(b).some((k) => !['challenge_id', 'code', 'full_name'].includes(k)))
+    throw new InvalidInput()
+  const { challenge_id, code, full_name } = b
+  if (typeof challenge_id !== 'string' || !UUID.test(challenge_id)) throw new InvalidInput()
+  if (typeof code !== 'string' || !/^\d{6}$/.test(code)) throw new InvalidInput()
+  let name: string | undefined
+  if (full_name !== undefined) {
+    if (typeof full_name !== 'string') throw new InvalidInput()
+    name = full_name.trim()
+    if (name.length < 1 || name.length > 120) throw new InvalidInput()
+  }
+  return { challenge: challenge_id.toLowerCase(), code, fullName: name }
+}
 export const newCode = () => String(randomInt(0, 1_000_000)).padStart(6, '0')
 /** Keyed digest bound to the challenge id so a stored value cannot be tested offline without the key. */
 export const codeDigest = (challenge: string, code: string, key = process.env.MFA_KEY) =>

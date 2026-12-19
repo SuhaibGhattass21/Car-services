@@ -15,6 +15,7 @@ import { SESSION_COOKIE, CSRF_COOKIE } from './session-middleware'
 import { requireActor, Unauthenticated, type Actor } from '../application/session'
 import { ReadMe } from '../application/me'
 import { Logout } from '../application/logout'
+import { VerifyCustomer } from '../application/verify-customer'
 import {
   InvalidInput,
   newToken,
@@ -22,6 +23,7 @@ import {
   challengeOf,
   factorOf,
   loginOf,
+  verifyOf,
 } from '../domain/credentials'
 import { Denied, StaffSignIn } from '../application/staff-login'
 import { IssueChallenge } from '../application/issue-challenge'
@@ -41,6 +43,7 @@ export class IdentityController {
     private readonly challenges: IssueChallenge,
     private readonly me: ReadMe,
     private readonly logout: Logout,
+    private readonly verifier: VerifyCustomer,
   ) {}
   @Get('me')
   async current(@Req() req: { actor?: Actor }, @Res({ passthrough: true }) res: Reply) {
@@ -87,6 +90,51 @@ export class IdentityController {
       throw unauthorized(e, correlation)
     }
   }
+  @Post('verify')
+  @HttpCode(200)
+  async verify(
+    @Body() body: unknown,
+    @Req() req: { actor?: Actor },
+    @Headers('idempotency-key') key: string | undefined,
+    @Headers('user-agent') agent: string | undefined,
+    @Headers('origin') origin: string | undefined,
+    @Res({ passthrough: true }) res: Reply,
+  ) {
+    const correlation = randomUUID()
+    let input
+    try {
+      input = verifyOf(body)
+    } catch (e) {
+      if (!(e instanceof InvalidInput)) throw e
+      throw new BadRequestException({
+        code: 'INVALID_INPUT',
+        message: 'Check the verification fields',
+        correlation,
+      })
+    }
+    if (!key || key.length > 200)
+      throw new BadRequestException({
+        code: 'INVALID_INPUT',
+        message: 'Idempotency-Key is required',
+        correlation,
+      })
+    try {
+      const out = await this.verifier.execute(input, {
+        key,
+        device: (agent ?? 'unknown').slice(0, 200),
+        correlation,
+        current: req.actor,
+        withToken: !origin,
+      })
+      res.setHeader('Cache-Control', 'no-store')
+      if (origin) setSessionCookies(res, out.token, out.expires_at)
+      return out.withToken
+        ? { token: out.token, expires_at: out.expires_at }
+        : { expires_at: out.expires_at }
+    } catch (e) {
+      throw unauthorized(e, correlation)
+    }
+  }
   @Post('staff')
   @HttpCode(200)
   async staff(
@@ -123,17 +171,7 @@ export class IdentityController {
       })
       res.setHeader('Cache-Control', 'no-store')
       // Browser clients receive the token only as an HttpOnly cookie. Other clients receive it in the body.
-      if (origin) {
-        const opts = {
-          secure: true,
-          sameSite: 'strict',
-          path: '/api/v1',
-          expires: new Date(out.expires_at),
-        }
-        res.cookie(SESSION_COOKIE, out.token, { ...opts, httpOnly: true })
-        // Readable by the page so it can echo the value in X-CSRF-Token (double submit).
-        res.cookie(CSRF_COOKIE, newToken(), { ...opts, httpOnly: false })
-      }
+      if (origin) setSessionCookies(res, out.token, out.expires_at)
       return out.withToken
         ? { token: out.token, expires_at: out.expires_at }
         : { expires_at: out.expires_at }
@@ -257,4 +295,11 @@ function unauthorized(e: unknown, correlation: string): unknown {
   if (e instanceof Denied)
     return new HttpException({ code: e.code, message: e.message, correlation }, e.status)
   return e
+}
+
+/** Browser clients get the token only as an HttpOnly cookie, plus a readable value for the CSRF double submit. */
+function setSessionCookies(res: Reply, token: string, expiresAt: string) {
+  const opts = { secure: true, sameSite: 'strict', path: '/api/v1', expires: new Date(expiresAt) }
+  res.cookie(SESSION_COOKIE, token, { ...opts, httpOnly: true })
+  res.cookie(CSRF_COOKIE, newToken(), { ...opts, httpOnly: false })
 }
