@@ -1,14 +1,14 @@
 {
   "task": "01.04",
   "status": "active",
-  "done": "get_auth_sessions built and tested. Verify 9/5/10 x3",
-  "next": "01.11 revoke session; then finish 01.04 purposes",
+  "done": "post_auth_sessions_id_revoke built and tested. Verify 9/5/11 x3",
+  "next": "Finish 01.04 dispatch quote step_up and guest capability",
   "files": [
-    "tests/sessions.e2e.test.cjs",
+    "tests/revoke-session.e2e.test.cjs",
     "src/main.ts"
   ],
   "tokens": 0,
   "errors": [],
-  "at": "2026-12-19T03:09:15.663Z",
-  "base": "e5be819"
+  "at": "2026-12-19T03:12:21.553Z",
+  "base": "42b0bf6"
 }

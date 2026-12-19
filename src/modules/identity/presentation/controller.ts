@@ -3,6 +3,7 @@ import {
   Controller,
   Get,
   Headers,
+  Param,
   HttpCode,
   Post,
   Query,
@@ -18,6 +19,7 @@ import { ReadMe } from '../application/me'
 import { Logout } from '../application/logout'
 import { ListSessions } from '../application/list-sessions'
 import { sessionQueryOf } from '../domain/session-query'
+import { RevokeSession } from '../application/revoke-session'
 import { Refresh } from '../application/refresh'
 import { VerifyCustomer } from '../application/verify-customer'
 import {
@@ -34,6 +36,7 @@ import { IssueChallenge } from '../application/issue-challenge'
 import { ActivateFactor } from '../application/activate-factor'
 import { ActivateStaff } from '../application/activate-staff'
 
+const SESSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 type Reply = {
   setHeader(name: string, value: string): void
   cookie(name: string, value: string, options: Record<string, unknown>): void
@@ -50,6 +53,7 @@ export class IdentityController {
     private readonly verifier: VerifyCustomer,
     private readonly refresher: Refresh,
     private readonly sessions: ListSessions,
+    private readonly revoker: RevokeSession,
   ) {}
   @Get('me')
   async current(@Req() req: { actor?: Actor }, @Res({ passthrough: true }) res: Reply) {
@@ -200,6 +204,48 @@ export class IdentityController {
     }
     res.setHeader('Cache-Control', 'no-store')
     return this.sessions.execute(q)
+  }
+  @Post('sessions/:id/revoke')
+  @HttpCode(200)
+  async revokeSession(
+    @Req() req: { actor?: Actor },
+    @Param('id') id: string,
+    @Headers('idempotency-key') key: string | undefined,
+    @Headers('if-match') match: string | undefined,
+    @Res({ passthrough: true }) res: Reply,
+  ) {
+    const correlation = randomUUID()
+    let actor: Actor
+    try {
+      actor = requireActor(req)
+    } catch (e) {
+      throw unauthorized(e, correlation)
+    }
+    // If-Match carries the quoted decimal row version, for example "2".
+    const version = /^"(0|[1-9]\d{0,8})"$/.exec(match ?? '')?.[1]
+    if (!SESSION_ID.test(id) || version === undefined || !key || key.length > 200)
+      throw new BadRequestException({
+        code: 'INVALID_INPUT',
+        message: 'Check the session id, Idempotency-Key and If-Match',
+        correlation,
+      })
+    try {
+      const out = await this.revoker.execute(
+        actor,
+        { id: id.toLowerCase(), version: Number(version) },
+        { key, correlation },
+      )
+      res.setHeader('Cache-Control', 'no-store')
+      res.setHeader('ETag', `"${out.version}"`)
+      if (actor.via === 'cookie' && out.id === actor.session) {
+        const gone = { secure: true, sameSite: 'strict', path: '/api/v1', expires: new Date(0) }
+        res.cookie(SESSION_COOKIE, '', { ...gone, httpOnly: true })
+        res.cookie(CSRF_COOKIE, '', { ...gone, httpOnly: false })
+      }
+      return out
+    } catch (e) {
+      throw unauthorized(e, correlation)
+    }
   }
   @Post('staff')
   @HttpCode(200)

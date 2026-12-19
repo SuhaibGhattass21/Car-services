@@ -27,6 +27,8 @@ import { Refresh } from './modules/identity/application/refresh'
 import { PostgresRotations } from './modules/identity/infrastructure/postgres-rotations'
 import { ListSessions } from './modules/identity/application/list-sessions'
 import { PostgresSessionDirectory } from './modules/identity/infrastructure/postgres-session-directory'
+import { RevokeSession } from './modules/identity/application/revoke-session'
+import { PostgresSessionRevocations } from './modules/identity/infrastructure/postgres-session-revocations'
 import { ActivateFactor } from './modules/identity/application/activate-factor'
 import { PostgresFactors } from './modules/identity/infrastructure/postgres-factors'
 import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
@@ -95,6 +97,11 @@ let codeSender: CodeSender = new UnavailableSender()
       provide: ListSessions,
       inject: [Connections],
       useFactory: (c: Connections) => new ListSessions(new PostgresSessionDirectory(c.db)),
+    },
+    {
+      provide: RevokeSession,
+      inject: [Connections],
+      useFactory: (c: Connections) => new RevokeSession(new PostgresSessionRevocations(c.db)),
     },
     {
       provide: StaffSignIn,
