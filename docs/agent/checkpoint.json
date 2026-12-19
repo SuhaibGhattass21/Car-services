@@ -1,16 +1,15 @@
 {
-  "task": "03.09",
+  "task": "03.10",
   "status": "tested",
-  "done": "03.09 shifts: create/cancel by scope with overlap and leave rules, check-in derives attendance, attendance check-out completes shift. Verify 9/5/29 x3",
-  "next": "03.10 trainings; bootstrap decision; gate 01.99 evidence",
+  "done": "03.10 trainings: HR create/verify, own complete, independent verifier, clean own proof, derived expiry. Verify 9/5/30 x3",
+  "next": "03.99 gate evidence; bootstrap decision; providers",
   "files": [
-    "tests/shifts.e2e.test.cjs",
+    "tests/trainings.e2e.test.cjs",
     "src/main.ts",
-    "src/modules/identity/infrastructure/postgres-shifts.ts",
-    "src/modules/identity/infrastructure/postgres-attendance.ts"
+    "src/modules/identity/infrastructure/postgres-trainings.ts"
   ],
   "tokens": 0,
   "errors": [],
-  "at": "2026-12-19T06:58:36.823Z",
-  "base": "f186d4b"
+  "at": "2026-12-19T07:09:25.543Z",
+  "base": "8a739c9"
 }
