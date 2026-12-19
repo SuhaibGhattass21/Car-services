@@ -9,7 +9,15 @@ import {
   HttpException,
 } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput, activationOf, challengeOf, factorOf, loginOf } from '../domain/credentials'
+import { SESSION_COOKIE, CSRF_COOKIE } from './session-middleware'
+import {
+  InvalidInput,
+  newToken,
+  activationOf,
+  challengeOf,
+  factorOf,
+  loginOf,
+} from '../domain/credentials'
 import { Denied, StaffSignIn } from '../application/staff-login'
 import { IssueChallenge } from '../application/issue-challenge'
 import { ActivateFactor } from '../application/activate-factor'
@@ -63,14 +71,17 @@ export class IdentityController {
       })
       res.setHeader('Cache-Control', 'no-store')
       // Browser clients receive the token only as an HttpOnly cookie. Other clients receive it in the body.
-      if (origin)
-        res.cookie('staff_session', out.token, {
-          httpOnly: true,
+      if (origin) {
+        const opts = {
           secure: true,
           sameSite: 'strict',
           path: '/api/v1',
           expires: new Date(out.expires_at),
-        })
+        }
+        res.cookie(SESSION_COOKIE, out.token, { ...opts, httpOnly: true })
+        // Readable by the page so it can echo the value in X-CSRF-Token (double submit).
+        res.cookie(CSRF_COOKIE, newToken(), { ...opts, httpOnly: false })
+      }
       return out.withToken
         ? { token: out.token, expires_at: out.expires_at }
         : { expires_at: out.expires_at }

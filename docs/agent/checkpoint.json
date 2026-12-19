@@ -1,14 +1,14 @@
 {
   "task": "01.04",
   "status": "active",
-  "done": "Public login and register challenges done and tested. Verify passed twice: 9 unit, 5 integration, 5 e2e. dispatch, quote, step_up return 401 until session and guest middleware exist.",
-  "next": "Build session middleware, then finish 01.04 paths and rework staff sign-in",
+  "done": "Session middleware done. Cookie renamed to session per OpenAPI. Verify passed twice: 9 unit, 5 integration, 6 e2e.",
+  "next": "Add get_auth_me and logout, then finish 01.04 session paths",
   "files": [
-    "tests/challenges.e2e.test.cjs",
+    "tests/session.e2e.test.cjs",
     "src/main.ts"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-19T02:31:30.906Z",
-  "base": "753aa6b"
+  "at": "2026-12-19T02:42:08.800Z",
+  "base": "d464c09"
 }

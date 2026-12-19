@@ -133,7 +133,7 @@ test('staff sign in: success, denial, MFA, replay, lockout', { timeout: 60000 },
       { origin: 'https://admin.example' },
     )
     assert.equal(good.status, 200)
-    assert.match(good.headers.get('set-cookie'), /staff_session=.*HttpOnly/i)
+    assert.match(good.headers.get('set-cookie'), /session=.*HttpOnly/i)
     assert.match(good.headers.get('set-cookie'), /Secure/i)
     assert.match(good.headers.get('set-cookie'), /SameSite=Strict/i)
     assert.deepEqual(Object.keys(await good.json()), ['expires_at'])

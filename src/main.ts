@@ -15,6 +15,8 @@ import {
 } from './modules/identity/application/activate-staff'
 import { IssueChallenge } from './modules/identity/application/issue-challenge'
 import { PostgresChallenges } from './modules/identity/infrastructure/postgres-challenges'
+import { sessionMiddleware } from './modules/identity/presentation/session-middleware'
+import { PostgresSessions } from './modules/identity/infrastructure/postgres-sessions'
 import { ActivateFactor } from './modules/identity/application/activate-factor'
 import { PostgresFactors } from './modules/identity/infrastructure/postgres-factors'
 import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
@@ -70,6 +72,11 @@ export async function createApp(options: { codeSender?: CodeSender } = {}) {
   if (options.codeSender) codeSender = options.codeSender
   const app = await NestFactory.create(AppModule, { abortOnError: false, logger: false })
   app.use(helmet())
+  const origins = (process.env.ALLOWED_ORIGINS ?? '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean)
+  app.use(sessionMiddleware(new PostgresSessions(app.get(Connections).db), origins))
   app.setGlobalPrefix('api/v1')
   app.enableShutdownHooks()
   return app
