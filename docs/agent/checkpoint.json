@@ -1,15 +1,15 @@
 {
-  "task": "03.04",
+  "task": "03.05",
   "status": "tested",
-  "done": "03.04 evaluations: direct manager creates, task_count measured from approved tasks in Cairo-day period, scoped reads. Verify 9/5/24 x3",
-  "next": "03.05 leave-requests; bootstrap decision; gate 01.99 evidence",
+  "done": "03.05 leave requests: create own or on behalf (org), decide by direct manager, withdraw own pending, overlap rule, scoped reads. Verify 9/5/25 x3",
+  "next": "03.06 me-attendance; bootstrap decision; gate 01.99 evidence",
   "files": [
-    "tests/evaluations.e2e.test.cjs",
+    "tests/leave-requests.e2e.test.cjs",
     "src/main.ts",
-    "src/modules/identity/infrastructure/postgres-evaluations.ts"
+    "src/modules/identity/infrastructure/postgres-leave-requests.ts"
   ],
   "tokens": 0,
   "errors": [],
-  "at": "2026-12-19T06:27:38.034Z",
-  "base": "0d9ab75"
+  "at": "2026-12-19T06:32:12.961Z",
+  "base": "e6e113e"
 }
