@@ -49,7 +49,7 @@ id	module	folder	scope	operations	status	evidence
 03.16	04	catalog	forms	post_forms post_forms_id_link	tested	tests/forms.e2e.test.cjs
 03.17	04	catalog	lookups	get_lookups post_lookups get_lookups_id	tested	tests/lookups.e2e.test.cjs
 03.18	04	catalog	policies	get_policies post_policies get_policies_id post_policies_id_approve post_policies_id_retire	tested	tests/policies.e2e.test.cjs
-03.19	04	catalog	questions	get_questions post_questions get_questions_id	planned	-
+03.19	04	catalog	questions	get_questions post_questions get_questions_id	tested	tests/questions.e2e.test.cjs
 03.20	04	catalog	reference	get_reference_family	planned	-
 03.21	04	catalog	services	get_services post_services get_services_id post_services_id_activate post_services_id_retire	planned	-
 03.22	04	catalog	submissions	get_submissions get_submissions_id	planned	-

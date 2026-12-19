@@ -81,6 +81,9 @@ import { PostgresLookupAdmin } from './modules/catalog/infrastructure/postgres-l
 import { PoliciesController } from './modules/catalog/presentation/policies-controller'
 import { PolicyService } from './modules/catalog/application/policies'
 import { PostgresPolicies } from './modules/catalog/infrastructure/postgres-policies'
+import { QuestionAdminController } from './modules/catalog/presentation/question-admin-controller'
+import { QuestionAdminService } from './modules/catalog/application/question-admin'
+import { PostgresQuestionAdmin } from './modules/catalog/infrastructure/postgres-question-admin'
 import { OfferingsController } from './modules/catalog/presentation/offerings-controller'
 import { OfferingService } from './modules/catalog/application/offerings'
 import { PostgresOfferings } from './modules/catalog/infrastructure/postgres-offerings'
@@ -138,6 +141,7 @@ let capabilities: Capabilities = new NoCapabilities()
     AnswersController,
     BundleItemsController,
     OfferingsController,
+    QuestionAdminController,
     PoliciesController,
     LookupAdminController,
     FormsController,
@@ -262,6 +266,12 @@ let capabilities: Capabilities = new NoCapabilities()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new PolicyService(new PostgresPolicies(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: QuestionAdminService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new QuestionAdminService(new PostgresQuestionAdmin(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: OfferingService,
