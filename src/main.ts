@@ -91,6 +91,9 @@ import { PostgresServices } from './modules/catalog/infrastructure/postgres-serv
 import { SubmissionsController } from './modules/catalog/presentation/submissions-controller'
 import { SubmissionService } from './modules/catalog/application/submissions'
 import { PostgresSubmissions } from './modules/catalog/infrastructure/postgres-submissions'
+import { TemplatesController } from './modules/catalog/presentation/templates-controller'
+import { TemplateService } from './modules/catalog/application/templates'
+import { PostgresTemplates } from './modules/catalog/infrastructure/postgres-templates'
 import { OfferingsController } from './modules/catalog/presentation/offerings-controller'
 import { OfferingService } from './modules/catalog/application/offerings'
 import { PostgresOfferings } from './modules/catalog/infrastructure/postgres-offerings'
@@ -148,6 +151,7 @@ let capabilities: Capabilities = new NoCapabilities()
     AnswersController,
     BundleItemsController,
     OfferingsController,
+    TemplatesController,
     SubmissionsController,
     ServiceAdminController,
     ReferenceController,
@@ -294,6 +298,12 @@ let capabilities: Capabilities = new NoCapabilities()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new SubmissionService(new PostgresSubmissions(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: TemplateService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new TemplateService(new PostgresTemplates(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: OfferingService,
