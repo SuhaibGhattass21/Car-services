@@ -9,7 +9,7 @@ id	module	folder	scope	operations	status	evidence
 01.06	01	identity	auth-logout	post_auth_logout	tested	tests/me-logout.e2e.test.cjs
 01.07	01	identity	auth-me	get_auth_me	tested	tests/me-logout.e2e.test.cjs
 01.08	01	identity	auth-recover	post_auth_recover	planned	-
-01.09	01	identity	auth-refresh	post_auth_refresh	planned	-
+01.09	01	identity	auth-refresh	post_auth_refresh	tested	tests/refresh.e2e.test.cjs
 01.10	01	identity	auth-reset	post_auth_reset	planned	-
 01.11	01	identity	auth-revoke	post_auth_sessions_id_revoke	planned	-
 01.12	01	identity	auth-sessions	get_auth_sessions	planned	-

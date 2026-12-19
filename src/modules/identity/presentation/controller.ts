@@ -15,6 +15,7 @@ import { SESSION_COOKIE, CSRF_COOKIE } from './session-middleware'
 import { requireActor, Unauthenticated, type Actor } from '../application/session'
 import { ReadMe } from '../application/me'
 import { Logout } from '../application/logout'
+import { Refresh } from '../application/refresh'
 import { VerifyCustomer } from '../application/verify-customer'
 import {
   InvalidInput,
@@ -44,6 +45,7 @@ export class IdentityController {
     private readonly me: ReadMe,
     private readonly logout: Logout,
     private readonly verifier: VerifyCustomer,
+    private readonly refresher: Refresh,
   ) {}
   @Get('me')
   async current(@Req() req: { actor?: Actor }, @Res({ passthrough: true }) res: Reply) {
@@ -131,6 +133,39 @@ export class IdentityController {
       return out.withToken
         ? { token: out.token, expires_at: out.expires_at }
         : { expires_at: out.expires_at }
+    } catch (e) {
+      throw unauthorized(e, correlation)
+    }
+  }
+  @Post('refresh')
+  @HttpCode(200)
+  async refresh(
+    @Req() req: { actor?: Actor },
+    @Headers('idempotency-key') key: string | undefined,
+    @Res({ passthrough: true }) res: Reply,
+  ) {
+    const correlation = randomUUID()
+    let actor: Actor
+    try {
+      actor = requireActor(req)
+    } catch (e) {
+      throw unauthorized(e, correlation)
+    }
+    if (!key || key.length > 200)
+      throw new BadRequestException({
+        code: 'INVALID_INPUT',
+        message: 'Idempotency-Key is required',
+        correlation,
+      })
+    try {
+      const out = await this.refresher.execute(actor, { key, correlation })
+      res.setHeader('Cache-Control', 'no-store')
+      // Cookie sessions get a new cookie and CSRF value and no token in the body.
+      if (actor.via === 'cookie') {
+        setSessionCookies(res, out.token, out.expires_at)
+        return { expires_at: out.expires_at }
+      }
+      return out
     } catch (e) {
       throw unauthorized(e, correlation)
     }

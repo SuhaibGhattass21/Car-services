@@ -23,6 +23,8 @@ import { Logout } from './modules/identity/application/logout'
 import { PostgresRevocations } from './modules/identity/infrastructure/postgres-revocations'
 import { VerifyCustomer } from './modules/identity/application/verify-customer'
 import { PostgresCustomerVerification } from './modules/identity/infrastructure/postgres-customer-verification'
+import { Refresh } from './modules/identity/application/refresh'
+import { PostgresRotations } from './modules/identity/infrastructure/postgres-rotations'
 import { ActivateFactor } from './modules/identity/application/activate-factor'
 import { PostgresFactors } from './modules/identity/infrastructure/postgres-factors'
 import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
@@ -80,6 +82,12 @@ let codeSender: CodeSender = new UnavailableSender()
           new PostgresCustomerVerification(c.db),
           Number(process.env.SESSION_TTL_MINUTES || 480),
         ),
+    },
+    {
+      provide: Refresh,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new Refresh(new PostgresRotations(c.db), Number(process.env.SESSION_TTL_MINUTES || 480)),
     },
     {
       provide: StaffSignIn,
