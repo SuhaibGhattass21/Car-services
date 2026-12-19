@@ -13,6 +13,14 @@ const ops = tasks.flatMap((t) => (t[4] === '-' ? [] : t[4].split(' ')))
 const ids = Object.values(api.paths).flatMap((p) => Object.values(p).map((o) => o.operationId))
 assert.deepEqual(ops.sort(), ids.sort(), 'Missing, extra or duplicate assigned operation')
 assert.equal(new Set(tasks.map((t) => t[0])).size, tasks.length)
+const generated = [...read('src/platform/operations.ts').matchAll(/^ {2}'([a-z0-9_]+)',$/gm)].map(
+  (m) => m[1],
+)
+assert.deepEqual(
+  generated,
+  [...ids].sort(),
+  'src/platform/operations.ts is out of date. Run node scripts/gen-operations.mjs',
+)
 const cp = JSON.parse(read('docs/agent/checkpoint.json'))
 assert(tasks.some((t) => t[0] === cp.task))
 const release = process.argv.includes('--release')

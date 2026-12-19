@@ -1,14 +1,14 @@
 {
   "task": "01.04",
   "status": "active",
-  "done": "01.17 roles built and tested. Verify 9/5/16 x4",
-  "next": "01.15 grant rules; finish 01.04 purposes",
+  "done": "01.15 grant rules built and tested; operation catalog + drift check. Verify 9/5/17 x3",
+  "next": "01.18 staff roles, 01.16 identities; finish 01.04 purposes",
   "files": [
-    "tests/roles.e2e.test.cjs",
-    "src/main.ts"
+    "tests/grant-rules.e2e.test.cjs",
+    "src/platform/operations.ts"
   ],
   "tokens": 0,
   "errors": [],
-  "at": "2026-12-19T05:42:55.895Z",
-  "base": "817ca8d"
+  "at": "2026-12-19T05:46:56.809Z",
+  "base": "bf6e41e"
 }

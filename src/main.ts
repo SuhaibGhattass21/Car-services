@@ -42,6 +42,10 @@ import { PostgresAuthorizer } from './modules/identity/infrastructure/postgres-a
 import { RolesController } from './modules/identity/presentation/roles-controller'
 import { RoleService } from './modules/identity/application/roles'
 import { PostgresRoles } from './modules/identity/infrastructure/postgres-roles'
+import { GrantRulesController } from './modules/identity/presentation/grant-rules-controller'
+import { GrantRuleService } from './modules/identity/application/grant-rules'
+import { PostgresGrantRules } from './modules/identity/infrastructure/postgres-grant-rules'
+import { isOperation } from './platform/operations'
 import { ActivateFactor } from './modules/identity/application/activate-factor'
 import { PostgresFactors } from './modules/identity/infrastructure/postgres-factors'
 import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
@@ -56,6 +60,7 @@ let codeSender: CodeSender = new UnavailableSender()
     IdentityController,
     DepartmentsController,
     RolesController,
+    GrantRulesController,
   ],
   providers: [
     {
@@ -148,6 +153,12 @@ let codeSender: CodeSender = new UnavailableSender()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new RoleService(new PostgresRoles(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: GrantRuleService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new GrantRuleService(new PostgresGrantRules(c.db), new PostgresAuthorizer(c.db), isOperation),
     },
     {
       provide: StaffSignIn,

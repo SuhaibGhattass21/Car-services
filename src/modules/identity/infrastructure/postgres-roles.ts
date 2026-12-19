@@ -1,16 +1,11 @@
 import { randomUUID } from 'node:crypto'
-import type { DataSource, EntityManager } from 'typeorm'
+import type { DataSource } from 'typeorm'
+import { claimKey, saveReceipt, Stop, stopping } from './idempotent'
 import type { Outcome, Receipt, Roles } from '../application/roles'
 import type { Role } from '../domain/role'
 
 const stamp = (c: string) => `to_char(${c} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`
 const COLS = `id,version,code,department,label,active,${stamp('created_at')} created_at,${stamp('updated_at')} updated_at`
-class Stop extends Error {
-  constructor(readonly result: Outcome) {
-    super('stop')
-  }
-}
-
 export class PostgresRoles implements Roles {
   constructor(private readonly db: DataSource) {}
   list(p: Parameters<Roles['list']>[0]) {
@@ -34,38 +29,9 @@ export class PostgresRoles implements Roles {
     if (!r) return null
     return { ...r, department: r.department ?? undefined }
   }
-  /** Claims the key, or reports that it was used. A same-content replay returns the saved receipt. */
-  private async claim(
-    m: EntityManager,
-    scope: string,
-    key: string,
-    hash: string,
-    saved: Receipt | null,
-  ) {
-    const c = await m.query(
-      `insert into dedup(id,scope,key,request_hash,result,expires)
- values($1,$2,$3,$4,$5::jsonb,now()+interval '24 hours') on conflict (scope,key) do nothing returning id`,
-      [randomUUID(), scope, key, hash, saved ? JSON.stringify(saved) : null],
-    )
-    if (c.length > 0) return
-    const prior = (
-      await m.query(`select request_hash,result from dedup where scope=$1 AND key=$2`, [scope, key])
-    )[0]
-    if (prior?.request_hash === hash && prior.result)
-      throw new Stop({ outcome: 'replay', receipt: prior.result as Receipt })
-    throw new Stop({ outcome: 'conflict' })
-  }
-  private async run(work: (m: EntityManager) => Promise<Outcome>): Promise<Outcome> {
-    try {
-      return await this.db.transaction(work)
-    } catch (e) {
-      if (e instanceof Stop) return e.result
-      throw e
-    }
-  }
   create(i: Parameters<Roles['create']>[0]) {
-    return this.run(async (m) => {
-      await this.claim(m, 'post_roles', i.key, i.requestHash, i.receipt)
+    return stopping<Outcome>(this.db, async (m) => {
+      await claimKey<Receipt>(m, 'post_roles', i.key, i.requestHash, i.receipt)
       if (i.value.department) {
         const d = await m.query(`select 1 from department where id=$1`, [i.value.department])
         if (!d[0]) throw new Stop({ outcome: 'unknown_department' })
@@ -95,13 +61,13 @@ export class PostgresRoles implements Roles {
     })
   }
   replaceGrants(i: Parameters<Roles['replaceGrants']>[0]) {
-    return this.run(async (m) => {
+    return stopping<Outcome>(this.db, async (m) => {
       const role = (
         await m.query(`select id,version,active from role where id=$1 for update`, [i.role])
       )[0]
       if (!role) throw new Stop({ outcome: 'not_found' })
       // The receipt is only known after the write, so the saved outcome is filled in at the end.
-      await this.claim(m, 'post_roles_id_permissions', i.key, i.requestHash, null)
+      await claimKey<Receipt>(m, 'post_roles_id_permissions', i.key, i.requestHash, null)
       if (role.version !== i.version) throw new Stop({ outcome: 'stale' })
       const own = await m.query(
         `select id,operation,scope,active from grant_rule where role=$1 order by id`,
@@ -160,11 +126,7 @@ export class PostgresRoles implements Roles {
         correlation: i.correlation,
         related: i.grants.length ? i.grants : undefined,
       }
-      await m.query(`update dedup set result=$3::jsonb,updated_at=now() where scope=$1 AND key=$2`, [
-        'post_roles_id_permissions',
-        i.key,
-        JSON.stringify(receipt),
-      ])
+      await saveReceipt(m, 'post_roles_id_permissions', i.key, receipt)
       return { outcome: 'done', receipt }
     })
   }
