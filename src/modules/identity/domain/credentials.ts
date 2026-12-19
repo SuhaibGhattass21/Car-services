@@ -137,6 +137,16 @@ export function activationOf(body: unknown) {
   return { invitation, password }
 }
 
+export function recoverOf(body: unknown) {
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) throw new InvalidInput()
+  const b = body as Record<string, unknown>
+  if (Object.keys(b).some((k) => k !== 'login')) throw new InvalidInput()
+  if (typeof b.login !== 'string' || b.login.length < 1 || b.login.length > 254) throw new InvalidInput()
+  const login = b.login.trim().toLowerCase()
+  if (!login) throw new InvalidInput()
+  return { login }
+}
+
 export function factorOf(body: unknown) {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) throw new InvalidInput()
   const b = body as Record<string, unknown>

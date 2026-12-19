@@ -29,6 +29,8 @@ import { ListSessions } from './modules/identity/application/list-sessions'
 import { PostgresSessionDirectory } from './modules/identity/infrastructure/postgres-session-directory'
 import { RevokeSession } from './modules/identity/application/revoke-session'
 import { PostgresSessionRevocations } from './modules/identity/infrastructure/postgres-session-revocations'
+import { Recover } from './modules/identity/application/recover'
+import { PostgresRecoveries } from './modules/identity/infrastructure/postgres-recoveries'
 import { ActivateFactor } from './modules/identity/application/activate-factor'
 import { PostgresFactors } from './modules/identity/infrastructure/postgres-factors'
 import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
@@ -102,6 +104,11 @@ let codeSender: CodeSender = new UnavailableSender()
       provide: RevokeSession,
       inject: [Connections],
       useFactory: (c: Connections) => new RevokeSession(new PostgresSessionRevocations(c.db)),
+    },
+    {
+      provide: Recover,
+      inject: [Connections],
+      useFactory: (c: Connections) => new Recover(new PostgresRecoveries(c.db, c.redis), codeSender),
     },
     {
       provide: StaffSignIn,

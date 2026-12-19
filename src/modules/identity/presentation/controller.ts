@@ -19,6 +19,7 @@ import { ReadMe } from '../application/me'
 import { Logout } from '../application/logout'
 import { ListSessions } from '../application/list-sessions'
 import { sessionQueryOf } from '../domain/session-query'
+import { Recover } from '../application/recover'
 import { RevokeSession } from '../application/revoke-session'
 import { Refresh } from '../application/refresh'
 import { VerifyCustomer } from '../application/verify-customer'
@@ -30,6 +31,7 @@ import {
   factorOf,
   loginOf,
   verifyOf,
+  recoverOf,
 } from '../domain/credentials'
 import { Denied, StaffSignIn } from '../application/staff-login'
 import { IssueChallenge } from '../application/issue-challenge'
@@ -54,6 +56,7 @@ export class IdentityController {
     private readonly refresher: Refresh,
     private readonly sessions: ListSessions,
     private readonly revoker: RevokeSession,
+    private readonly recovery: Recover,
   ) {}
   @Get('me')
   async current(@Req() req: { actor?: Actor }, @Res({ passthrough: true }) res: Reply) {
@@ -242,6 +245,39 @@ export class IdentityController {
         res.cookie(SESSION_COOKIE, '', { ...gone, httpOnly: true })
         res.cookie(CSRF_COOKIE, '', { ...gone, httpOnly: false })
       }
+      return out
+    } catch (e) {
+      throw unauthorized(e, correlation)
+    }
+  }
+  @Post('recover')
+  @HttpCode(200)
+  async recover(
+    @Body() body: unknown,
+    @Headers('idempotency-key') key: string | undefined,
+    @Res({ passthrough: true }) res: Reply,
+  ) {
+    const correlation = randomUUID()
+    let input
+    try {
+      input = recoverOf(body)
+    } catch (e) {
+      if (!(e instanceof InvalidInput)) throw e
+      throw new BadRequestException({
+        code: 'INVALID_INPUT',
+        message: 'Check the recovery fields',
+        correlation,
+      })
+    }
+    if (!key || key.length > 200)
+      throw new BadRequestException({
+        code: 'INVALID_INPUT',
+        message: 'Idempotency-Key is required',
+        correlation,
+      })
+    try {
+      const out = await this.recovery.execute(input, { key, correlation })
+      res.setHeader('Cache-Control', 'no-store')
       return out
     } catch (e) {
       throw unauthorized(e, correlation)
