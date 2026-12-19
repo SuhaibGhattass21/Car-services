@@ -118,6 +118,9 @@ import { FilesController } from './modules/evidence/presentation/files-controlle
 import { FileService } from './modules/evidence/application/files'
 import { UnavailableStorage, type ObjectStorage } from './modules/evidence/application/storage'
 import { PostgresFiles } from './modules/evidence/infrastructure/postgres-files'
+import { RecordVersionsController } from './modules/evidence/presentation/record-versions-controller'
+import { RecordVersionService } from './modules/evidence/application/record-versions'
+import { PostgresRecordVersions } from './modules/evidence/infrastructure/postgres-record-versions'
 import { PostgresExceptionRecords } from './modules/workflow/infrastructure/postgres-exception-records'
 import { OfferingsController } from './modules/catalog/presentation/offerings-controller'
 import { OfferingService } from './modules/catalog/application/offerings'
@@ -183,6 +186,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     AttachmentsController,
     AuditEventsController,
     FilesController,
+    RecordVersionsController,
     ApprovalsController,
     TasksController,
     TemplatesController,
@@ -386,6 +390,12 @@ let storage: ObjectStorage = new UnavailableStorage()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new FileService(new PostgresFiles(c.db), new PostgresAuthorizer(c.db), capabilities, storage),
+    },
+    {
+      provide: RecordVersionService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new RecordVersionService(new PostgresRecordVersions(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: OfferingService,

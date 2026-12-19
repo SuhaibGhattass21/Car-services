@@ -28,7 +28,7 @@ id	module	folder	scope	operations	status	evidence
 02.06	15	evidence	attachments	get_attachments post_attachments get_attachments_id	tested	tests/attachments.e2e.test.cjs
 02.07	15	evidence	audit-events	get_audit_events get_audit_events_id	tested	tests/audit-events.e2e.test.cjs
 02.08	15	evidence	files	post_files_start get_files_id_access post_files_id_complete get_files_id_status	tested	tests/files.e2e.test.cjs
-02.09	15	evidence	records	get_records_id_version	planned	-
+02.09	15	evidence	records	get_records_id_version	tested	tests/record-versions.e2e.test.cjs
 02.10	15	evidence	sync	post_sync_field	planned	-
 02.99	--	gate	Core workflow and evidence	-	planned	-
 03.01	02	workforce	staff	get_staff post_staff get_staff_id post_staff_id_suspend	tested	tests/staff.e2e.test.cjs
