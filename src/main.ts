@@ -8,6 +8,8 @@ import { CatalogController } from './modules/catalog/presentation/controller'
 import { ListLookups } from './modules/catalog/application/list-lookups'
 import { IdentityController } from './modules/identity/presentation/controller'
 import { StaffSignIn } from './modules/identity/application/staff-login'
+import { ActivateStaff } from './modules/identity/application/activate-staff'
+import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
 import { PostgresStaffAuth } from './modules/identity/infrastructure/postgres-staff-auth'
 import { PostgresDirectory } from './modules/catalog/infrastructure/postgres-directory'
 @Module({
@@ -25,6 +27,11 @@ import { PostgresDirectory } from './modules/catalog/infrastructure/postgres-dir
       provide: ListLookups,
       inject: [Connections],
       useFactory: (c: Connections) => new ListLookups(new PostgresDirectory(c.db)),
+    },
+    {
+      provide: ActivateStaff,
+      inject: [Connections],
+      useFactory: (c: Connections) => new ActivateStaff(new PostgresActivations(c.db)),
     },
     {
       provide: StaffSignIn,

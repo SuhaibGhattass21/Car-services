@@ -9,8 +9,9 @@ import {
   HttpException,
 } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput, loginOf } from '../domain/credentials'
+import { InvalidInput, activationOf, loginOf } from '../domain/credentials'
 import { Denied, StaffSignIn } from '../application/staff-login'
+import { ActivateStaff } from '../application/activate-staff'
 
 type Reply = {
   setHeader(name: string, value: string): void
@@ -18,7 +19,10 @@ type Reply = {
 }
 @Controller('auth')
 export class IdentityController {
-  constructor(private readonly signIn: StaffSignIn) {}
+  constructor(
+    private readonly signIn: StaffSignIn,
+    private readonly activation: ActivateStaff,
+  ) {}
   @Post('staff')
   @HttpCode(200)
   async staff(
@@ -66,6 +70,41 @@ export class IdentityController {
       return out.withToken
         ? { token: out.token, expires_at: out.expires_at }
         : { expires_at: out.expires_at }
+    } catch (e) {
+      if (e instanceof Denied)
+        throw new HttpException({ code: e.code, message: e.message, correlation }, e.status)
+      throw e
+    }
+  }
+  @Post('activate')
+  @HttpCode(200)
+  async activate(
+    @Body() body: unknown,
+    @Headers('idempotency-key') key: string | undefined,
+    @Res({ passthrough: true }) res: Reply,
+  ) {
+    const correlation = randomUUID()
+    let input
+    try {
+      input = activationOf(body)
+    } catch (e) {
+      if (!(e instanceof InvalidInput)) throw e
+      throw new BadRequestException({
+        code: 'INVALID_INPUT',
+        message: 'Check the activation fields',
+        correlation,
+      })
+    }
+    if (!key || key.length > 200)
+      throw new BadRequestException({
+        code: 'INVALID_INPUT',
+        message: 'Idempotency-Key is required',
+        correlation,
+      })
+    try {
+      const out = await this.activation.execute(input, { key, correlation })
+      res.setHeader('Cache-Control', 'no-store')
+      return out
     } catch (e) {
       if (e instanceof Denied)
         throw new HttpException({ code: e.code, message: e.message, correlation }, e.status)

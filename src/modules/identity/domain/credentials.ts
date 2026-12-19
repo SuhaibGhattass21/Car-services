@@ -122,3 +122,16 @@ export const newToken = () => randomBytes(32).toString('base64url')
 export const tokenHash = (t: string) => createHash('sha256').update(t).digest('hex')
 /** Roles that always need an enrolled second factor. Codes are assumed until reference roles are loaded. */
 export const MFA_ROLES = ['super_admin', 'finance_approver']
+
+export const MIN_PASSWORD = 12 // Proposed minimum. Not an approved policy.
+export function activationOf(body: unknown) {
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) throw new InvalidInput()
+  const b = body as Record<string, unknown>
+  if (Object.keys(b).some((k) => !['invitation', 'password'].includes(k))) throw new InvalidInput()
+  const { invitation, password } = b
+  if (typeof invitation !== 'string' || invitation.length < 1 || invitation.length > 200)
+    throw new InvalidInput()
+  if (typeof password !== 'string' || password.length < MIN_PASSWORD || password.length > 256)
+    throw new InvalidInput()
+  return { invitation, password }
+}
