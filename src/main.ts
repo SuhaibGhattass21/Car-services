@@ -84,6 +84,7 @@ import { PostgresPolicies } from './modules/catalog/infrastructure/postgres-poli
 import { QuestionAdminController } from './modules/catalog/presentation/question-admin-controller'
 import { QuestionAdminService } from './modules/catalog/application/question-admin'
 import { PostgresQuestionAdmin } from './modules/catalog/infrastructure/postgres-question-admin'
+import { ReferenceController } from './modules/catalog/presentation/reference-controller'
 import { OfferingsController } from './modules/catalog/presentation/offerings-controller'
 import { OfferingService } from './modules/catalog/application/offerings'
 import { PostgresOfferings } from './modules/catalog/infrastructure/postgres-offerings'
@@ -141,6 +142,7 @@ let capabilities: Capabilities = new NoCapabilities()
     AnswersController,
     BundleItemsController,
     OfferingsController,
+    ReferenceController,
     QuestionAdminController,
     PoliciesController,
     LookupAdminController,

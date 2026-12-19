@@ -6,6 +6,8 @@ export type Query = {
   updated_after?: string
   after?: [string, string]
 }
+/** Families the public may read. */
+export const PUBLIC_FAMILIES = ['make', 'model', 'category', 'color']
 export class InvalidQuery extends Error {}
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 function date(s: string) {
@@ -26,7 +28,7 @@ export function queryOf(input: Record<string, unknown>): Query {
     throw new InvalidQuery()
   const { family, parent, limit = '30', updated_after, cursor } = input as Record<string, string>
   if (
-    !['make', 'model', 'category', 'color'].includes(family) ||
+    !PUBLIC_FAMILIES.includes(family) ||
     !/^([1-9]\d?|100)$/.test(limit) ||
     (parent !== undefined && !uuid.test(parent)) ||
     (updated_after !== undefined && !date(updated_after))
