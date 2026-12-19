@@ -49,6 +49,13 @@ import { isOperation } from './platform/operations'
 import { StaffRolesController } from './modules/identity/presentation/staff-roles-controller'
 import { StaffRoleService } from './modules/identity/application/staff-roles'
 import { PostgresStaffRoles } from './modules/identity/infrastructure/postgres-staff-roles'
+import { IdentitiesController } from './modules/identity/presentation/identities-controller'
+import {
+  IdentityService,
+  UnavailableInvitations,
+  type InvitationSender,
+} from './modules/identity/application/identities'
+import { PostgresIdentities } from './modules/identity/infrastructure/postgres-identities'
 import { ActivateFactor } from './modules/identity/application/activate-factor'
 import { PostgresFactors } from './modules/identity/infrastructure/postgres-factors'
 import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
@@ -56,6 +63,7 @@ import { PostgresStaffAuth } from './modules/identity/infrastructure/postgres-st
 import { PostgresDirectory } from './modules/catalog/infrastructure/postgres-directory'
 // No SMS provider is activated. Delivery fails closed until an adapter is supplied.
 let codeSender: CodeSender = new UnavailableSender()
+let invitationSender: InvitationSender = new UnavailableInvitations()
 @Module({
   controllers: [
     HealthController,
@@ -65,6 +73,7 @@ let codeSender: CodeSender = new UnavailableSender()
     RolesController,
     GrantRulesController,
     StaffRolesController,
+    IdentitiesController,
   ],
   providers: [
     {
@@ -171,6 +180,16 @@ let codeSender: CodeSender = new UnavailableSender()
         new StaffRoleService(new PostgresStaffRoles(c.db), new PostgresAuthorizer(c.db)),
     },
     {
+      provide: IdentityService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new IdentityService(
+          new PostgresIdentities(c.db),
+          new PostgresAuthorizer(c.db),
+          invitationSender,
+        ),
+    },
+    {
       provide: StaffSignIn,
       inject: [Connections],
       useFactory: (c: Connections) =>
@@ -183,8 +202,11 @@ let codeSender: CodeSender = new UnavailableSender()
   ],
 })
 class AppModule {}
-export async function createApp(options: { codeSender?: CodeSender } = {}) {
+export async function createApp(
+  options: { codeSender?: CodeSender; invitationSender?: InvitationSender } = {},
+) {
   if (options.codeSender) codeSender = options.codeSender
+  if (options.invitationSender) invitationSender = options.invitationSender
   const app = await NestFactory.create(AppModule, { abortOnError: false, logger: false })
   app.use(helmet())
   const origins = (process.env.ALLOWED_ORIGINS ?? '')
