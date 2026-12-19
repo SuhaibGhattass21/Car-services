@@ -12,7 +12,7 @@ id	module	folder	scope	operations	status	evidence
 01.09	01	identity	auth-refresh	post_auth_refresh	tested	tests/refresh.e2e.test.cjs
 01.10	01	identity	auth-reset	post_auth_reset	planned	-
 01.11	01	identity	auth-revoke	post_auth_sessions_id_revoke	planned	-
-01.12	01	identity	auth-sessions	get_auth_sessions	planned	-
+01.12	01	identity	auth-sessions	get_auth_sessions	tested	tests/sessions.e2e.test.cjs
 01.13	01	identity	auth-verify	post_auth_verify	tested	tests/verify.e2e.test.cjs
 01.14	01	identity	departments	get_departments post_departments get_departments_id	planned	-
 01.15	01	identity	grant-rules	get_grant_rules post_grant_rules get_grant_rules_id	planned	-

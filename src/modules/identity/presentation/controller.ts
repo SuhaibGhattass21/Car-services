@@ -5,6 +5,7 @@ import {
   Headers,
   HttpCode,
   Post,
+  Query,
   Req,
   Res,
   BadRequestException,
@@ -15,6 +16,8 @@ import { SESSION_COOKIE, CSRF_COOKIE } from './session-middleware'
 import { requireActor, Unauthenticated, type Actor } from '../application/session'
 import { ReadMe } from '../application/me'
 import { Logout } from '../application/logout'
+import { ListSessions } from '../application/list-sessions'
+import { sessionQueryOf } from '../domain/session-query'
 import { Refresh } from '../application/refresh'
 import { VerifyCustomer } from '../application/verify-customer'
 import {
@@ -46,6 +49,7 @@ export class IdentityController {
     private readonly logout: Logout,
     private readonly verifier: VerifyCustomer,
     private readonly refresher: Refresh,
+    private readonly sessions: ListSessions,
   ) {}
   @Get('me')
   async current(@Req() req: { actor?: Actor }, @Res({ passthrough: true }) res: Reply) {
@@ -169,6 +173,33 @@ export class IdentityController {
     } catch (e) {
       throw unauthorized(e, correlation)
     }
+  }
+  @Get('sessions')
+  async mine(
+    @Req() req: { actor?: Actor },
+    @Query() query: Record<string, unknown>,
+    @Res({ passthrough: true }) res: Reply,
+  ) {
+    const correlation = randomUUID()
+    let actor: Actor
+    try {
+      actor = requireActor(req)
+    } catch (e) {
+      throw unauthorized(e, correlation)
+    }
+    let q
+    try {
+      q = sessionQueryOf(actor.principal, query)
+    } catch (e) {
+      if (!(e instanceof InvalidInput)) throw e
+      throw new BadRequestException({
+        code: 'INVALID_QUERY',
+        message: 'Check the session filters',
+        correlation,
+      })
+    }
+    res.setHeader('Cache-Control', 'no-store')
+    return this.sessions.execute(q)
   }
   @Post('staff')
   @HttpCode(200)

@@ -25,6 +25,8 @@ import { VerifyCustomer } from './modules/identity/application/verify-customer'
 import { PostgresCustomerVerification } from './modules/identity/infrastructure/postgres-customer-verification'
 import { Refresh } from './modules/identity/application/refresh'
 import { PostgresRotations } from './modules/identity/infrastructure/postgres-rotations'
+import { ListSessions } from './modules/identity/application/list-sessions'
+import { PostgresSessionDirectory } from './modules/identity/infrastructure/postgres-session-directory'
 import { ActivateFactor } from './modules/identity/application/activate-factor'
 import { PostgresFactors } from './modules/identity/infrastructure/postgres-factors'
 import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
@@ -88,6 +90,11 @@ let codeSender: CodeSender = new UnavailableSender()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new Refresh(new PostgresRotations(c.db), Number(process.env.SESSION_TTL_MINUTES || 480)),
+    },
+    {
+      provide: ListSessions,
+      inject: [Connections],
+      useFactory: (c: Connections) => new ListSessions(new PostgresSessionDirectory(c.db)),
     },
     {
       provide: StaffSignIn,
