@@ -37,7 +37,7 @@ id	module	folder	scope	operations	status	evidence
 03.04	02	workforce	evaluations	get_evaluations post_evaluations get_evaluations_id	tested	tests/evaluations.e2e.test.cjs
 03.05	02	workforce	leave-requests	get_leave_requests post_leave_requests get_leave_requests_id post_leave_requests_id_decide post_leave_requests_id_withdraw	tested	tests/leave-requests.e2e.test.cjs
 03.06	02	workforce	me-attendance	get_me_attendance	tested	tests/me-attendance.e2e.test.cjs
-03.07	02	workforce	me-roster	get_me_roster	planned	-
+03.07	02	workforce	me-roster	get_me_roster	tested	tests/me-roster.e2e.test.cjs
 03.08	02	workforce	me-training	get_me_training	planned	-
 03.09	02	workforce	shifts	get_shifts post_shifts get_shifts_id post_shifts_id_cancel post_shifts_id_check_in	planned	-
 03.10	02	workforce	trainings	get_trainings post_trainings get_trainings_id post_trainings_id_complete post_trainings_id_verify	planned	-

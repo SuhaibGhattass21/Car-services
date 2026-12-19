@@ -1,15 +1,15 @@
 {
-  "task": "03.06",
+  "task": "03.07",
   "status": "tested",
-  "done": "03.06 me/attendance: own intervals only, own-scope grant, items carry no version per contract. Verify 9/5/26 x3",
-  "next": "03.07 me-roster; bootstrap decision; gate 01.99 evidence",
+  "done": "03.07 me/roster: own shifts overlapping required window, by start, own-scope grant. Verify 9/5/27 x3",
+  "next": "03.08 me-training; bootstrap decision; gate 01.99 evidence",
   "files": [
-    "tests/me-attendance.e2e.test.cjs",
+    "tests/me-roster.e2e.test.cjs",
     "src/main.ts",
-    "src/modules/identity/presentation/me-attendance-controller.ts"
+    "src/modules/identity/infrastructure/postgres-roster.ts"
   ],
   "tokens": 0,
   "errors": [],
-  "at": "2026-12-19T06:37:29.416Z",
-  "base": "28decdd"
+  "at": "2026-12-19T06:40:28.076Z",
+  "base": "67bb99b"
 }

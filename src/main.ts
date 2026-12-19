@@ -51,6 +51,9 @@ import { LeaveRequestsController } from './modules/identity/presentation/leave-r
 import { LeaveService } from './modules/identity/application/leave-requests'
 import { PostgresLeaveRequests } from './modules/identity/infrastructure/postgres-leave-requests'
 import { MeAttendanceController } from './modules/identity/presentation/me-attendance-controller'
+import { MeRosterController } from './modules/identity/presentation/me-roster-controller'
+import { RosterService } from './modules/identity/application/roster'
+import { PostgresRoster } from './modules/identity/infrastructure/postgres-roster'
 import { DepartmentsController } from './modules/identity/presentation/departments-controller'
 import { DepartmentService } from './modules/identity/application/departments'
 import { PostgresDepartments } from './modules/identity/infrastructure/postgres-departments'
@@ -92,6 +95,7 @@ let capabilities: Capabilities = new NoCapabilities()
     StaffController,
     AttendanceController,
     MeAttendanceController,
+    MeRosterController,
     DelegationsController,
     EvaluationsController,
     LeaveRequestsController,
@@ -202,6 +206,12 @@ let capabilities: Capabilities = new NoCapabilities()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new DelegationService(new PostgresDelegations(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: RosterService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new RosterService(new PostgresRoster(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: AttendanceService,
