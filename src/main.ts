@@ -17,6 +17,10 @@ import { IssueChallenge } from './modules/identity/application/issue-challenge'
 import { PostgresChallenges } from './modules/identity/infrastructure/postgres-challenges'
 import { sessionMiddleware } from './modules/identity/presentation/session-middleware'
 import { PostgresSessions } from './modules/identity/infrastructure/postgres-sessions'
+import { ReadMe } from './modules/identity/application/me'
+import { PostgresProfiles } from './modules/identity/infrastructure/postgres-profiles'
+import { Logout } from './modules/identity/application/logout'
+import { PostgresRevocations } from './modules/identity/infrastructure/postgres-revocations'
 import { ActivateFactor } from './modules/identity/application/activate-factor'
 import { PostgresFactors } from './modules/identity/infrastructure/postgres-factors'
 import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
@@ -55,6 +59,16 @@ let codeSender: CodeSender = new UnavailableSender()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new IssueChallenge(new PostgresChallenges(c.db, c.redis), codeSender),
+    },
+    {
+      provide: ReadMe,
+      inject: [Connections],
+      useFactory: (c: Connections) => new ReadMe(new PostgresProfiles(c.db)),
+    },
+    {
+      provide: Logout,
+      inject: [Connections],
+      useFactory: (c: Connections) => new Logout(new PostgresRevocations(c.db)),
     },
     {
       provide: StaffSignIn,

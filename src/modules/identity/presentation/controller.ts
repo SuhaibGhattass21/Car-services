@@ -1,15 +1,20 @@
 import {
   Body,
   Controller,
+  Get,
   Headers,
   HttpCode,
   Post,
+  Req,
   Res,
   BadRequestException,
   HttpException,
 } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
 import { SESSION_COOKIE, CSRF_COOKIE } from './session-middleware'
+import { requireActor, Unauthenticated, type Actor } from '../application/session'
+import { ReadMe } from '../application/me'
+import { Logout } from '../application/logout'
 import {
   InvalidInput,
   newToken,
@@ -34,7 +39,54 @@ export class IdentityController {
     private readonly activation: ActivateStaff,
     private readonly factor: ActivateFactor,
     private readonly challenges: IssueChallenge,
+    private readonly me: ReadMe,
+    private readonly logout: Logout,
   ) {}
+  @Get('me')
+  async current(@Req() req: { actor?: Actor }, @Res({ passthrough: true }) res: Reply) {
+    const correlation = randomUUID()
+    try {
+      const out = await this.me.execute(requireActor(req))
+      if (!out) throw new Unauthenticated()
+      res.setHeader('Cache-Control', 'no-store')
+      return out
+    } catch (e) {
+      throw unauthorized(e, correlation)
+    }
+  }
+  @Post('logout')
+  @HttpCode(200)
+  async signOut(
+    @Req() req: { actor?: Actor },
+    @Headers('idempotency-key') key: string | undefined,
+    @Res({ passthrough: true }) res: Reply,
+  ) {
+    const correlation = randomUUID()
+    let actor: Actor
+    try {
+      actor = requireActor(req)
+    } catch (e) {
+      throw unauthorized(e, correlation)
+    }
+    if (!key || key.length > 200)
+      throw new BadRequestException({
+        code: 'INVALID_INPUT',
+        message: 'Idempotency-Key is required',
+        correlation,
+      })
+    try {
+      const out = await this.logout.execute(actor, { key, correlation })
+      res.setHeader('Cache-Control', 'no-store')
+      if (actor.via === 'cookie') {
+        const gone = { secure: true, sameSite: 'strict', path: '/api/v1', expires: new Date(0) }
+        res.cookie(SESSION_COOKIE, '', { ...gone, httpOnly: true })
+        res.cookie(CSRF_COOKIE, '', { ...gone, httpOnly: false })
+      }
+      return out
+    } catch (e) {
+      throw unauthorized(e, correlation)
+    }
+  }
   @Post('staff')
   @HttpCode(200)
   async staff(
@@ -196,4 +248,13 @@ export class IdentityController {
       throw e
     }
   }
+}
+
+/** Maps a missing session and domain denials to Problem bodies. Anything else is rethrown. */
+function unauthorized(e: unknown, correlation: string): unknown {
+  if (e instanceof Unauthenticated)
+    return new HttpException({ code: 'SESSION_REQUIRED', message: 'Sign in again', correlation }, 401)
+  if (e instanceof Denied)
+    return new HttpException({ code: e.code, message: e.message, correlation }, e.status)
+  return e
 }

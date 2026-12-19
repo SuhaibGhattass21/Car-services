@@ -1,14 +1,14 @@
 {
   "task": "01.04",
   "status": "active",
-  "done": "Session middleware done. Cookie renamed to session per OpenAPI. Verify passed twice: 9 unit, 5 integration, 6 e2e.",
-  "next": "Add get_auth_me and logout, then finish 01.04 session paths",
+  "done": "get_auth_me and logout done, verify passed: 9 unit 5 int 7 e2e",
+  "next": "Finish dispatch quote step_up challenges, rework staff sign-in to phone code",
   "files": [
-    "tests/session.e2e.test.cjs",
+    "tests/me-logout.e2e.test.cjs",
     "src/main.ts"
   ],
-  "tokens": null,
+  "tokens": 0,
   "errors": [],
-  "at": "2026-12-19T02:42:08.800Z",
-  "base": "d464c09"
+  "at": "2026-12-19T02:56:34.369Z",
+  "base": "a5207ec"
 }
