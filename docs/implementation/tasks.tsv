@@ -44,7 +44,7 @@ id	module	folder	scope	operations	status	evidence
 03.11	04	catalog	answers	get_answers get_answers_id	tested	tests/answers.e2e.test.cjs
 03.12	04	catalog	bundle-items	get_bundle_items post_bundle_items get_bundle_items_id	tested	tests/bundle-items.e2e.test.cjs
 03.13	04	catalog	catalog	get_catalog get_catalog_id_questions	tested	tests/catalog.e2e.test.cjs
-03.14	04	catalog	eligibilities	get_eligibilities post_eligibilities get_eligibilities_id	planned	-
+03.14	04	catalog	eligibilities	get_eligibilities post_eligibilities get_eligibilities_id	tested	tests/eligibilities.e2e.test.cjs
 03.15	04	catalog	emergency	get_emergency_id_questionnaire	planned	-
 03.16	04	catalog	forms	post_forms post_forms_id_link	planned	-
 03.17	04	catalog	lookups	get_lookups post_lookups get_lookups_id	planned	-

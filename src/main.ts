@@ -72,6 +72,9 @@ import { PostgresBundleItems } from './modules/catalog/infrastructure/postgres-b
 import { OfferingsController } from './modules/catalog/presentation/offerings-controller'
 import { OfferingService } from './modules/catalog/application/offerings'
 import { PostgresOfferings } from './modules/catalog/infrastructure/postgres-offerings'
+import { EligibilitiesController } from './modules/catalog/presentation/eligibilities-controller'
+import { EligibilityService } from './modules/catalog/application/eligibilities'
+import { PostgresEligibilities } from './modules/catalog/infrastructure/postgres-eligibilities'
 import { DepartmentsController } from './modules/identity/presentation/departments-controller'
 import { DepartmentService } from './modules/identity/application/departments'
 import { PostgresDepartments } from './modules/identity/infrastructure/postgres-departments'
@@ -123,6 +126,7 @@ let capabilities: Capabilities = new NoCapabilities()
     AnswersController,
     BundleItemsController,
     OfferingsController,
+    EligibilitiesController,
     RolesController,
     GrantRulesController,
     StaffRolesController,
@@ -212,6 +216,12 @@ let capabilities: Capabilities = new NoCapabilities()
       provide: EnrollMfa,
       inject: [Connections],
       useFactory: (c: Connections) => new EnrollMfa(new PostgresMfaEnrollments(c.db, c.redis)),
+    },
+    {
+      provide: EligibilityService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new EligibilityService(new PostgresEligibilities(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: OfferingService,
