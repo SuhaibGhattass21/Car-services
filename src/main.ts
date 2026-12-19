@@ -35,6 +35,10 @@ import { ResetPassword } from './modules/identity/application/reset-password'
 import { PostgresResets } from './modules/identity/infrastructure/postgres-resets'
 import { EnrollMfa } from './modules/identity/application/enroll-mfa'
 import { PostgresMfaEnrollments } from './modules/identity/infrastructure/postgres-mfa-enrollments'
+import { DepartmentsController } from './modules/identity/presentation/departments-controller'
+import { DepartmentService } from './modules/identity/application/departments'
+import { PostgresDepartments } from './modules/identity/infrastructure/postgres-departments'
+import { PostgresAuthorizer } from './modules/identity/infrastructure/postgres-authorizer'
 import { ActivateFactor } from './modules/identity/application/activate-factor'
 import { PostgresFactors } from './modules/identity/infrastructure/postgres-factors'
 import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
@@ -43,7 +47,7 @@ import { PostgresDirectory } from './modules/catalog/infrastructure/postgres-dir
 // No SMS provider is activated. Delivery fails closed until an adapter is supplied.
 let codeSender: CodeSender = new UnavailableSender()
 @Module({
-  controllers: [HealthController, CatalogController, IdentityController],
+  controllers: [HealthController, CatalogController, IdentityController, DepartmentsController],
   providers: [
     {
       provide: Connections,
@@ -123,6 +127,12 @@ let codeSender: CodeSender = new UnavailableSender()
       provide: EnrollMfa,
       inject: [Connections],
       useFactory: (c: Connections) => new EnrollMfa(new PostgresMfaEnrollments(c.db, c.redis)),
+    },
+    {
+      provide: DepartmentService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new DepartmentService(new PostgresDepartments(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: StaffSignIn,
