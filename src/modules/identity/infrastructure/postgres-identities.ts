@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import type { DataSource } from 'typeorm'
 import type { IdentityOutcome, Identities } from '../application/identities'
 import type { Receipt } from '../application/roles'
+import { endAccess } from './end-access'
 import { claimKey, saveReceipt, Stop, stopping } from './idempotent'
 
 const stop = (outcome: Exclude<IdentityOutcome['outcome'], 'done' | 'replay'>) =>
@@ -63,38 +64,7 @@ export class PostgresIdentities implements Identities {
         `update principal set state='suspended',updated_at=now(),version=version+1 where id=$1 returning version`,
         [i.id],
       )) as [{ version: number }[], number]
-      // Roles end now. An assignment that has not started yet is voided by ending it at its start.
-      const [roles] = (await m.query(
-        `update staff_role set ends=greatest(starts,now()),updated_at=now(),version=version+1
- where staff IN (select id from staff where actor=$1) AND (ends IS NULL OR ends>now()) returning id`,
-        [i.id],
-      )) as [{ id: string }[], number]
-      const [sessions] = (await m.query(
-        `update session_record set revoked_at=now(),updated_at=now(),version=version+1
- where actor=$1 AND revoked_at IS NULL returning id`,
-        [i.id],
-      )) as [{ id: string }[], number]
-      await m.query(
-        `update push_device set revoked_at=now(),updated_at=now(),version=version+1 where actor=$1 AND revoked_at IS NULL`,
-        [i.id],
-      )
-      // Unused invitations and open codes die with the identity.
-      await m.query(
-        `update invitation set expires_at=now(),updated_at=now(),version=version+1
- where actor=$1 AND used_at IS NULL AND expires_at>now()`,
-        [i.id],
-      )
-      await m.query(
-        `update challenge set expires_at=now(),updated_at=now(),version=version+1
- where actor=$1 AND consumed_at IS NULL AND expires_at>now()`,
-        [i.id],
-      )
-      // Claimed work goes back to its queue (transition task claimed -> queued on suspension).
-      const [tasks] = (await m.query(
-        `update task set state='queued',owner=NULL,claimed=NULL,updated_at=now(),version=version+1
- where state='claimed' AND owner IN (select id from staff where actor=$1) returning id`,
-        [i.id],
-      )) as [{ id: string }[], number]
+      const ended = await endAccess(m, i.id)
       await m.query(
         `insert into audit_event(id,actor,action,target_type,target,before_data,after_data,reason,correlation,occurred)
  values($1,$2,'identity_disable','principal',$3,$4,$5,$6,$7,now())`,
@@ -105,9 +75,9 @@ export class PostgresIdentities implements Identities {
           JSON.stringify({ state: p.state }),
           JSON.stringify({
             state: 'suspended',
-            roles_ended: roles.length,
-            sessions_revoked: sessions.length,
-            tasks_requeued: tasks.length,
+            roles_ended: ended.roles,
+            sessions_revoked: ended.sessions,
+            tasks_requeued: ended.tasks,
           }),
           i.reason,
           i.correlation,

@@ -35,6 +35,9 @@ import { ResetPassword } from './modules/identity/application/reset-password'
 import { PostgresResets } from './modules/identity/infrastructure/postgres-resets'
 import { EnrollMfa } from './modules/identity/application/enroll-mfa'
 import { PostgresMfaEnrollments } from './modules/identity/infrastructure/postgres-mfa-enrollments'
+import { StaffController } from './modules/identity/presentation/staff-controller'
+import { StaffService } from './modules/identity/application/staff'
+import { PostgresStaff } from './modules/identity/infrastructure/postgres-staff'
 import { DepartmentsController } from './modules/identity/presentation/departments-controller'
 import { DepartmentService } from './modules/identity/application/departments'
 import { PostgresDepartments } from './modules/identity/infrastructure/postgres-departments'
@@ -73,6 +76,7 @@ let capabilities: Capabilities = new NoCapabilities()
     CatalogController,
     IdentityController,
     DepartmentsController,
+    StaffController,
     RolesController,
     GrantRulesController,
     StaffRolesController,
@@ -162,6 +166,12 @@ let capabilities: Capabilities = new NoCapabilities()
       provide: EnrollMfa,
       inject: [Connections],
       useFactory: (c: Connections) => new EnrollMfa(new PostgresMfaEnrollments(c.db, c.redis)),
+    },
+    {
+      provide: StaffService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new StaffService(new PostgresStaff(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: DepartmentService,
