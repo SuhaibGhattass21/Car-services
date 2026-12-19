@@ -176,7 +176,8 @@ test('evaluations: managers record measured performance', { timeout: 90000 }, as
 
     // Refusals leave nothing behind and keep the key usable.
     const kr = randomUUID()
-    const today = new Date().toISOString().slice(0, 10)
+    // The app counts calendar days in Cairo. Using the UTC date breaks for two hours every night.
+    const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Africa/Cairo' })
     for (const [bad, who] of [
       [mk({ staff: peer.staff }), boss], // not a report
       [mk({ staff: boss.staff }), boss], // yourself

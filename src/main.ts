@@ -108,6 +108,9 @@ import { PostgresRecords } from './modules/workflow/infrastructure/postgres-reco
 import { TransitionsController } from './modules/workflow/presentation/transitions-controller'
 import { TransitionService } from './modules/workflow/application/transitions'
 import { PostgresTransitions } from './modules/workflow/infrastructure/postgres-transitions'
+import { AttachmentsController } from './modules/evidence/presentation/attachments-controller'
+import { AttachmentService } from './modules/evidence/application/attachments'
+import { PostgresAttachments } from './modules/evidence/infrastructure/postgres-attachments'
 import { PostgresExceptionRecords } from './modules/workflow/infrastructure/postgres-exception-records'
 import { OfferingsController } from './modules/catalog/presentation/offerings-controller'
 import { OfferingService } from './modules/catalog/application/offerings'
@@ -169,6 +172,7 @@ let capabilities: Capabilities = new NoCapabilities()
     ExceptionRecordsController,
     RecordsController,
     TransitionsController,
+    AttachmentsController,
     ApprovalsController,
     TasksController,
     TemplatesController,
@@ -354,6 +358,12 @@ let capabilities: Capabilities = new NoCapabilities()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new TransitionService(new PostgresTransitions(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: AttachmentService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new AttachmentService(new PostgresAttachments(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: OfferingService,
