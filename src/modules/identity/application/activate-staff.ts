@@ -1,5 +1,16 @@
-import { hashPassword, newToken, tokenHash } from '../domain/credentials'
+import { randomUUID } from 'node:crypto'
+import { codeDigest, hashPassword, newCode, newToken, tokenHash } from '../domain/credentials'
 import { Denied } from './staff-login'
+
+/** Delivers a one-time code to a phone. Real providers are adapters added when activated. */
+export interface CodeSender {
+  send(phone: string, code: string): Promise<void>
+}
+export class UnavailableSender implements CodeSender {
+  async send(): Promise<never> {
+    throw new Denied(503, 'DELIVERY_UNAVAILABLE', 'Code delivery is not available')
+  }
+}
 
 export type Activated = 'activated' | 'invalid' | 'replay'
 export interface Activations {
@@ -8,14 +19,17 @@ export interface Activations {
     passwordHash: string
     enrollment: string
     enrollmentExpires: Date
+    challenge: { id: string; digest: string; expires: Date }
+    deliver: (phone: string) => Promise<void>
     key: string
     correlation: string
   }): Promise<Activated>
 }
-/** Consumes one activation invitation, sets the first password and returns an enrollment-only credential. No session is issued. */
+/** Consumes one activation invitation, sets the first password, sends a phone code and returns an enrollment-only credential. No session is issued. */
 export class ActivateStaff {
   constructor(
     private readonly store: Activations,
+    private readonly sender: CodeSender,
     private readonly enrollmentMinutes = 15,
     private readonly now: () => number = Date.now,
   ) {}
@@ -23,12 +37,17 @@ export class ActivateStaff {
     input: { invitation: string; password: string },
     ctx: { key: string; correlation: string },
   ) {
-    const enrollment = newToken()
+    const enrollment = newToken(),
+      code = newCode(),
+      id = randomUUID()
+    const expires = new Date(this.now() + this.enrollmentMinutes * 60000)
     const out = await this.store.activate({
       invitation: tokenHash(input.invitation),
       passwordHash: await hashPassword(input.password),
       enrollment: tokenHash(enrollment),
-      enrollmentExpires: new Date(this.now() + this.enrollmentMinutes * 60000),
+      enrollmentExpires: expires,
+      challenge: { id, digest: codeDigest(id, code), expires },
+      deliver: (phone) => this.sender.send(phone, code),
       key: ctx.key,
       correlation: ctx.correlation,
     })

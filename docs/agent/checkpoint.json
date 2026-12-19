@@ -1,14 +1,14 @@
 {
-  "task": "01.02",
+  "task": "01.03",
   "status": "tested",
-  "done": "post_auth_activate done. Verify passed twice: 9 unit, 5 integration, 4 e2e. Password minimum 12 and 15 min enrollment are proposals.",
-  "next": "Review 01.02 then 01.03 activation-factor",
+  "done": "post_auth_activation_factor done. Verify passed twice: 9 unit, 5 integration, 4 e2e. Phone code, 5 attempts, 15 min are proposals.",
+  "next": "Rework 01.01 second factor for phone codes with 01.04",
   "files": [
     "tests/activate.e2e.test.cjs",
     "src/main.ts"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-19T02:14:44.367Z",
-  "base": "6349486"
+  "at": "2026-12-19T02:28:11.800Z",
+  "base": "16c2a98"
 }

@@ -35,7 +35,7 @@ export interface StaffAuth {
 }
 export class Denied extends Error {
   constructor(
-    readonly status: 401 | 403 | 409 | 429,
+    readonly status: 401 | 403 | 409 | 429 | 503,
     readonly code: string,
     readonly message: string,
   ) {

@@ -41,7 +41,16 @@ test('staff activation: single use, enrollment only, no session', { timeout: 600
       `insert into department(id,code,name_ar,name_en,active) values($1,$2,'d','Dept',true)`,
       [dept, 'a' + tag],
     )
-    app = await createApp()
+    const sent = []
+    let broken = false
+    app = await createApp({
+      codeSender: {
+        async send(phone, code) {
+          if (broken) throw new Error('down')
+          sent.push({ phone, code })
+        },
+      },
+    })
     await app.listen(0, '127.0.0.1')
     const base = (await app.getUrl()) + '/api/v1/auth/'
     const post = (path, body, key = randomUUID()) =>
@@ -71,6 +80,26 @@ test('staff activation: single use, enrollment only, no session', { timeout: 600
     assert.equal((await post('activate', { invitation: old.token, password: pw })).status, 401)
     assert.equal((await post('activate', { invitation: live.token, password: pw })).status, 401)
 
+    const down = await invite('down')
+    broken = true
+    assert.equal(
+      (await post('activate', { invitation: down.token, password: pw })).status,
+      500,
+      'delivery failure rolls back',
+    )
+    broken = false
+    assert.equal(
+      (await q.query('select used_at from invitation where actor=$1', [down.p])).rows[0].used_at,
+      null,
+    )
+    assert.equal(
+      (await post('activate', { invitation: down.token, password: pw })).status,
+      200,
+      'invitation still usable',
+    )
+    assert.equal(sent.length, 1)
+
+    sent.length = 0
     const key = randomUUID(),
       ok = await post('activate', { invitation: good.token, password: pw }, key)
     assert.equal(ok.status, 200)
@@ -93,7 +122,7 @@ test('staff activation: single use, enrollment only, no session', { timeout: 600
     assert(invs.find((r) => r.token_hash === sha(good.token)).used_at)
     const enr = invs.find((r) => r.token_hash === sha(body.enrollment))
     assert(enr && !enr.used_at && new Date(enr.expires_at) > new Date())
-    const dedup = await q.query(`select result::text r from dedup where scope='post_auth_activate'`)
+    const dedup = await q.query(`select result::text r from dedup where scope like 'post_auth_activ%'`)
     assert(!JSON.stringify(dedup.rows).includes(body.enrollment))
 
     assert.equal(
@@ -115,6 +144,7 @@ test('staff activation: single use, enrollment only, no session', { timeout: 600
     if (app) await app.close()
     for (const [p, s] of made) {
       for (const sql of [
+        'delete from challenge where actor=$1',
         'delete from audit_event where actor=$1',
         'delete from invitation where actor=$1',
       ])
@@ -122,7 +152,7 @@ test('staff activation: single use, enrollment only, no session', { timeout: 600
       await q.query('delete from staff where id=$1', [s]).catch(() => {})
       await q.query('delete from principal where id=$1', [p]).catch(() => {})
     }
-    await q.query("delete from dedup where scope='post_auth_activate'").catch(() => {})
+    await q.query("delete from dedup where scope like 'post_auth_activ%'").catch(() => {})
     await q.query('delete from department where id=$1', [dept]).catch(() => {})
     await q.end().catch(() => {})
   }

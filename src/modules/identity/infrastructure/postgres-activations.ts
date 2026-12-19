@@ -19,7 +19,7 @@ export class PostgresActivations implements Activations {
         )
         if (claimed.length === 0) return 'replay' as const
         const inv = await m.query(
-          `select v.id,v.actor from invitation v join principal p ON p.id=v.actor
+          `select v.id,v.actor,st.phone from invitation v join principal p ON p.id=v.actor join staff st ON st.actor=p.id
  where v.token_hash=$1 AND v.purpose='activation' AND v.used_at IS NULL AND v.expires_at>now()
  AND p.state='pending' AND p.kind IN ('staff','contractor') for update of v`,
           [i.invitation],
@@ -27,7 +27,7 @@ export class PostgresActivations implements Activations {
         if (inv.length === 0) {
           throw new Rollback()
         }
-        const { id, actor } = inv[0]
+        const { id, actor, phone } = inv[0]
         await m.query(
           `update invitation set used_at=now(),updated_at=now(),version=version+1 where id=$1`,
           [id],
@@ -36,10 +36,18 @@ export class PostgresActivations implements Activations {
           `update principal set password_hash=$2,updated_at=now(),version=version+1 where id=$1`,
           [actor, i.passwordHash],
         )
+        const enrollmentId = randomUUID()
         await m.query(
           `insert into invitation(id,actor,purpose,token_hash,expires_at) values($1,$2,'activation',$3,$4)`,
-          [randomUUID(), actor, i.enrollment, i.enrollmentExpires],
+          [enrollmentId, actor, i.enrollment, i.enrollmentExpires],
         )
+        await m.query(
+          `insert into challenge(id,actor,phone,purpose,target,code_hash,expires_at,attempts)
+ values($1,$2,$3,'step_up',$4,$5,$6,0)`,
+          [i.challenge.id, actor, phone, enrollmentId, i.challenge.digest, i.challenge.expires],
+        )
+        // Send before commit: a failed send rolls everything back and leaves the invitation usable.
+        await i.deliver(phone)
         await m.query(
           `insert into audit_event(id,actor,action,target_type,target,correlation,occurred)
  values($1,$2,'staff_activate','principal',$2,$3,now())`,

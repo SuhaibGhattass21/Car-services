@@ -4,6 +4,7 @@ import {
   createHash,
   createHmac,
   randomBytes,
+  randomInt,
   scrypt,
   timingSafeEqual,
 } from 'node:crypto'
@@ -135,3 +136,22 @@ export function activationOf(body: unknown) {
     throw new InvalidInput()
   return { invitation, password }
 }
+
+export function factorOf(body: unknown) {
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) throw new InvalidInput()
+  const b = body as Record<string, unknown>
+  if (Object.keys(b).some((k) => !['enrollment', 'code'].includes(k))) throw new InvalidInput()
+  const { enrollment, code } = b
+  if (typeof enrollment !== 'string' || enrollment.length < 1 || enrollment.length > 200)
+    throw new InvalidInput()
+  if (typeof code !== 'string' || !/^\d{6}$/.test(code)) throw new InvalidInput()
+  return { enrollment, code }
+}
+export const newCode = () => String(randomInt(0, 1_000_000)).padStart(6, '0')
+/** Keyed digest bound to the challenge id so a stored value cannot be tested offline without the key. */
+export const codeDigest = (challenge: string, code: string, key = process.env.MFA_KEY) =>
+  createHmac('sha256', keyOf(key))
+    .update(challenge + '\n' + code)
+    .digest('hex')
+export const sameDigest = (a: string, b: string) =>
+  a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b))

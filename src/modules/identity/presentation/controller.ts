@@ -9,8 +9,9 @@ import {
   HttpException,
 } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput, activationOf, loginOf } from '../domain/credentials'
+import { InvalidInput, activationOf, factorOf, loginOf } from '../domain/credentials'
 import { Denied, StaffSignIn } from '../application/staff-login'
+import { ActivateFactor } from '../application/activate-factor'
 import { ActivateStaff } from '../application/activate-staff'
 
 type Reply = {
@@ -22,6 +23,7 @@ export class IdentityController {
   constructor(
     private readonly signIn: StaffSignIn,
     private readonly activation: ActivateStaff,
+    private readonly factor: ActivateFactor,
   ) {}
   @Post('staff')
   @HttpCode(200)
@@ -103,6 +105,41 @@ export class IdentityController {
       })
     try {
       const out = await this.activation.execute(input, { key, correlation })
+      res.setHeader('Cache-Control', 'no-store')
+      return out
+    } catch (e) {
+      if (e instanceof Denied)
+        throw new HttpException({ code: e.code, message: e.message, correlation }, e.status)
+      throw e
+    }
+  }
+  @Post('activation-factor')
+  @HttpCode(200)
+  async activationFactor(
+    @Body() body: unknown,
+    @Headers('idempotency-key') key: string | undefined,
+    @Res({ passthrough: true }) res: Reply,
+  ) {
+    const correlation = randomUUID()
+    let input
+    try {
+      input = factorOf(body)
+    } catch (e) {
+      if (!(e instanceof InvalidInput)) throw e
+      throw new BadRequestException({
+        code: 'INVALID_INPUT',
+        message: 'Check the enrollment fields',
+        correlation,
+      })
+    }
+    if (!key || key.length > 200)
+      throw new BadRequestException({
+        code: 'INVALID_INPUT',
+        message: 'Idempotency-Key is required',
+        correlation,
+      })
+    try {
+      const out = await this.factor.execute(input, { key, correlation })
       res.setHeader('Cache-Control', 'no-store')
       return out
     } catch (e) {

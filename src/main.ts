@@ -8,10 +8,18 @@ import { CatalogController } from './modules/catalog/presentation/controller'
 import { ListLookups } from './modules/catalog/application/list-lookups'
 import { IdentityController } from './modules/identity/presentation/controller'
 import { StaffSignIn } from './modules/identity/application/staff-login'
-import { ActivateStaff } from './modules/identity/application/activate-staff'
+import {
+  ActivateStaff,
+  UnavailableSender,
+  type CodeSender,
+} from './modules/identity/application/activate-staff'
+import { ActivateFactor } from './modules/identity/application/activate-factor'
+import { PostgresFactors } from './modules/identity/infrastructure/postgres-factors'
 import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
 import { PostgresStaffAuth } from './modules/identity/infrastructure/postgres-staff-auth'
 import { PostgresDirectory } from './modules/catalog/infrastructure/postgres-directory'
+// No SMS provider is activated. Delivery fails closed until an adapter is supplied.
+let codeSender: CodeSender = new UnavailableSender()
 @Module({
   controllers: [HealthController, CatalogController, IdentityController],
   providers: [
@@ -31,7 +39,12 @@ import { PostgresDirectory } from './modules/catalog/infrastructure/postgres-dir
     {
       provide: ActivateStaff,
       inject: [Connections],
-      useFactory: (c: Connections) => new ActivateStaff(new PostgresActivations(c.db)),
+      useFactory: (c: Connections) => new ActivateStaff(new PostgresActivations(c.db), codeSender),
+    },
+    {
+      provide: ActivateFactor,
+      inject: [Connections],
+      useFactory: (c: Connections) => new ActivateFactor(new PostgresFactors(c.db)),
     },
     {
       provide: StaffSignIn,
@@ -45,7 +58,8 @@ import { PostgresDirectory } from './modules/catalog/infrastructure/postgres-dir
   ],
 })
 class AppModule {}
-export async function createApp() {
+export async function createApp(options: { codeSender?: CodeSender } = {}) {
+  if (options.codeSender) codeSender = options.codeSender
   const app = await NestFactory.create(AppModule, { abortOnError: false, logger: false })
   app.use(helmet())
   app.setGlobalPrefix('api/v1')

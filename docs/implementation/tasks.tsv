@@ -3,7 +3,7 @@ id	module	folder	scope	operations	status	evidence
 00.99	--	gate	Foundation	-	review	-
 01.01	01	identity	auth-staff	post_auth_staff	tested	tests/identity.e2e.test.cjs
 01.02	01	identity	auth-activate	post_auth_activate	tested	tests/activate.e2e.test.cjs
-01.03	01	identity	auth-activation-factor	post_auth_activation_factor	planned	-
+01.03	01	identity	auth-activation-factor	post_auth_activation_factor	tested	tests/activate.e2e.test.cjs
 01.04	01	identity	auth-challenges	post_auth_challenges	planned	-
 01.05	01	identity	auth-enroll	post_auth_mfa_enroll	planned	-
 01.06	01	identity	auth-logout	post_auth_logout	planned	-
