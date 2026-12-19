@@ -237,6 +237,12 @@ export function challengeOf(body: unknown): ChallengeRequest {
     (target === undefined || revision === undefined)
   )
     throw new InvalidInput()
+  // Only dispatch and quote codes are bound to a target and revision.
+  if (
+    !(purpose === 'dispatch' || purpose === 'quote') &&
+    (target !== undefined || revision !== undefined)
+  )
+    throw new InvalidInput()
   return {
     phone,
     purpose,

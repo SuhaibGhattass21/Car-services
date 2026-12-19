@@ -484,7 +484,9 @@ export class IdentityController {
   @HttpCode(200)
   async challenge(
     @Body() body: unknown,
+    @Req() req: { actor?: Actor },
     @Headers('idempotency-key') key: string | undefined,
+    @Headers('x-request-capability') capability: string | undefined,
     @Res({ passthrough: true }) res: Reply,
   ) {
     const correlation = randomUUID()
@@ -506,7 +508,12 @@ export class IdentityController {
         correlation,
       })
     try {
-      const out = await this.challenges.execute(input, { key })
+      const out = await this.challenges.execute(input, {
+        key,
+        actor: req.actor,
+        capability: capability?.slice(0, 500),
+        correlation,
+      })
       res.setHeader('Cache-Control', 'no-store')
       return out
     } catch (e) {

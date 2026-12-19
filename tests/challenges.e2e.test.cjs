@@ -122,7 +122,7 @@ test('public login and register challenges', { timeout: 60000 }, async () => {
       down,
     ])
     broken = true
-    assert.equal((await post({ phone: down, purpose: 'login' })).status, 500)
+    assert.equal((await post({ phone: down, purpose: 'login' })).status, 503)
     broken = false
     assert.equal((await q.query('select 1 from challenge where phone=$1', [down])).rows.length, 0)
     await redis.del(throttle(down))

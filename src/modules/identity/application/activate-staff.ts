@@ -12,6 +12,16 @@ export class UnavailableSender implements CodeSender {
   }
 }
 
+/** A provider failure is a 503 for the caller. The provider's own error never leaves the server. */
+export async function deliver(send: () => Promise<void>): Promise<void> {
+  try {
+    await send()
+  } catch (e) {
+    if (e instanceof Denied) throw e
+    throw new Denied(503, 'DELIVERY_UNAVAILABLE', 'Code delivery is not available')
+  }
+}
+
 export type Activated = 'activated' | 'invalid' | 'replay'
 export interface Activations {
   activate(i: {
@@ -47,7 +57,7 @@ export class ActivateStaff {
       enrollment: tokenHash(enrollment),
       enrollmentExpires: expires,
       challenge: { id, digest: codeDigest(id, code), expires },
-      deliver: (phone) => this.sender.send(phone, code),
+      deliver: (phone) => deliver(() => this.sender.send(phone, code)),
       key: ctx.key,
       correlation: ctx.correlation,
     })

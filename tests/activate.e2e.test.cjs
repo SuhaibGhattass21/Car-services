@@ -84,7 +84,7 @@ test('staff activation: single use, enrollment only, no session', { timeout: 600
     broken = true
     assert.equal(
       (await post('activate', { invitation: down.token, password: pw })).status,
-      500,
+      503,
       'delivery failure rolls back',
     )
     broken = false

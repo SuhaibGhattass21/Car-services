@@ -56,6 +56,8 @@ import {
   type InvitationSender,
 } from './modules/identity/application/identities'
 import { PostgresIdentities } from './modules/identity/infrastructure/postgres-identities'
+import { PostgresBoundChallenges } from './modules/identity/infrastructure/postgres-bound-challenges'
+import { NoCapabilities, type Capabilities } from './modules/identity/application/capabilities'
 import { ActivateFactor } from './modules/identity/application/activate-factor'
 import { PostgresFactors } from './modules/identity/infrastructure/postgres-factors'
 import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
@@ -64,6 +66,7 @@ import { PostgresDirectory } from './modules/catalog/infrastructure/postgres-dir
 // No SMS provider is activated. Delivery fails closed until an adapter is supplied.
 let codeSender: CodeSender = new UnavailableSender()
 let invitationSender: InvitationSender = new UnavailableInvitations()
+let capabilities: Capabilities = new NoCapabilities()
 @Module({
   controllers: [
     HealthController,
@@ -103,7 +106,12 @@ let invitationSender: InvitationSender = new UnavailableInvitations()
       provide: IssueChallenge,
       inject: [Connections],
       useFactory: (c: Connections) =>
-        new IssueChallenge(new PostgresChallenges(c.db, c.redis), codeSender),
+        new IssueChallenge(
+          new PostgresChallenges(c.db, c.redis),
+          codeSender,
+          new PostgresBoundChallenges(c.db),
+          capabilities,
+        ),
     },
     {
       provide: ReadMe,
@@ -203,10 +211,15 @@ let invitationSender: InvitationSender = new UnavailableInvitations()
 })
 class AppModule {}
 export async function createApp(
-  options: { codeSender?: CodeSender; invitationSender?: InvitationSender } = {},
+  options: {
+    codeSender?: CodeSender
+    invitationSender?: InvitationSender
+    capabilities?: Capabilities
+  } = {},
 ) {
   if (options.codeSender) codeSender = options.codeSender
   if (options.invitationSender) invitationSender = options.invitationSender
+  if (options.capabilities) capabilities = options.capabilities
   const app = await NestFactory.create(AppModule, { abortOnError: false, logger: false })
   app.use(helmet())
   const origins = (process.env.ALLOWED_ORIGINS ?? '')
