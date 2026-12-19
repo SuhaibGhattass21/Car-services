@@ -14,7 +14,7 @@ export class PostgresStaffAuth implements StaffAuth {
   ) {}
   async find(login: string): Promise<StaffRecord | null> {
     const rows = await this.db.query(
-      `select p.id principal,p.password_hash,p.mfa_secret_cipher mfa_cipher,
+      `select p.id principal,p.password_hash,p.mfa_secret_cipher mfa_cipher,s.phone,
  (p.kind='staff' AND p.state='active' AND s.active AND s.employment IN ('employee','contractor')
   AND s.start_date <= (now() at time zone 'Africa/Cairo')::date
   AND (s.end_date IS NULL OR s.end_date >= (now() at time zone 'Africa/Cairo')::date)) eligible,
@@ -35,6 +35,53 @@ export class PostgresStaffAuth implements StaffAuth {
   }
   async cleared(login: string) {
     await this.redis.del('login:fail:' + fp(login))
+  }
+  async codeAllowed(login: string) {
+    const k = 'login:code:' + fp(login)
+    const n = await this.redis.incr(k)
+    if (n === 1) await this.redis.expire(k, WINDOW_SECONDS)
+    return n <= LIMIT
+  }
+  sendCode(i: Parameters<StaffAuth['sendCode']>[0]) {
+    return this.db.transaction(async (m) => {
+      // Sign-in codes are step_up challenges targeted at the principal. A new one replaces open ones.
+      await m.query(
+        `update challenge set expires_at=now(),updated_at=now(),version=version+1
+ where actor=$1 AND purpose='step_up' AND target=$1 AND consumed_at IS NULL AND expires_at>now()`,
+        [i.principal],
+      )
+      const phone = await m.query(`select phone from staff where actor=$1`, [i.principal])
+      await m.query(
+        `insert into challenge(id,actor,phone,purpose,target,code_hash,expires_at,attempts)
+ values($1,$2,$3,'step_up',$2,$4,$5,0)`,
+        [i.challenge.id, i.principal, phone[0].phone, i.challenge.digest, i.challenge.expires],
+      )
+      await i.deliver()
+    })
+  }
+  async redeemCode(principal: string, matches: (challenge: string, stored: string) => boolean) {
+    // The commit keeps the burned attempt even when the code is wrong.
+    return this.db.transaction(async (m) => {
+      const open = await m.query(
+        `select id,code_hash from challenge
+ where actor=$1 AND purpose='step_up' AND target=$1 AND consumed_at IS NULL AND expires_at>now() AND attempts<5
+ order by created_at desc limit 1 for update`,
+        [principal],
+      )
+      if (!open[0]) return false
+      if (!matches(open[0].id, open[0].code_hash)) {
+        await m.query(
+          `update challenge set attempts=attempts+1,updated_at=now(),version=version+1 where id=$1`,
+          [open[0].id],
+        )
+        return false
+      }
+      await m.query(
+        `update challenge set consumed_at=now(),updated_at=now(),version=version+1 where id=$1`,
+        [open[0].id],
+      )
+      return true
+    })
   }
   async firstUse(principal: string, step: number) {
     return (await this.redis.set(`mfa:used:${principal}:${step}`, '1', 'EX', 120, 'NX')) === 'OK'

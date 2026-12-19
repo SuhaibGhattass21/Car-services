@@ -77,6 +77,7 @@ let codeSender: CodeSender = new UnavailableSender()
         new StaffSignIn(
           new PostgresStaffAuth(c.db, c.redis),
           Number(process.env.SESSION_TTL_MINUTES || 480),
+          codeSender,
         ),
     },
   ],
