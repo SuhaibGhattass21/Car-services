@@ -1,7 +1,28 @@
 import { Client, escapeLiteral } from 'pg'
 import { dbConfig, required } from '../platform/config'
 import { files } from './migrations'
+import { seedAdmin } from './seed-admin'
+async function seed() {
+  const db = new Client({ ...dbConfig('migrator'), connectionTimeoutMillis: 7000 })
+  await db.connect()
+  try {
+    await seedAdmin(db, {
+      login: required('ADMIN_LOGIN').toLowerCase(),
+      password: required('ADMIN_PASSWORD'),
+      phone: required('ADMIN_PHONE'),
+      name: required('ADMIN_NAME'),
+    })
+    console.log('Created the first Super Admin. Remove ADMIN_PASSWORD from the environment now.')
+  } finally {
+    await db.end()
+  }
+}
 async function run(cmd: string) {
+  if (cmd === 'seed-admin')
+    return seed().catch((e) => {
+      console.error('Seed failed:', e instanceof Error ? e.message : 'unknown')
+      process.exitCode = 1
+    })
   if (!['bootstrap', 'migrate', 'grants'].includes(cmd)) throw Error('Invalid database command')
   const cfg = dbConfig(cmd === 'bootstrap' ? 'admin' : 'migrator')
   const db = new Client({ ...cfg, connectionTimeoutMillis: 7000 })
