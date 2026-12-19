@@ -20,7 +20,7 @@ id	module	folder	scope	operations	status	evidence
 01.17	01	identity	roles	get_roles post_roles get_roles_id post_roles_id_permissions	tested	tests/roles.e2e.test.cjs
 01.18	01	identity	staff-roles	get_staff_roles post_staff_roles get_staff_roles_id	tested	tests/staff-roles.e2e.test.cjs
 01.99	--	gate	Identity and authority	-	planned	-
-02.01	06	workflow	tasks	get_tasks get_tasks_id post_tasks_id_cancel post_tasks_id_claim post_tasks_id_parallel post_tasks_id_reassign post_tasks_id_route post_tasks_id_submit	planned	-
+02.01	06	workflow	tasks	get_tasks get_tasks_id post_tasks_id_cancel post_tasks_id_claim post_tasks_id_parallel post_tasks_id_reassign post_tasks_id_route post_tasks_id_submit	tested	tests/tasks.e2e.test.cjs
 02.02	06	workflow	approvals	get_approvals post_approvals get_approvals_id	planned	-
 02.03	06	workflow	exception-records	get_exception_records post_exception_records get_exception_records_id post_exception_records_id_apply	planned	-
 02.04	06	workflow	records	post_records_id_archive patch_records_id_metadata	planned	-
