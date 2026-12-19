@@ -1,15 +1,15 @@
 {
-  "task": "03.01",
+  "task": "03.02",
   "status": "tested",
-  "done": "03.01 staff: get/create/read/suspend built. Shared endAccess helper used by identity disable. Verify 9/5/21 pass; recover test flaked once on DB vs host clock",
-  "next": "03.02 attendance or Gate 01.99 evidence; bootstrap decision",
+  "done": "03.02 attendance: reads scoped, check-out, correct, review (direct manager only). Rows are created by 03.09 check-in. Verify 9/5/22 x3",
+  "next": "03.03 delegations; bootstrap decision; gate 01.99 evidence",
   "files": [
-    "tests/staff.e2e.test.cjs",
+    "tests/attendance.e2e.test.cjs",
     "src/main.ts",
-    "src/modules/identity/infrastructure/postgres-staff.ts"
+    "src/modules/identity/infrastructure/postgres-attendance.ts"
   ],
   "tokens": 0,
   "errors": [],
-  "at": "2026-12-19T06:14:17.725Z",
-  "base": "84d96aa"
+  "at": "2026-12-19T06:20:19.148Z",
+  "base": "35256e7"
 }
