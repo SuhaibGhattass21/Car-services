@@ -51,7 +51,7 @@ id	module	folder	scope	operations	status	evidence
 03.18	04	catalog	policies	get_policies post_policies get_policies_id post_policies_id_approve post_policies_id_retire	tested	tests/policies.e2e.test.cjs
 03.19	04	catalog	questions	get_questions post_questions get_questions_id	tested	tests/questions.e2e.test.cjs
 03.20	04	catalog	reference	get_reference_family	tested	tests/reference.e2e.test.cjs
-03.21	04	catalog	services	get_services post_services get_services_id post_services_id_activate post_services_id_retire	planned	-
+03.21	04	catalog	services	get_services post_services get_services_id post_services_id_activate post_services_id_retire	tested	tests/services.e2e.test.cjs
 03.22	04	catalog	submissions	get_submissions get_submissions_id	planned	-
 03.23	04	catalog	templates	get_templates post_templates get_templates_id get_templates_id_fields post_templates_id_publish post_templates_id_retire	planned	-
 03.99	--	gate	People and catalog	-	planned	-

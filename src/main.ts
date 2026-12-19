@@ -85,6 +85,9 @@ import { QuestionAdminController } from './modules/catalog/presentation/question
 import { QuestionAdminService } from './modules/catalog/application/question-admin'
 import { PostgresQuestionAdmin } from './modules/catalog/infrastructure/postgres-question-admin'
 import { ReferenceController } from './modules/catalog/presentation/reference-controller'
+import { ServiceAdminController } from './modules/catalog/presentation/service-admin-controller'
+import { ServiceAdminService } from './modules/catalog/application/service-admin'
+import { PostgresServices } from './modules/catalog/infrastructure/postgres-services'
 import { OfferingsController } from './modules/catalog/presentation/offerings-controller'
 import { OfferingService } from './modules/catalog/application/offerings'
 import { PostgresOfferings } from './modules/catalog/infrastructure/postgres-offerings'
@@ -142,6 +145,7 @@ let capabilities: Capabilities = new NoCapabilities()
     AnswersController,
     BundleItemsController,
     OfferingsController,
+    ServiceAdminController,
     ReferenceController,
     QuestionAdminController,
     PoliciesController,
@@ -274,6 +278,12 @@ let capabilities: Capabilities = new NoCapabilities()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new QuestionAdminService(new PostgresQuestionAdmin(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: ServiceAdminService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new ServiceAdminService(new PostgresServices(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: OfferingService,
