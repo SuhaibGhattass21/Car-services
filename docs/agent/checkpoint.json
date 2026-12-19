@@ -1,15 +1,15 @@
 {
-  "task": "03.10",
+  "task": "03.11",
   "status": "tested",
-  "done": "03.10 trainings: HR create/verify, own complete, independent verifier, clean own proof, derived expiry. Verify 9/5/30 x3",
-  "next": "03.99 gate evidence; bootstrap decision; providers",
+  "done": "03.11 answers read-only: scope follows submission (author, assigned task, department task or author). Verify 9/5/31 x3",
+  "next": "03.12 bundle-items; bootstrap decision; gate evidence",
   "files": [
-    "tests/trainings.e2e.test.cjs",
+    "tests/answers.e2e.test.cjs",
     "src/main.ts",
-    "src/modules/identity/infrastructure/postgres-trainings.ts"
+    "src/modules/catalog/infrastructure/postgres-answers.ts"
   ],
   "tokens": 0,
   "errors": [],
-  "at": "2026-12-19T07:09:25.543Z",
-  "base": "8a739c9"
+  "at": "2026-12-19T07:21:51.934Z",
+  "base": "1a9d6d8"
 }

@@ -41,7 +41,7 @@ id	module	folder	scope	operations	status	evidence
 03.08	02	workforce	me-training	get_me_training	tested	tests/me-training.e2e.test.cjs
 03.09	02	workforce	shifts	get_shifts post_shifts get_shifts_id post_shifts_id_cancel post_shifts_id_check_in	tested	tests/shifts.e2e.test.cjs
 03.10	02	workforce	trainings	get_trainings post_trainings get_trainings_id post_trainings_id_complete post_trainings_id_verify	tested	tests/trainings.e2e.test.cjs
-03.11	04	catalog	answers	get_answers get_answers_id	planned	-
+03.11	04	catalog	answers	get_answers get_answers_id	tested	tests/answers.e2e.test.cjs
 03.12	04	catalog	bundle-items	get_bundle_items post_bundle_items get_bundle_items_id	planned	-
 03.13	04	catalog	catalog	get_catalog get_catalog_id_questions	planned	-
 03.14	04	catalog	eligibilities	get_eligibilities post_eligibilities get_eligibilities_id	planned	-
