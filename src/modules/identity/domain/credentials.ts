@@ -137,6 +137,19 @@ export function activationOf(body: unknown) {
   return { invitation, password }
 }
 
+/** The authenticator secret is shown to the user as base32, often in groups of four. Spaces and case are ignored. */
+export function mfaEnrollOf(body: unknown) {
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) throw new InvalidInput()
+  const b = body as Record<string, unknown>
+  if (Object.keys(b).some((k) => !['enrollment', 'code'].includes(k))) throw new InvalidInput()
+  const { enrollment, code } = b
+  if (typeof enrollment !== 'string' || enrollment.length > 100) throw new InvalidInput()
+  const secret = enrollment.replace(/[\s-]/g, '').toUpperCase()
+  if (!/^[A-Z2-7]{16,64}$/.test(secret)) throw new InvalidInput()
+  if (typeof code !== 'string' || !/^\d{6}$/.test(code)) throw new InvalidInput()
+  return { secret, code }
+}
+
 export function resetOf(body: unknown) {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) throw new InvalidInput()
   const b = body as Record<string, unknown>

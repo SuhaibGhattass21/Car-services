@@ -1,14 +1,14 @@
 {
   "task": "01.04",
   "status": "active",
-  "done": "post_auth_reset built and tested. Verify 9/5/13 x3",
-  "next": "Finish 01.04 dispatch quote step_up guest capability; 01.05 enroll",
+  "done": "post_auth_mfa_enroll built and tested (authenticator secret). Verify 9/5/14 x4",
+  "next": "Finish 01.04 dispatch quote step_up guest capability; then 01.14-01.18",
   "files": [
-    "tests/reset.e2e.test.cjs",
+    "tests/mfa-enroll.e2e.test.cjs",
     "src/main.ts"
   ],
   "tokens": 0,
   "errors": [],
-  "at": "2026-12-19T05:23:59.106Z",
-  "base": "4c5cc1e"
+  "at": "2026-12-19T05:32:42.527Z",
+  "base": "3139376"
 }

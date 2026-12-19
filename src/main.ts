@@ -33,6 +33,8 @@ import { Recover } from './modules/identity/application/recover'
 import { PostgresRecoveries } from './modules/identity/infrastructure/postgres-recoveries'
 import { ResetPassword } from './modules/identity/application/reset-password'
 import { PostgresResets } from './modules/identity/infrastructure/postgres-resets'
+import { EnrollMfa } from './modules/identity/application/enroll-mfa'
+import { PostgresMfaEnrollments } from './modules/identity/infrastructure/postgres-mfa-enrollments'
 import { ActivateFactor } from './modules/identity/application/activate-factor'
 import { PostgresFactors } from './modules/identity/infrastructure/postgres-factors'
 import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
@@ -116,6 +118,11 @@ let codeSender: CodeSender = new UnavailableSender()
       provide: ResetPassword,
       inject: [Connections],
       useFactory: (c: Connections) => new ResetPassword(new PostgresResets(c.db, c.redis)),
+    },
+    {
+      provide: EnrollMfa,
+      inject: [Connections],
+      useFactory: (c: Connections) => new EnrollMfa(new PostgresMfaEnrollments(c.db, c.redis)),
     },
     {
       provide: StaffSignIn,

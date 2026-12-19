@@ -20,6 +20,7 @@ import { Logout } from '../application/logout'
 import { ListSessions } from '../application/list-sessions'
 import { sessionQueryOf } from '../domain/session-query'
 import { ResetPassword } from '../application/reset-password'
+import { EnrollMfa } from '../application/enroll-mfa'
 import { Recover } from '../application/recover'
 import { RevokeSession } from '../application/revoke-session'
 import { Refresh } from '../application/refresh'
@@ -34,6 +35,7 @@ import {
   verifyOf,
   recoverOf,
   resetOf,
+  mfaEnrollOf,
 } from '../domain/credentials'
 import { Denied, StaffSignIn } from '../application/staff-login'
 import { IssueChallenge } from '../application/issue-challenge'
@@ -60,6 +62,7 @@ export class IdentityController {
     private readonly revoker: RevokeSession,
     private readonly recovery: Recover,
     private readonly resetter: ResetPassword,
+    private readonly enrollment: EnrollMfa,
   ) {}
   @Get('me')
   async current(@Req() req: { actor?: Actor }, @Res({ passthrough: true }) res: Reply) {
@@ -313,6 +316,47 @@ export class IdentityController {
       })
     try {
       const out = await this.resetter.execute(input, { key, correlation })
+      res.setHeader('Cache-Control', 'no-store')
+      res.setHeader('ETag', `"${out.version}"`)
+      return out
+    } catch (e) {
+      throw unauthorized(e, correlation)
+    }
+  }
+  @Post('mfa/enroll')
+  @HttpCode(200)
+  async enrollMfa(
+    @Req() req: { actor?: Actor },
+    @Body() body: unknown,
+    @Headers('idempotency-key') key: string | undefined,
+    @Res({ passthrough: true }) res: Reply,
+  ) {
+    const correlation = randomUUID()
+    let actor: Actor
+    try {
+      actor = requireActor(req)
+    } catch (e) {
+      throw unauthorized(e, correlation)
+    }
+    let input
+    try {
+      input = mfaEnrollOf(body)
+    } catch (e) {
+      if (!(e instanceof InvalidInput)) throw e
+      throw new BadRequestException({
+        code: 'INVALID_INPUT',
+        message: 'Check the enrollment fields',
+        correlation,
+      })
+    }
+    if (!key || key.length > 200)
+      throw new BadRequestException({
+        code: 'INVALID_INPUT',
+        message: 'Idempotency-Key is required',
+        correlation,
+      })
+    try {
+      const out = await this.enrollment.execute(actor, input, { key, correlation })
       res.setHeader('Cache-Control', 'no-store')
       res.setHeader('ETag', `"${out.version}"`)
       return out
