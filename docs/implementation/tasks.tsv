@@ -24,7 +24,7 @@ id	module	folder	scope	operations	status	evidence
 02.02	06	workflow	approvals	get_approvals post_approvals get_approvals_id	tested	tests/approvals.e2e.test.cjs
 02.03	06	workflow	exception-records	get_exception_records post_exception_records get_exception_records_id post_exception_records_id_apply	tested	tests/exception-records.e2e.test.cjs
 02.04	06	workflow	records	post_records_id_archive patch_records_id_metadata	tested	tests/records.e2e.test.cjs
-02.05	06	workflow	transitions	get_transitions get_transitions_id	planned	-
+02.05	06	workflow	transitions	get_transitions get_transitions_id	tested	tests/transitions.e2e.test.cjs
 02.06	15	evidence	attachments	get_attachments post_attachments get_attachments_id	planned	-
 02.07	15	evidence	audit-events	get_audit_events get_audit_events_id	planned	-
 02.08	15	evidence	files	post_files_start get_files_id_access post_files_id_complete get_files_id_status	planned	-

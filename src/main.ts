@@ -105,6 +105,9 @@ import { ExceptionRecordService } from './modules/workflow/application/exception
 import { RecordsController } from './modules/workflow/presentation/records-controller'
 import { RecordService } from './modules/workflow/application/records'
 import { PostgresRecords } from './modules/workflow/infrastructure/postgres-records'
+import { TransitionsController } from './modules/workflow/presentation/transitions-controller'
+import { TransitionService } from './modules/workflow/application/transitions'
+import { PostgresTransitions } from './modules/workflow/infrastructure/postgres-transitions'
 import { PostgresExceptionRecords } from './modules/workflow/infrastructure/postgres-exception-records'
 import { OfferingsController } from './modules/catalog/presentation/offerings-controller'
 import { OfferingService } from './modules/catalog/application/offerings'
@@ -165,6 +168,7 @@ let capabilities: Capabilities = new NoCapabilities()
     OfferingsController,
     ExceptionRecordsController,
     RecordsController,
+    TransitionsController,
     ApprovalsController,
     TasksController,
     TemplatesController,
@@ -344,6 +348,12 @@ let capabilities: Capabilities = new NoCapabilities()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new RecordService(new PostgresRecords(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: TransitionService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new TransitionService(new PostgresTransitions(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: OfferingService,
