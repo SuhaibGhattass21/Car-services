@@ -34,7 +34,7 @@ id	module	folder	scope	operations	status	evidence
 03.01	02	workforce	staff	get_staff post_staff get_staff_id post_staff_id_suspend	tested	tests/staff.e2e.test.cjs
 03.02	02	workforce	attendance	get_attendance get_attendance_id post_attendance_id_check_out post_attendance_id_correct post_attendance_id_review	tested	tests/attendance.e2e.test.cjs
 03.03	02	workforce	delegations	get_delegations post_delegations get_delegations_id	tested	tests/delegations.e2e.test.cjs
-03.04	02	workforce	evaluations	get_evaluations post_evaluations get_evaluations_id	planned	-
+03.04	02	workforce	evaluations	get_evaluations post_evaluations get_evaluations_id	tested	tests/evaluations.e2e.test.cjs
 03.05	02	workforce	leave-requests	get_leave_requests post_leave_requests get_leave_requests_id post_leave_requests_id_decide post_leave_requests_id_withdraw	planned	-
 03.06	02	workforce	me-attendance	get_me_attendance	planned	-
 03.07	02	workforce	me-roster	get_me_roster	planned	-

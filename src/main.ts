@@ -44,6 +44,9 @@ import { PostgresAttendance } from './modules/identity/infrastructure/postgres-a
 import { DelegationsController } from './modules/identity/presentation/delegations-controller'
 import { DelegationService } from './modules/identity/application/delegations'
 import { PostgresDelegations } from './modules/identity/infrastructure/postgres-delegations'
+import { EvaluationsController } from './modules/identity/presentation/evaluations-controller'
+import { EvaluationService } from './modules/identity/application/evaluations'
+import { PostgresEvaluations } from './modules/identity/infrastructure/postgres-evaluations'
 import { DepartmentsController } from './modules/identity/presentation/departments-controller'
 import { DepartmentService } from './modules/identity/application/departments'
 import { PostgresDepartments } from './modules/identity/infrastructure/postgres-departments'
@@ -85,6 +88,7 @@ let capabilities: Capabilities = new NoCapabilities()
     StaffController,
     AttendanceController,
     DelegationsController,
+    EvaluationsController,
     RolesController,
     GrantRulesController,
     StaffRolesController,
@@ -174,6 +178,12 @@ let capabilities: Capabilities = new NoCapabilities()
       provide: EnrollMfa,
       inject: [Connections],
       useFactory: (c: Connections) => new EnrollMfa(new PostgresMfaEnrollments(c.db, c.redis)),
+    },
+    {
+      provide: EvaluationService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new EvaluationService(new PostgresEvaluations(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: DelegationService,
