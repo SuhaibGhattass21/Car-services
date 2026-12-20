@@ -1,16 +1,17 @@
 {
-  "task": "R0.03",
+  "task": "R1.01",
   "status": "tested",
-  "done": "Route-table snapshot (206 routes) plus OpenAPI check, and entity-vs-database guard",
-  "next": "Start R1.01 restructure-health",
+  "done": "Health restructured: health.module.ts, controllers folder; PlatformModule provides Connections; DomainError kinds and DomainErrorFilter in shared",
+  "next": "Start R1.02 restructure-workflow",
   "files": [
-    "tests/routes.e2e.test.cjs",
-    "tests/entities.integration.test.cjs",
-    "tests/snapshots/routes.txt",
-    "docs/implementation/restructure.md"
+    "tests/health.e2e.test.cjs",
+    "tests/shared.unit.test.cjs",
+    "src/modules/health/health.module.ts",
+    "src/platform/platform.module.ts",
+    "src/shared/error.filter.ts"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T22:16:39.468Z",
-  "base": "9540ab3"
+  "at": "2026-12-20T23:02:44.862Z",
+  "base": "7db8cb4"
 }

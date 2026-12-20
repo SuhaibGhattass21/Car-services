@@ -3,7 +3,9 @@ import { Module } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import helmet from 'helmet'
 import { Connections } from './platform/connections'
-import { HealthController } from './modules/health/presentation/controller'
+import { HealthModule } from './modules/health/health.module'
+import { DomainErrorFilter } from './shared/error.filter'
+import { PlatformModule } from './platform/platform.module'
 import { CatalogController } from './modules/catalog/presentation/controller'
 import { ListLookups } from './modules/catalog/application/list-lookups'
 import { IdentityController } from './modules/identity/presentation/controller'
@@ -271,8 +273,8 @@ const signed = new SignedCapabilities()
 let capabilities: Capabilities = signed
 let storage: ObjectStorage = new UnavailableStorage()
 @Module({
+  imports: [PlatformModule, HealthModule],
   controllers: [
-    HealthController,
     CatalogController,
     IdentityController,
     DepartmentsController,
@@ -350,14 +352,6 @@ let storage: ObjectStorage = new UnavailableStorage()
     IdentitiesController,
   ],
   providers: [
-    {
-      provide: Connections,
-      useFactory: async () => {
-        const db = new Connections()
-        await db.open()
-        return db
-      },
-    },
     {
       provide: ListLookups,
       inject: [Connections],
@@ -887,6 +881,7 @@ export async function createApp(
     .filter(Boolean)
   app.use(sessionMiddleware(new PostgresSessions(app.get(Connections).db), origins))
   app.setGlobalPrefix('api/v1')
+  app.useGlobalFilters(new DomainErrorFilter())
   app.enableShutdownHooks()
   return app
 }

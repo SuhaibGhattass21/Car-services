@@ -12,3 +12,23 @@ export class Denied extends Error {
 export class InvalidInput extends Error {}
 /** The request has no live session. */
 export class Unauthenticated extends Error {}
+
+export type ErrorKind = 'not_found' | 'conflict' | 'stale' | 'invalid' | 'forbidden'
+/** Status each kind maps to. Services throw kinds, never statuses. */
+export const KIND_STATUS: Record<ErrorKind, 403 | 404 | 409 | 412 | 422> = {
+  forbidden: 403,
+  not_found: 404,
+  conflict: 409,
+  stale: 412,
+  invalid: 422,
+}
+/** Base of the typed refusals a restructured module throws. The code is stable and seen by clients. */
+export class DomainError extends Error {
+  constructor(
+    readonly kind: ErrorKind,
+    readonly code: string,
+    message: string,
+  ) {
+    super(message)
+  }
+}

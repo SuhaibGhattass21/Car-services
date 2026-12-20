@@ -36,3 +36,32 @@ test('requireActor refuses a request without a session', () => {
   const actor = { principal: 'p' }
   assert.equal(requireActor({ actor }), actor)
 })
+
+test('a DomainError maps its kind to the status and the Problem body', () => {
+  const { DomainError, KIND_STATUS } = require('../dist/shared/errors')
+  const { DomainErrorFilter } = require('../dist/shared/error.filter')
+  assert.deepEqual(KIND_STATUS, {
+    forbidden: 403,
+    not_found: 404,
+    conflict: 409,
+    stale: 412,
+    invalid: 422,
+  })
+  let sent
+  const res = {
+    status(s) {
+      sent = { status: s }
+      return this
+    },
+    json(b) {
+      sent.body = b
+    },
+  }
+  new DomainErrorFilter().catch(new DomainError('stale', 'VERSION_STALE', 'Reload'), {
+    switchToHttp: () => ({ getResponse: () => res }),
+  })
+  assert.equal(sent.status, 412)
+  assert.equal(sent.body.code, 'VERSION_STALE')
+  assert.equal(sent.body.message, 'Reload')
+  assert.match(sent.body.correlation, /^[0-9a-f-]{36}$/)
+})
