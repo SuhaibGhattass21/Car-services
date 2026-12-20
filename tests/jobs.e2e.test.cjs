@@ -79,7 +79,10 @@ test('jobs: staff page the jobs they reach', { timeout: 120000 }, async () => {
         `insert into department(id,code,name_ar,name_en,active) values($1,$2,'b','B',true)`,
         [d, d.slice(0, 8) + tag],
       )
-    const grant = (scope) => [['get_jobs', scope]]
+    const grant = (scope) => [
+      ['get_jobs', scope],
+      ['get_jobs_id', scope],
+    ]
     const ops = await account('staff', deptA, grant('organization')),
       coord = await account('staff', deptA, grant('own')),
       dept = await account('staff', deptA, grant('department')),
@@ -252,6 +255,42 @@ test('jobs: staff page the jobs they reach', { timeout: 120000 }, async () => {
     assert.deepEqual(await ids('?request=' + r2, dept), [j2])
     assert.deepEqual(await ids('?request=' + r1, dept), [])
     assert.deepEqual(await ids('?request=' + r3, deptOther), [])
+
+    // Detail: the same reach, one record with its version.
+    assert.equal((await get('/' + j1)).status, 401)
+    for (const u of [cust, nobody]) assert.equal((await get('/' + j1, u)).status, 403)
+    assert.equal((await get('/nope', ops)).status, 400)
+    assert.equal((await get('/' + randomUUID(), ops)).status, 404)
+    const one = await get('/' + j1, ops)
+    assert.equal(one.status, 200)
+    assert.equal(one.headers.get('etag'), '"1"')
+    assert.equal(one.headers.get('cache-control'), 'no-store')
+    const d = await one.json()
+    assert.deepEqual(
+      [
+        d.id,
+        d.ref,
+        d.request,
+        d.vehicle,
+        d.owner,
+        d.coordinator,
+        d.initial_offer,
+        d.custody,
+        d.state,
+        d.closed_at,
+      ],
+      [j1, rec.ref, r1, v1, owner.id, coord.id, offer, custody, 'active', undefined],
+    )
+    const closed = await (await get('/' + j2, ops)).json()
+    assert.deepEqual(
+      [closed.state, typeof closed.closed_at, closed.owner],
+      ['closed', 'string', undefined],
+    )
+    assert.equal((await get('/' + j1, coord)).status, 200)
+    assert.equal((await get('/' + j2, coord)).status, 404, 'not their job and no task')
+    assert.equal((await get('/' + j3, dept)).status, 200)
+    assert.equal((await get('/' + j1, dept)).status, 404)
+    assert.equal((await get('/' + j3, deptOther)).status, 404)
   } finally {
     if (app) await app.close()
     const run = (sql, p) => q.query(sql, p).catch(() => {})

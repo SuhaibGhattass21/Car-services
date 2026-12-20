@@ -77,7 +77,7 @@ id	module	folder	scope	operations	status	evidence
 05.06	05	jobs	job-holds	get_job_holds get_job_holds_id post_job_holds_id_clear	tested	tests/job-holds.e2e.test.cjs
 05.07	05	jobs	jobs	get_jobs	tested	tests/jobs.e2e.test.cjs
 05.08	05	jobs	jobs-close	post_jobs_id_close	tested	tests/jobs-close.e2e.test.cjs
-05.09	05	jobs	jobs-detail	get_jobs_id	planned	-
+05.09	05	jobs	jobs-detail	get_jobs_id	tested	tests/jobs.e2e.test.cjs
 05.10	05	jobs	jobs-documents	get_jobs_id_documents	planned	-
 05.11	05	jobs	jobs-hold	post_jobs_id_hold	planned	-
 05.12	05	jobs	jobs-linked	post_jobs_id_linked	planned	-

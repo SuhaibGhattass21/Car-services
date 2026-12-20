@@ -10,8 +10,18 @@ const REACH = `($1::boolean OR j.coordinator=(select id from staff where actor=$
  AND (($2::boolean AND t.department=(select department from staff where actor=$4))
   OR ($3::boolean AND t.owner=(select id from staff where actor=$4)))))`
 const args = (r: JobReach, self: string) => [r.all, r.department, r.assigned, self]
+const shape = (r: Record<string, unknown>) => {
+  for (const k of ['owner', 'initial_offer', 'custody', 'closed_at']) if (r[k] === null) delete r[k]
+  return r as never
+}
 export class PostgresJobs implements Jobs {
   constructor(private readonly db: DataSource) {}
+  async find(id: string, self: string, x: JobReach) {
+    const row = (
+      await this.db.query(`select ${COLS} from job j where j.id=$5 AND ${REACH}`, [...args(x, self), id])
+    )[0]
+    return row ? shape(row) : null
+  }
   async list(p: Parameters<Jobs['list']>[0], f: Parameters<Jobs['list']>[1], self: string, x: JobReach) {
     const rows = await this.db.query(
       `select ${COLS},${T('updated_at')} mark from job j where ${REACH}
@@ -35,9 +45,6 @@ export class PostgresJobs implements Jobs {
         p.limit,
       ],
     )
-    return rows.map((r: Record<string, unknown>) => {
-      for (const k of ['owner', 'initial_offer', 'custody', 'closed_at']) if (r[k] === null) delete r[k]
-      return r as never
-    })
+    return rows.map(shape)
   }
 }

@@ -1,7 +1,7 @@
-import { Controller, Get, Query, Req, Res } from '@nestjs/common'
+import { Controller, Get, Param, Query, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
 import { InvalidInput } from '../../identity/domain/credentials'
-import { pageOf } from '../../identity/domain/paging'
+import { isUuid, pageOf } from '../../identity/domain/paging'
 import { requireActor, type Actor } from '../../identity/application/session'
 import { bad, problem, type Reply } from '../../identity/presentation/http'
 import { JobService } from '../application/jobs'
@@ -29,6 +29,24 @@ export class JobsController {
       }
       res.setHeader('Cache-Control', 'no-store')
       return await this.jobs.list(actor, page, filters)
+    } catch (e) {
+      throw problem(e, correlation)
+    }
+  }
+  @Get(':id')
+  async read(
+    @Req() req: { actor?: Actor },
+    @Param('id') id: string,
+    @Res({ passthrough: true }) res: Reply,
+  ) {
+    const correlation = randomUUID()
+    try {
+      const actor = requireActor(req)
+      if (!isUuid(id)) throw bad('INVALID_INPUT', 'Check the job id', correlation)
+      const j = await this.jobs.read(actor, id.toLowerCase())
+      res.setHeader('Cache-Control', 'no-store')
+      res.setHeader('ETag', `"${j.version}"`)
+      return j
     } catch (e) {
       throw problem(e, correlation)
     }
