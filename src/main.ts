@@ -202,6 +202,9 @@ import { PostgresJobReopener } from './modules/jobs/infrastructure/postgres-job-
 import { ServiceReportController } from './modules/jobs/presentation/job-service-report-controller'
 import { ServiceReportService } from './modules/jobs/application/job-service-report'
 import { PostgresServiceReports } from './modules/jobs/infrastructure/postgres-service-report'
+import { JobTerminateController } from './modules/jobs/presentation/job-terminate-controller'
+import { JobTerminateService } from './modules/jobs/application/job-terminate'
+import { PostgresJobTerminations } from './modules/jobs/infrastructure/postgres-job-terminate'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -295,6 +298,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     JobCloseController,
     JobDocumentsController,
     ServiceReportController,
+    JobTerminateController,
     JobHoldOpenController,
     JobLinkedController,
     JobReclassifyController,
@@ -662,6 +666,12 @@ let storage: ObjectStorage = new UnavailableStorage()
       provide: ServiceReportService,
       inject: [Connections],
       useFactory: (c: Connections) => new ServiceReportService(new PostgresServiceReports(c.db)),
+    },
+    {
+      provide: JobTerminateService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new JobTerminateService(new PostgresJobTerminations(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: AddressService,

@@ -1,14 +1,14 @@
 {
-  "task": "05.15",
+  "task": "05.16",
   "status": "tested",
-  "done": "get_jobs_id_service_report built and tested",
+  "done": "post_jobs_id_terminate built and tested",
   "next": "Ask user which task next",
   "files": [
-    "tests/jobs-service-report.e2e.test.cjs",
-    "src/modules/jobs/application/job-service-report.ts"
+    "tests/jobs-terminate.e2e.test.cjs",
+    "src/modules/jobs/application/job-terminate.ts"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T14:26:29.292Z",
-  "base": "5df760f"
+  "at": "2026-12-20T14:41:14.280Z",
+  "base": "627e4e1"
 }
