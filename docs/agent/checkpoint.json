@@ -1,14 +1,14 @@
 {
-  "task": "05.14",
+  "task": "05.15",
   "status": "tested",
-  "done": "post_jobs_id_reopen built; job added to approval targets; 80 e2e green x3",
-  "next": "next task on user request",
+  "done": "get_jobs_id_service_report built and tested",
+  "next": "Ask user which task next",
   "files": [
-    "tests/jobs-reopen.e2e.test.cjs",
-    "src/modules/workflow/domain/approval.ts"
+    "tests/jobs-service-report.e2e.test.cjs",
+    "src/modules/jobs/application/job-service-report.ts"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T07:42:06.337Z",
-  "base": "5d21296"
+  "at": "2026-12-20T14:26:29.292Z",
+  "base": "5df760f"
 }
