@@ -1,13 +1,14 @@
 {
-  "task": "05.13",
+  "task": "05.14",
   "status": "tested",
-  "done": "post_jobs_id_reclassify built; 79 e2e green x3",
+  "done": "post_jobs_id_reopen built; job added to approval targets; 80 e2e green x3",
   "next": "next task on user request",
   "files": [
-    "tests/jobs-reclassify.e2e.test.cjs"
+    "tests/jobs-reopen.e2e.test.cjs",
+    "src/modules/workflow/domain/approval.ts"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T07:32:13.251Z",
-  "base": "4f8083f"
+  "at": "2026-12-20T07:42:06.337Z",
+  "base": "5d21296"
 }

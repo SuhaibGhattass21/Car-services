@@ -8,6 +8,7 @@ export const APPROVAL_TARGETS: Record<string, string> = {
   policy: 'policy',
   template: 'template',
   service: 'service',
+  job: 'job',
 }
 /** Actions that need the relevant manager and Super Admin. Other capacities may not vote on them. */
 export const SENSITIVE_ACTIONS = ['refund', 'financial_adjustment', 'reopen', 'signature_override']

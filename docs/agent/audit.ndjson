@@ -132,3 +132,5 @@
 {"task":"05.12","status":"tested","done":"post_jobs_id_linked built; 78 e2e green x3","next":"next task on user request","files":["tests/jobs-linked.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T07:08:16.531Z","base":"fb19b87"}
 {"task":"05.13","status":"active","done":"05.13 started","next":"design reclassify","files":[],"tokens":null,"errors":[],"at":"2026-12-20T07:26:54.935Z","base":"4f8083f"}
 {"task":"05.13","status":"tested","done":"post_jobs_id_reclassify built; 79 e2e green x3","next":"next task on user request","files":["tests/jobs-reclassify.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T07:32:13.251Z","base":"4f8083f"}
+{"task":"05.14","status":"active","done":"05.14 started","next":"design reopen","files":[],"tokens":null,"errors":[],"at":"2026-12-20T07:36:52.066Z","base":"5d21296"}
+{"task":"05.14","status":"tested","done":"post_jobs_id_reopen built; job added to approval targets; 80 e2e green x3","next":"next task on user request","files":["tests/jobs-reopen.e2e.test.cjs","src/modules/workflow/domain/approval.ts"],"tokens":null,"errors":[],"at":"2026-12-20T07:42:06.337Z","base":"5d21296"}
