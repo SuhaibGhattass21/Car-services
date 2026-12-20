@@ -193,6 +193,9 @@ import { PostgresJobHoldOpener } from './modules/jobs/infrastructure/postgres-jo
 import { JobLinkedController } from './modules/jobs/presentation/job-linked-controller'
 import { LinkedRequestService } from './modules/jobs/application/job-linked'
 import { PostgresLinkedRequests } from './modules/jobs/infrastructure/postgres-linked-requests'
+import { JobReclassifyController } from './modules/jobs/presentation/job-reclassify-controller'
+import { ReclassifyService } from './modules/jobs/application/job-reclassify'
+import { PostgresReclassifier } from './modules/jobs/infrastructure/postgres-reclassify'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -287,6 +290,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     JobDocumentsController,
     JobHoldOpenController,
     JobLinkedController,
+    JobReclassifyController,
     RequestDelegationController,
     ApprovalsController,
     TasksController,
@@ -633,6 +637,12 @@ let storage: ObjectStorage = new UnavailableStorage()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new LinkedRequestService(new PostgresLinkedRequests(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: ReclassifyService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new ReclassifyService(new PostgresReclassifier(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: AddressService,

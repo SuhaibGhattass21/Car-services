@@ -1,13 +1,13 @@
 {
-  "task": "05.12",
+  "task": "05.13",
   "status": "tested",
-  "done": "post_jobs_id_linked built; 78 e2e green x3",
+  "done": "post_jobs_id_reclassify built; 79 e2e green x3",
   "next": "next task on user request",
   "files": [
-    "tests/jobs-linked.e2e.test.cjs"
+    "tests/jobs-reclassify.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T07:08:16.531Z",
-  "base": "fb19b87"
+  "at": "2026-12-20T07:32:13.251Z",
+  "base": "4f8083f"
 }
