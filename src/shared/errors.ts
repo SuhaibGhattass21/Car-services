@@ -13,9 +13,20 @@ export class InvalidInput extends Error {}
 /** The request has no live session. */
 export class Unauthenticated extends Error {}
 
-export type ErrorKind = 'not_found' | 'conflict' | 'stale' | 'invalid' | 'forbidden'
+export type ErrorKind =
+  | 'not_found'
+  | 'conflict'
+  | 'stale'
+  | 'invalid'
+  | 'forbidden'
+  | 'unauthenticated'
+  | 'limited'
+  | 'unavailable'
 /** Status each kind maps to. Services throw kinds, never statuses. */
-export const KIND_STATUS: Record<ErrorKind, 403 | 404 | 409 | 412 | 422> = {
+export const KIND_STATUS: Record<ErrorKind, 401 | 403 | 404 | 409 | 412 | 422 | 429 | 503> = {
+  unauthenticated: 401,
+  limited: 429,
+  unavailable: 503,
   forbidden: 403,
   not_found: 404,
   conflict: 409,

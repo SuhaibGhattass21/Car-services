@@ -1,0 +1,65 @@
+import { DomainError, type ErrorKind } from '../../../../shared/errors'
+
+export const ATTACHMENT_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Not found'],
+  bad_asset: ['invalid', 'INVALID_ASSET', 'The file must be clean and uploaded by you'],
+  duplicate: ['conflict', 'DUPLICATE_ATTACHMENT', 'This file is already attached for that purpose'],
+}
+/** Typed refusal for a store outcome. */
+export const attachmentRefusal = (outcome: string) => new DomainError(...ATTACHMENT_REFUSALS[outcome])
+
+export const FILE_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'File not found'],
+  invalid_state: ['conflict', 'INVALID_STATE', 'The file is not waiting for an upload'],
+  bad_previous: ['invalid', 'INVALID_PREVIOUS', 'The earlier revision must be your own uploaded file'],
+  too_many: ['limited', 'TOO_MANY_UPLOADS', 'Finish or wait for your open uploads first'],
+  restricted: ['forbidden', 'FILE_RESTRICTED', 'This upload is not allowed here'],
+  not_clean: ['invalid', 'NOT_CLEAN', 'The file has not passed its safety check'],
+}
+/** Typed refusal for a store outcome. */
+export const fileRefusal = (outcome: string) => new DomainError(...FILE_REFUSALS[outcome])
+
+export const SYNC_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Staff record not found'],
+}
+/** Typed refusal for a store outcome. */
+export const syncRefusal = (outcome: string) => new DomainError(...SYNC_REFUSALS[outcome])
+
+export class AttachmentNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Attachment not found')
+  }
+}
+
+export class AuditEventNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Audit event not found')
+  }
+}
+
+export class FileNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'File not found')
+  }
+}
+
+export class RecordNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Record not found')
+  }
+}

@@ -1,11 +1,11 @@
 import type { DataSource } from 'typeorm'
-import type { RecordVersions, VersionReach } from '../application/record-versions'
-import type { VersionedType } from '../domain/record-version'
+import type { RecordVersionPort, VersionReach } from '../../application/ports/record-version.port'
+import type { VersionedType } from '../../domain/rules/record-version.rules'
 import {
   args as attachmentArgs,
   FROM as ATTACHMENT_FROM,
   VISIBLE as ATTACHMENT_VISIBLE,
-} from './postgres-attachments'
+} from './attachment.repository'
 
 // $1 all, $2 department, $3 own, $4 related, $5 caller's principal, $6 the record id.
 const ME = `(select id from staff where actor=$5)`
@@ -32,7 +32,7 @@ const SQL: Record<Exclude<VersionedType, 'attachment'>, string> = {
  OR ($4::boolean AND r.manager=${ME}))`,
 }
 
-export class PostgresRecordVersions implements RecordVersions {
+export class RecordVersionRepository implements RecordVersionPort {
   constructor(private readonly db: DataSource) {}
   async version(type: VersionedType, id: string, self: string, r: VersionReach) {
     const row =

@@ -67,7 +67,17 @@ test('every registered entity maps its table exactly: columns, types and nullabi
 
 test('the registered entities cover the tables of restructured modules', () => {
   const tables = c.db.entityMetadatas.map((m) => m.tableName).sort()
-  for (const t of ['approval', 'exception_record', 'task', 'task_link', 'transition'])
+  for (const t of [
+    'approval',
+    'asset',
+    'attachment',
+    'audit_event',
+    'exception_record',
+    'sync_item',
+    'task',
+    'task_link',
+    'transition',
+  ])
     assert(tables.includes(t), `${t} has no entity`)
 })
 test('the dictionary names a live table for every row', async () => {

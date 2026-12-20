@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource } from 'typeorm'
-import type { Receipt } from '../../../shared/receipt'
-import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
-import type { FileCaller, FileOutcome, Files } from '../application/files'
-import { GUEST_PURPOSES, MAX_PENDING_UPLOADS } from '../domain/file'
-import { args, FROM, VISIBLE } from './postgres-attachments'
+import type { Receipt } from '../../../../shared/receipt'
+import { claimKey, saveReceipt, Stop, stopping } from '../../../../shared/idempotency'
+import type { FileCaller, FileOutcome, FilePort } from '../../application/ports/file.port'
+import { GUEST_PURPOSES, MAX_PENDING_UPLOADS } from '../../domain/rules/file.rules'
+import { args, FROM, VISIBLE } from './attachment.repository'
 
 type Refusal = Exclude<FileOutcome<never>['outcome'], 'done' | 'replay'>
 const stop = (outcome: Refusal) => new Stop<FileOutcome<never>>({ outcome } as FileOutcome<never>)
@@ -18,9 +18,9 @@ const OWN = `(CASE WHEN $2::boolean THEN a.owner IS NULL AND exists(select 1 fro
  ELSE a.owner=$1::uuid END)`
 const who = (c: FileCaller) => (c.guest ? [c.request, true] : [c.principal, false])
 
-export class PostgresFiles implements Files {
+export class FileRepository implements FilePort {
   constructor(private readonly db: DataSource) {}
-  async start(i: Parameters<Files['start']>[0]) {
+  async start(i: Parameters<FilePort['start']>[0]) {
     const v = i.value,
       c = i.caller
     return replayed<{ id: string }>(
@@ -87,7 +87,7 @@ export class PostgresFiles implements Files {
       )[0] ?? null
     )
   }
-  async complete(i: Parameters<Files['complete']>[0]) {
+  async complete(i: Parameters<FilePort['complete']>[0]) {
     const scope = 'post_files_id_complete'
     const [a, g] = who(i.caller)
     return replayed<Receipt>(

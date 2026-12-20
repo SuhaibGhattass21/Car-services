@@ -1,11 +1,15 @@
 import { Body, Controller, Get, Headers, HttpCode, Param, Post, Query, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../../../shared/errors'
-import { isUuid, pageOf } from '../../../shared/paging'
-import { requireActor, type Actor } from '../../../shared/actor'
-import { bad, problem, type Reply } from '../../../shared/http'
-import { AttachmentService } from '../application/attachments'
-import { attachmentFiltersOf, attachmentListing, attachmentOf } from '../domain/attachment'
+import { InvalidInput } from '../../../../shared/errors'
+import { isUuid, pageOf } from '../../../../shared/paging'
+import { requireActor, type Actor } from '../../../../shared/actor'
+import { bad, problem, type Reply } from '../../../../shared/http'
+import { AttachmentService } from '../../application/services/attachment.service'
+import {
+  attachmentFiltersOf,
+  attachmentListing,
+  attachmentOf,
+} from '../../domain/rules/attachment.rules'
 
 @Controller('attachments')
 export class AttachmentsController {

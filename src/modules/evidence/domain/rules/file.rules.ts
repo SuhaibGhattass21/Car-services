@@ -1,5 +1,5 @@
-import { InvalidInput } from '../../../shared/errors'
-import { isUuid } from '../../../shared/paging'
+import { InvalidInput } from '../../../../shared/errors'
+import { isUuid } from '../../../../shared/paging'
 
 /** Proposed limits. Not approved policy. */
 export const FILE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'] as const

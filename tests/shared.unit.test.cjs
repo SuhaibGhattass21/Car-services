@@ -41,6 +41,9 @@ test('a DomainError maps its kind to the status and the Problem body', () => {
   const { DomainError, KIND_STATUS } = require('../dist/shared/errors')
   const { DomainErrorFilter } = require('../dist/shared/error.filter')
   assert.deepEqual(KIND_STATUS, {
+    unauthenticated: 401,
+    limited: 429,
+    unavailable: 503,
     forbidden: 403,
     not_found: 404,
     conflict: 409,

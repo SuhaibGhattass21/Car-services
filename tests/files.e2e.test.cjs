@@ -398,11 +398,13 @@ test(
       }
       await refuse(await start(other, decl(200)), 429, 'TOO_MANY_UPLOADS')
       // Without a storage provider the default fails closed.
-      const { UnavailableStorage } = require('../dist/modules/evidence/application/storage')
+      const {
+        UnavailableStorage,
+      } = require('../dist/modules/evidence/infrastructure/adapters/unavailable-storage.adapter')
       for (const f of ['uploadGrant', 'accessGrant', 'inspect'])
         await assert.rejects(
           new UnavailableStorage()[f](),
-          (e) => e.status === 503 && e.code === 'STORAGE_UNAVAILABLE',
+          (e) => e.kind === 'unavailable' && e.code === 'STORAGE_UNAVAILABLE',
         )
       // Grants are live.
       await q.query(

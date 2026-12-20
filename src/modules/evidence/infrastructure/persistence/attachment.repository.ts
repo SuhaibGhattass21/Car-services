@@ -1,8 +1,12 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource, EntityManager } from 'typeorm'
-import type { Receipt } from '../../../shared/receipt'
-import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
-import type { AttachmentOutcome, AttachmentReach, Attachments } from '../application/attachments'
+import type { Receipt } from '../../../../shared/receipt'
+import { claimKey, saveReceipt, Stop, stopping } from '../../../../shared/idempotency'
+import type {
+  AttachmentOutcome,
+  AttachmentReach,
+  AttachmentPort,
+} from '../../application/ports/attachment.port'
 
 type Refusal = Exclude<AttachmentOutcome['outcome'], 'done' | 'replay'>
 const stop = (outcome: Refusal) => new Stop<AttachmentOutcome>({ outcome } as AttachmentOutcome)
@@ -55,11 +59,11 @@ async function contextOf(m: EntityManager, type: string, id: string) {
   return row?.req ? (row as { req: string; job: string | null; work: string | null }) : null
 }
 
-export class PostgresAttachments implements Attachments {
+export class AttachmentRepository implements AttachmentPort {
   constructor(private readonly db: DataSource) {}
   async list(
-    p: Parameters<Attachments['list']>[0],
-    f: Parameters<Attachments['list']>[1],
+    p: Parameters<AttachmentPort['list']>[0],
+    f: Parameters<AttachmentPort['list']>[1],
     self: string,
     x: AttachmentReach,
   ) {
@@ -89,7 +93,7 @@ export class PostgresAttachments implements Attachments {
       )[0] ?? null
     )
   }
-  create(i: Parameters<Attachments['create']>[0]) {
+  create(i: Parameters<AttachmentPort['create']>[0]) {
     const scope = 'post_attachments'
     return stopping<AttachmentOutcome>(this.db, async (m) => {
       const v = i.value

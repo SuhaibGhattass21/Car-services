@@ -1,10 +1,10 @@
 import { Body, Controller, Headers, HttpCode, Post, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../../../shared/errors'
-import { requireActor, type Actor } from '../../../shared/actor'
-import { bad, problem, type Reply } from '../../../shared/http'
-import { SyncService } from '../application/sync'
-import { syncOf } from '../domain/sync'
+import { InvalidInput } from '../../../../shared/errors'
+import { requireActor, type Actor } from '../../../../shared/actor'
+import { bad, problem, type Reply } from '../../../../shared/http'
+import { SyncService } from '../../application/services/sync.service'
+import { syncOf } from '../../domain/rules/sync.rules'
 
 @Controller('sync')
 export class SyncController {

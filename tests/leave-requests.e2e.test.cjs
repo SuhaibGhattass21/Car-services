@@ -152,13 +152,14 @@ test('leave requests: ask, decide, withdraw', { timeout: 90000 }, async () => {
     assert.equal((await post(mk(), narrow)).status, 403, 'department scope cannot ask')
     assert.equal((await post(mk(), boss)).status, 403, 'a manager grant is not an asking grant')
 
+    let same
     // Input is strict.
     for (const bad of [
       {},
       mk({ extra: 1 }),
       mk({ staff: 'x' }),
       mk({ starts: 'soon' }),
-      mk({ starts: at(5), ends: at(5) }),
+      mk({ starts: (same = at(5)), ends: same }),
       mk({ starts: at(5), ends: at(4) }),
       mk({ starts: at(1), ends: at(400) }),
       mk({ category: ' ' }),

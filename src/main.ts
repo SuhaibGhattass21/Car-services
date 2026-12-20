@@ -1,10 +1,13 @@
 import 'reflect-metadata'
-import { Module } from '@nestjs/common'
+import { Global, Module } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import helmet from 'helmet'
 import { Connections } from './platform/connections'
 import { HealthModule } from './modules/health/health.module'
 import { WorkflowModule } from './modules/workflow/workflow.module'
+import { EvidenceModule } from './modules/evidence/evidence.module'
+import { STORAGE, type ObjectStorage } from './modules/evidence/application/ports/storage.port'
+import { UnavailableStorage } from './modules/evidence/infrastructure/adapters/unavailable-storage.adapter'
 import { DomainErrorFilter } from './shared/error.filter'
 import { PlatformModule } from './platform/platform.module'
 import { CatalogController } from './modules/catalog/presentation/controller'
@@ -97,22 +100,6 @@ import { PostgresSubmissions } from './modules/catalog/infrastructure/postgres-s
 import { TemplatesController } from './modules/catalog/presentation/templates-controller'
 import { TemplateService } from './modules/catalog/application/templates'
 import { PostgresTemplates } from './modules/catalog/infrastructure/postgres-templates'
-import { AttachmentsController } from './modules/evidence/presentation/attachments-controller'
-import { AttachmentService } from './modules/evidence/application/attachments'
-import { PostgresAttachments } from './modules/evidence/infrastructure/postgres-attachments'
-import { AuditEventsController } from './modules/evidence/presentation/audit-events-controller'
-import { AuditEventService } from './modules/evidence/application/audit-events'
-import { PostgresAuditEvents } from './modules/evidence/infrastructure/postgres-audit-events'
-import { FilesController } from './modules/evidence/presentation/files-controller'
-import { FileService } from './modules/evidence/application/files'
-import { UnavailableStorage, type ObjectStorage } from './modules/evidence/application/storage'
-import { PostgresFiles } from './modules/evidence/infrastructure/postgres-files'
-import { RecordVersionsController } from './modules/evidence/presentation/record-versions-controller'
-import { RecordVersionService } from './modules/evidence/application/record-versions'
-import { PostgresRecordVersions } from './modules/evidence/infrastructure/postgres-record-versions'
-import { SyncController } from './modules/evidence/presentation/sync-controller'
-import { SyncService } from './modules/evidence/application/sync'
-import { PostgresSyncs } from './modules/evidence/infrastructure/postgres-sync'
 import { VehiclesController } from './modules/customers/presentation/vehicles-controller'
 import { VehicleService } from './modules/customers/application/vehicles'
 import { PostgresVehicles } from './modules/customers/infrastructure/postgres-vehicles'
@@ -246,7 +233,11 @@ import {
 } from './modules/identity/application/identities'
 import { PostgresIdentities } from './modules/identity/infrastructure/postgres-identities'
 import { PostgresBoundChallenges } from './modules/identity/infrastructure/postgres-bound-challenges'
-import { SignedCapabilities, type Capabilities } from './modules/identity/application/capabilities'
+import {
+  CAPABILITIES,
+  SignedCapabilities,
+  type Capabilities,
+} from './modules/identity/application/capabilities'
 import { ActivateFactor } from './modules/identity/application/activate-factor'
 import { PostgresFactors } from './modules/identity/infrastructure/postgres-factors'
 import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
@@ -258,8 +249,18 @@ let invitationSender: InvitationSender = new UnavailableInvitations()
 const signed = new SignedCapabilities()
 let capabilities: Capabilities = signed
 let storage: ObjectStorage = new UnavailableStorage()
+/** Providers whose value createApp may replace (tests pass fakes). Evaluated when the app is created. */
+@Global()
 @Module({
-  imports: [PlatformModule, HealthModule, WorkflowModule],
+  providers: [
+    { provide: STORAGE, useFactory: () => storage },
+    { provide: CAPABILITIES, useFactory: () => capabilities },
+  ],
+  exports: [STORAGE, CAPABILITIES],
+})
+class RuntimeModule {}
+@Module({
+  imports: [PlatformModule, RuntimeModule, HealthModule, WorkflowModule, EvidenceModule],
   controllers: [
     CatalogController,
     IdentityController,
@@ -277,11 +278,6 @@ let storage: ObjectStorage = new UnavailableStorage()
     AnswersController,
     BundleItemsController,
     OfferingsController,
-    AttachmentsController,
-    AuditEventsController,
-    FilesController,
-    RecordVersionsController,
-    SyncController,
     VehiclesController,
     AddressesController,
     CustomersController,
@@ -462,36 +458,6 @@ let storage: ObjectStorage = new UnavailableStorage()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new TemplateService(new PostgresTemplates(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: AttachmentService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new AttachmentService(new PostgresAttachments(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: AuditEventService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new AuditEventService(new PostgresAuditEvents(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: FileService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new FileService(new PostgresFiles(c.db), new PostgresAuthorizer(c.db), capabilities, storage),
-    },
-    {
-      provide: RecordVersionService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new RecordVersionService(new PostgresRecordVersions(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: SyncService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new SyncService(new PostgresSyncs(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: VehicleService,

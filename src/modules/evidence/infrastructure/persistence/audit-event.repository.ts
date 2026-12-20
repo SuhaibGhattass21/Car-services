@@ -1,5 +1,5 @@
 import type { DataSource } from 'typeorm'
-import type { AuditEvents } from '../application/audit-events'
+import type { AuditEventPort } from '../../application/ports/audit-event.port'
 
 const T = (c: string) => `to_char(e.${c} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`
 const COLS = `e.id,e.version,e.actor,e.action,e.target_type,e.target,e.before_data,e.after_data,e.reason,e.correlation,
@@ -8,9 +8,9 @@ const shape = (r: Record<string, unknown>) => {
   for (const k of ['actor', 'before_data', 'after_data', 'reason']) if (r[k] === null) delete r[k]
   return r as never
 }
-export class PostgresAuditEvents implements AuditEvents {
+export class AuditEventRepository implements AuditEventPort {
   constructor(private readonly db: DataSource) {}
-  async list(p: Parameters<AuditEvents['list']>[0], f: Parameters<AuditEvents['list']>[1]) {
+  async list(p: Parameters<AuditEventPort['list']>[0], f: Parameters<AuditEventPort['list']>[1]) {
     const rows = await this.db.query(
       `select ${COLS},${T('updated_at')} mark from audit_event e
  where ($1::uuid IS NULL OR e.actor=$1)

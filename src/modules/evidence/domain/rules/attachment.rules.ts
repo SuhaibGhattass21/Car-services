@@ -1,11 +1,10 @@
-import { InvalidInput } from '../../../shared/errors'
-import { isUuid } from '../../../shared/paging'
+import type { Visibility } from '../enums/visibility.enum'
+import { VISIBILITIES } from '../enums/visibility.enum'
+import { InvalidInput } from '../../../../shared/errors'
+import { isUuid } from '../../../../shared/paging'
 
 /** Records a file may be attached to. Each resolves to one request, so reach follows the request's work. */
 export const ATTACHMENT_TARGETS = ['request', 'job', 'work_order', 'handover'] as const
-/** From narrowest to widest: private, related (assigned staff), operations (department staff), customer (also the request's owner). */
-export const VISIBILITIES = ['private', 'related', 'operations', 'customer'] as const
-export type Visibility = (typeof VISIBILITIES)[number]
 export type NewAttachment = {
   asset: string
   target_type: (typeof ATTACHMENT_TARGETS)[number]

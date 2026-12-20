@@ -1,13 +1,14 @@
-import { requireScope, type Authorizer } from '../../../shared/authorizer'
-import type { Actor } from '../../../shared/actor'
-import { Denied } from '../../../shared/errors'
-import { encodeCursor, type Page } from '../../../shared/paging'
-import { auditListing, redact, type AuditEvent, type AuditFilters } from '../domain/audit-event'
-
-export interface AuditEvents {
-  list(p: Page & { limit: number }, f: AuditFilters): Promise<(AuditEvent & { mark: string })[]>
-  find(id: string): Promise<AuditEvent | null>
-}
+import { AuditEventNotFound } from '../../domain/errors/evidence.errors'
+import { requireScope, type Authorizer } from '../../../../shared/authorizer'
+import type { Actor } from '../../../../shared/actor'
+import { encodeCursor, type Page } from '../../../../shared/paging'
+import {
+  auditListing,
+  redact,
+  type AuditEvent,
+  type AuditFilters,
+} from '../../domain/rules/audit-event.rules'
+import { AuditEventPort } from '../ports/audit-event.port'
 const shown = (e: AuditEvent): AuditEvent => {
   const out = { ...e }
   if (out.before_data !== undefined) out.before_data = redact(out.before_data)
@@ -17,7 +18,7 @@ const shown = (e: AuditEvent): AuditEvent => {
 /** Read-only history of who did what. Super Admin only, with secrets and contact details hidden. */
 export class AuditEventService {
   constructor(
-    private readonly store: AuditEvents,
+    private readonly store: AuditEventPort,
     private readonly auth: Authorizer,
   ) {}
   async list(actor: Actor, page: Page, filters: AuditFilters) {
@@ -36,7 +37,7 @@ export class AuditEventService {
   async read(actor: Actor, id: string) {
     await requireScope(this.auth, actor, 'get_audit_events_id', 'organization')
     const e = await this.store.find(id)
-    if (!e) throw new Denied(404, 'NOT_FOUND', 'Audit event not found')
+    if (!e) throw new AuditEventNotFound()
     return shown(e)
   }
 }

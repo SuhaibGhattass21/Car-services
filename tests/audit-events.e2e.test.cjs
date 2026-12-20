@@ -6,7 +6,7 @@ const { Client } = require('pg')
 const { createApp } = require('../dist/main')
 const { dbConfig } = require('../dist/platform/config')
 const { tokenHash } = require('../dist/modules/identity/domain/credentials')
-const { redact } = require('../dist/modules/evidence/domain/audit-event')
+const { redact } = require('../dist/modules/evidence/domain/rules/audit-event.rules')
 
 const SECRET = 'leak-' + require('node:crypto').randomBytes(6).toString('hex')
 test('audit events: Super Admin reads history with secrets hidden', { timeout: 90000 }, async () => {

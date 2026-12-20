@@ -1,8 +1,13 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource, EntityManager } from 'typeorm'
-import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
-import type { SyncOutcome, Syncs } from '../application/sync'
-import { SYNC_PURPOSE, SYNC_SKEW_MINUTES, type SyncEvent, type SyncResult } from '../domain/sync'
+import { claimKey, saveReceipt, Stop, stopping } from '../../../../shared/idempotency'
+import type { SyncOutcome, SyncPort } from '../../application/ports/sync.port'
+import {
+  SYNC_PURPOSE,
+  SYNC_SKEW_MINUTES,
+  type SyncEvent,
+  type SyncResult,
+} from '../../domain/rules/sync.rules'
 
 type Refusal = Exclude<SyncOutcome['outcome'], 'done' | 'replay'>
 const stop = (outcome: Refusal) => new Stop<SyncOutcome>({ outcome } as SyncOutcome)
@@ -90,9 +95,9 @@ async function item(
   return { client_id: e.client_id, outcome: 'applied', current_version: task.version }
 }
 
-export class PostgresSyncs implements Syncs {
+export class SyncRepository implements SyncPort {
   constructor(private readonly db: DataSource) {}
-  async run(i: Parameters<Syncs['run']>[0]) {
+  async run(i: Parameters<SyncPort['run']>[0]) {
     const scope = 'post_sync_field'
     const out = await stopping<SyncOutcome | { outcome: 'replay'; receipt: { results: SyncResult[] } }>(
       this.db,

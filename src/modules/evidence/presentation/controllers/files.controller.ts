@@ -1,11 +1,11 @@
 import { Body, Controller, Get, Headers, HttpCode, Param, Post, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../../../shared/errors'
-import { isUuid } from '../../../shared/paging'
-import type { Actor } from '../../../shared/actor'
-import { bad, problem, type Reply } from '../../../shared/http'
-import { FileService } from '../application/files'
-import { fileCompleteOf, fileStartOf } from '../domain/file'
+import { InvalidInput } from '../../../../shared/errors'
+import { isUuid } from '../../../../shared/paging'
+import type { Actor } from '../../../../shared/actor'
+import { bad, problem, type Reply } from '../../../../shared/http'
+import { FileService } from '../../application/services/file.service'
+import { fileCompleteOf, fileStartOf } from '../../domain/rules/file.rules'
 
 /** Signed-in customers and staff, or a guest holding a request capability. */
 @Controller('files')

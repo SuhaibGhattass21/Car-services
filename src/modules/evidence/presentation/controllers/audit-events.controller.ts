@@ -1,11 +1,11 @@
 import { Controller, Get, Param, Query, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../../../shared/errors'
-import { isUuid, pageOf } from '../../../shared/paging'
-import { requireActor, type Actor } from '../../../shared/actor'
-import { bad, problem, type Reply } from '../../../shared/http'
-import { AuditEventService } from '../application/audit-events'
-import { auditFiltersOf, auditListing } from '../domain/audit-event'
+import { InvalidInput } from '../../../../shared/errors'
+import { isUuid, pageOf } from '../../../../shared/paging'
+import { requireActor, type Actor } from '../../../../shared/actor'
+import { bad, problem, type Reply } from '../../../../shared/http'
+import { AuditEventService } from '../../application/services/audit-event.service'
+import { auditFiltersOf, auditListing } from '../../domain/rules/audit-event.rules'
 
 @Controller('audit-events')
 export class AuditEventsController {

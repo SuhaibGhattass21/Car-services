@@ -46,3 +46,5 @@ export class NoCapabilities implements Capabilities {
     return null
   }
 }
+/** Injection token for the capabilities service. */
+export const CAPABILITIES = Symbol('CAPABILITIES')

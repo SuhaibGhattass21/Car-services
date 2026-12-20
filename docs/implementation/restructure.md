@@ -87,3 +87,5 @@ Shared kernel first, because every module imports it. Then smallest modules, to 
 - `PlatformModule` (global) provides `Connections` and the `AUTHORIZER` token. Modules inject both and build their services in `<module>.module.ts`. Until identity is restructured (R1.07), `PlatformModule` still imports `PostgresAuthorizer` from identity's old folder.
 - Entities are discovered by the glob `modules/**/*.entity.{js,ts}` in `Connections`, so a new entity needs no registration step. `tests/entities.integration.test.cjs` lists the tables that must have one; extend that list with each R1 task.
 - Refusal tables (`*_REFUSALS`) live in `domain/errors/<module>.errors.ts` as `[kind, code, message]`. Services throw `DomainError`. The controllers' `problem()` keeps the correlation id, and `DomainErrorFilter` is the fallback.
+- Tokens for values `createApp` can replace (`STORAGE`, `CAPABILITIES`) are provided by a global `RuntimeModule` in `src/main.ts`, so feature modules inject them without reading module-level state.
+- `DomainError` kinds: `unauthenticated` 401, `forbidden` 403, `not_found` 404, `conflict` 409, `stale` 412, `invalid` 422, `limited` 429, `unavailable` 503.

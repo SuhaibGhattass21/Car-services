@@ -1,4 +1,4 @@
-import { InvalidInput } from '../../../shared/errors'
+import { InvalidInput } from '../../../../shared/errors'
 
 /** Records whose version can be looked up. Each is read through the grants that already guard it. */
 export const VERSIONED = [

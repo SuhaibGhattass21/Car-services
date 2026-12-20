@@ -1,5 +1,5 @@
-import { InvalidInput } from '../../../shared/errors'
-import { isInstant, isUuid } from '../../../shared/paging'
+import { InvalidInput } from '../../../../shared/errors'
+import { isInstant, isUuid } from '../../../../shared/paging'
 
 /** Proposed limits. Not approved policy. */
 export const MAX_SYNC_EVENTS = 50

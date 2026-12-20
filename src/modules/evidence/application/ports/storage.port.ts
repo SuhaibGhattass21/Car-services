@@ -1,5 +1,7 @@
-import { Denied } from '../../../shared/errors'
+import { DomainError } from '../../../../shared/errors'
 
+/** Injection token for the storage provider. */
+export const STORAGE = Symbol('STORAGE')
 /** Private object storage. A real provider is an adapter added only when activated. */
 export interface ObjectStorage {
   /** A short-lived URL the client uploads to. The service never stores it. */
@@ -15,24 +17,13 @@ export interface ObjectStorage {
   /** What is actually stored under the key, or null when nothing is. */
   inspect(key: string): Promise<{ bytes: number; checksum: string; media_type: string } | null>
 }
-const off = () => new Denied(503, 'STORAGE_UNAVAILABLE', 'File storage is not available')
-/** Fails closed until a storage provider is approved and configured. */
-export class UnavailableStorage implements ObjectStorage {
-  async uploadGrant(): Promise<never> {
-    throw off()
-  }
-  async accessGrant(): Promise<never> {
-    throw off()
-  }
-  async inspect(): Promise<never> {
-    throw off()
-  }
-}
+export const storageOff = () =>
+  new DomainError('unavailable', 'STORAGE_UNAVAILABLE', 'File storage is not available')
 /** A provider failure is a 503 for the caller. The provider's own error never leaves the server. */
 export async function viaStorage<T>(work: () => Promise<T>): Promise<T> {
   try {
     return await work()
   } catch (e) {
-    throw e instanceof Denied ? e : off()
+    throw e instanceof DomainError ? e : storageOff()
   }
 }

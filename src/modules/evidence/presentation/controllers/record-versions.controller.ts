@@ -1,11 +1,11 @@
 import { Controller, Get, Param, Query, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../../../shared/errors'
-import { isUuid } from '../../../shared/paging'
-import { requireActor, type Actor } from '../../../shared/actor'
-import { bad, problem, type Reply } from '../../../shared/http'
-import { RecordVersionService } from '../application/record-versions'
-import { versionQueryOf } from '../domain/record-version'
+import { InvalidInput } from '../../../../shared/errors'
+import { isUuid } from '../../../../shared/paging'
+import { requireActor, type Actor } from '../../../../shared/actor'
+import { bad, problem, type Reply } from '../../../../shared/http'
+import { RecordVersionService } from '../../application/services/record-version.service'
+import { versionQueryOf } from '../../domain/rules/record-version.rules'
 
 @Controller('records')
 export class RecordVersionsController {
