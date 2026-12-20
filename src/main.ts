@@ -142,6 +142,9 @@ import { PostgresPhoneChanges } from './modules/customers/infrastructure/postgre
 import { ProfileController } from './modules/customers/presentation/profile-controller'
 import { ProfileService } from './modules/customers/application/profile'
 import { PostgresCustomerProfiles } from './modules/customers/infrastructure/postgres-profile'
+import { RepresentationsController } from './modules/customers/presentation/representations-controller'
+import { RepresentationService } from './modules/customers/application/representations'
+import { PostgresRepresentations } from './modules/customers/infrastructure/postgres-representations'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -219,6 +222,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     DeletionController,
     PhoneController,
     ProfileController,
+    RepresentationsController,
     ApprovalsController,
     TasksController,
     TemplatesController,
@@ -467,6 +471,11 @@ let storage: ObjectStorage = new UnavailableStorage()
       provide: ProfileService,
       inject: [Connections],
       useFactory: (c: Connections) => new ProfileService(new PostgresCustomerProfiles(c.db)),
+    },
+    {
+      provide: RepresentationService,
+      inject: [Connections],
+      useFactory: (c: Connections) => new RepresentationService(new PostgresRepresentations(c.db)),
     },
     {
       provide: AddressService,

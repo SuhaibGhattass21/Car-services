@@ -62,7 +62,7 @@ id	module	folder	scope	operations	status	evidence
 04.05	03	customers	me-deletion	get_me_deletion post_me_deletion	tested	tests/me-deletion.e2e.test.cjs
 04.06	03	customers	me-phone	post_me_phone	tested	tests/me-phone.e2e.test.cjs
 04.07	03	customers	me-profile	get_me_profile patch_me_profile	tested	tests/me-profile.e2e.test.cjs
-04.08	03	customers	me-representations	get_me_representations	planned	-
+04.08	03	customers	me-representations	get_me_representations	tested	tests/me-representations.e2e.test.cjs
 04.09	03	customers	me-vehicles	get_me_vehicles	planned	-
 04.10	03	customers	ownerships	get_ownerships get_ownerships_id	planned	-
 04.11	03	customers	references	post_references_id_merge	planned	-
