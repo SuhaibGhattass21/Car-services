@@ -1,13 +1,13 @@
 {
-  "task": "05.05",
+  "task": "05.06",
   "status": "tested",
-  "done": "7 fee-offer ops built; 72 e2e green x3",
+  "done": "3 job-hold ops built; 73 e2e green x3",
   "next": "next task on user request",
   "files": [
-    "tests/fee-offers.e2e.test.cjs"
+    "tests/job-holds.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T05:23:40.483Z",
-  "base": "1de52ad"
+  "at": "2026-12-20T05:26:42.073Z",
+  "base": "73c0bd4"
 }
