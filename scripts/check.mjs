@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
+import { importProblems, layoutProblems } from './structure.mjs'
 const read = (p) => fs.readFileSync(p, 'utf8').trim()
 const rows = (p) =>
   read(p)
@@ -49,15 +50,15 @@ assert.equal(
   checks,
   'Review added migrations and append their checksums. Never edit applied files.',
 )
-for (const f of fs.readdirSync('src', { recursive: true }).filter((f) => f.endsWith('.ts'))) {
+const sources = fs.readdirSync('src', { recursive: true }).filter((f) => f.endsWith('.ts'))
+for (const f of sources) {
   const s = read('src/' + f)
   assert(!/synchronize\s*:\s*true|rejectUnauthorized\s*:\s*false/.test(s), f)
-  if (/[\\/](application|domain)[\\/]/.test(f))
-    assert(
-      !/from ['"](?:@nestjs|typeorm|pg['"]|.*(?:presentation|infrastructure|platform)\/)/.test(s),
-      'Layer violation ' + f,
-    )
+  const bad = importProblems(f, s)
+  assert(bad.length === 0, 'Layer violation ' + bad.join('; '))
 }
+const layout = layoutProblems(sources)
+assert(layout.length === 0, 'Structure violation ' + layout.join('; '))
 if (release) {
   const gate = JSON.parse(read('docs/evidence/release.json'))
   for (const key of ['security', 'restore', 'load', 'acceptance', 'rollback', 'policies', 'operations'])

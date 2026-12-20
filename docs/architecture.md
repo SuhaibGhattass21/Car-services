@@ -12,11 +12,13 @@ src/
     migrations.ts                 sorted files and digests
     migrations/                   append-only SQL
   modules/
-    catalog/
-      domain/lookup.ts            pure input invariants and values
-      application/list-lookups.ts use case and persistence port
-      infrastructure/             parameterized PostgreSQL adapter
-      presentation/               HTTP mapping
+    <module>/
+      <module>.module.ts          the only file that wires controllers and providers
+      domain/                     entities/ enums/ value-objects/ rules/ errors/
+      application/                ports/ services/ dto/
+      infrastructure/             persistence/ adapters/
+      presentation/               controllers/ mappers/
+    (modules that are not yet restructured keep flat domain, application, infrastructure and presentation folders)
     health/                       process and dependency checks
 tests/                            Node test runner with disposable real services
 scripts/                          agent, verification and deployment utilities
@@ -25,7 +27,7 @@ infra/{bootstrap,prod}/           separate Terraform states
 docs/{agent,implementation,deploy,evidence}/
 ```
 
-Create the remaining module folders on demand using the folder column in tasks.tsv. No empty controllers or boilerplate per table. For the first handler in each new module register it through a small Nest module imported by AppModule. Keep health probes simple.
+The folder and file naming rules, the shared kernel and the per-module checklist are in docs/implementation/restructure.md and are checked by scripts/structure.mjs. Create the remaining module folders on demand using the folder column in tasks.tsv. No empty controllers or boilerplate per table. For the first handler in each new module register it through a small Nest module imported by AppModule. Keep health probes simple.
 
 ### Follow one working implementation
 

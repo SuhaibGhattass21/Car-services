@@ -1,14 +1,17 @@
 {
-  "task": "05.23",
+  "task": "R0.01",
   "status": "tested",
-  "done": "post_requests_id_appointments built and tested",
-  "next": "Ask user which task next",
+  "done": "Rule 5 updated, layout documented, structure and import rules enforced in check",
+  "next": "Start R0.02 shared kernel",
   "files": [
-    "tests/jobs-request-appointments.e2e.test.cjs",
-    "src/modules/jobs/application/request-appointments.ts"
+    "tests/structure.unit.test.cjs",
+    "scripts/structure.mjs",
+    "AGENTS.md",
+    "docs/architecture.md",
+    "docs/implementation/restructure.md"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T15:32:16.483Z",
-  "base": "c0fae1d"
+  "at": "2026-12-20T15:44:29.667Z",
+  "base": "5a078d1"
 }
