@@ -211,6 +211,9 @@ import { PostgresWorkOrders } from './modules/jobs/infrastructure/postgres-work-
 import { MyJobsController } from './modules/jobs/presentation/my-jobs-controller'
 import { MyJobService } from './modules/jobs/application/my-jobs'
 import { PostgresMyJobs } from './modules/jobs/infrastructure/postgres-my-jobs'
+import { MyRequestsController } from './modules/jobs/presentation/my-requests-controller'
+import { MyRequestService } from './modules/jobs/application/my-requests'
+import { PostgresMyRequests } from './modules/jobs/infrastructure/postgres-my-requests'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -307,6 +310,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     JobTerminateController,
     JobWorkOrdersController,
     MyJobsController,
+    MyRequestsController,
     JobHoldOpenController,
     JobLinkedController,
     JobReclassifyController,
@@ -691,6 +695,11 @@ let storage: ObjectStorage = new UnavailableStorage()
       provide: MyJobService,
       inject: [Connections],
       useFactory: (c: Connections) => new MyJobService(new PostgresMyJobs(c.db)),
+    },
+    {
+      provide: MyRequestService,
+      inject: [Connections],
+      useFactory: (c: Connections) => new MyRequestService(new PostgresMyRequests(c.db)),
     },
     {
       provide: AddressService,

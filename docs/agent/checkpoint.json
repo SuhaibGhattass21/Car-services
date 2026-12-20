@@ -1,14 +1,14 @@
 {
-  "task": "05.18",
+  "task": "05.19",
   "status": "tested",
-  "done": "get_me_jobs built and tested",
+  "done": "get_me_requests built and tested",
   "next": "Ask user which task next",
   "files": [
-    "tests/jobs-me-jobs.e2e.test.cjs",
-    "src/modules/jobs/application/my-jobs.ts"
+    "tests/jobs-me-requests.e2e.test.cjs",
+    "src/modules/jobs/application/my-requests.ts"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T14:52:20.476Z",
-  "base": "e3bfe0d"
+  "at": "2026-12-20T14:57:31.519Z",
+  "base": "b0155c8"
 }
