@@ -18,7 +18,8 @@ test('public login and register challenges', { timeout: 60000 }, async () => {
     flood = phoneOf(),
     p = randomUUID(),
     sent = [],
-    owned = []
+    owned = [],
+    usedKeys = []
   let app,
     broken = false
   try {
@@ -37,10 +38,11 @@ test('public login and register challenges', { timeout: 60000 }, async () => {
     })
     await app.listen(0, '127.0.0.1')
     const url = (await app.getUrl()) + '/api/v1/auth/challenges'
+    // Other files use the same scope at the same time, so cleanup removes only this file's own keys.
     const post = (body, key = randomUUID()) =>
       fetch(url, {
         method: 'POST',
-        headers: { 'content-type': 'application/json', 'idempotency-key': key },
+        headers: { 'content-type': 'application/json', 'idempotency-key': (usedKeys.push(key), key) },
         body: JSON.stringify(body),
       })
 
@@ -142,7 +144,7 @@ test('public login and register challenges', { timeout: 60000 }, async () => {
     await q
       .query(`delete from principal where phone = any($1)`, [[known, stranger, flood, ...owned]])
       .catch(() => {})
-    await q.query("delete from dedup where scope='post_auth_challenges'").catch(() => {})
+    await q.query('delete from dedup where key=any($1)', [usedKeys]).catch(() => {})
     await q.end().catch(() => {})
     redis.disconnect()
   }

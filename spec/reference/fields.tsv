@@ -164,6 +164,7 @@ module	entity	column	sql_type	nullable	parent_id	key	meaning_or_domain
 03	address	lat	numeric(9,6)	YES			WGS84 degrees -90 to 90
 03	address	lon	numeric(9,6)	YES			WGS84 degrees -180 to 180
 03	address	preferred	boolean	NO			True or false
+03	address	archived_at	timestamptz	YES			Archive instant, empty while the address is in use
 03	vehicle	id	uuid	NO		PK	Primary key, server UUID
 03	vehicle	version	integer	NO			Compare on write, starts at 1
 03	vehicle	created_at	timestamptz	NO			Creation instant, server clock

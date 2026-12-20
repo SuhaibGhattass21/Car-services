@@ -8,6 +8,7 @@ const { dbConfig } = require('../dist/platform/config')
 const { tokenHash } = require('../dist/modules/identity/domain/credentials')
 const { redact } = require('../dist/modules/evidence/domain/audit-event')
 
+const SECRET = 'leak-' + require('node:crypto').randomBytes(6).toString('hex')
 test('audit events: Super Admin reads history with secrets hidden', { timeout: 90000 }, async () => {
   const q = new Client(dbConfig('migrator'))
   const tag = 'au' + randomBytes(4).toString('hex'),
@@ -119,7 +120,7 @@ test('audit events: Super Admin reads history with secrets hidden', { timeout: 9
     }
     const e1 = await add({
       before: { label: 'a', contact: 'x@y.test' },
-      after: { label: 'b', contact: 'z@y.test', nested: { token: 'abc', n: 1 } },
+      after: { label: 'b', contact: 'z@y.test', nested: { token: SECRET, n: 1 } },
       reason: 'because',
     })
     const e2 = await add({ actor: null, action: 'system_job' })
@@ -165,12 +166,12 @@ test('audit events: Super Admin reads history with secrets hidden', { timeout: 9
       contact: '[redacted]',
       nested: { token: '[redacted]', n: 1 },
     })
-    assert.ok(!JSON.stringify(ev).includes('x@y.test') && !JSON.stringify(ev).includes('abc'))
+    assert.ok(!JSON.stringify(ev).includes('x@y.test') && !JSON.stringify(ev).includes(SECRET))
     // Redaction is for display only: the stored row is unchanged.
     assert.equal(
       (await q.query('select after_data from audit_event where id=$1', [e1])).rows[0].after_data.nested
         .token,
-      'abc',
+      SECRET,
     )
     const sys = await (await get('/' + e2, sa)).json()
     assert.equal(
@@ -184,10 +185,22 @@ test('audit events: Super Admin reads history with secrets hidden', { timeout: 9
     })
 
     // List, filter, page.
+    // Follows every page, so other tests writing audit rows at the same time cannot hide ours.
     const list = async (qs) => {
-      const r = await get('?limit=100' + qs, sa)
-      assert.equal(r.status, 200)
-      return (await r.json()).items
+      const out = []
+      let cursor
+      for (let n = 0; n < 200; n++) {
+        const r = await get(
+          '?limit=100' + qs + (cursor ? '&cursor=' + encodeURIComponent(cursor) : ''),
+          sa,
+        )
+        assert.equal(r.status, 200)
+        const b = await r.json()
+        out.push(...b.items)
+        cursor = b.next_cursor
+        if (!cursor) break
+      }
+      return out
     }
     assert.deepEqual(
       (await list('&actor=' + subject.p)).map((x) => x.id),
@@ -200,7 +213,7 @@ test('audit events: Super Admin reads history with secrets hidden', { timeout: 9
     const all = await list('')
     assert.ok([e1, e2, e3].every((id) => all.some((x) => x.id === id)))
     assert.ok(
-      all.every((x) => !JSON.stringify(x).includes('abc')),
+      all.every((x) => !JSON.stringify(x).includes(SECRET)),
       'no list row leaks',
     )
     assert.deepEqual(await list('&updated_after=' + new Date(Date.now() + 60000).toISOString()), [])
