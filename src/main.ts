@@ -6,12 +6,11 @@ import { Connections } from './platform/connections'
 import { HealthModule } from './modules/health/health.module'
 import { WorkflowModule } from './modules/workflow/workflow.module'
 import { EvidenceModule } from './modules/evidence/evidence.module'
+import { CatalogModule } from './modules/catalog/catalog.module'
 import { STORAGE, type ObjectStorage } from './modules/evidence/application/ports/storage.port'
 import { UnavailableStorage } from './modules/evidence/infrastructure/adapters/unavailable-storage.adapter'
 import { DomainErrorFilter } from './shared/error.filter'
 import { PlatformModule } from './platform/platform.module'
-import { CatalogController } from './modules/catalog/presentation/controller'
-import { ListLookups } from './modules/catalog/application/list-lookups'
 import { IdentityController } from './modules/identity/presentation/controller'
 import { StaffSignIn } from './modules/identity/application/staff-login'
 import {
@@ -69,37 +68,6 @@ import { PostgresShifts } from './modules/identity/infrastructure/postgres-shift
 import { TrainingsController } from './modules/identity/presentation/trainings-controller'
 import { TrainingRecordService } from './modules/identity/application/trainings'
 import { PostgresTrainings } from './modules/identity/infrastructure/postgres-trainings'
-import { AnswersController } from './modules/catalog/presentation/answers-controller'
-import { AnswerService } from './modules/catalog/application/answers'
-import { PostgresAnswers } from './modules/catalog/infrastructure/postgres-answers'
-import { BundleItemsController } from './modules/catalog/presentation/bundle-items-controller'
-import { BundleItemService } from './modules/catalog/application/bundle-items'
-import { PostgresBundleItems } from './modules/catalog/infrastructure/postgres-bundle-items'
-import { EmergencyFormController } from './modules/catalog/presentation/emergency-form-controller'
-import { EmergencyFormService } from './modules/catalog/application/emergency-form'
-import { PostgresEmergencyForms } from './modules/catalog/infrastructure/postgres-emergency-form'
-import { FormsController } from './modules/catalog/presentation/forms-controller'
-import { FormService } from './modules/catalog/application/forms'
-import { PostgresForms } from './modules/catalog/infrastructure/postgres-forms'
-import { LookupAdminController } from './modules/catalog/presentation/lookup-admin-controller'
-import { LookupAdminService } from './modules/catalog/application/lookup-admin'
-import { PostgresLookupAdmin } from './modules/catalog/infrastructure/postgres-lookup-admin'
-import { PoliciesController } from './modules/catalog/presentation/policies-controller'
-import { PolicyService } from './modules/catalog/application/policies'
-import { PostgresPolicies } from './modules/catalog/infrastructure/postgres-policies'
-import { QuestionAdminController } from './modules/catalog/presentation/question-admin-controller'
-import { QuestionAdminService } from './modules/catalog/application/question-admin'
-import { PostgresQuestionAdmin } from './modules/catalog/infrastructure/postgres-question-admin'
-import { ReferenceController } from './modules/catalog/presentation/reference-controller'
-import { ServiceAdminController } from './modules/catalog/presentation/service-admin-controller'
-import { ServiceAdminService } from './modules/catalog/application/service-admin'
-import { PostgresServices } from './modules/catalog/infrastructure/postgres-services'
-import { SubmissionsController } from './modules/catalog/presentation/submissions-controller'
-import { SubmissionService } from './modules/catalog/application/submissions'
-import { PostgresSubmissions } from './modules/catalog/infrastructure/postgres-submissions'
-import { TemplatesController } from './modules/catalog/presentation/templates-controller'
-import { TemplateService } from './modules/catalog/application/templates'
-import { PostgresTemplates } from './modules/catalog/infrastructure/postgres-templates'
 import { VehiclesController } from './modules/customers/presentation/vehicles-controller'
 import { VehicleService } from './modules/customers/application/vehicles'
 import { PostgresVehicles } from './modules/customers/infrastructure/postgres-vehicles'
@@ -205,12 +173,6 @@ import { PostgresRequestAppointmentRecorder } from './modules/jobs/infrastructur
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
-import { OfferingsController } from './modules/catalog/presentation/offerings-controller'
-import { OfferingService } from './modules/catalog/application/offerings'
-import { PostgresOfferings } from './modules/catalog/infrastructure/postgres-offerings'
-import { EligibilitiesController } from './modules/catalog/presentation/eligibilities-controller'
-import { EligibilityService } from './modules/catalog/application/eligibilities'
-import { PostgresEligibilities } from './modules/catalog/infrastructure/postgres-eligibilities'
 import { DepartmentsController } from './modules/identity/presentation/departments-controller'
 import { DepartmentService } from './modules/identity/application/departments'
 import { PostgresDepartments } from './modules/identity/infrastructure/postgres-departments'
@@ -242,7 +204,6 @@ import { ActivateFactor } from './modules/identity/application/activate-factor'
 import { PostgresFactors } from './modules/identity/infrastructure/postgres-factors'
 import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
 import { PostgresStaffAuth } from './modules/identity/infrastructure/postgres-staff-auth'
-import { PostgresDirectory } from './modules/catalog/infrastructure/postgres-directory'
 // No SMS provider is activated. Delivery fails closed until an adapter is supplied.
 let codeSender: CodeSender = new UnavailableSender()
 let invitationSender: InvitationSender = new UnavailableInvitations()
@@ -260,9 +221,8 @@ let storage: ObjectStorage = new UnavailableStorage()
 })
 class RuntimeModule {}
 @Module({
-  imports: [PlatformModule, RuntimeModule, HealthModule, WorkflowModule, EvidenceModule],
+  imports: [PlatformModule, RuntimeModule, HealthModule, WorkflowModule, EvidenceModule, CatalogModule],
   controllers: [
-    CatalogController,
     IdentityController,
     DepartmentsController,
     StaffController,
@@ -275,9 +235,6 @@ class RuntimeModule {}
     LeaveRequestsController,
     ShiftsController,
     TrainingsController,
-    AnswersController,
-    BundleItemsController,
-    OfferingsController,
     VehiclesController,
     AddressesController,
     CustomersController,
@@ -313,27 +270,12 @@ class RuntimeModule {}
     JobReclassifyController,
     JobReopenController,
     RequestDelegationController,
-    TemplatesController,
-    SubmissionsController,
-    ServiceAdminController,
-    ReferenceController,
-    QuestionAdminController,
-    PoliciesController,
-    LookupAdminController,
-    FormsController,
-    EmergencyFormController,
-    EligibilitiesController,
     RolesController,
     GrantRulesController,
     StaffRolesController,
     IdentitiesController,
   ],
   providers: [
-    {
-      provide: ListLookups,
-      inject: [Connections],
-      useFactory: (c: Connections) => new ListLookups(new PostgresDirectory(c.db)),
-    },
     {
       provide: ActivateStaff,
       inject: [Connections],
@@ -404,60 +346,6 @@ class RuntimeModule {}
       provide: EnrollMfa,
       inject: [Connections],
       useFactory: (c: Connections) => new EnrollMfa(new PostgresMfaEnrollments(c.db, c.redis)),
-    },
-    {
-      provide: EligibilityService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new EligibilityService(new PostgresEligibilities(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: EmergencyFormService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new EmergencyFormService(new PostgresEmergencyForms(c.db), capabilities),
-    },
-    {
-      provide: FormService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new FormService(new PostgresForms(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: LookupAdminService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new LookupAdminService(new PostgresLookupAdmin(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: PolicyService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new PolicyService(new PostgresPolicies(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: QuestionAdminService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new QuestionAdminService(new PostgresQuestionAdmin(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: ServiceAdminService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new ServiceAdminService(new PostgresServices(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: SubmissionService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new SubmissionService(new PostgresSubmissions(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: TemplateService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new TemplateService(new PostgresTemplates(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: VehicleService,
@@ -659,23 +547,6 @@ class RuntimeModule {}
       provide: AddressService,
       inject: [Connections],
       useFactory: (c: Connections) => new AddressService(new PostgresAddresses(c.db)),
-    },
-    {
-      provide: OfferingService,
-      inject: [Connections],
-      useFactory: (c: Connections) => new OfferingService(new PostgresOfferings(c.db)),
-    },
-    {
-      provide: BundleItemService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new BundleItemService(new PostgresBundleItems(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: AnswerService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new AnswerService(new PostgresAnswers(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: TrainingRecordService,

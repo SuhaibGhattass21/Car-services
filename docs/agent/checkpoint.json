@@ -1,16 +1,15 @@
 {
-  "task": "R1.03",
+  "task": "R1.04",
   "status": "tested",
-  "done": "Evidence restructured: 4 entities, enums, rules, evidence.errors, storage port and unavailable adapter, evidence.module.ts; RuntimeModule tokens; 3 more error kinds",
-  "next": "Start R1.04 restructure-catalog",
+  "done": "Catalog restructured: 9 entities, enums, rules, catalog.errors, ports/services/repositories/controllers, catalog.module.ts",
+  "next": "Start R1.05 restructure-customers",
   "files": [
     "tests/entities.integration.test.cjs",
-    "tests/files.e2e.test.cjs",
-    "src/modules/evidence/evidence.module.ts",
-    "docs/implementation/restructure.md"
+    "tests/routes.e2e.test.cjs",
+    "src/modules/catalog/catalog.module.ts"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T23:30:47.869Z",
-  "base": "bd3e81c"
+  "at": "2026-12-20T23:42:19.396Z",
+  "base": "7465948"
 }

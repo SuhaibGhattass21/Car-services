@@ -1,7 +1,7 @@
 const { test } = require('node:test'),
   assert = require('node:assert/strict')
-const { queryOf } = require('../dist/modules/catalog/domain/lookup')
-const { ListLookups } = require('../dist/modules/catalog/application/list-lookups')
+const { queryOf } = require('../dist/modules/catalog/domain/rules/lookup.rules')
+const { ListLookups } = require('../dist/modules/catalog/application/services/list-lookups.service')
 const { files, matched } = require('../dist/database/migrations')
 test('closed lookup family and parameter set', () => {
   for (const q of [
