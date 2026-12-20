@@ -1,13 +1,13 @@
 {
-  "task": "04.11",
+  "task": "04.12",
   "status": "tested",
-  "done": "04.11 references merge tested; verify 9/5/65 x3",
-  "next": "04.12 or open decisions",
+  "done": "04.12 representatives tested; verify 9/5/66 x3",
+  "next": "04.13 requests-delegate",
   "files": [
-    "tests/references.e2e.test.cjs"
+    "tests/representatives.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T04:04:37.496Z",
-  "base": "e49b3e7"
+  "at": "2026-12-20T04:13:40.116Z",
+  "base": "1c3e4af"
 }

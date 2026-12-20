@@ -154,6 +154,9 @@ import { PostgresOwnerships } from './modules/customers/infrastructure/postgres-
 import { ReferencesController } from './modules/customers/presentation/references-controller'
 import { ReferenceMergeService } from './modules/customers/application/reference-merge'
 import { PostgresReferenceMerges } from './modules/customers/infrastructure/postgres-reference-merge'
+import { DelegationController } from './modules/customers/presentation/delegation-controller'
+import { RepresentativeService } from './modules/customers/application/delegation'
+import { PostgresRepresentatives } from './modules/customers/infrastructure/postgres-delegation'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -235,6 +238,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     MyVehiclesController,
     OwnershipsController,
     ReferencesController,
+    DelegationController,
     ApprovalsController,
     TasksController,
     TemplatesController,
@@ -505,6 +509,11 @@ let storage: ObjectStorage = new UnavailableStorage()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new ReferenceMergeService(new PostgresReferenceMerges(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: RepresentativeService,
+      inject: [Connections],
+      useFactory: (c: Connections) => new RepresentativeService(new PostgresRepresentatives(c.db)),
     },
     {
       provide: AddressService,

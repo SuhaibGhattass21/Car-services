@@ -99,3 +99,5 @@
 {"task":"04.10","status":"tested","done":"04.10 ownerships tested; verify 9/5/64 x3","next":"04.11 or open decisions","files":["tests/ownerships.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T03:52:04.681Z","base":"39f2e54"}
 {"task":"04.11","status":"active","done":"04.11 started","next":"build references merge","files":[],"tokens":null,"errors":[],"at":"2026-12-20T03:59:00.283Z","base":"e49b3e7"}
 {"task":"04.11","status":"tested","done":"04.11 references merge tested; verify 9/5/65 x3","next":"04.12 or open decisions","files":["tests/references.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T04:04:37.496Z","base":"e49b3e7"}
+{"task":"04.12","status":"active","done":"04.12 started","next":"build representatives","files":[],"tokens":null,"errors":[],"at":"2026-12-20T04:08:07.225Z","base":"1c3e4af"}
+{"task":"04.12","status":"tested","done":"04.12 representatives tested; verify 9/5/66 x3","next":"04.13 requests-delegate","files":["tests/representatives.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T04:13:40.116Z","base":"1c3e4af"}
