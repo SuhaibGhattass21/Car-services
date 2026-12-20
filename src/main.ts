@@ -190,6 +190,9 @@ import { PostgresJobDocuments } from './modules/jobs/infrastructure/postgres-job
 import { JobHoldOpenController } from './modules/jobs/presentation/job-hold-open-controller'
 import { JobHoldOpenService } from './modules/jobs/application/job-hold-open'
 import { PostgresJobHoldOpener } from './modules/jobs/infrastructure/postgres-job-hold-open'
+import { JobLinkedController } from './modules/jobs/presentation/job-linked-controller'
+import { LinkedRequestService } from './modules/jobs/application/job-linked'
+import { PostgresLinkedRequests } from './modules/jobs/infrastructure/postgres-linked-requests'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -283,6 +286,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     JobCloseController,
     JobDocumentsController,
     JobHoldOpenController,
+    JobLinkedController,
     RequestDelegationController,
     ApprovalsController,
     TasksController,
@@ -623,6 +627,12 @@ let storage: ObjectStorage = new UnavailableStorage()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new JobHoldOpenService(new PostgresJobHoldOpener(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: LinkedRequestService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new LinkedRequestService(new PostgresLinkedRequests(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: AddressService,

@@ -1,13 +1,13 @@
 {
-  "task": "05.11",
+  "task": "05.12",
   "status": "tested",
-  "done": "post_jobs_id_hold built; 77 e2e green x3",
+  "done": "post_jobs_id_linked built; 78 e2e green x3",
   "next": "next task on user request",
   "files": [
-    "tests/jobs-hold.e2e.test.cjs"
+    "tests/jobs-linked.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T07:00:13.308Z",
-  "base": "9ae77fb"
+  "at": "2026-12-20T07:08:16.531Z",
+  "base": "fb19b87"
 }

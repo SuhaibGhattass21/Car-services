@@ -128,3 +128,5 @@
 {"task":"05.10","status":"tested","done":"get_jobs_id_documents built; 76 e2e green x3","next":"next task on user request","files":["tests/jobs-documents.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T06:41:08.232Z","base":"59d3f1e"}
 {"task":"05.11","status":"active","done":"05.11 started","next":"design jobs hold","files":[],"tokens":null,"errors":[],"at":"2026-12-20T06:55:15.741Z","base":"9ae77fb"}
 {"task":"05.11","status":"tested","done":"post_jobs_id_hold built; 77 e2e green x3","next":"next task on user request","files":["tests/jobs-hold.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T07:00:13.308Z","base":"9ae77fb"}
+{"task":"05.12","status":"active","done":"05.12 started","next":"design jobs linked","files":[],"tokens":null,"errors":[],"at":"2026-12-20T07:03:36.865Z","base":"fb19b87"}
+{"task":"05.12","status":"tested","done":"post_jobs_id_linked built; 78 e2e green x3","next":"next task on user request","files":["tests/jobs-linked.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T07:08:16.531Z","base":"fb19b87"}
