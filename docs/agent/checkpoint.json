@@ -1,15 +1,15 @@
 {
-  "task": "02.09",
+  "task": "02.10",
   "status": "tested",
-  "done": "02.09 records version: GET /records/{id}/version?target_type returns current version for If-Match, only where caller already holds a read/command grant and reach; 10 types; customers attachments only. Verify 9/5/53 x3",
-  "next": "02.10 sync; open decisions",
+  "done": "02.10 sync: post_sync_field replays offline evidence refs per item against tasks the caller holds (claimed/returned); applied final, conflict on stale version_seen, rejected otherwise; no state change or approvals. Verify 9/5/54 x3. Module 02 tasks done; 02.99 gate needs reviewer",
+  "next": "02.99 gate evidence; open decisions",
   "files": [
-    "tests/record-versions.e2e.test.cjs",
-    "src/modules/evidence/application/record-versions.ts",
-    "src/modules/evidence/infrastructure/postgres-record-versions.ts"
+    "tests/sync.e2e.test.cjs",
+    "src/modules/evidence/infrastructure/postgres-sync.ts",
+    "src/modules/evidence/application/sync.ts"
   ],
   "tokens": 0,
   "errors": [],
-  "at": "2026-12-19T23:39:42.212Z",
-  "base": "85bfbba"
+  "at": "2026-12-19T23:51:15.532Z",
+  "base": "bd7e991"
 }

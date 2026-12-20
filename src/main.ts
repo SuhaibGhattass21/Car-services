@@ -121,6 +121,9 @@ import { PostgresFiles } from './modules/evidence/infrastructure/postgres-files'
 import { RecordVersionsController } from './modules/evidence/presentation/record-versions-controller'
 import { RecordVersionService } from './modules/evidence/application/record-versions'
 import { PostgresRecordVersions } from './modules/evidence/infrastructure/postgres-record-versions'
+import { SyncController } from './modules/evidence/presentation/sync-controller'
+import { SyncService } from './modules/evidence/application/sync'
+import { PostgresSyncs } from './modules/evidence/infrastructure/postgres-sync'
 import { PostgresExceptionRecords } from './modules/workflow/infrastructure/postgres-exception-records'
 import { OfferingsController } from './modules/catalog/presentation/offerings-controller'
 import { OfferingService } from './modules/catalog/application/offerings'
@@ -187,6 +190,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     AuditEventsController,
     FilesController,
     RecordVersionsController,
+    SyncController,
     ApprovalsController,
     TasksController,
     TemplatesController,
@@ -396,6 +400,12 @@ let storage: ObjectStorage = new UnavailableStorage()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new RecordVersionService(new PostgresRecordVersions(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: SyncService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new SyncService(new PostgresSyncs(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: OfferingService,
