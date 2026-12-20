@@ -54,6 +54,12 @@ export class PostgresCustomerVerification implements CustomerVerification {
             `insert into customer(id,actor,full_name,source,registered_at) values($1,$2,$3,'app',now())`,
             [customer, principal, i.fullName],
           )
+          // Someone an owner named as a representative before this phone had an account is now bound to it.
+          await m.query(
+            `update representative set delegate=$1,updated_at=now(),version=version+1
+ where phone=$2 AND delegate IS NULL AND revoked_at IS NULL`,
+            [principal, ch.phone],
+          )
         }
         // The key is claimed last so a wrong code or a rejected registration never spends it.
         const claimed = await m.query(

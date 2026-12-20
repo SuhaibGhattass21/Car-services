@@ -67,7 +67,7 @@ id	module	folder	scope	operations	status	evidence
 04.10	03	customers	ownerships	get_ownerships get_ownerships_id	tested	tests/ownerships.e2e.test.cjs
 04.11	03	customers	references	post_references_id_merge	tested	tests/references.e2e.test.cjs
 04.12	03	customers	representatives	post_representatives_id_revoke post_representatives_prepare	tested	tests/representatives.e2e.test.cjs
-04.13	03	customers	requests-delegate	post_requests_id_delegate	planned	-
+04.13	03	customers	requests-delegate	post_requests_id_delegate	tested	tests/requests-delegate.e2e.test.cjs
 04.99	--	gate	Customer and vehicles	-	planned	-
 05.01	05	jobs	emergency	post_emergency post_emergency_id_contact post_emergency_id_evidence post_emergency_id_resend	planned	-
 05.02	05	jobs	appointments	get_appointments get_appointments_id post_appointments_id_complete post_appointments_id_confirm post_appointments_id_reschedule	planned	-

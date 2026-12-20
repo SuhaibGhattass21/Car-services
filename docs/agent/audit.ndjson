@@ -101,3 +101,5 @@
 {"task":"04.11","status":"tested","done":"04.11 references merge tested; verify 9/5/65 x3","next":"04.12 or open decisions","files":["tests/references.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T04:04:37.496Z","base":"e49b3e7"}
 {"task":"04.12","status":"active","done":"04.12 started","next":"build representatives","files":[],"tokens":null,"errors":[],"at":"2026-12-20T04:08:07.225Z","base":"1c3e4af"}
 {"task":"04.12","status":"tested","done":"04.12 representatives tested; verify 9/5/66 x3","next":"04.13 requests-delegate","files":["tests/representatives.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T04:13:40.116Z","base":"1c3e4af"}
+{"task":"04.13","status":"active","done":"04.13 started","next":"build requests-delegate","files":[],"tokens":null,"errors":[],"at":"2026-12-20T04:16:45.482Z","base":"4d37b52"}
+{"task":"04.13","status":"tested","done":"04.13 requests-delegate tested; verify 9/5/67 x3","next":"04.99 gate needs reviewer","files":["tests/requests-delegate.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T04:22:03.904Z","base":"4d37b52"}

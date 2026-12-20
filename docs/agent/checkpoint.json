@@ -1,13 +1,13 @@
 {
-  "task": "04.12",
+  "task": "04.13",
   "status": "tested",
-  "done": "04.12 representatives tested; verify 9/5/66 x3",
-  "next": "04.13 requests-delegate",
+  "done": "04.13 requests-delegate tested; verify 9/5/67 x3",
+  "next": "04.99 gate needs reviewer",
   "files": [
-    "tests/representatives.e2e.test.cjs"
+    "tests/requests-delegate.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T04:13:40.116Z",
-  "base": "1c3e4af"
+  "at": "2026-12-20T04:22:03.904Z",
+  "base": "4d37b52"
 }

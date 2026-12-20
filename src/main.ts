@@ -157,6 +157,9 @@ import { PostgresReferenceMerges } from './modules/customers/infrastructure/post
 import { DelegationController } from './modules/customers/presentation/delegation-controller'
 import { RepresentativeService } from './modules/customers/application/delegation'
 import { PostgresRepresentatives } from './modules/customers/infrastructure/postgres-delegation'
+import { RequestDelegationController } from './modules/customers/presentation/request-delegation-controller'
+import { RequestDelegationService } from './modules/customers/application/request-delegation'
+import { PostgresRequestDelegations } from './modules/customers/infrastructure/postgres-request-delegation'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -239,6 +242,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     OwnershipsController,
     ReferencesController,
     DelegationController,
+    RequestDelegationController,
     ApprovalsController,
     TasksController,
     TemplatesController,
@@ -514,6 +518,11 @@ let storage: ObjectStorage = new UnavailableStorage()
       provide: RepresentativeService,
       inject: [Connections],
       useFactory: (c: Connections) => new RepresentativeService(new PostgresRepresentatives(c.db)),
+    },
+    {
+      provide: RequestDelegationService,
+      inject: [Connections],
+      useFactory: (c: Connections) => new RequestDelegationService(new PostgresRequestDelegations(c.db)),
     },
     {
       provide: AddressService,
