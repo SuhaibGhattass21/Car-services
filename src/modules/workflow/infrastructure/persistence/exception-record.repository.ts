@@ -1,14 +1,14 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource } from 'typeorm'
-import type { Receipt } from '../../../shared/receipt'
-import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
+import type { Receipt } from '../../../../shared/receipt'
+import { claimKey, saveReceipt, Stop, stopping } from '../../../../shared/idempotency'
 import type {
   ExceptionOutcome,
   ExceptionReach,
-  ExceptionRecords,
-} from '../application/exception-records'
-import { APPROVAL_TARGETS, SENSITIVE_ACTIONS } from '../domain/approval'
-import { MANAGER_ACTIONS } from '../domain/exception-record'
+  ExceptionRecordPort,
+} from '../../application/ports/exception-record.port'
+import { APPROVAL_TARGETS, SENSITIVE_ACTIONS } from '../../domain/rules/approval.rules'
+import { MANAGER_ACTIONS } from '../../domain/rules/exception-record.rules'
 
 type Refusal = Exclude<ExceptionOutcome['outcome'], 'done' | 'replay'>
 const stop = (outcome: Refusal) => new Stop<ExceptionOutcome>({ outcome } as ExceptionOutcome)
@@ -26,11 +26,11 @@ const shape = (r: Record<string, unknown>) => {
   return r as never
 }
 
-export class PostgresExceptionRecords implements ExceptionRecords {
+export class ExceptionRecordRepository implements ExceptionRecordPort {
   constructor(private readonly db: DataSource) {}
   async list(
-    p: Parameters<ExceptionRecords['list']>[0],
-    f: Parameters<ExceptionRecords['list']>[1],
+    p: Parameters<ExceptionRecordPort['list']>[0],
+    f: Parameters<ExceptionRecordPort['list']>[1],
     self: string,
     x: ExceptionReach,
   ) {
@@ -62,7 +62,7 @@ export class PostgresExceptionRecords implements ExceptionRecords {
     )[0]
     return row ? shape(row) : null
   }
-  create(i: Parameters<ExceptionRecords['create']>[0]) {
+  create(i: Parameters<ExceptionRecordPort['create']>[0]) {
     return stopping<ExceptionOutcome>(this.db, async (m) => {
       await claimKey<Receipt>(m, 'post_exception_records', i.key, i.requestHash, i.receipt)
       const v = i.value
@@ -109,7 +109,7 @@ export class PostgresExceptionRecords implements ExceptionRecords {
       return { outcome: 'done', receipt: i.receipt }
     })
   }
-  apply(i: Parameters<ExceptionRecords['apply']>[0]) {
+  apply(i: Parameters<ExceptionRecordPort['apply']>[0]) {
     const scope = 'post_exception_records_id_apply'
     return stopping<ExceptionOutcome>(this.db, async (m) => {
       const e = (await m.query(`select * from exception_record where id=$1 for update`, [i.id]))[0]

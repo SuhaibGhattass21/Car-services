@@ -1,4 +1,4 @@
-import { InvalidInput } from '../../../shared/errors'
+import { InvalidInput } from '../../../../shared/errors'
 
 /** Master data that may be archived. Anything else is refused. */
 export const ARCHIVABLE = ['department', 'role', 'lookup'] as const

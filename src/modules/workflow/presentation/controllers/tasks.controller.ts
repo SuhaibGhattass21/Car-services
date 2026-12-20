@@ -1,10 +1,11 @@
 import { Body, Controller, Get, Headers, HttpCode, Param, Post, Query, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../../../shared/errors'
-import { isUuid, pageOf } from '../../../shared/paging'
-import { requireActor, type Actor } from '../../../shared/actor'
-import { bad, problem, versionOf, type Reply } from '../../../shared/http'
-import { TaskService, type TaskAction } from '../application/tasks'
+import { InvalidInput } from '../../../../shared/errors'
+import { isUuid, pageOf } from '../../../../shared/paging'
+import { requireActor, type Actor } from '../../../../shared/actor'
+import { bad, problem, versionOf, type Reply } from '../../../../shared/http'
+import { TaskService } from '../../application/services/task.service'
+import { type TaskAction } from '../../application/ports/task.port'
 import {
   cancellationOf,
   decisionOf,
@@ -15,7 +16,7 @@ import {
   taskFiltersOf,
   taskListing,
   TASK_FILTERS,
-} from '../domain/task'
+} from '../../domain/rules/task.rules'
 
 @Controller('tasks')
 export class TasksController {

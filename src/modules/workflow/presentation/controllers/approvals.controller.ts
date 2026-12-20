@@ -1,11 +1,11 @@
 import { Body, Controller, Get, Headers, HttpCode, Param, Post, Query, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../../../shared/errors'
-import { isUuid, pageOf } from '../../../shared/paging'
-import { requireActor, type Actor } from '../../../shared/actor'
-import { bad, problem, type Reply } from '../../../shared/http'
-import { ApprovalService } from '../application/approvals'
-import { approvalFiltersOf, approvalListing, voteOf } from '../domain/approval'
+import { InvalidInput } from '../../../../shared/errors'
+import { isUuid, pageOf } from '../../../../shared/paging'
+import { requireActor, type Actor } from '../../../../shared/actor'
+import { bad, problem, type Reply } from '../../../../shared/http'
+import { ApprovalService } from '../../application/services/approval.service'
+import { approvalFiltersOf, approvalListing, voteOf } from '../../domain/rules/approval.rules'
 
 @Controller('approvals')
 export class ApprovalsController {

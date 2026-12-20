@@ -1,3 +1,4 @@
+import { join } from 'node:path'
 import { DataSource } from 'typeorm'
 import Redis from 'ioredis'
 import { dbConfig, redisOptions } from './config'
@@ -7,6 +8,7 @@ export class Connections {
     type: 'postgres',
     ...dbConfig('app'),
     username: 'auto_app',
+    entities: [join(__dirname, '..', 'modules', '**', '*.entity.{js,ts}')],
     synchronize: false,
     migrationsRun: false,
     logging: false,

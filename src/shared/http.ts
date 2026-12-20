@@ -1,5 +1,5 @@
 import { BadRequestException, HttpException } from '@nestjs/common'
-import { Unauthenticated, Denied } from './errors'
+import { Unauthenticated, Denied, DomainError, KIND_STATUS } from './errors'
 
 export type Reply = { setHeader(name: string, value: string): void }
 /** Maps a missing session and domain denials to Problem bodies. Anything else is rethrown as is. */
@@ -8,6 +8,8 @@ export const problem = (e: unknown, correlation: string): unknown => {
     return new HttpException({ code: 'SESSION_REQUIRED', message: 'Sign in again', correlation }, 401)
   if (e instanceof Denied)
     return new HttpException({ code: e.code, message: e.message, correlation }, e.status)
+  if (e instanceof DomainError)
+    return new HttpException({ code: e.code, message: e.message, correlation }, KIND_STATUS[e.kind])
   return e
 }
 export const bad = (code: string, message: string, correlation: string) =>

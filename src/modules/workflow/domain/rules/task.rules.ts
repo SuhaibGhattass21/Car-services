@@ -1,15 +1,7 @@
-import { InvalidInput } from '../../../shared/errors'
-import { isUuid } from '../../../shared/paging'
+import { TASK_STATES, type TaskState } from '../enums/task-state.enum'
+import { InvalidInput } from '../../../../shared/errors'
+import { isUuid } from '../../../../shared/paging'
 
-export const TASK_STATES = [
-  'queued',
-  'claimed',
-  'submitted',
-  'approved',
-  'returned',
-  'cancelled',
-] as const
-export type TaskState = (typeof TASK_STATES)[number]
 export type Task = {
   id: string
   version: number

@@ -1,5 +1,6 @@
 import type { EntityManager } from 'typeorm'
-import { CAPACITY_BY_ROLE_CODE, type Capacity } from '../domain/approval'
+import { CAPACITY_BY_ROLE_CODE } from '../../domain/rules/approval.rules'
+import { type Capacity } from '../../domain/enums/capacity.enum'
 
 /**
  * The one voting capacity a staff member carries now, from active roles and any active acting delegation.

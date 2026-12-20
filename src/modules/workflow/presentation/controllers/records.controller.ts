@@ -1,11 +1,11 @@
 import { Body, Controller, Headers, HttpCode, Param, Patch, Post, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../../../shared/errors'
-import { isUuid } from '../../../shared/paging'
-import { requireActor, type Actor } from '../../../shared/actor'
-import { bad, problem, versionOf, type Reply } from '../../../shared/http'
-import { RecordService } from '../application/records'
-import { archiveOf, metadataOf } from '../domain/record'
+import { InvalidInput } from '../../../../shared/errors'
+import { isUuid } from '../../../../shared/paging'
+import { requireActor, type Actor } from '../../../../shared/actor'
+import { bad, problem, versionOf, type Reply } from '../../../../shared/http'
+import { RecordService } from '../../application/services/record.service'
+import { archiveOf, metadataOf } from '../../domain/rules/record.rules'
 
 @Controller('records')
 export class RecordsController {

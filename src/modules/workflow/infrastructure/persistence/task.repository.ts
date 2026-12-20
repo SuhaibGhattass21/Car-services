@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource, EntityManager } from 'typeorm'
-import type { Receipt } from '../../../shared/receipt'
-import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
-import type { TaskOutcome, TaskReach, TaskWrite, Tasks } from '../application/tasks'
-import { MAX_OPEN_TASKS, TASK_FILTERS } from '../domain/task'
+import type { Receipt } from '../../../../shared/receipt'
+import { claimKey, saveReceipt, Stop, stopping } from '../../../../shared/idempotency'
+import type { TaskOutcome, TaskReach, TaskWrite, TaskPort } from '../../application/ports/task.port'
+import { MAX_OPEN_TASKS, TASK_FILTERS } from '../../domain/rules/task.rules'
 
 type Refusal = Exclude<TaskOutcome['outcome'], 'done' | 'replay'>
 const stop = (outcome: Refusal) => new Stop<TaskOutcome>({ outcome } as TaskOutcome)
@@ -32,11 +32,11 @@ type Row = {
 }
 const OPEN = ['queued', 'claimed', 'submitted', 'returned']
 
-export class PostgresTasks implements Tasks {
+export class TaskRepository implements TaskPort {
   constructor(private readonly db: DataSource) {}
   async list(
-    p: Parameters<Tasks['list']>[0],
-    f: Parameters<Tasks['list']>[1],
+    p: Parameters<TaskPort['list']>[0],
+    f: Parameters<TaskPort['list']>[1],
     self: string,
     r: TaskReach,
   ) {

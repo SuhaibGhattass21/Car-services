@@ -1,5 +1,5 @@
-import { InvalidInput } from '../../../shared/errors'
-import { isUuid } from '../../../shared/paging'
+import { InvalidInput } from '../../../../shared/errors'
+import { isUuid } from '../../../../shared/paging'
 
 export type Transition = {
   id: string

@@ -1,5 +1,5 @@
 import type { DataSource } from 'typeorm'
-import type { TransitionReach, Transitions } from '../application/transitions'
+import type { TransitionReach, TransitionPort } from '../../application/ports/transition.port'
 
 const T = (c: string) => `to_char(t.${c} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`
 const COLS = `t.id,t.version,t.target_type,t.target,t.previous,t.current,t.reason,t.actor,t.correlation,
@@ -20,11 +20,11 @@ const shape = (r: Record<string, unknown>) => {
   return r as never
 }
 
-export class PostgresTransitions implements Transitions {
+export class TransitionRepository implements TransitionPort {
   constructor(private readonly db: DataSource) {}
   async list(
-    p: Parameters<Transitions['list']>[0],
-    f: Parameters<Transitions['list']>[1],
+    p: Parameters<TransitionPort['list']>[0],
+    f: Parameters<TransitionPort['list']>[1],
     self: string,
     x: TransitionReach,
   ) {

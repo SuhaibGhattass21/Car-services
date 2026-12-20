@@ -81,3 +81,9 @@ Shared kernel first, because every module imports it. Then smallest modules, to 
 
 - `tests/routes.e2e.test.cjs` compares the live route table with `tests/snapshots/routes.txt` (206 routes) and requires every route to exist in the OpenAPI contract. A restructure must leave it unchanged. When a feature task adds routes, regenerate with `UPDATE_SNAPSHOT=1` and review the diff.
 - `tests/entities.integration.test.cjs` checks every entity registered in the DataSource against `fields.tsv` and the live database: column set, nullability and the dictionary's SQL type. It passes with no entities and starts to bite when R1 tasks register them.
+
+## Wiring notes (from R1.01 and R1.02)
+
+- `PlatformModule` (global) provides `Connections` and the `AUTHORIZER` token. Modules inject both and build their services in `<module>.module.ts`. Until identity is restructured (R1.07), `PlatformModule` still imports `PostgresAuthorizer` from identity's old folder.
+- Entities are discovered by the glob `modules/**/*.entity.{js,ts}` in `Connections`, so a new entity needs no registration step. `tests/entities.integration.test.cjs` lists the tables that must have one; extend that list with each R1 task.
+- Refusal tables (`*_REFUSALS`) live in `domain/errors/<module>.errors.ts` as `[kind, code, message]`. Services throw `DomainError`. The controllers' `problem()` keeps the correlation id, and `DomainErrorFilter` is the fallback.

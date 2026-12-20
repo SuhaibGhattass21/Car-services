@@ -1,17 +1,16 @@
 {
-  "task": "R1.01",
+  "task": "R1.02",
   "status": "tested",
-  "done": "Health restructured: health.module.ts, controllers folder; PlatformModule provides Connections; DomainError kinds and DomainErrorFilter in shared",
-  "next": "Start R1.02 restructure-workflow",
+  "done": "Workflow restructured: 5 entities, enums, rules, typed errors, ports/services/repositories/controllers, workflow.module.ts; PlatformModule provides AUTHORIZER; entity guard checks types",
+  "next": "Start R1.03 restructure-evidence",
   "files": [
-    "tests/health.e2e.test.cjs",
-    "tests/shared.unit.test.cjs",
-    "src/modules/health/health.module.ts",
-    "src/platform/platform.module.ts",
-    "src/shared/error.filter.ts"
+    "tests/entities.integration.test.cjs",
+    "tests/routes.e2e.test.cjs",
+    "src/modules/workflow/workflow.module.ts",
+    "docs/implementation/restructure.md"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T23:02:44.862Z",
-  "base": "7db8cb4"
+  "at": "2026-12-20T23:15:33.820Z",
+  "base": "4429739"
 }

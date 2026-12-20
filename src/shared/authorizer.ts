@@ -2,6 +2,8 @@ import type { Actor } from './actor'
 import { Denied } from './errors'
 
 export type Scope = 'own' | 'assigned' | 'department' | 'related' | 'organization'
+/** Injection token for the Authorizer. Provided once by PlatformModule. */
+export const AUTHORIZER = Symbol('AUTHORIZER')
 export interface Authorizer {
   /** Scopes granted for an operation by the actor's current roles. Empty when nothing is granted. */
   scopes(principal: string, operation: string): Promise<Scope[]>

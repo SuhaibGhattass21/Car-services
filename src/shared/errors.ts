@@ -32,3 +32,9 @@ export class DomainError extends Error {
     super(message)
   }
 }
+/** The caller's roles do not grant the operation. */
+export class RoleDenied extends DomainError {
+  constructor() {
+    super('forbidden', 'ROLE_DENIED', 'You are not allowed to do this')
+  }
+}

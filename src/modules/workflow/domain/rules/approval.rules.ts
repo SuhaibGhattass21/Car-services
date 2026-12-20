@@ -1,5 +1,6 @@
-import { InvalidInput } from '../../../shared/errors'
-import { isUuid } from '../../../shared/paging'
+import type { Capacity } from '../enums/capacity.enum'
+import { InvalidInput } from '../../../../shared/errors'
+import { isUuid } from '../../../../shared/paging'
 
 /** The records a vote may be cast on, and the table each lives in. Later modules add their own. */
 export const APPROVAL_TARGETS: Record<string, string> = {
@@ -12,7 +13,6 @@ export const APPROVAL_TARGETS: Record<string, string> = {
 }
 /** Actions that need the relevant manager and Super Admin. Other capacities may not vote on them. */
 export const SENSITIVE_ACTIONS = ['refund', 'financial_adjustment', 'reopen', 'signature_override']
-export type Capacity = 'manager' | 'acting' | 'super' | 'technical' | 'finance' | 'operations' | 'qc'
 /** Proposed. How an active role code (before any "-" suffix) maps to the capacity its holder votes in. */
 export const CAPACITY_BY_ROLE_CODE: Record<string, Capacity> = {
   manager: 'manager',

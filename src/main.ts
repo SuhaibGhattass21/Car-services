@@ -4,6 +4,7 @@ import { NestFactory } from '@nestjs/core'
 import helmet from 'helmet'
 import { Connections } from './platform/connections'
 import { HealthModule } from './modules/health/health.module'
+import { WorkflowModule } from './modules/workflow/workflow.module'
 import { DomainErrorFilter } from './shared/error.filter'
 import { PlatformModule } from './platform/platform.module'
 import { CatalogController } from './modules/catalog/presentation/controller'
@@ -96,20 +97,6 @@ import { PostgresSubmissions } from './modules/catalog/infrastructure/postgres-s
 import { TemplatesController } from './modules/catalog/presentation/templates-controller'
 import { TemplateService } from './modules/catalog/application/templates'
 import { PostgresTemplates } from './modules/catalog/infrastructure/postgres-templates'
-import { TasksController } from './modules/workflow/presentation/tasks-controller'
-import { TaskService } from './modules/workflow/application/tasks'
-import { PostgresTasks } from './modules/workflow/infrastructure/postgres-tasks'
-import { ApprovalsController } from './modules/workflow/presentation/approvals-controller'
-import { ApprovalService } from './modules/workflow/application/approvals'
-import { PostgresApprovals } from './modules/workflow/infrastructure/postgres-approvals'
-import { ExceptionRecordsController } from './modules/workflow/presentation/exception-records-controller'
-import { ExceptionRecordService } from './modules/workflow/application/exception-records'
-import { RecordsController } from './modules/workflow/presentation/records-controller'
-import { RecordService } from './modules/workflow/application/records'
-import { PostgresRecords } from './modules/workflow/infrastructure/postgres-records'
-import { TransitionsController } from './modules/workflow/presentation/transitions-controller'
-import { TransitionService } from './modules/workflow/application/transitions'
-import { PostgresTransitions } from './modules/workflow/infrastructure/postgres-transitions'
 import { AttachmentsController } from './modules/evidence/presentation/attachments-controller'
 import { AttachmentService } from './modules/evidence/application/attachments'
 import { PostgresAttachments } from './modules/evidence/infrastructure/postgres-attachments'
@@ -231,7 +218,6 @@ import { PostgresRequestAppointmentRecorder } from './modules/jobs/infrastructur
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
-import { PostgresExceptionRecords } from './modules/workflow/infrastructure/postgres-exception-records'
 import { OfferingsController } from './modules/catalog/presentation/offerings-controller'
 import { OfferingService } from './modules/catalog/application/offerings'
 import { PostgresOfferings } from './modules/catalog/infrastructure/postgres-offerings'
@@ -273,7 +259,7 @@ const signed = new SignedCapabilities()
 let capabilities: Capabilities = signed
 let storage: ObjectStorage = new UnavailableStorage()
 @Module({
-  imports: [PlatformModule, HealthModule],
+  imports: [PlatformModule, HealthModule, WorkflowModule],
   controllers: [
     CatalogController,
     IdentityController,
@@ -291,9 +277,6 @@ let storage: ObjectStorage = new UnavailableStorage()
     AnswersController,
     BundleItemsController,
     OfferingsController,
-    ExceptionRecordsController,
-    RecordsController,
-    TransitionsController,
     AttachmentsController,
     AuditEventsController,
     FilesController,
@@ -334,8 +317,6 @@ let storage: ObjectStorage = new UnavailableStorage()
     JobReclassifyController,
     JobReopenController,
     RequestDelegationController,
-    ApprovalsController,
-    TasksController,
     TemplatesController,
     SubmissionsController,
     ServiceAdminController,
@@ -481,36 +462,6 @@ let storage: ObjectStorage = new UnavailableStorage()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new TemplateService(new PostgresTemplates(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: TaskService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new TaskService(new PostgresTasks(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: ApprovalService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new ApprovalService(new PostgresApprovals(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: ExceptionRecordService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new ExceptionRecordService(new PostgresExceptionRecords(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: RecordService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new RecordService(new PostgresRecords(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: TransitionService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new TransitionService(new PostgresTransitions(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: AttachmentService,

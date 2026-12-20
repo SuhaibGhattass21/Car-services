@@ -1,9 +1,8 @@
-import { InvalidInput } from '../../../shared/errors'
-import { isUuid } from '../../../shared/paging'
-import { APPROVAL_TARGETS } from './approval'
+import { EXCEPTION_STATES, type ExceptionState } from '../enums/exception-state.enum'
+import { InvalidInput } from '../../../../shared/errors'
+import { isUuid } from '../../../../shared/paging'
+import { APPROVAL_TARGETS } from './approval.rules'
 
-export const EXCEPTION_STATES = ['pending', 'approved', 'rejected', 'applied'] as const
-export type ExceptionState = (typeof EXCEPTION_STATES)[number]
 /** Missing GPS or photo: one approving manager is enough. Never usable for a signature or a payment gate. */
 export const MANAGER_ACTIONS = ['missing_pin', 'missing_photo']
 export type NewException = {

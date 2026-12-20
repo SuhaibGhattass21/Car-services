@@ -1,11 +1,11 @@
 import { Controller, Get, Param, Query, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../../../shared/errors'
-import { isUuid, pageOf } from '../../../shared/paging'
-import { requireActor, type Actor } from '../../../shared/actor'
-import { bad, problem, type Reply } from '../../../shared/http'
-import { TransitionService } from '../application/transitions'
-import { transitionFiltersOf, transitionListing } from '../domain/transition'
+import { InvalidInput } from '../../../../shared/errors'
+import { isUuid, pageOf } from '../../../../shared/paging'
+import { requireActor, type Actor } from '../../../../shared/actor'
+import { bad, problem, type Reply } from '../../../../shared/http'
+import { TransitionService } from '../../application/services/transition.service'
+import { transitionFiltersOf, transitionListing } from '../../domain/rules/transition.rules'
 
 @Controller('transitions')
 export class TransitionsController {

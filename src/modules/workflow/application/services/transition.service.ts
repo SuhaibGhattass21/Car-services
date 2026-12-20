@@ -1,24 +1,14 @@
-import type { Authorizer, Scope } from '../../../shared/authorizer'
-import type { Actor } from '../../../shared/actor'
-import { Denied } from '../../../shared/errors'
-import { encodeCursor, type Page } from '../../../shared/paging'
-import { transitionListing, type Transition, type TransitionFilters } from '../domain/transition'
-
-/** Whose changes the caller may see, by who made them: everyone, their department, themselves, or direct reports. */
-export type TransitionReach = { all: boolean; department: boolean; own: boolean; related: boolean }
-export interface Transitions {
-  list(
-    p: Page & { limit: number },
-    f: TransitionFilters,
-    self: string,
-    r: TransitionReach,
-  ): Promise<(Transition & { mark: string })[]>
-  find(id: string, self: string, r: TransitionReach): Promise<Transition | null>
-}
+import { RoleDenied } from '../../../../shared/errors'
+import { TransitionNotFound } from '../../domain/errors/workflow.errors'
+import type { Authorizer, Scope } from '../../../../shared/authorizer'
+import type { Actor } from '../../../../shared/actor'
+import { encodeCursor, type Page } from '../../../../shared/paging'
+import { transitionListing, type TransitionFilters } from '../../domain/rules/transition.rules'
+import { TransitionReach, TransitionPort } from '../ports/transition.port'
 /** Read-only history of state changes. Changes made by the system are visible to organization scope only. */
 export class TransitionService {
   constructor(
-    private readonly store: Transitions,
+    private readonly store: TransitionPort,
     private readonly auth: Authorizer,
   ) {}
   private async reach(actor: Actor, operation: string): Promise<TransitionReach> {
@@ -30,8 +20,7 @@ export class TransitionService {
       own: scopes.includes('own') || scopes.includes('assigned'),
       related: scopes.includes('related'),
     }
-    if (!r.all && !r.department && !r.own && !r.related)
-      throw new Denied(403, 'ROLE_DENIED', 'You are not allowed to do this')
+    if (!r.all && !r.department && !r.own && !r.related) throw new RoleDenied()
     return r
   }
   async list(actor: Actor, page: Page, filters: TransitionFilters) {
@@ -50,7 +39,7 @@ export class TransitionService {
   async read(actor: Actor, id: string) {
     const r = await this.reach(actor, 'get_transitions_id')
     const t = await this.store.find(id, actor.principal, r)
-    if (!t) throw new Denied(404, 'NOT_FOUND', 'Transition not found')
+    if (!t) throw new TransitionNotFound()
     return t
   }
 }

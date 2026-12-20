@@ -1,11 +1,15 @@
 import { Body, Controller, Get, Headers, HttpCode, Param, Post, Query, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../../../shared/errors'
-import { isUuid, pageOf } from '../../../shared/paging'
-import { requireActor, type Actor } from '../../../shared/actor'
-import { bad, problem, versionOf, type Reply } from '../../../shared/http'
-import { ExceptionRecordService } from '../application/exception-records'
-import { exceptionFiltersOf, exceptionListing, exceptionOf } from '../domain/exception-record'
+import { InvalidInput } from '../../../../shared/errors'
+import { isUuid, pageOf } from '../../../../shared/paging'
+import { requireActor, type Actor } from '../../../../shared/actor'
+import { bad, problem, versionOf, type Reply } from '../../../../shared/http'
+import { ExceptionRecordService } from '../../application/services/exception-record.service'
+import {
+  exceptionFiltersOf,
+  exceptionListing,
+  exceptionOf,
+} from '../../domain/rules/exception-record.rules'
 
 @Controller('exception-records')
 export class ExceptionRecordsController {

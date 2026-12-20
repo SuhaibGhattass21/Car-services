@@ -1,10 +1,10 @@
 import { createHash, randomUUID } from 'node:crypto'
 import type { DataSource } from 'typeorm'
-import type { Receipt } from '../../../shared/receipt'
-import { claimKey, Stop, stopping } from '../../../shared/idempotency'
-import type { ApprovalOutcome, ApprovalReach, Approvals } from '../application/approvals'
-import { APPROVAL_TARGETS, SENSITIVE_ACTIONS } from '../domain/approval'
-import { capacityOf } from './capacity'
+import type { Receipt } from '../../../../shared/receipt'
+import { claimKey, Stop, stopping } from '../../../../shared/idempotency'
+import type { ApprovalOutcome, ApprovalReach, ApprovalPort } from '../../application/ports/approval.port'
+import { APPROVAL_TARGETS, SENSITIVE_ACTIONS } from '../../domain/rules/approval.rules'
+import { capacityOf } from './capacity.repository'
 
 type Refusal = Exclude<ApprovalOutcome['outcome'], 'done' | 'replay'>
 const stop = (outcome: Refusal) => new Stop<ApprovalOutcome>({ outcome } as ApprovalOutcome)
@@ -21,11 +21,11 @@ const shape = (r: Record<string, unknown>) => {
   return r as never
 }
 
-export class PostgresApprovals implements Approvals {
+export class ApprovalRepository implements ApprovalPort {
   constructor(private readonly db: DataSource) {}
   async list(
-    p: Parameters<Approvals['list']>[0],
-    f: Parameters<Approvals['list']>[1],
+    p: Parameters<ApprovalPort['list']>[0],
+    f: Parameters<ApprovalPort['list']>[1],
     self: string,
     r: ApprovalReach,
   ) {
@@ -56,7 +56,7 @@ export class PostgresApprovals implements Approvals {
     )[0]
     return row ? shape(row) : null
   }
-  vote(i: Parameters<Approvals['vote']>[0]) {
+  vote(i: Parameters<ApprovalPort['vote']>[0]) {
     return stopping<ApprovalOutcome>(this.db, async (m) => {
       const v = i.value
       const receipt = (state: string): Receipt => ({

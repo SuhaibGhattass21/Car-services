@@ -43,6 +43,19 @@ test('every registered entity maps its table exactly: columns, types and nullabi
         `${meta.name}.${col.databaseName} nullability differs from the database`,
       )
       const type = norm(expected.find((f) => f[2] === col.databaseName)[3])
+      const mapped =
+        typeof col.type === 'string'
+          ? col.type
+          : col.type === Number
+            ? 'integer'
+            : col.type === Date
+              ? 'timestamptz'
+              : String(col.type)
+      assert.equal(
+        norm(mapped === 'int4' ? 'integer' : mapped),
+        type,
+        `${meta.name}.${col.databaseName} is mapped as ${mapped}, the dictionary says ${type}`,
+      )
       assert.equal(
         type,
         row.ty,
@@ -52,6 +65,11 @@ test('every registered entity maps its table exactly: columns, types and nullabi
   }
 })
 
+test('the registered entities cover the tables of restructured modules', () => {
+  const tables = c.db.entityMetadatas.map((m) => m.tableName).sort()
+  for (const t of ['approval', 'exception_record', 'task', 'task_link', 'transition'])
+    assert(tables.includes(t), `${t} has no entity`)
+})
 test('the dictionary names a live table for every row', async () => {
   const tables = new Set(
     (

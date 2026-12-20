@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource } from 'typeorm'
-import type { Receipt } from '../../../shared/receipt'
-import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
-import type { RecordOutcome, Records } from '../application/records'
+import type { Receipt } from '../../../../shared/receipt'
+import { claimKey, saveReceipt, Stop, stopping } from '../../../../shared/idempotency'
+import type { RecordOutcome, RecordPort } from '../../application/ports/record.port'
 
 type Refusal = Exclude<RecordOutcome['outcome'], 'done' | 'replay'>
 const stop = (outcome: Refusal) => new Stop<RecordOutcome>({ outcome } as RecordOutcome)
@@ -33,9 +33,9 @@ const REACH = `($2::boolean
  OR ($4::boolean AND r.actor=$6)
  OR ($5::boolean AND r.manager=(select id from staff where actor=$6)))`
 
-export class PostgresRecords implements Records {
+export class RecordRepository implements RecordPort {
   constructor(private readonly db: DataSource) {}
-  archive(i: Parameters<Records['archive']>[0]) {
+  archive(i: Parameters<RecordPort['archive']>[0]) {
     const scope = 'post_records_id_archive'
     return stopping<RecordOutcome>(this.db, async (m) => {
       const table = TABLES[i.value.target_type]
@@ -67,7 +67,7 @@ export class PostgresRecords implements Records {
       return { outcome: 'done', receipt }
     })
   }
-  metadata(i: Parameters<Records['metadata']>[0]) {
+  metadata(i: Parameters<RecordPort['metadata']>[0]) {
     const scope = 'patch_records_id_metadata'
     return stopping<RecordOutcome>(this.db, async (m) => {
       const t = i.value.target_type,
