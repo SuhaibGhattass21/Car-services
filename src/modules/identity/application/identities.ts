@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto'
 import { newToken, tokenHash } from '../domain/credentials'
 import type { NewIdentity } from '../domain/identity'
-import { requireScope, type Authorizer } from './authorize'
-import type { Receipt } from './roles'
-import type { Actor } from './session'
-import { Denied } from './staff-login'
+import { requireScope, type Authorizer } from '../../../shared/authorizer'
+import type { Receipt } from '../../../shared/receipt'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 
 /** Delivers an activation invitation to an email address. A real provider is added when one is approved. */
 export interface InvitationSender {

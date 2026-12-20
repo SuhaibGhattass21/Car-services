@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource, EntityManager } from 'typeorm'
-import { claimKey, saveReceipt, Stop, stopping } from '../../identity/infrastructure/idempotent'
+import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
 import type { SyncOutcome, Syncs } from '../application/sync'
 import { SYNC_PURPOSE, SYNC_SKEW_MINUTES, type SyncEvent, type SyncResult } from '../domain/sync'
 

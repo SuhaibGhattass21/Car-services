@@ -1,6 +1,7 @@
 import { randomUUID, timingSafeEqual } from 'node:crypto'
 import { tokenHash } from '../domain/credentials'
-import type { Actor, Sessions } from '../application/session'
+import type { Sessions } from '../application/session'
+import type { Actor } from '../../../shared/actor'
 
 type Req = {
   method: string

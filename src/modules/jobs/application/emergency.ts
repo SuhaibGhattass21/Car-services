@@ -1,8 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto'
 import type { CapabilityIssuer, Capabilities } from '../../identity/application/capabilities'
 import { deliver, type CodeSender } from '../../identity/application/activate-staff'
-import type { Receipt } from '../../identity/application/roles'
-import { Denied } from '../../identity/application/staff-login'
+import type { Receipt } from '../../../shared/receipt'
+import { Denied } from '../../../shared/errors'
 import { codeDigest, newCode, sameDigest } from '../../identity/domain/credentials'
 import { CONTACT_CODE_MINUTES, type NewEmergency } from '../domain/emergency'
 

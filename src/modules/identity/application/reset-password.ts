@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { hashPassword, tokenHash } from '../domain/credentials'
-import { Denied } from './staff-login'
+import { Denied } from '../../../shared/errors'
 
 export type Reset =
   { status: 'reset'; principal: string; version: number } | { status: 'invalid' } | { status: 'replay' }

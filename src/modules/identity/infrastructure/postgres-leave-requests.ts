@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource, EntityManager } from 'typeorm'
 import type { LeaveBook, LeaveOutcome } from '../application/leave-requests'
-import type { Receipt } from '../application/roles'
+import type { Receipt } from '../../../shared/receipt'
 import type { Leave } from '../domain/leave'
-import { claimKey, saveReceipt, Stop, stopping } from './idempotent'
+import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
 
 const stop = (outcome: Exclude<LeaveOutcome['outcome'], 'done' | 'replay'>) =>
   new Stop<LeaveOutcome>({ outcome } as LeaveOutcome)

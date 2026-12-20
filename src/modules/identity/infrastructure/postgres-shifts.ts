@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource, EntityManager } from 'typeorm'
 import type { ShiftOutcome, Shifts } from '../application/shifts'
-import type { Receipt } from '../application/roles'
+import type { Receipt } from '../../../shared/receipt'
 import type { ShiftRecord } from '../domain/shift'
-import { claimKey, saveReceipt, Stop, stopping } from './idempotent'
+import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
 
 const stop = (outcome: Exclude<ShiftOutcome['outcome'], 'done' | 'replay'>) =>
   new Stop<ShiftOutcome>({ outcome } as ShiftOutcome)

@@ -1,4 +1,4 @@
-import { Denied } from '../../identity/application/staff-login'
+import { Denied } from '../../../shared/errors'
 
 /** Private object storage. A real provider is an adapter added only when activated. */
 export interface ObjectStorage {

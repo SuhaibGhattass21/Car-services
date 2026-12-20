@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto'
-import type { Authorizer, Scope } from '../../identity/application/authorize'
+import type { Authorizer, Scope } from '../../../shared/authorizer'
 import type { Capabilities } from '../../identity/application/capabilities'
-import type { Receipt } from '../../identity/application/roles'
-import type { Actor } from '../../identity/application/session'
-import { Denied } from '../../identity/application/staff-login'
+import type { Receipt } from '../../../shared/receipt'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 import { GRANT_MINUTES, type FileStart } from '../domain/file'
 import { viaStorage, type ObjectStorage } from './storage'
 

@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto'
-import type { Authorizer, Scope } from '../../identity/application/authorize'
-import type { Receipt } from '../../identity/application/roles'
-import type { Actor } from '../../identity/application/session'
-import { Denied } from '../../identity/application/staff-login'
-import { encodeCursor, type Page } from '../../identity/domain/paging'
+import type { Authorizer, Scope } from '../../../shared/authorizer'
+import type { Receipt } from '../../../shared/receipt'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
+import { encodeCursor, type Page } from '../../../shared/paging'
 import { taskListing, type Task, type TaskFilters } from '../domain/task'
 
 /** What the caller's grants reach. Ownership is by the caller's staff record. */

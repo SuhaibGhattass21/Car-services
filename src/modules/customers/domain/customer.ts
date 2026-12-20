@@ -1,5 +1,5 @@
-import { InvalidInput } from '../../identity/domain/credentials'
-import { isUuid } from '../../identity/domain/paging'
+import { InvalidInput } from '../../../shared/errors'
+import { isUuid } from '../../../shared/paging'
 
 /** Proposed. How long after the customer finished the code that Customer Service may link it. */
 export const PROOF_MINUTES = 30

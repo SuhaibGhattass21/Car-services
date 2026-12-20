@@ -1,4 +1,4 @@
-import { InvalidInput } from '../../identity/domain/credentials'
+import { InvalidInput } from '../../../shared/errors'
 import { MAX_DELEGATE_NAME } from './delegation'
 
 export type RequestDelegation = {

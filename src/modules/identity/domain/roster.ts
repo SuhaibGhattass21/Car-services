@@ -1,5 +1,5 @@
-import { InvalidInput } from './credentials'
-import { isInstant } from './paging'
+import { InvalidInput } from '../../../shared/errors'
+import { isInstant } from '../../../shared/paging'
 
 export type Window = { starts: string; ends: string }
 export type Shift = {

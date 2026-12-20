@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto'
-import { encodeCursor, type Page } from '../domain/paging'
+import { encodeCursor, type Page } from '../../../shared/paging'
 import { staffListing, type NewStaff, type Staff, type StaffFilters } from '../domain/staff'
-import type { Authorizer, Scope } from './authorize'
-import type { Receipt } from './roles'
-import type { Actor } from './session'
-import { Denied } from './staff-login'
+import type { Authorizer, Scope } from '../../../shared/authorizer'
+import type { Receipt } from '../../../shared/receipt'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 
 /** Which staff rows a caller may see: everyone, their own department, or only themselves. */
 export type Visible = { all: boolean; department: boolean; own: boolean }

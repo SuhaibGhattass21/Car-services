@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto'
 import type { GrantRule, NewGrantRule } from '../domain/grant-rule'
-import { encodeCursor, type Page } from '../domain/paging'
-import { requireScope, type Authorizer } from './authorize'
-import type { Receipt } from './roles'
-import type { Actor } from './session'
-import { Denied } from './staff-login'
+import { encodeCursor, type Page } from '../../../shared/paging'
+import { requireScope, type Authorizer } from '../../../shared/authorizer'
+import type { Receipt } from '../../../shared/receipt'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 
 export type GrantOutcome =
   | { outcome: 'done' | 'replay'; receipt: Receipt }

@@ -1,3 +1,4 @@
+import { Denied } from '../../../shared/errors'
 import { randomUUID } from 'node:crypto'
 import type { CodeSender } from './activate-staff'
 import {
@@ -50,15 +51,6 @@ export interface StaffAuth {
     mfa: boolean
     correlation: string
   }): Promise<Issued>
-}
-export class Denied extends Error {
-  constructor(
-    readonly status: 401 | 403 | 404 | 409 | 412 | 422 | 429 | 503,
-    readonly code: string,
-    readonly message: string,
-  ) {
-    super(message)
-  }
 }
 const REJECT = () => new Denied(401, 'INVALID_CREDENTIALS', 'Check your sign-in details')
 

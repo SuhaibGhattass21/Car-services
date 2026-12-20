@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource, EntityManager } from 'typeorm'
-import type { Receipt } from '../../identity/application/roles'
-import { claimKey, saveReceipt, Stop, stopping } from '../../identity/infrastructure/idempotent'
+import type { Receipt } from '../../../shared/receipt'
+import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
 import type { ServiceOutcome, ServiceStore } from '../application/service-admin'
 import { SERVICE_REFS } from '../domain/service-admin'
 

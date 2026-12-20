@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource } from 'typeorm'
-import type { Receipt } from '../application/roles'
+import type { Receipt } from '../../../shared/receipt'
 import type { StaffRoleOutcome, StaffRoles } from '../application/staff-roles'
 import type { StaffRole } from '../domain/staff-role'
-import { claimKey, Stop, stopping } from './idempotent'
+import { claimKey, Stop, stopping } from '../../../shared/idempotency'
 
 const stamp = (c: string) => `to_char(${c} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`
 const COLS = `id,version,staff,role,${stamp('starts')} starts,${stamp('ends')} ends,${stamp('created_at')} created_at,${stamp('updated_at')} updated_at`

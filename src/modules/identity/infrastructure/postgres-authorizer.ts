@@ -1,5 +1,5 @@
 import type { DataSource } from 'typeorm'
-import type { Authorizer, Scope } from '../application/authorize'
+import type { Authorizer, Scope } from '../../../shared/authorizer'
 
 export class PostgresAuthorizer implements Authorizer {
   constructor(private readonly db: DataSource) {}

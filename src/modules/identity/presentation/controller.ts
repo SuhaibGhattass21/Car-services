@@ -14,7 +14,8 @@ import {
 } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
 import { SESSION_COOKIE, CSRF_COOKIE } from './session-middleware'
-import { requireActor, Unauthenticated, type Actor } from '../application/session'
+import { requireActor, type Actor } from '../../../shared/actor'
+import { Unauthenticated } from '../../../shared/errors'
 import { ReadMe } from '../application/me'
 import { Logout } from '../application/logout'
 import { ListSessions } from '../application/list-sessions'
@@ -26,7 +27,6 @@ import { RevokeSession } from '../application/revoke-session'
 import { Refresh } from '../application/refresh'
 import { VerifyCustomer } from '../application/verify-customer'
 import {
-  InvalidInput,
   newToken,
   activationOf,
   challengeOf,
@@ -37,7 +37,9 @@ import {
   resetOf,
   mfaEnrollOf,
 } from '../domain/credentials'
-import { Denied, StaffSignIn } from '../application/staff-login'
+import { InvalidInput } from '../../../shared/errors'
+import { StaffSignIn } from '../application/staff-login'
+import { Denied } from '../../../shared/errors'
 import { IssueChallenge } from '../application/issue-challenge'
 import { ActivateFactor } from '../application/activate-factor'
 import { ActivateStaff } from '../application/activate-staff'

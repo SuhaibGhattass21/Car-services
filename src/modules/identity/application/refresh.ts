@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { newToken, tokenHash } from '../domain/credentials'
-import { Denied } from './staff-login'
-import type { Actor } from './session'
+import { Denied } from '../../../shared/errors'
+import type { Actor } from '../../../shared/actor'
 
 export type Rotated = 'rotated' | 'replay' | 'gone'
 export interface Rotations {

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
-import type { Authorizer } from '../../identity/application/authorize'
-import type { Actor } from '../../identity/application/session'
-import { Denied } from '../../identity/application/staff-login'
+import type { Authorizer } from '../../../shared/authorizer'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 import type { SyncEvent, SyncResult } from '../domain/sync'
 
 export type SyncOutcome =

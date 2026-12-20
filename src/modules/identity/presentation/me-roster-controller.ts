@@ -1,11 +1,11 @@
 import { Controller, Get, Query, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../domain/credentials'
-import { pageOf } from '../domain/paging'
+import { InvalidInput } from '../../../shared/errors'
+import { pageOf } from '../../../shared/paging'
 import { rosterListing, windowOf } from '../domain/roster'
 import { RosterService } from '../application/roster'
-import { requireActor, type Actor } from '../application/session'
-import { bad, problem, type Reply } from './http'
+import { requireActor, type Actor } from '../../../shared/actor'
+import { bad, problem, type Reply } from '../../../shared/http'
 
 @Controller('me/roster')
 export class MeRosterController {

@@ -15,7 +15,7 @@ test('login input is strict and normalized', () => {
     { login: 'a', password: 'b', role: 'x' },
     { login: 'a', password: 'b', second_factor: '12' },
   ])
-    assert.throws(() => c.loginOf(bad), c.InvalidInput)
+    assert.throws(() => c.loginOf(bad), require('../dist/shared/errors').InvalidInput)
 })
 test('password hash verifies only the right password and unknown accounts take the same path', async () => {
   const h = await c.hashPassword('correct horse')

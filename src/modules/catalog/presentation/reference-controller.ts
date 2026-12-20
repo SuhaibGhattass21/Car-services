@@ -2,8 +2,8 @@ import { Controller, Get, Param, Query, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
 import { ListLookups } from '../application/list-lookups'
 import { InvalidQuery, PUBLIC_FAMILIES, queryOf } from '../domain/lookup'
-import { Denied } from '../../identity/application/staff-login'
-import { bad, problem, type Reply } from '../../identity/presentation/http'
+import { Denied } from '../../../shared/errors'
+import { bad, problem, type Reply } from '../../../shared/http'
 
 /** Public. Active options of the families the apps may show. */
 @Controller('reference')

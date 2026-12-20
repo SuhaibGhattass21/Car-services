@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { newToken, tokenHash } from '../domain/credentials'
 import type { CodeSender } from './activate-staff'
-import { Denied } from './staff-login'
+import { Denied } from '../../../shared/errors'
 
 export type RecoveryReceipt = { id: string; version: number; state: string; correlation: string }
 export interface Recoveries {

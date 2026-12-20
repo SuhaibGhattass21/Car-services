@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource } from 'typeorm'
 import type { DelegationOutcome, Delegations } from '../application/delegations'
-import type { Receipt } from '../application/roles'
+import type { Receipt } from '../../../shared/receipt'
 import type { Delegation } from '../domain/delegation'
-import { claimKey, Stop, stopping } from './idempotent'
+import { claimKey, Stop, stopping } from '../../../shared/idempotency'
 
 const stop = (outcome: Exclude<DelegationOutcome['outcome'], 'done' | 'replay'>) =>
   new Stop<DelegationOutcome>({ outcome } as DelegationOutcome)

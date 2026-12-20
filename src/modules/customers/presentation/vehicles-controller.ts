@@ -12,10 +12,10 @@ import {
   Res,
 } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../../identity/domain/credentials'
-import { isUuid, pageOf } from '../../identity/domain/paging'
-import { requireActor, type Actor } from '../../identity/application/session'
-import { bad, problem, versionOf, type Reply } from '../../identity/presentation/http'
+import { InvalidInput } from '../../../shared/errors'
+import { isUuid, pageOf } from '../../../shared/paging'
+import { requireActor, type Actor } from '../../../shared/actor'
+import { bad, problem, versionOf, type Reply } from '../../../shared/http'
 import { VehicleService } from '../application/vehicles'
 import {
   historyListing,

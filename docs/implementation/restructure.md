@@ -49,7 +49,7 @@ src/modules/<module>/
 
 ## Shared kernel (`src/shared/`)
 
-Extracted in R0.02 so modules stop importing identity internals: `errors` (base `DomainError` and kinds), `http` (problem mapping, `Reply`, `versionOf`, `requireActor`), `paging` (cursor and page parsing), `idempotency` (`claimKey`, `saveReceipt`, `stopping`), `receipt`, `actor` and `authorizer` port types, `base.entity.ts` (id, version, created_at, updated_at), `clock`.
+Extracted in R0.02 so modules stop importing identity internals: `errors` (`Denied`, `InvalidInput`, `Unauthenticated`; typed kinds arrive with the module restructures), `http` (problem mapping, `Reply`, `versionOf`, `requireActor`), `paging` (cursor and page parsing), `idempotency` (`claimKey`, `saveReceipt`, `stopping`), `receipt`, `actor` and `authorizer` port types, `base.entity.ts` (id, version, created_at, updated_at), `clock`.
 
 ## Request flow (same in every module)
 

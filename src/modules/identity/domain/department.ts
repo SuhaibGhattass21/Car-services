@@ -1,4 +1,4 @@
-import { InvalidInput } from './credentials'
+import { InvalidInput } from '../../../shared/errors'
 
 export type NewDepartment = { code: string; name_ar: string; name_en: string; active: boolean }
 export type Department = NewDepartment & {

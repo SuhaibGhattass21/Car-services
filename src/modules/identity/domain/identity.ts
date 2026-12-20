@@ -1,4 +1,4 @@
-import { InvalidInput } from './credentials'
+import { InvalidInput } from '../../../shared/errors'
 
 export type NewIdentity = { login: string; email: string; kind: 'staff' | 'contractor' }
 export function identityOf(body: unknown): NewIdentity {

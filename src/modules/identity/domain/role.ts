@@ -1,5 +1,5 @@
-import { InvalidInput } from './credentials'
-import { isUuid } from './paging'
+import { InvalidInput } from '../../../shared/errors'
+import { isUuid } from '../../../shared/paging'
 
 export type NewRole = { code: string; department?: string; label: string; active: boolean }
 export type Role = NewRole & { id: string; version: number; created_at: string; updated_at: string }

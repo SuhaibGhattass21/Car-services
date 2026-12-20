@@ -1,5 +1,5 @@
-import type { Actor } from '../../identity/application/session'
-import { Denied } from '../../identity/application/staff-login'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 
 /** The ids of the documents a customer may open for a job. */
 export type JobDocuments = {

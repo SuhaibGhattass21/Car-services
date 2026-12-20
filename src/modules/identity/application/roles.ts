@@ -1,22 +1,11 @@
+import type { Receipt, Outcome } from '../../../shared/receipt'
 import { createHash } from 'node:crypto'
 import type { NewRole, Permissions, Role } from '../domain/role'
-import { encodeCursor, type Page } from '../domain/paging'
-import { requireScope, type Authorizer } from './authorize'
-import type { Actor } from './session'
-import { Denied } from './staff-login'
+import { encodeCursor, type Page } from '../../../shared/paging'
+import { requireScope, type Authorizer } from '../../../shared/authorizer'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 
-export type Receipt = {
-  id: string
-  version: number
-  state: string
-  correlation: string
-  related?: string[]
-}
-export type Outcome<T = Receipt> =
-  | { outcome: 'done' | 'replay'; receipt: T }
-  | {
-      outcome: 'conflict' | 'duplicate' | 'stale' | 'not_found' | 'unknown_department' | 'foreign_grant'
-    }
 export interface Roles {
   list(p: Page & { department?: string }): Promise<(Role & { mark: string })[]>
   find(id: string): Promise<Role | null>

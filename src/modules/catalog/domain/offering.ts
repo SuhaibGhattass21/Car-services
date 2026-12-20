@@ -1,5 +1,5 @@
-import { InvalidInput } from '../../identity/domain/credentials'
-import { isUuid } from '../../identity/domain/paging'
+import { InvalidInput } from '../../../shared/errors'
+import { isUuid } from '../../../shared/paging'
 
 export type Vehicle = { make?: string; model?: string; year?: number }
 export type Offering = {

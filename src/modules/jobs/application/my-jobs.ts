@@ -1,6 +1,6 @@
-import type { Actor } from '../../identity/application/session'
-import { Denied } from '../../identity/application/staff-login'
-import { encodeCursor, type Page } from '../../identity/domain/paging'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
+import { encodeCursor, type Page } from '../../../shared/paging'
 
 export type MyJob = { id: string; ref: string; vehicle: string; closed_at?: string }
 export const MY_JOBS_LISTING = 'my-jobs'

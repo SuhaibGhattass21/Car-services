@@ -1,5 +1,5 @@
-import { InvalidInput } from '../../identity/domain/credentials'
-import { isUuid } from '../../identity/domain/paging'
+import { InvalidInput } from '../../../shared/errors'
+import { isUuid } from '../../../shared/paging'
 
 /** Records a file may be attached to. Each resolves to one request, so reach follows the request's work. */
 export const ATTACHMENT_TARGETS = ['request', 'job', 'work_order', 'handover'] as const

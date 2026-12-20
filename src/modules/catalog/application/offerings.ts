@@ -1,5 +1,5 @@
-import { Denied } from '../../identity/application/staff-login'
-import { encodeCursor, type Page } from '../../identity/domain/paging'
+import { Denied } from '../../../shared/errors'
+import { encodeCursor, type Page } from '../../../shared/paging'
 import {
   offeringListing,
   questionListing,

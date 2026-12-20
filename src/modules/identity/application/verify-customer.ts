@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { codeDigest, newToken, sameDigest, tokenHash } from '../domain/credentials'
-import { Denied } from './staff-login'
-import type { Actor } from './session'
+import { Denied } from '../../../shared/errors'
+import type { Actor } from '../../../shared/actor'
 
 export type Verified =
   | { status: 'issued'; created: boolean; bound: number }

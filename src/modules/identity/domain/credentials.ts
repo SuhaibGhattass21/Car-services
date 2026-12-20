@@ -1,3 +1,4 @@
+import { InvalidInput } from '../../../shared/errors'
 import {
   createCipheriv,
   createDecipheriv,
@@ -8,8 +9,6 @@ import {
   scrypt,
   timingSafeEqual,
 } from 'node:crypto'
-
-export class InvalidInput extends Error {}
 
 export type StaffLogin = { login: string; password: string; second_factor?: string }
 

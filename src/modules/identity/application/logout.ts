@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
-import type { Actor } from './session'
-import { Denied } from './staff-login'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 
 export type Receipt = { id: string; version: number; state: 'revoked'; correlation: string }
 export type RevokeResult =

@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto'
-import { encodeCursor, type Page } from '../domain/paging'
+import { encodeCursor, type Page } from '../../../shared/paging'
 import { stateAt, type NewStaffRole, type StaffRole } from '../domain/staff-role'
-import { requireScope, type Authorizer } from './authorize'
-import type { Receipt } from './roles'
-import type { Actor } from './session'
-import { Denied } from './staff-login'
+import { requireScope, type Authorizer } from '../../../shared/authorizer'
+import type { Receipt } from '../../../shared/receipt'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 
 export type StaffRoleOutcome =
   | { outcome: 'done' | 'replay'; receipt: Receipt }

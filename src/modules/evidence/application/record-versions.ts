@@ -1,6 +1,6 @@
-import type { Authorizer, Scope } from '../../identity/application/authorize'
-import type { Actor } from '../../identity/application/session'
-import { Denied } from '../../identity/application/staff-login'
+import type { Authorizer, Scope } from '../../../shared/authorizer'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 import type { VersionedType } from '../domain/record-version'
 
 export type VersionReach = {

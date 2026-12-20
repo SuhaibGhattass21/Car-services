@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource } from 'typeorm'
 import type { BoundChallenges, BoundOutcome, Issued } from '../application/issue-challenge'
-import { claimKey, saveReceipt, Stop, stopping } from './idempotent'
+import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
 
 const stop = (outcome: Exclude<BoundOutcome['outcome'], 'issued' | 'replay'>) =>
   new Stop<BoundOutcome>({ outcome } as BoundOutcome)

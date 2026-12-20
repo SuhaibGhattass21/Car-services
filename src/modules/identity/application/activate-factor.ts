@@ -1,5 +1,5 @@
 import { codeDigest, sameDigest, tokenHash } from '../domain/credentials'
-import { Denied } from './staff-login'
+import { Denied } from '../../../shared/errors'
 
 export type FactorResult = 'activated' | 'invalid' | 'replay'
 export interface Factors {

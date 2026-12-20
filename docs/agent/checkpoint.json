@@ -1,17 +1,16 @@
 {
-  "task": "R0.01",
+  "task": "R0.02",
   "status": "tested",
-  "done": "Rule 5 updated, layout documented, structure and import rules enforced in check",
-  "next": "Start R0.02 shared kernel",
+  "done": "Shared kernel in src/shared: errors, actor, receipt, paging, http, idempotency, authorizer, base.entity, clock; imports rewritten across src",
+  "next": "Start R0.03 route-and-entity-guards",
   "files": [
-    "tests/structure.unit.test.cjs",
-    "scripts/structure.mjs",
-    "AGENTS.md",
-    "docs/architecture.md",
+    "tests/shared.unit.test.cjs",
+    "src/shared/errors.ts",
+    "src/shared/http.ts",
     "docs/implementation/restructure.md"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T15:44:29.667Z",
-  "base": "5a078d1"
+  "at": "2026-12-20T21:52:38.957Z",
+  "base": "3fd4ef5"
 }

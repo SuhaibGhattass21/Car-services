@@ -1,4 +1,4 @@
-import { InvalidInput } from '../../identity/domain/credentials'
+import { InvalidInput } from '../../../shared/errors'
 
 /** Proposed limit. Not approved policy. */
 export const MAX_REASON = 1000

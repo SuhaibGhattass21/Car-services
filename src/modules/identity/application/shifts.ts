@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto'
-import { encodeCursor, type Page } from '../domain/paging'
+import { encodeCursor, type Page } from '../../../shared/paging'
 import { shiftListing, type NewShift, type ShiftFilters, type ShiftRecord } from '../domain/shift'
-import type { Authorizer, Scope } from './authorize'
-import type { Receipt } from './roles'
-import type { Actor } from './session'
-import { Denied } from './staff-login'
+import type { Authorizer, Scope } from '../../../shared/authorizer'
+import type { Receipt } from '../../../shared/receipt'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 
 /** Which shifts a caller may read or schedule: all, their department's, their direct reports', or their own. */
 export type Reach = { all: boolean; department: boolean; reports: boolean; own: boolean }

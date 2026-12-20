@@ -1,9 +1,9 @@
 import { Controller, Get, Query, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../../identity/domain/credentials'
-import { pageOf } from '../../identity/domain/paging'
-import { requireActor, type Actor } from '../../identity/application/session'
-import { bad, problem, type Reply } from '../../identity/presentation/http'
+import { InvalidInput } from '../../../shared/errors'
+import { pageOf } from '../../../shared/paging'
+import { requireActor, type Actor } from '../../../shared/actor'
+import { bad, problem, type Reply } from '../../../shared/http'
 import { MyVehicleService } from '../application/my-vehicles'
 import { myVehicleListing } from '../domain/my-vehicle'
 

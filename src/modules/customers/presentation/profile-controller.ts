@@ -1,8 +1,8 @@
 import { Body, Controller, Get, Headers, HttpCode, Patch, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../../identity/domain/credentials'
-import { requireActor, type Actor } from '../../identity/application/session'
-import { bad, problem, versionOf, type Reply } from '../../identity/presentation/http'
+import { InvalidInput } from '../../../shared/errors'
+import { requireActor, type Actor } from '../../../shared/actor'
+import { bad, problem, versionOf, type Reply } from '../../../shared/http'
 import { ProfileService } from '../application/profile'
 import { profilePatchOf } from '../domain/profile'
 

@@ -1,8 +1,8 @@
 import { Controller, Get, Headers, Param, Query, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../../identity/domain/credentials'
-import { isUuid, pageOf } from '../../identity/domain/paging'
-import { bad, problem, type Reply } from '../../identity/presentation/http'
+import { InvalidInput } from '../../../shared/errors'
+import { isUuid, pageOf } from '../../../shared/paging'
+import { bad, problem, type Reply } from '../../../shared/http'
 import { EmergencyFormService } from '../application/emergency-form'
 import { emergencyListing } from '../domain/emergency-form'
 

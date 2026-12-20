@@ -1,8 +1,8 @@
 import { Controller, Get, Param, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { isUuid } from '../../identity/domain/paging'
-import { requireActor, type Actor } from '../../identity/application/session'
-import { bad, problem, type Reply } from '../../identity/presentation/http'
+import { isUuid } from '../../../shared/paging'
+import { requireActor, type Actor } from '../../../shared/actor'
+import { bad, problem, type Reply } from '../../../shared/http'
 import { RequestAppointmentService } from '../application/request-appointment'
 
 @Controller('requests')

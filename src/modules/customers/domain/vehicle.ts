@@ -1,5 +1,5 @@
-import { InvalidInput } from '../../identity/domain/credentials'
-import { isInstant, isUuid } from '../../identity/domain/paging'
+import { InvalidInput } from '../../../shared/errors'
+import { isInstant, isUuid } from '../../../shared/paging'
 
 /** Proposed limits. Not approved policy. */
 export const MIN_MODEL_YEAR = 1950

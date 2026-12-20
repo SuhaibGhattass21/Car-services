@@ -5,11 +5,11 @@ import {
   type DelegationFilters,
   type NewDelegation,
 } from '../domain/delegation'
-import { encodeCursor, type Page } from '../domain/paging'
-import type { Authorizer, Scope } from './authorize'
-import type { Receipt } from './roles'
-import type { Actor } from './session'
-import { Denied } from './staff-login'
+import { encodeCursor, type Page } from '../../../shared/paging'
+import type { Authorizer, Scope } from '../../../shared/authorizer'
+import type { Receipt } from '../../../shared/receipt'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 
 /** Which delegations a caller may read: all, their department's, or those they give or hold. */
 export type Reach = { all: boolean; department: boolean; own: boolean }

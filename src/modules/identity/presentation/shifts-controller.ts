@@ -1,11 +1,11 @@
 import { Body, Controller, Get, Headers, HttpCode, Param, Post, Query, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
 import { cancellationOf, shiftFiltersOf, shiftListing, shiftOf } from '../domain/shift'
-import { InvalidInput } from '../domain/credentials'
-import { isUuid, pageOf } from '../domain/paging'
+import { InvalidInput } from '../../../shared/errors'
+import { isUuid, pageOf } from '../../../shared/paging'
 import { ShiftService } from '../application/shifts'
-import { requireActor, type Actor } from '../application/session'
-import { bad, problem, versionOf, type Reply } from './http'
+import { requireActor, type Actor } from '../../../shared/actor'
+import { bad, problem, versionOf, type Reply } from '../../../shared/http'
 
 @Controller('shifts')
 export class ShiftsController {

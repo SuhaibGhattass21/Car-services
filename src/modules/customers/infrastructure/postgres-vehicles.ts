@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource, EntityManager } from 'typeorm'
-import { claimKey, saveReceipt, Stop, stopping } from '../../identity/infrastructure/idempotent'
+import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
 import type {
   VehicleOutcome,
   VehicleReach,

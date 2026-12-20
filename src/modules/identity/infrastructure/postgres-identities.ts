@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource } from 'typeorm'
 import type { IdentityOutcome, Identities } from '../application/identities'
-import type { Receipt } from '../application/roles'
+import type { Receipt } from '../../../shared/receipt'
 import { endAccess } from './end-access'
-import { claimKey, saveReceipt, Stop, stopping } from './idempotent'
+import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
 
 const stop = (outcome: Exclude<IdentityOutcome['outcome'], 'done' | 'replay'>) =>
   new Stop<IdentityOutcome>({ outcome } as IdentityOutcome)

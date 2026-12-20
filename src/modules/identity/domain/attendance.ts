@@ -1,5 +1,5 @@
-import { InvalidInput } from './credentials'
-import { isInstant, isUuid } from './paging'
+import { InvalidInput } from '../../../shared/errors'
+import { isInstant, isUuid } from '../../../shared/paging'
 
 export const ATTENDANCE_STATES = ['open', 'submitted', 'approved', 'returned'] as const
 export type AttendanceState = (typeof ATTENDANCE_STATES)[number]

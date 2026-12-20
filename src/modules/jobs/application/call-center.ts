@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto'
 import { randomUUID } from 'node:crypto'
-import type { Authorizer } from '../../identity/application/authorize'
-import type { Receipt } from '../../identity/application/roles'
-import type { Actor } from '../../identity/application/session'
-import { Denied } from '../../identity/application/staff-login'
+import type { Authorizer } from '../../../shared/authorizer'
+import type { Receipt } from '../../../shared/receipt'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 import type { NewEmergency } from '../domain/emergency'
 
 export type CallCenterRefusal = 'conflict' | 'invalid_service' | 'invalid_reference'

@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource } from 'typeorm'
-import { claimKey, saveReceipt, Stop, stopping } from './idempotent'
-import type { Outcome, Receipt, Roles } from '../application/roles'
+import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
+import type { Roles } from '../application/roles'
+import type { Outcome, Receipt } from '../../../shared/receipt'
 import type { Role } from '../domain/role'
 
 const stamp = (c: string) => `to_char(${c} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`

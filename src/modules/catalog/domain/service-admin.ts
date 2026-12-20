@@ -1,5 +1,5 @@
-import { InvalidInput } from '../../identity/domain/credentials'
-import { isUuid } from '../../identity/domain/paging'
+import { InvalidInput } from '../../../shared/errors'
+import { isUuid } from '../../../shared/paging'
 
 export const METHODS = ['roadside', 'onsite', 'pickup', 'dropoff', 'tow'] as const
 export type NewService = {

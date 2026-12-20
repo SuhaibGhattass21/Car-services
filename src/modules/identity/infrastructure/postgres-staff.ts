@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource } from 'typeorm'
 import type { StaffDirectory, StaffOutcome } from '../application/staff'
-import type { Receipt } from '../application/roles'
+import type { Receipt } from '../../../shared/receipt'
 import type { Staff } from '../domain/staff'
 import { endAccess } from './end-access'
-import { claimKey, saveReceipt, Stop, stopping } from './idempotent'
+import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
 
 const stop = (outcome: Exclude<StaffOutcome['outcome'], 'done' | 'replay'>) =>
   new Stop<StaffOutcome>({ outcome } as StaffOutcome)

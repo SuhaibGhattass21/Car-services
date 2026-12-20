@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource } from 'typeorm'
-import type { Receipt } from '../../identity/application/roles'
-import { claimKey, saveReceipt, Stop, stopping } from '../../identity/infrastructure/idempotent'
+import type { Receipt } from '../../../shared/receipt'
+import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
 import type { MergeOutcome, MergeRefusal, ReferenceMerges } from '../application/reference-merge'
 
 const stop = (outcome: MergeRefusal) => new Stop<MergeOutcome>({ outcome } as MergeOutcome)

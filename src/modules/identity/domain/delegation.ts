@@ -1,5 +1,5 @@
-import { InvalidInput } from './credentials'
-import { isInstant, isUuid } from './paging'
+import { InvalidInput } from '../../../shared/errors'
+import { isInstant, isUuid } from '../../../shared/paging'
 
 export type NewDelegation = {
   department: string

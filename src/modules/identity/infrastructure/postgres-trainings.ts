@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource, EntityManager } from 'typeorm'
 import type { TrainingOutcome, Trainings } from '../application/trainings'
-import type { Receipt } from '../application/roles'
+import type { Receipt } from '../../../shared/receipt'
 import type { Training } from '../domain/training'
-import { claimKey, saveReceipt, Stop, stopping } from './idempotent'
+import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
 
 const stop = (outcome: Exclude<TrainingOutcome['outcome'], 'done' | 'replay'>) =>
   new Stop<TrainingOutcome>({ outcome } as TrainingOutcome)

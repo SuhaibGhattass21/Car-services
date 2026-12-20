@@ -2,8 +2,8 @@ import { createHash, randomUUID } from 'node:crypto'
 import { codeDigest, newCode, PUBLIC_PURPOSES, type ChallengeRequest } from '../domain/credentials'
 import { deliver, type CodeSender } from './activate-staff'
 import type { Capabilities } from './capabilities'
-import type { Actor } from './session'
-import { Denied } from './staff-login'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 
 export type Issued = { challenge_id: string; expires_at: string }
 export interface Challenges {

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { codeDigest, hashPassword, newCode, newToken, tokenHash } from '../domain/credentials'
-import { Denied } from './staff-login'
+import { Denied } from '../../../shared/errors'
 
 /** Delivers a one-time code to a phone. Real providers are adapters added when activated. */
 export interface CodeSender {

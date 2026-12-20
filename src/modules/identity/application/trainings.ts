@@ -1,15 +1,15 @@
 import { createHash } from 'node:crypto'
-import { encodeCursor, type Page } from '../domain/paging'
+import { encodeCursor, type Page } from '../../../shared/paging'
 import {
   trainingListing,
   type NewTraining,
   type Training,
   type TrainingFilters,
 } from '../domain/training'
-import type { Authorizer, Scope } from './authorize'
-import type { Receipt } from './roles'
-import type { Actor } from './session'
-import { Denied } from './staff-login'
+import type { Authorizer, Scope } from '../../../shared/authorizer'
+import type { Receipt } from '../../../shared/receipt'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 
 /** Which records a caller may read or manage: all, their department's, their direct reports', or their own. */
 export type Reach = { all: boolean; department: boolean; reports: boolean; own: boolean }

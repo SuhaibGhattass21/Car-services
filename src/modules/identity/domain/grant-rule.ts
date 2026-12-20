@@ -1,5 +1,5 @@
-import { InvalidInput } from './credentials'
-import { isUuid } from './paging'
+import { InvalidInput } from '../../../shared/errors'
+import { isUuid } from '../../../shared/paging'
 
 export const SCOPES = ['own', 'assigned', 'department', 'related', 'organization'] as const
 export type GrantScope = (typeof SCOPES)[number]

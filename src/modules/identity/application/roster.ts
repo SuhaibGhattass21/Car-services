@@ -1,7 +1,7 @@
-import { encodeCursor, type Page } from '../domain/paging'
+import { encodeCursor, type Page } from '../../../shared/paging'
 import { rosterListing, type Shift, type Window } from '../domain/roster'
-import { requireScope, type Authorizer } from './authorize'
-import type { Actor } from './session'
+import { requireScope, type Authorizer } from '../../../shared/authorizer'
+import type { Actor } from '../../../shared/actor'
 
 export interface Roster {
   /** The caller's own shifts overlapping the window, by start time. `mark` is the start for paging. */

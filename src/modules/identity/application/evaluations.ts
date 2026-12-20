@@ -5,11 +5,11 @@ import {
   type EvaluationFilters,
   type NewEvaluation,
 } from '../domain/evaluation'
-import { encodeCursor, type Page } from '../domain/paging'
-import type { Authorizer, Scope } from './authorize'
-import type { Receipt } from './roles'
-import type { Actor } from './session'
-import { Denied } from './staff-login'
+import { encodeCursor, type Page } from '../../../shared/paging'
+import type { Authorizer, Scope } from '../../../shared/authorizer'
+import type { Receipt } from '../../../shared/receipt'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 
 /** Which evaluations a caller may read: all, their department's, their direct reports', or their own. */
 export type Reach = { all: boolean; department: boolean; reports: boolean; own: boolean }

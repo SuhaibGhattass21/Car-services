@@ -1,6 +1,6 @@
-import { Denied } from '../../identity/application/staff-login'
+import { Denied } from '../../../shared/errors'
 import type { Capabilities } from '../../identity/application/capabilities'
-import { encodeCursor, type Page } from '../../identity/domain/paging'
+import { encodeCursor, type Page } from '../../../shared/paging'
 import { emergencyListing } from '../domain/emergency-form'
 import type { IntakeQuestion } from '../domain/offering'
 

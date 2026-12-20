@@ -1,5 +1,5 @@
-import { InvalidInput } from '../../identity/domain/credentials'
-import { isUuid } from '../../identity/domain/paging'
+import { InvalidInput } from '../../../shared/errors'
+import { isUuid } from '../../../shared/paging'
 
 /** The records a vote may be cast on, and the table each lives in. Later modules add their own. */
 export const APPROVAL_TARGETS: Record<string, string> = {

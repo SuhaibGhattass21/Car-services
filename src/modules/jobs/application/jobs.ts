@@ -1,7 +1,7 @@
-import type { Authorizer, Scope } from '../../identity/application/authorize'
-import type { Actor } from '../../identity/application/session'
-import { Denied } from '../../identity/application/staff-login'
-import { encodeCursor, type Page } from '../../identity/domain/paging'
+import type { Authorizer, Scope } from '../../../shared/authorizer'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
+import { encodeCursor, type Page } from '../../../shared/paging'
 import { jobListing, type Job, type JobFilters } from '../domain/job'
 
 /** Which jobs a staff member reaches: all, those they coordinate, or those on tasks their department or they hold. */

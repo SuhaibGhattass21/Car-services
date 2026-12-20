@@ -1,10 +1,10 @@
 import { Controller, Get, Query, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../domain/credentials'
-import { pageOf } from '../domain/paging'
+import { InvalidInput } from '../../../shared/errors'
+import { pageOf } from '../../../shared/paging'
 import { AttendanceService } from '../application/attendance'
-import { requireActor, type Actor } from '../application/session'
-import { bad, problem, type Reply } from './http'
+import { requireActor, type Actor } from '../../../shared/actor'
+import { bad, problem, type Reply } from '../../../shared/http'
 
 @Controller('me/attendance')
 export class MeAttendanceController {

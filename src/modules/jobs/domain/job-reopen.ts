@@ -1,5 +1,5 @@
-import { InvalidInput } from '../../identity/domain/credentials'
-import { isUuid } from '../../identity/domain/paging'
+import { InvalidInput } from '../../../shared/errors'
+import { isUuid } from '../../../shared/paging'
 
 export function reopenOf(body: unknown) {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) throw new InvalidInput()

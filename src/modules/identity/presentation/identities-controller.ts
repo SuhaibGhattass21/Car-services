@@ -1,11 +1,11 @@
 import { Body, Controller, Headers, HttpCode, Param, Post, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../domain/credentials'
+import { InvalidInput } from '../../../shared/errors'
 import { disableOf, identityOf } from '../domain/identity'
-import { isUuid } from '../domain/paging'
+import { isUuid } from '../../../shared/paging'
 import { IdentityService } from '../application/identities'
-import { requireActor, type Actor } from '../application/session'
-import { bad, problem, versionOf, type Reply } from './http'
+import { requireActor, type Actor } from '../../../shared/actor'
+import { bad, problem, versionOf, type Reply } from '../../../shared/http'
 
 @Controller('identities')
 export class IdentitiesController {

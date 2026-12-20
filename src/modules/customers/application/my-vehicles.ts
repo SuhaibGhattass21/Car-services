@@ -1,6 +1,6 @@
-import type { Actor } from '../../identity/application/session'
-import { Denied } from '../../identity/application/staff-login'
-import { encodeCursor, type Page } from '../../identity/domain/paging'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
+import { encodeCursor, type Page } from '../../../shared/paging'
 import { myVehicleListing, type MyVehicle } from '../domain/my-vehicle'
 
 export interface MyVehicles {

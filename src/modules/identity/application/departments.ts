@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto'
 import type { Department, NewDepartment } from '../domain/department'
-import { encodeCursor, type Page } from '../domain/paging'
-import { requireScope, type Authorizer } from './authorize'
-import type { Actor } from './session'
-import { Denied } from './staff-login'
+import { encodeCursor, type Page } from '../../../shared/paging'
+import { requireScope, type Authorizer } from '../../../shared/authorizer'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 
 export type Receipt = { id: string; version: number; state: string; correlation: string }
 export interface Departments {

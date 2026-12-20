@@ -1,11 +1,11 @@
 import { Body, Controller, Get, Headers, HttpCode, Param, Post, Query, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../../identity/domain/credentials'
+import { InvalidInput } from '../../../shared/errors'
 import { questionFiltersOf, questionListing, questionOf } from '../domain/question'
-import { isUuid, pageOf } from '../../identity/domain/paging'
+import { isUuid, pageOf } from '../../../shared/paging'
 import { QuestionAdminService } from '../application/question-admin'
-import { requireActor, type Actor } from '../../identity/application/session'
-import { bad, problem, type Reply } from '../../identity/presentation/http'
+import { requireActor, type Actor } from '../../../shared/actor'
+import { bad, problem, type Reply } from '../../../shared/http'
 
 @Controller('questions')
 export class QuestionAdminController {

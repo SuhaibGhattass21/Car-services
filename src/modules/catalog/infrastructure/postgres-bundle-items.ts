@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource } from 'typeorm'
-import type { Receipt } from '../../identity/application/roles'
-import { claimKey, Stop, stopping } from '../../identity/infrastructure/idempotent'
+import type { Receipt } from '../../../shared/receipt'
+import { claimKey, Stop, stopping } from '../../../shared/idempotency'
 import type { BundleItemOutcome, BundleItems } from '../application/bundle-items'
 import { BUNDLE_FAMILY } from '../domain/bundle-item'
 

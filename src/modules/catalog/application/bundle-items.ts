@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto'
-import { requireScope, type Authorizer } from '../../identity/application/authorize'
-import type { Receipt } from '../../identity/application/roles'
-import type { Actor } from '../../identity/application/session'
-import { Denied } from '../../identity/application/staff-login'
-import { encodeCursor, type Page } from '../../identity/domain/paging'
+import { requireScope, type Authorizer } from '../../../shared/authorizer'
+import type { Receipt } from '../../../shared/receipt'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
+import { encodeCursor, type Page } from '../../../shared/paging'
 import {
   bundleItemListing,
   type BundleItem,

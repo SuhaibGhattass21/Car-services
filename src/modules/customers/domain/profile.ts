@@ -1,4 +1,4 @@
-import { InvalidInput } from '../../identity/domain/credentials'
+import { InvalidInput } from '../../../shared/errors'
 
 export type Profile = { full_name: string; phone: string; email?: string; version: number }
 export type ProfilePatch = { full_name?: string; email?: string }

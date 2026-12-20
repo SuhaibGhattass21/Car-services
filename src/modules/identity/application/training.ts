@@ -1,6 +1,6 @@
-import { encodeCursor, type Page } from '../domain/paging'
-import { requireScope, type Authorizer } from './authorize'
-import type { Actor } from './session'
+import { encodeCursor, type Page } from '../../../shared/paging'
+import { requireScope, type Authorizer } from '../../../shared/authorizer'
+import type { Actor } from '../../../shared/actor'
 
 export type OwnTraining = {
   id: string

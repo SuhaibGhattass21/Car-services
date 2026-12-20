@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource } from 'typeorm'
 import type { GrantOutcome, GrantRules } from '../application/grant-rules'
-import type { Receipt } from '../application/roles'
+import type { Receipt } from '../../../shared/receipt'
 import type { GrantRule } from '../domain/grant-rule'
-import { claimKey, Stop, stopping } from './idempotent'
+import { claimKey, Stop, stopping } from '../../../shared/idempotency'
 
 const stamp = (c: string) => `to_char(${c} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`
 const COLS = `id,version,role,operation,scope,active,${stamp('created_at')} created_at,${stamp('updated_at')} updated_at`

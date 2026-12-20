@@ -1,5 +1,5 @@
-import { InvalidInput } from './credentials'
-import { isUuid } from './paging'
+import { InvalidInput } from '../../../shared/errors'
+import { isUuid } from '../../../shared/paging'
 import { isDay } from './staff'
 
 export type NewEvaluation = { staff: string; starts: string; ends: string; comments: string }

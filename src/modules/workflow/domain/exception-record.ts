@@ -1,5 +1,5 @@
-import { InvalidInput } from '../../identity/domain/credentials'
-import { isUuid } from '../../identity/domain/paging'
+import { InvalidInput } from '../../../shared/errors'
+import { isUuid } from '../../../shared/paging'
 import { APPROVAL_TARGETS } from './approval'
 
 export const EXCEPTION_STATES = ['pending', 'approved', 'rejected', 'applied'] as const

@@ -1,4 +1,4 @@
-import { InvalidInput } from './credentials'
+import { InvalidInput } from '../../../shared/errors'
 
 export type SessionQuery = {
   principal: string

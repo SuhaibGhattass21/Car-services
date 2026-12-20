@@ -1,11 +1,11 @@
 import { Body, Controller, Get, Headers, HttpCode, Param, Post, Query, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../domain/credentials'
+import { InvalidInput } from '../../../shared/errors'
 import { delegationFiltersOf, delegationListing, delegationOf } from '../domain/delegation'
-import { isUuid, pageOf } from '../domain/paging'
+import { isUuid, pageOf } from '../../../shared/paging'
 import { DelegationService } from '../application/delegations'
-import { requireActor, type Actor } from '../application/session'
-import { bad, problem, type Reply } from './http'
+import { requireActor, type Actor } from '../../../shared/actor'
+import { bad, problem, type Reply } from '../../../shared/http'
 
 @Controller('delegations')
 export class DelegationsController {

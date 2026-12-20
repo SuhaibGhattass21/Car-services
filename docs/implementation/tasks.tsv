@@ -93,7 +93,7 @@ id	module	folder	scope	operations	status	evidence
 05.22	05	jobs	requests-appointment	get_requests_id_appointment	tested	tests/jobs-request-appointment.e2e.test.cjs
 05.23	05	jobs	requests-appointments	post_requests_id_appointments	tested	tests/jobs-request-appointments.e2e.test.cjs
 R0.01	--	restructure	standard-and-agent-contract	-	tested	tests/structure.unit.test.cjs
-R0.02	--	restructure	shared-kernel	-	planned	-
+R0.02	--	restructure	shared-kernel	-	tested	tests/shared.unit.test.cjs
 R0.03	--	restructure	route-and-entity-guards	-	planned	-
 R1.01	--	health	restructure-health	-	planned	-
 R1.02	--	workflow	restructure-workflow	-	planned	-

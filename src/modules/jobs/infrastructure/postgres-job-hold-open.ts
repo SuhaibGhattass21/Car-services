@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource } from 'typeorm'
-import type { Receipt } from '../../identity/application/roles'
-import { claimKey, saveReceipt, Stop, stopping } from '../../identity/infrastructure/idempotent'
+import type { Receipt } from '../../../shared/receipt'
+import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
 import type { JobHoldOpener, OpenHoldOutcome, OpenHoldRefusal } from '../application/job-hold-open'
 
 const stop = (outcome: OpenHoldRefusal) => new Stop<OpenHoldOutcome>({ outcome } as OpenHoldOutcome)

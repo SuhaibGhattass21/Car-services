@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { matchTotp, sealSecret } from '../domain/credentials'
-import type { Actor } from './session'
-import { Denied } from './staff-login'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 
 export type Enrolled =
   | { status: 'enrolled'; version: number }

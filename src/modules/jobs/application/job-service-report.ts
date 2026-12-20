@@ -1,5 +1,5 @@
-import type { Actor } from '../../identity/application/session'
-import { Denied } from '../../identity/application/staff-login'
+import type { Actor } from '../../../shared/actor'
+import { Denied } from '../../../shared/errors'
 
 /** One finished service, in words a customer can read. No costs, comments or workshop names. */
 export type ServiceResult = {

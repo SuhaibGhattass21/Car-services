@@ -1,5 +1,5 @@
-import { InvalidInput } from '../../identity/domain/credentials'
-import { isUuid } from '../../identity/domain/paging'
+import { InvalidInput } from '../../../shared/errors'
+import { isUuid } from '../../../shared/paging'
 
 export const TEMPLATE_KINDS = ['intake', 'condition', 'diagnosis', 'qc', 'workflow'] as const
 export const TEMPLATE_STATES = ['draft', 'published', 'retired'] as const

@@ -1,8 +1,8 @@
 import { Body, Controller, Headers, HttpCode, Param, Post, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { isUuid } from '../../identity/domain/paging'
-import { requireActor, type Actor } from '../../identity/application/session'
-import { bad, problem, versionOf, type Reply } from '../../identity/presentation/http'
+import { isUuid } from '../../../shared/paging'
+import { requireActor, type Actor } from '../../../shared/actor'
+import { bad, problem, versionOf, type Reply } from '../../../shared/http'
 import { JobCloseService } from '../application/job-close'
 
 @Controller('jobs')

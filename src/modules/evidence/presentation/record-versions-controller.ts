@@ -1,9 +1,9 @@
 import { Controller, Get, Param, Query, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
-import { InvalidInput } from '../../identity/domain/credentials'
-import { isUuid } from '../../identity/domain/paging'
-import { requireActor, type Actor } from '../../identity/application/session'
-import { bad, problem, type Reply } from '../../identity/presentation/http'
+import { InvalidInput } from '../../../shared/errors'
+import { isUuid } from '../../../shared/paging'
+import { requireActor, type Actor } from '../../../shared/actor'
+import { bad, problem, type Reply } from '../../../shared/http'
 import { RecordVersionService } from '../application/record-versions'
 import { versionQueryOf } from '../domain/record-version'
 

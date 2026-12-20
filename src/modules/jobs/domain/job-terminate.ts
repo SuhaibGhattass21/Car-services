@@ -1,4 +1,4 @@
-import { InvalidInput } from '../../identity/domain/credentials'
+import { InvalidInput } from '../../../shared/errors'
 
 export type Termination = { reason: string }
 export function terminationOf(body: unknown): Termination {
