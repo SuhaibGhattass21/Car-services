@@ -205,6 +205,11 @@ export const codeDigest = (challenge: string, code: string, key = process.env.MF
   createHmac('sha256', keyOf(key))
     .update(challenge + '\n' + code)
     .digest('hex')
+/** Keyed tag for a self-contained token. The prefix keeps it apart from code digests made with the same key. */
+export const tokenTag = (body: string, key = process.env.MFA_KEY) =>
+  createHmac('sha256', keyOf(key))
+    .update('token\n' + body)
+    .digest('base64url')
 export const sameDigest = (a: string, b: string) =>
   a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b))
 

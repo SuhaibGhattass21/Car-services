@@ -103,3 +103,7 @@
 {"task":"04.12","status":"tested","done":"04.12 representatives tested; verify 9/5/66 x3","next":"04.13 requests-delegate","files":["tests/representatives.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T04:13:40.116Z","base":"1c3e4af"}
 {"task":"04.13","status":"active","done":"04.13 started","next":"build requests-delegate","files":[],"tokens":null,"errors":[],"at":"2026-12-20T04:16:45.482Z","base":"4d37b52"}
 {"task":"04.13","status":"tested","done":"04.13 requests-delegate tested; verify 9/5/67 x3","next":"04.99 gate needs reviewer","files":["tests/requests-delegate.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T04:22:03.904Z","base":"4d37b52"}
+{"task":"05.01","status":"active","done":"05.01 started","next":"design emergency","files":[],"tokens":null,"errors":[],"at":"2026-12-20T04:30:13.607Z","base":"8f33913"}
+{"task":"05.01","status":"active","done":"05.01 design: signed capability, contact challenge","next":"build","files":[],"tokens":null,"errors":[],"at":"2026-12-20T04:30:42.895Z","base":"8f33913"}
+{"task":"05.01","status":"active","done":"05.01 code written; test next","next":"write e2e test","files":[],"tokens":null,"errors":[],"at":"2026-12-20T04:33:02.081Z","base":"8f33913"}
+{"task":"05.01","status":"tested","done":"05.01 emergency tested; signed capability; verify 9/5/68 x3","next":"05.02 or open decisions","files":["tests/emergency.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T04:38:44.662Z","base":"8f33913"}

@@ -160,6 +160,9 @@ import { PostgresRepresentatives } from './modules/customers/infrastructure/post
 import { RequestDelegationController } from './modules/customers/presentation/request-delegation-controller'
 import { RequestDelegationService } from './modules/customers/application/request-delegation'
 import { PostgresRequestDelegations } from './modules/customers/infrastructure/postgres-request-delegation'
+import { EmergencyController } from './modules/jobs/presentation/emergency-controller'
+import { EmergencyService } from './modules/jobs/application/emergency'
+import { PostgresEmergencies } from './modules/jobs/infrastructure/postgres-emergencies'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -192,7 +195,7 @@ import {
 } from './modules/identity/application/identities'
 import { PostgresIdentities } from './modules/identity/infrastructure/postgres-identities'
 import { PostgresBoundChallenges } from './modules/identity/infrastructure/postgres-bound-challenges'
-import { NoCapabilities, type Capabilities } from './modules/identity/application/capabilities'
+import { SignedCapabilities, type Capabilities } from './modules/identity/application/capabilities'
 import { ActivateFactor } from './modules/identity/application/activate-factor'
 import { PostgresFactors } from './modules/identity/infrastructure/postgres-factors'
 import { PostgresActivations } from './modules/identity/infrastructure/postgres-activations'
@@ -201,7 +204,8 @@ import { PostgresDirectory } from './modules/catalog/infrastructure/postgres-dir
 // No SMS provider is activated. Delivery fails closed until an adapter is supplied.
 let codeSender: CodeSender = new UnavailableSender()
 let invitationSender: InvitationSender = new UnavailableInvitations()
-let capabilities: Capabilities = new NoCapabilities()
+const signed = new SignedCapabilities()
+let capabilities: Capabilities = signed
 let storage: ObjectStorage = new UnavailableStorage()
 @Module({
   controllers: [
@@ -242,6 +246,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     OwnershipsController,
     ReferencesController,
     DelegationController,
+    EmergencyController,
     RequestDelegationController,
     ApprovalsController,
     TasksController,
@@ -523,6 +528,12 @@ let storage: ObjectStorage = new UnavailableStorage()
       provide: RequestDelegationService,
       inject: [Connections],
       useFactory: (c: Connections) => new RequestDelegationService(new PostgresRequestDelegations(c.db)),
+    },
+    {
+      provide: EmergencyService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new EmergencyService(new PostgresEmergencies(c.db, c.redis), codeSender, capabilities, signed),
     },
     {
       provide: AddressService,
