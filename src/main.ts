@@ -145,6 +145,9 @@ import { PostgresCustomerProfiles } from './modules/customers/infrastructure/pos
 import { RepresentationsController } from './modules/customers/presentation/representations-controller'
 import { RepresentationService } from './modules/customers/application/representations'
 import { PostgresRepresentations } from './modules/customers/infrastructure/postgres-representations'
+import { MyVehiclesController } from './modules/customers/presentation/my-vehicles-controller'
+import { MyVehicleService } from './modules/customers/application/my-vehicles'
+import { PostgresMyVehicles } from './modules/customers/infrastructure/postgres-my-vehicles'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -223,6 +226,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     PhoneController,
     ProfileController,
     RepresentationsController,
+    MyVehiclesController,
     ApprovalsController,
     TasksController,
     TemplatesController,
@@ -476,6 +480,11 @@ let storage: ObjectStorage = new UnavailableStorage()
       provide: RepresentationService,
       inject: [Connections],
       useFactory: (c: Connections) => new RepresentationService(new PostgresRepresentations(c.db)),
+    },
+    {
+      provide: MyVehicleService,
+      inject: [Connections],
+      useFactory: (c: Connections) => new MyVehicleService(new PostgresMyVehicles(c.db)),
     },
     {
       provide: AddressService,

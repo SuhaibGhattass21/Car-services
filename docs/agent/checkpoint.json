@@ -1,13 +1,13 @@
 {
-  "task": "04.08",
+  "task": "04.09",
   "status": "tested",
-  "done": "04.08 me-representations tested; verify 9/5/62 x3",
-  "next": "04.09 or open decisions",
+  "done": "04.09 me-vehicles tested; verify 9/5/63 x3",
+  "next": "04.10 or open decisions",
   "files": [
-    "tests/me-representations.e2e.test.cjs"
+    "tests/me-vehicles.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T03:35:45.767Z",
-  "base": "36d3671"
+  "at": "2026-12-20T03:46:01.829Z",
+  "base": "8b599b1"
 }
