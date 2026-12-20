@@ -178,6 +178,9 @@ import { PostgresFeeOffers } from './modules/jobs/infrastructure/postgres-fee-of
 import { JobHoldsController } from './modules/jobs/presentation/job-holds-controller'
 import { JobHoldService } from './modules/jobs/application/job-holds'
 import { PostgresJobHolds } from './modules/jobs/infrastructure/postgres-job-holds'
+import { JobsController } from './modules/jobs/presentation/jobs-controller'
+import { JobService } from './modules/jobs/application/jobs'
+import { PostgresJobs } from './modules/jobs/infrastructure/postgres-jobs'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -267,6 +270,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     FeeComponentsController,
     FeeOffersController,
     JobHoldsController,
+    JobsController,
     RequestDelegationController,
     ApprovalsController,
     TasksController,
@@ -584,6 +588,12 @@ let storage: ObjectStorage = new UnavailableStorage()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new JobHoldService(new PostgresJobHolds(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: JobService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new JobService(new PostgresJobs(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: AddressService,

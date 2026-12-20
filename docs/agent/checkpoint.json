@@ -1,13 +1,14 @@
 {
-  "task": "05.06",
+  "task": "05.07",
   "status": "tested",
-  "done": "3 job-hold ops built; 73 e2e green x3",
+  "done": "get_jobs list built; 74 e2e green x3; e2e.test unbuilt-route probe moved to /work-orders",
   "next": "next task on user request",
   "files": [
-    "tests/job-holds.e2e.test.cjs"
+    "tests/jobs.e2e.test.cjs",
+    "tests/e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T05:26:42.073Z",
-  "base": "73c0bd4"
+  "at": "2026-12-20T06:13:54.322Z",
+  "base": "3025228"
 }

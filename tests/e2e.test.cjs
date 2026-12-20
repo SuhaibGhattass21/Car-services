@@ -27,7 +27,7 @@ test('real HTTP, PostgreSQL and cursor projection', { timeout: 25000 }, async ()
     for (const path of ['/health/live', '/health/ready'])
       assert.equal((await fetch(base + path)).status, 200)
     assert.equal((await fetch(base + '/catalog/lookups?family=private')).status, 400)
-    assert.equal((await fetch(base + '/jobs')).status, 404)
+    assert.equal((await fetch(base + '/work-orders')).status, 404)
     const url = base + '/catalog/lookups?family=model&parent=' + uid + '&limit=1'
     const a = await (await fetch(url)).json(),
       b = await (await fetch(url + '&cursor=' + a.next_cursor)).json()
