@@ -1,14 +1,14 @@
 {
-  "task": "05.17",
+  "task": "05.18",
   "status": "tested",
-  "done": "post_jobs_id_work_orders built and tested",
+  "done": "get_me_jobs built and tested",
   "next": "Ask user which task next",
   "files": [
-    "tests/jobs-work-orders.e2e.test.cjs",
-    "src/modules/jobs/application/job-work-orders.ts"
+    "tests/jobs-me-jobs.e2e.test.cjs",
+    "src/modules/jobs/application/my-jobs.ts"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T14:46:57.786Z",
-  "base": "e750445"
+  "at": "2026-12-20T14:52:20.476Z",
+  "base": "e3bfe0d"
 }
