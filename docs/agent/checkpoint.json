@@ -1,16 +1,16 @@
 {
-  "task": "R0.02",
+  "task": "R0.03",
   "status": "tested",
-  "done": "Shared kernel in src/shared: errors, actor, receipt, paging, http, idempotency, authorizer, base.entity, clock; imports rewritten across src",
-  "next": "Start R0.03 route-and-entity-guards",
+  "done": "Route-table snapshot (206 routes) plus OpenAPI check, and entity-vs-database guard",
+  "next": "Start R1.01 restructure-health",
   "files": [
-    "tests/shared.unit.test.cjs",
-    "src/shared/errors.ts",
-    "src/shared/http.ts",
+    "tests/routes.e2e.test.cjs",
+    "tests/entities.integration.test.cjs",
+    "tests/snapshots/routes.txt",
     "docs/implementation/restructure.md"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T21:52:38.957Z",
-  "base": "3fd4ef5"
+  "at": "2026-12-20T22:16:39.468Z",
+  "base": "9540ab3"
 }

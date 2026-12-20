@@ -76,3 +76,8 @@ Every R1 task covers, for its module:
 ## Order and why
 
 Shared kernel first, because every module imports it. Then smallest modules, to prove the pattern: health, workflow, evidence, catalog, customers. Then jobs, then identity last, because identity is the largest and the other modules import its helpers until R0.02 moves them.
+
+## Guards (R0.03)
+
+- `tests/routes.e2e.test.cjs` compares the live route table with `tests/snapshots/routes.txt` (206 routes) and requires every route to exist in the OpenAPI contract. A restructure must leave it unchanged. When a feature task adds routes, regenerate with `UPDATE_SNAPSHOT=1` and review the diff.
+- `tests/entities.integration.test.cjs` checks every entity registered in the DataSource against `fields.tsv` and the live database: column set, nullability and the dictionary's SQL type. It passes with no entities and starts to bite when R1 tasks register them.
