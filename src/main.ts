@@ -169,6 +169,9 @@ import { PostgresAppointments } from './modules/jobs/infrastructure/postgres-app
 import { CallCenterController } from './modules/jobs/presentation/call-center-controller'
 import { CallCenterService } from './modules/jobs/application/call-center'
 import { PostgresCallCenter } from './modules/jobs/infrastructure/postgres-call-center'
+import { FeeComponentsController } from './modules/jobs/presentation/fee-components-controller'
+import { FeeComponentService } from './modules/jobs/application/fee-components'
+import { PostgresFeeComponents } from './modules/jobs/infrastructure/postgres-fee-components'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -255,6 +258,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     EmergencyController,
     AppointmentsController,
     CallCenterController,
+    FeeComponentsController,
     RequestDelegationController,
     ApprovalsController,
     TasksController,
@@ -554,6 +558,12 @@ let storage: ObjectStorage = new UnavailableStorage()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new CallCenterService(new PostgresCallCenter(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: FeeComponentService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new FeeComponentService(new PostgresFeeComponents(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: AddressService,
