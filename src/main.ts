@@ -217,6 +217,9 @@ import { PostgresMyRequests } from './modules/jobs/infrastructure/postgres-my-re
 import { RequestItemsController } from './modules/jobs/presentation/request-items-controller'
 import { RequestItemService } from './modules/jobs/application/request-items'
 import { PostgresRequestItems } from './modules/jobs/infrastructure/postgres-request-items'
+import { RequestsController } from './modules/jobs/presentation/requests-controller'
+import { RequestService } from './modules/jobs/application/requests'
+import { PostgresRequests } from './modules/jobs/infrastructure/postgres-requests'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -315,6 +318,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     MyJobsController,
     MyRequestsController,
     RequestItemsController,
+    RequestsController,
     JobHoldOpenController,
     JobLinkedController,
     JobReclassifyController,
@@ -710,6 +714,12 @@ let storage: ObjectStorage = new UnavailableStorage()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new RequestItemService(new PostgresRequestItems(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: RequestService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new RequestService(new PostgresRequests(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: AddressService,
