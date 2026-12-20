@@ -1,13 +1,13 @@
 {
-  "task": "05.02",
+  "task": "05.03",
   "status": "tested",
-  "done": "5 appointment ops built; e2e 69 tests green x3 (one unrelated catalog parallel flake once)",
+  "done": "post_call_center_emergencies built; 70 e2e green x3",
   "next": "next task on user request",
   "files": [
-    "tests/appointments.e2e.test.cjs"
+    "tests/call-center.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T04:47:57.580Z",
-  "base": "d7b1558"
+  "at": "2026-12-20T05:03:42.866Z",
+  "base": "86dddf9"
 }

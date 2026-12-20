@@ -166,6 +166,9 @@ import { PostgresEmergencies } from './modules/jobs/infrastructure/postgres-emer
 import { AppointmentsController } from './modules/jobs/presentation/appointments-controller'
 import { AppointmentService } from './modules/jobs/application/appointments'
 import { PostgresAppointments } from './modules/jobs/infrastructure/postgres-appointments'
+import { CallCenterController } from './modules/jobs/presentation/call-center-controller'
+import { CallCenterService } from './modules/jobs/application/call-center'
+import { PostgresCallCenter } from './modules/jobs/infrastructure/postgres-call-center'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -251,6 +254,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     DelegationController,
     EmergencyController,
     AppointmentsController,
+    CallCenterController,
     RequestDelegationController,
     ApprovalsController,
     TasksController,
@@ -544,6 +548,12 @@ let storage: ObjectStorage = new UnavailableStorage()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new AppointmentService(new PostgresAppointments(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: CallCenterService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new CallCenterService(new PostgresCallCenter(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: AddressService,
