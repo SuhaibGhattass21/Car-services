@@ -107,3 +107,5 @@
 {"task":"05.01","status":"active","done":"05.01 design: signed capability, contact challenge","next":"build","files":[],"tokens":null,"errors":[],"at":"2026-12-20T04:30:42.895Z","base":"8f33913"}
 {"task":"05.01","status":"active","done":"05.01 code written; test next","next":"write e2e test","files":[],"tokens":null,"errors":[],"at":"2026-12-20T04:33:02.081Z","base":"8f33913"}
 {"task":"05.01","status":"tested","done":"05.01 emergency tested; signed capability; verify 9/5/68 x3","next":"05.02 or open decisions","files":["tests/emergency.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T04:38:44.662Z","base":"8f33913"}
+{"task":"05.02","status":"active","done":"05.02 started","next":"design appointments","files":[],"tokens":null,"errors":[],"at":"2026-12-20T04:39:57.340Z","base":"d7b1558"}
+{"task":"05.02","status":"tested","done":"5 appointment ops built; e2e 69 tests green x3 (one unrelated catalog parallel flake once)","next":"next task on user request","files":["tests/appointments.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T04:47:57.580Z","base":"d7b1558"}

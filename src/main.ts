@@ -163,6 +163,9 @@ import { PostgresRequestDelegations } from './modules/customers/infrastructure/p
 import { EmergencyController } from './modules/jobs/presentation/emergency-controller'
 import { EmergencyService } from './modules/jobs/application/emergency'
 import { PostgresEmergencies } from './modules/jobs/infrastructure/postgres-emergencies'
+import { AppointmentsController } from './modules/jobs/presentation/appointments-controller'
+import { AppointmentService } from './modules/jobs/application/appointments'
+import { PostgresAppointments } from './modules/jobs/infrastructure/postgres-appointments'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -247,6 +250,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     ReferencesController,
     DelegationController,
     EmergencyController,
+    AppointmentsController,
     RequestDelegationController,
     ApprovalsController,
     TasksController,
@@ -534,6 +538,12 @@ let storage: ObjectStorage = new UnavailableStorage()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new EmergencyService(new PostgresEmergencies(c.db, c.redis), codeSender, capabilities, signed),
+    },
+    {
+      provide: AppointmentService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new AppointmentService(new PostgresAppointments(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: AddressService,

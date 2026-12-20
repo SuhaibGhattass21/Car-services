@@ -70,7 +70,7 @@ id	module	folder	scope	operations	status	evidence
 04.13	03	customers	requests-delegate	post_requests_id_delegate	tested	tests/requests-delegate.e2e.test.cjs
 04.99	--	gate	Customer and vehicles	-	planned	-
 05.01	05	jobs	emergency	post_emergency post_emergency_id_contact post_emergency_id_evidence post_emergency_id_resend	tested	tests/emergency.e2e.test.cjs
-05.02	05	jobs	appointments	get_appointments get_appointments_id post_appointments_id_complete post_appointments_id_confirm post_appointments_id_reschedule	planned	-
+05.02	05	jobs	appointments	get_appointments get_appointments_id post_appointments_id_complete post_appointments_id_confirm post_appointments_id_reschedule	tested	tests/appointments.e2e.test.cjs
 05.03	05	jobs	call-center	post_call_center_emergencies	planned	-
 05.04	05	jobs	fee-components	get_fee_components get_fee_components_id	planned	-
 05.05	05	jobs	fee-offers	get_fee_offers get_fee_offers_id post_fee_offers_id_accept post_fee_offers_id_decline post_fee_offers_id_publish post_fee_offers_id_review get_fee_offers_id_summary	planned	-

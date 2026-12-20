@@ -1,13 +1,13 @@
 {
-  "task": "05.01",
+  "task": "05.02",
   "status": "tested",
-  "done": "05.01 emergency tested; signed capability; verify 9/5/68 x3",
-  "next": "05.02 or open decisions",
+  "done": "5 appointment ops built; e2e 69 tests green x3 (one unrelated catalog parallel flake once)",
+  "next": "next task on user request",
   "files": [
-    "tests/emergency.e2e.test.cjs"
+    "tests/appointments.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T04:38:44.662Z",
-  "base": "8f33913"
+  "at": "2026-12-20T04:47:57.580Z",
+  "base": "d7b1558"
 }
