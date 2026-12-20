@@ -1,13 +1,13 @@
 {
-  "task": "04.10",
+  "task": "04.11",
   "status": "tested",
-  "done": "04.10 ownerships tested; verify 9/5/64 x3",
-  "next": "04.11 or open decisions",
+  "done": "04.11 references merge tested; verify 9/5/65 x3",
+  "next": "04.12 or open decisions",
   "files": [
-    "tests/ownerships.e2e.test.cjs"
+    "tests/references.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T03:52:04.681Z",
-  "base": "39f2e54"
+  "at": "2026-12-20T04:04:37.496Z",
+  "base": "e49b3e7"
 }

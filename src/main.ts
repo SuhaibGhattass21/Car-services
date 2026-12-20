@@ -151,6 +151,9 @@ import { PostgresMyVehicles } from './modules/customers/infrastructure/postgres-
 import { OwnershipsController } from './modules/customers/presentation/ownerships-controller'
 import { OwnershipService } from './modules/customers/application/ownerships'
 import { PostgresOwnerships } from './modules/customers/infrastructure/postgres-ownerships'
+import { ReferencesController } from './modules/customers/presentation/references-controller'
+import { ReferenceMergeService } from './modules/customers/application/reference-merge'
+import { PostgresReferenceMerges } from './modules/customers/infrastructure/postgres-reference-merge'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -231,6 +234,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     RepresentationsController,
     MyVehiclesController,
     OwnershipsController,
+    ReferencesController,
     ApprovalsController,
     TasksController,
     TemplatesController,
@@ -495,6 +499,12 @@ let storage: ObjectStorage = new UnavailableStorage()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new OwnershipService(new PostgresOwnerships(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: ReferenceMergeService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new ReferenceMergeService(new PostgresReferenceMerges(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: AddressService,
