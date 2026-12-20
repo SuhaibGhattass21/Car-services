@@ -38,3 +38,22 @@ export function clearanceOf(body: unknown) {
     throw new InvalidInput()
   return { evidence: b.evidence.trim() }
 }
+export function newHoldOf(body: unknown) {
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) throw new InvalidInput()
+  const b = body as Record<string, unknown>
+  if (Object.keys(b).some((k) => !['reason', 'next_action', 'work'].includes(k)))
+    throw new InvalidInput()
+  const text = (v: unknown) => {
+    if (typeof v !== 'string' || v.trim().length < 1 || v.length > 1000) throw new InvalidInput()
+    return v.trim()
+  }
+  const h: { reason: string; next_action: string; work?: string } = {
+    reason: text(b.reason),
+    next_action: text(b.next_action),
+  }
+  if (b.work !== undefined) {
+    if (typeof b.work !== 'string' || !isUuid(b.work)) throw new InvalidInput()
+    h.work = b.work.toLowerCase()
+  }
+  return h
+}
