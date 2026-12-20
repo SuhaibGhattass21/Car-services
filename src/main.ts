@@ -223,6 +223,9 @@ import { PostgresRequests } from './modules/jobs/infrastructure/postgres-request
 import { RequestAppointmentController } from './modules/jobs/presentation/request-appointment-controller'
 import { RequestAppointmentService } from './modules/jobs/application/request-appointment'
 import { PostgresRequestAppointments } from './modules/jobs/infrastructure/postgres-request-appointment'
+import { RequestAppointmentsController } from './modules/jobs/presentation/request-appointments-controller'
+import { RequestAppointmentRecorder } from './modules/jobs/application/request-appointments'
+import { PostgresRequestAppointmentRecorder } from './modules/jobs/infrastructure/postgres-request-appointments'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -323,6 +326,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     RequestItemsController,
     RequestsController,
     RequestAppointmentController,
+    RequestAppointmentsController,
     JobHoldOpenController,
     JobLinkedController,
     JobReclassifyController,
@@ -730,6 +734,15 @@ let storage: ObjectStorage = new UnavailableStorage()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new RequestAppointmentService(new PostgresRequestAppointments(c.db)),
+    },
+    {
+      provide: RequestAppointmentRecorder,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new RequestAppointmentRecorder(
+          new PostgresRequestAppointmentRecorder(c.db),
+          new PostgresAuthorizer(c.db),
+        ),
     },
     {
       provide: AddressService,

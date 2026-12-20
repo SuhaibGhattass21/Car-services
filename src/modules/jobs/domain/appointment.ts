@@ -65,3 +65,15 @@ export function appointmentFiltersOf(q: Record<string, unknown>): AppointmentFil
 /** Cursors are bound to the filters of the listing they came from. */
 export const appointmentListing = (f: AppointmentFilters) =>
   'appointments:' + JSON.stringify([f.request, f.assigned, f.state])
+export type NewAppointment = {
+  method: 'pickup' | 'dropoff' | 'onsite'
+  requested: string
+  location: string
+}
+export function newAppointmentOf(body: unknown): NewAppointment {
+  const b = strict(body, ['method', 'requested', 'location'])
+  if (b.method !== 'pickup' && b.method !== 'dropoff' && b.method !== 'onsite') throw new InvalidInput()
+  if (typeof b.location !== 'string' || b.location.trim().length < 1 || b.location.length > 500)
+    throw new InvalidInput()
+  return { method: b.method, requested: instant(b.requested), location: b.location.trim() }
+}

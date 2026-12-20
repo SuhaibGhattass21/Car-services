@@ -91,7 +91,7 @@ id	module	folder	scope	operations	status	evidence
 05.20	05	jobs	request-items	get_request_items get_request_items_id	tested	tests/jobs-request-items.e2e.test.cjs
 05.21	05	jobs	requests	get_requests post_requests	tested	tests/jobs-requests.e2e.test.cjs
 05.22	05	jobs	requests-appointment	get_requests_id_appointment	tested	tests/jobs-request-appointment.e2e.test.cjs
-05.23	05	jobs	requests-appointments	post_requests_id_appointments	planned	-
+05.23	05	jobs	requests-appointments	post_requests_id_appointments	tested	tests/jobs-request-appointments.e2e.test.cjs
 05.24	05	jobs	requests-cancel	post_requests_id_cancel	planned	-
 05.25	05	jobs	requests-classify	post_requests_id_classify	planned	-
 05.26	05	jobs	requests-confirm	post_requests_id_confirm	planned	-
