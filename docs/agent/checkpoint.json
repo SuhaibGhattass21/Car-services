@@ -1,13 +1,13 @@
 {
-  "task": "04.06",
+  "task": "04.07",
   "status": "tested",
-  "done": "04.06 me-phone tested; verify 9/5/60 x3",
-  "next": "04.07 or open decisions",
+  "done": "04.07 me-profile tested; verify 9/5/61 x3",
+  "next": "04.08 or open decisions",
   "files": [
-    "tests/me-phone.e2e.test.cjs"
+    "tests/me-profile.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T03:20:28.348Z",
-  "base": "956b302"
+  "at": "2026-12-20T03:28:42.751Z",
+  "base": "116303d"
 }
