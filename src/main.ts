@@ -127,6 +127,9 @@ import { PostgresSyncs } from './modules/evidence/infrastructure/postgres-sync'
 import { VehiclesController } from './modules/customers/presentation/vehicles-controller'
 import { VehicleService } from './modules/customers/application/vehicles'
 import { PostgresVehicles } from './modules/customers/infrastructure/postgres-vehicles'
+import { CustomersController } from './modules/customers/presentation/customers-controller'
+import { CustomerService } from './modules/customers/application/customers'
+import { PostgresCustomers } from './modules/customers/infrastructure/postgres-customers'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -199,6 +202,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     SyncController,
     VehiclesController,
     AddressesController,
+    CustomersController,
     ApprovalsController,
     TasksController,
     TemplatesController,
@@ -420,6 +424,12 @@ let storage: ObjectStorage = new UnavailableStorage()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new VehicleService(new PostgresVehicles(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: CustomerService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new CustomerService(new PostgresCustomers(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: AddressService,

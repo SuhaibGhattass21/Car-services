@@ -1,13 +1,13 @@
 {
-  "task": "04.02",
+  "task": "04.03",
   "status": "tested",
-  "done": "04.02 addresses tested; migration 0003 adds address.archived_at (archive never deletes); verify 9/5/56 x4; fixed shared-scope dedup cleanup race in challenges test",
-  "next": "04.03 customers; open decisions",
+  "done": "04.03 customers tested; link needs finished OTP; deactivate uses resolved deletion case; verify 9/5/57 x3",
+  "next": "04.04 or open decisions",
   "files": [
-    "tests/addresses.e2e.test.cjs"
+    "tests/customers.e2e.test.cjs"
   ],
-  "tokens": 0,
+  "tokens": null,
   "errors": [],
-  "at": "2026-12-20T01:08:17.540Z",
-  "base": "9108b28"
+  "at": "2026-12-20T02:32:55.188Z",
+  "base": "2351ebd"
 }
