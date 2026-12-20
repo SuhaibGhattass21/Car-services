@@ -113,3 +113,5 @@
 {"task":"05.03","status":"tested","done":"post_call_center_emergencies built; 70 e2e green x3","next":"next task on user request","files":["tests/call-center.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T05:03:42.866Z","base":"86dddf9"}
 {"task":"05.04","status":"active","done":"05.04 started","next":"design fee-components","files":[],"tokens":null,"errors":[],"at":"2026-12-20T05:05:11.963Z","base":"3f7d7c9"}
 {"task":"05.04","status":"tested","done":"get_fee_components(_id) built; 71 e2e green x3","next":"next task on user request","files":["tests/fee-components.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T05:09:34.560Z","base":"3f7d7c9"}
+{"task":"05.05","status":"active","done":"05.05 started","next":"design fee-offers","files":[],"tokens":null,"errors":[],"at":"2026-12-20T05:13:48.888Z","base":"1de52ad"}
+{"task":"05.05","status":"tested","done":"7 fee-offer ops built; 72 e2e green x3","next":"next task on user request","files":["tests/fee-offers.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T05:23:40.483Z","base":"1de52ad"}
