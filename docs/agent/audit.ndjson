@@ -120,3 +120,5 @@
 {"task":"05.07","status":"active","done":"05.07 started","next":"design get_jobs","files":[],"tokens":null,"errors":[],"at":"2026-12-20T06:04:33.532Z","base":"3025228"}
 {"task":"05.07","status":"tested","done":"get_jobs list built; 74 e2e green x3","next":"next task on user request","files":["tests/jobs.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T06:09:43.965Z","base":"3025228"}
 {"task":"05.07","status":"tested","done":"get_jobs list built; 74 e2e green x3; e2e.test unbuilt-route probe moved to /work-orders","next":"next task on user request","files":["tests/jobs.e2e.test.cjs","tests/e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T06:13:54.322Z","base":"3025228"}
+{"task":"05.08","status":"active","done":"05.08 started","next":"design jobs close","files":[],"tokens":null,"errors":[],"at":"2026-12-20T06:15:30.874Z","base":"7cfa35b"}
+{"task":"05.08","status":"tested","done":"post_jobs_id_close built; 75 e2e green x3","next":"next task on user request","files":["tests/jobs-close.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T06:21:12.738Z","base":"7cfa35b"}

@@ -181,6 +181,9 @@ import { PostgresJobHolds } from './modules/jobs/infrastructure/postgres-job-hol
 import { JobsController } from './modules/jobs/presentation/jobs-controller'
 import { JobService } from './modules/jobs/application/jobs'
 import { PostgresJobs } from './modules/jobs/infrastructure/postgres-jobs'
+import { JobCloseController } from './modules/jobs/presentation/job-close-controller'
+import { JobCloseService } from './modules/jobs/application/job-close'
+import { PostgresJobClosures } from './modules/jobs/infrastructure/postgres-job-close'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -271,6 +274,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     FeeOffersController,
     JobHoldsController,
     JobsController,
+    JobCloseController,
     RequestDelegationController,
     ApprovalsController,
     TasksController,
@@ -594,6 +598,12 @@ let storage: ObjectStorage = new UnavailableStorage()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new JobService(new PostgresJobs(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: JobCloseService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new JobCloseService(new PostgresJobClosures(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: AddressService,
