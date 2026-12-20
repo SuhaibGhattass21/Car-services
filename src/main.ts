@@ -133,6 +133,9 @@ import { PostgresCustomers } from './modules/customers/infrastructure/postgres-c
 import { InteractionsController } from './modules/customers/presentation/interactions-controller'
 import { InteractionService } from './modules/customers/application/interactions'
 import { PostgresInteractions } from './modules/customers/infrastructure/postgres-interactions'
+import { DeletionController } from './modules/customers/presentation/deletion-controller'
+import { DeletionService } from './modules/customers/application/deletion'
+import { PostgresDeletions } from './modules/customers/infrastructure/postgres-deletion'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -207,6 +210,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     AddressesController,
     CustomersController,
     InteractionsController,
+    DeletionController,
     ApprovalsController,
     TasksController,
     TemplatesController,
@@ -440,6 +444,11 @@ let storage: ObjectStorage = new UnavailableStorage()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new InteractionService(new PostgresInteractions(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: DeletionService,
+      inject: [Connections],
+      useFactory: (c: Connections) => new DeletionService(new PostgresDeletions(c.db)),
     },
     {
       provide: AddressService,

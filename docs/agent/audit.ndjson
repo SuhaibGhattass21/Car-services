@@ -85,3 +85,5 @@
 {"task":"04.03","status":"tested","done":"04.03 customers tested; link needs finished OTP; deactivate uses resolved deletion case; verify 9/5/57 x3","next":"04.04 or open decisions","files":["tests/customers.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T02:32:55.188Z","base":"2351ebd"}
 {"task":"04.04","status":"active","done":"04.04 started","next":"build reps","files":[],"tokens":null,"errors":[],"at":"2026-12-20T02:34:21.613Z","base":"3ff5a92"}
 {"task":"04.04","status":"tested","done":"04.04 interactions tested; verify 9/5/58 x3","next":"04.05 or open decisions","files":["tests/interactions.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T02:42:01.928Z","base":"3ff5a92"}
+{"task":"04.05","status":"active","done":"04.05 started","next":"build me-deletion","files":[],"tokens":null,"errors":[],"at":"2026-12-20T02:47:32.498Z","base":"af9364a"}
+{"task":"04.05","status":"tested","done":"04.05 me-deletion tested; verify 9/5/59 x3","next":"04.06 or open decisions","files":["tests/me-deletion.e2e.test.cjs"],"tokens":null,"errors":[],"at":"2026-12-20T02:51:36.656Z","base":"af9364a"}
