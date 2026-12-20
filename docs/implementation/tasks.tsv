@@ -55,7 +55,7 @@ id	module	folder	scope	operations	status	evidence
 03.22	04	catalog	submissions	get_submissions get_submissions_id	tested	tests/submissions.e2e.test.cjs
 03.23	04	catalog	templates	get_templates post_templates get_templates_id get_templates_id_fields post_templates_id_publish post_templates_id_retire	tested	tests/templates.e2e.test.cjs
 03.99	--	gate	People and catalog	-	planned	-
-04.01	03	customers	vehicles	get_vehicles post_vehicles get_vehicles_id patch_vehicles_id get_vehicles_id_history get_vehicles_id_technical post_vehicles_id_transfer	planned	-
+04.01	03	customers	vehicles	get_vehicles post_vehicles get_vehicles_id patch_vehicles_id get_vehicles_id_history get_vehicles_id_technical post_vehicles_id_transfer	tested	tests/vehicles.e2e.test.cjs
 04.02	03	customers	addresses	get_addresses post_addresses get_addresses_id post_addresses_id_archive	planned	-
 04.03	03	customers	customers	get_customers post_customers get_customers_id get_customers_id_contact post_customers_id_deactivate	planned	-
 04.04	03	customers	interactions	get_interactions post_interactions get_interactions_id post_interactions_id_complete	planned	-

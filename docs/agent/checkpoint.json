@@ -1,15 +1,13 @@
 {
-  "task": "02.10",
+  "task": "04.01",
   "status": "tested",
-  "done": "02.10 sync: post_sync_field replays offline evidence refs per item against tasks the caller holds (claimed/returned); applied final, conflict on stale version_seen, rejected otherwise; no state change or approvals. Verify 9/5/54 x3. Module 02 tasks done; 02.99 gate needs reviewer",
-  "next": "02.99 gate evidence; open decisions",
+  "done": "04.01 vehicles tested; verify 9/5/55 x3; see tasks.tsv",
+  "next": "04.02 addresses; open decisions",
   "files": [
-    "tests/sync.e2e.test.cjs",
-    "src/modules/evidence/infrastructure/postgres-sync.ts",
-    "src/modules/evidence/application/sync.ts"
+    "tests/vehicles.e2e.test.cjs"
   ],
   "tokens": 0,
   "errors": [],
-  "at": "2026-12-19T23:51:15.532Z",
-  "base": "bd7e991"
+  "at": "2026-12-20T00:20:41.786Z",
+  "base": "c04a396"
 }
