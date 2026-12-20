@@ -1,13 +1,13 @@
 {
-  "task": "04.09",
+  "task": "04.10",
   "status": "tested",
-  "done": "04.09 me-vehicles tested; verify 9/5/63 x3",
-  "next": "04.10 or open decisions",
+  "done": "04.10 ownerships tested; verify 9/5/64 x3",
+  "next": "04.11 or open decisions",
   "files": [
-    "tests/me-vehicles.e2e.test.cjs"
+    "tests/ownerships.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T03:46:01.829Z",
-  "base": "8b599b1"
+  "at": "2026-12-20T03:52:04.681Z",
+  "base": "39f2e54"
 }

@@ -148,6 +148,9 @@ import { PostgresRepresentations } from './modules/customers/infrastructure/post
 import { MyVehiclesController } from './modules/customers/presentation/my-vehicles-controller'
 import { MyVehicleService } from './modules/customers/application/my-vehicles'
 import { PostgresMyVehicles } from './modules/customers/infrastructure/postgres-my-vehicles'
+import { OwnershipsController } from './modules/customers/presentation/ownerships-controller'
+import { OwnershipService } from './modules/customers/application/ownerships'
+import { PostgresOwnerships } from './modules/customers/infrastructure/postgres-ownerships'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -227,6 +230,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     ProfileController,
     RepresentationsController,
     MyVehiclesController,
+    OwnershipsController,
     ApprovalsController,
     TasksController,
     TemplatesController,
@@ -485,6 +489,12 @@ let storage: ObjectStorage = new UnavailableStorage()
       provide: MyVehicleService,
       inject: [Connections],
       useFactory: (c: Connections) => new MyVehicleService(new PostgresMyVehicles(c.db)),
+    },
+    {
+      provide: OwnershipService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new OwnershipService(new PostgresOwnerships(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: AddressService,
