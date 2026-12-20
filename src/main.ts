@@ -130,6 +130,9 @@ import { PostgresVehicles } from './modules/customers/infrastructure/postgres-ve
 import { CustomersController } from './modules/customers/presentation/customers-controller'
 import { CustomerService } from './modules/customers/application/customers'
 import { PostgresCustomers } from './modules/customers/infrastructure/postgres-customers'
+import { InteractionsController } from './modules/customers/presentation/interactions-controller'
+import { InteractionService } from './modules/customers/application/interactions'
+import { PostgresInteractions } from './modules/customers/infrastructure/postgres-interactions'
 import { AddressesController } from './modules/customers/presentation/addresses-controller'
 import { AddressService } from './modules/customers/application/addresses'
 import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
@@ -203,6 +206,7 @@ let storage: ObjectStorage = new UnavailableStorage()
     VehiclesController,
     AddressesController,
     CustomersController,
+    InteractionsController,
     ApprovalsController,
     TasksController,
     TemplatesController,
@@ -430,6 +434,12 @@ let storage: ObjectStorage = new UnavailableStorage()
       inject: [Connections],
       useFactory: (c: Connections) =>
         new CustomerService(new PostgresCustomers(c.db), new PostgresAuthorizer(c.db)),
+    },
+    {
+      provide: InteractionService,
+      inject: [Connections],
+      useFactory: (c: Connections) =>
+        new InteractionService(new PostgresInteractions(c.db), new PostgresAuthorizer(c.db)),
     },
     {
       provide: AddressService,

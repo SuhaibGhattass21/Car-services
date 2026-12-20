@@ -1,13 +1,13 @@
 {
-  "task": "04.03",
+  "task": "04.04",
   "status": "tested",
-  "done": "04.03 customers tested; link needs finished OTP; deactivate uses resolved deletion case; verify 9/5/57 x3",
-  "next": "04.04 or open decisions",
+  "done": "04.04 interactions tested; verify 9/5/58 x3",
+  "next": "04.05 or open decisions",
   "files": [
-    "tests/customers.e2e.test.cjs"
+    "tests/interactions.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T02:32:55.188Z",
-  "base": "2351ebd"
+  "at": "2026-12-20T02:42:01.928Z",
+  "base": "3ff5a92"
 }
