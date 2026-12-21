@@ -76,6 +76,7 @@ GET /api/v1/reference/:family
 GET /api/v1/request-items
 GET /api/v1/request-items/:id
 GET /api/v1/requests
+GET /api/v1/requests/:id
 GET /api/v1/requests/:id/appointment
 GET /api/v1/requests/:id/conversion
 GET /api/v1/roles

@@ -1,4 +1,4 @@
-import { requestRefusal } from '../../domain/errors/jobs.errors'
+import { RequestNotFound, requestRefusal } from '../../domain/errors/jobs.errors'
 import { createHash, randomUUID } from 'node:crypto'
 import type { Authorizer, Scope } from '../../../../shared/authorizer'
 import type { Actor } from '../../../../shared/actor'
@@ -18,6 +18,19 @@ export class RequestService {
     private readonly auth: Authorizer,
     private readonly now: () => number = Date.now,
   ) {}
+  async read(actor: Actor, id: string) {
+    const scopes: Scope[] =
+      actor.kind === 'customer' ? [] : await this.auth.scopes(actor.principal, 'get_requests_id')
+    const r = {
+      all: scopes.includes('organization'),
+      department: scopes.includes('department'),
+      assigned: scopes.includes('own') || scopes.includes('assigned'),
+    }
+    if (!r.all && !r.department && !r.assigned) throw new RoleDenied()
+    const found = await this.store.find(id, actor.principal, r)
+    if (!found) throw new RequestNotFound()
+    return found
+  }
   async list(actor: Actor, page: Page, filters: RequestFilters) {
     const scopes: Scope[] =
       actor.kind === 'customer' ? [] : await this.auth.scopes(actor.principal, 'get_requests')

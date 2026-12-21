@@ -111,7 +111,7 @@ R2.99	--	gate	Restructure accepted	-	planned	-
 05.26	05	jobs	requests-confirm	post_requests_id_confirm	tested	tests/jobs-request-confirm.e2e.test.cjs
 05.27	05	jobs	requests-conversion	get_requests_id_conversion	tested	tests/jobs-request-conversion.e2e.test.cjs
 05.28	05	jobs	requests-decide	post_requests_id_decide	tested	tests/jobs-request-decide.e2e.test.cjs
-05.29	05	jobs	requests-detail	get_requests_id	planned	-
+05.29	05	jobs	requests-detail	get_requests_id	tested	tests/jobs-request-detail.e2e.test.cjs
 05.30	05	jobs	requests-items	get_requests_id_items	planned	-
 05.31	05	jobs	requests-offer	get_requests_id_offer	planned	-
 05.32	05	jobs	requests-offers	post_requests_id_offers	planned	-

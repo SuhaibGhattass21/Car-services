@@ -43,6 +43,16 @@ const OPEN = ['submitted', 'review', 'fees', 'held', 'confirmed']
 
 export class RequestRepository implements RequestPort {
   constructor(private readonly db: DataSource) {}
+  async find(id: string, self: string, x: RequestReach) {
+    const rows = await this.db.query(`select ${COLS} from request r where r.id=$5 AND ${REACH}`, [
+      x.all,
+      x.department,
+      x.assigned,
+      self,
+      id,
+    ])
+    return rows[0] ? shape(rows[0]) : null
+  }
   async list(
     p: Parameters<RequestPort['list']>[0],
     f: Parameters<RequestPort['list']>[1],

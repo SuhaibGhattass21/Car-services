@@ -1,7 +1,7 @@
-import { Body, Controller, Get, Headers, HttpCode, Post, Query, Req, Res } from '@nestjs/common'
+import { Body, Controller, Get, Headers, HttpCode, Param, Post, Query, Req, Res } from '@nestjs/common'
 import { randomUUID } from 'node:crypto'
 import { InvalidInput } from '../../../../shared/errors'
-import { pageOf } from '../../../../shared/paging'
+import { isUuid, pageOf } from '../../../../shared/paging'
 import { requireActor, type Actor } from '../../../../shared/actor'
 import { bad, problem, type Reply } from '../../../../shared/http'
 import { RequestService } from '../../application/services/request.service'
@@ -15,6 +15,24 @@ import {
 @Controller('requests')
 export class RequestsController {
   constructor(private readonly requests: RequestService) {}
+  @Get(':id')
+  async read(
+    @Req() req: { actor?: Actor },
+    @Param('id') id: string,
+    @Res({ passthrough: true }) res: Reply,
+  ) {
+    const correlation = randomUUID()
+    try {
+      const actor = requireActor(req)
+      if (!isUuid(id)) throw bad('INVALID_INPUT', 'Check the request id', correlation)
+      const r = await this.requests.read(actor, id.toLowerCase())
+      res.setHeader('Cache-Control', 'no-store')
+      res.setHeader('ETag', `"${r.version}"`)
+      return r
+    } catch (e) {
+      throw problem(e, correlation)
+    }
+  }
   @Get()
   async list(
     @Req() req: { actor?: Actor },

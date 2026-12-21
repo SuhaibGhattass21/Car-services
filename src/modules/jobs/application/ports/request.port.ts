@@ -25,6 +25,8 @@ export interface RequestPort {
     self: string,
     r: RequestReach,
   ): Promise<(RequestRecord & { mark: string })[]>
+  /** One request in the caller's reach, or null when it is absent or outside it. */
+  find(id: string, self: string, r: RequestReach): Promise<RequestRecord | null>
   create(i: {
     value: NewRequest
     id: string
