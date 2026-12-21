@@ -150,3 +150,22 @@ export const TOW_DECISION_REFUSALS: Record<string, [ErrorKind, string, string]> 
   ],
 }
 export const towDecisionRefusal = (outcome: string) => new DomainError(...TOW_DECISION_REFUSALS[outcome])
+
+export class FleetEventNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Fleet event not found')
+  }
+}
+export const CREATE_FLEET_EVENT_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: IDEMPOTENCY,
+  invalid_unit: ['invalid', 'INVALID_UNIT', 'Choose a fleet unit that exists'],
+  invalid_occurred: ['invalid', 'INVALID_OCCURRED', 'The event cannot be in the future'],
+  invalid_expense: ['invalid', 'INVALID_EXPENSE', 'The expense must exist and not be void'],
+  meter_inconsistent: [
+    'invalid',
+    'METER_INCONSISTENT',
+    "The odometer reading conflicts with the unit's earlier or later readings",
+  ],
+}
+export const createFleetEventRefusal = (outcome: string) =>
+  new DomainError(...CREATE_FLEET_EVENT_REFUSALS[outcome])

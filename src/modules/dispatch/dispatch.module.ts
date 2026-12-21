@@ -19,6 +19,9 @@ import { FieldController } from './presentation/controllers/field.controller'
 import { FieldReportService } from './application/services/field-report.service'
 import { FieldReportRepository } from './infrastructure/persistence/field-report.repository'
 import { FieldReportsController } from './presentation/controllers/field-reports.controller'
+import { FleetEventService } from './application/services/fleet-event.service'
+import { FleetEventRepository } from './infrastructure/persistence/fleet-event.repository'
+import { FleetEventsController } from './presentation/controllers/fleet-events.controller'
 import { DelaysController } from './presentation/controllers/delays.controller'
 import { JobDispatchController } from './presentation/controllers/job-dispatch.controller'
 
@@ -31,8 +34,15 @@ import { JobDispatchController } from './presentation/controllers/job-dispatch.c
     DistrictsController,
     FieldController,
     FieldReportsController,
+    FleetEventsController,
   ],
   providers: [
+    {
+      provide: FleetEventService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new FleetEventService(new FleetEventRepository(c.db), a),
+    },
     {
       provide: FieldReportService,
       inject: [Connections, AUTHORIZER],
