@@ -169,3 +169,17 @@ export const CREATE_FLEET_EVENT_REFUSALS: Record<string, [ErrorKind, string, str
 }
 export const createFleetEventRefusal = (outcome: string) =>
   new DomainError(...CREATE_FLEET_EVENT_REFUSALS[outcome])
+
+export class FleetUnitNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Fleet unit not found')
+  }
+}
+export const CREATE_FLEET_UNIT_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: IDEMPOTENCY,
+  duplicate_plate: ['conflict', 'DUPLICATE_PLATE', 'A fleet unit with this plate already exists'],
+  invalid_team: ['invalid', 'INVALID_TEAM', 'Choose a team that exists'],
+  invalid_driver: ['invalid', 'INVALID_DRIVER', 'The driver must be active staff'],
+}
+export const createFleetUnitRefusal = (outcome: string) =>
+  new DomainError(...CREATE_FLEET_UNIT_REFUSALS[outcome])
