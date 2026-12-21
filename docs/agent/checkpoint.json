@@ -1,16 +1,16 @@
 {
-  "task": "06.09",
+  "task": "06.10",
   "status": "tested",
-  "done": "team-members: get_team_members, post_team_members, get_team_members_id; verify x3 green (19/8/118)",
-  "next": "06.10 teams (get_teams, post_teams, get_teams_id, post_teams_id_availability, post_teams_id_district, post_teams_id_members)",
+  "done": "teams: get_teams, post_teams, get_teams_id, post_teams_id_availability, post_teams_id_district, post_teams_id_members; verify x3 green (19/8/119); module 07 dispatch complete",
+  "next": "06.11 custodies (module 08 custody: get_custodies, get_custodies_id, post_custodies_id_handovers)",
   "files": [
-    "src/modules/dispatch/application/services/team-member.service.ts",
-    "src/modules/dispatch/infrastructure/persistence/team-member.repository.ts",
-    "src/modules/dispatch/presentation/controllers/team-members.controller.ts",
-    "tests/dispatch-team-members.e2e.test.cjs"
+    "src/modules/dispatch/application/services/team.service.ts",
+    "src/modules/dispatch/infrastructure/persistence/team.repository.ts",
+    "src/modules/dispatch/presentation/controllers/teams.controller.ts",
+    "tests/dispatch-teams.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T12:19:16.452Z",
-  "base": "5bf34d2"
+  "at": "2026-12-21T12:52:22.230Z",
+  "base": "3cf8509"
 }

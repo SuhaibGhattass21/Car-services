@@ -201,3 +201,36 @@ export const CREATE_TEAM_MEMBER_REFUSALS: Record<string, [ErrorKind, string, str
 }
 export const createTeamMemberRefusal = (outcome: string) =>
   new DomainError(...CREATE_TEAM_MEMBER_REFUSALS[outcome])
+
+export class TeamNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Team not found')
+  }
+}
+export const TEAM_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: IDEMPOTENCY,
+  not_found: ['not_found', 'NOT_FOUND', 'Team not found'],
+  stale: ['stale', 'STALE_VERSION', 'The team changed since you read it'],
+  invalid_district: ['invalid', 'INVALID_DISTRICT', 'Choose an active district that exists'],
+  duplicate_name: ['conflict', 'DUPLICATE_NAME', 'This district already has a team with that name'],
+  unchanged: ['conflict', 'UNCHANGED', 'The team is already like that'],
+  live_dispatch: [
+    'conflict',
+    'LIVE_DISPATCH',
+    'The team has a live dispatch. Account for the outstanding work first',
+  ],
+  invalid_start: ['invalid', 'INVALID_START', 'The change must take effect now or earlier'],
+  district_inactive: ['conflict', 'DISTRICT_INACTIVE', "The team's district is not active"],
+  invalid_staff: ['invalid', 'INVALID_STAFF', 'The member must be active staff'],
+  overlaps: [
+    'conflict',
+    'MEMBERSHIP_OVERLAPS',
+    'This person is already a member of the team for part of that period',
+  ],
+  schedule_conflict: [
+    'conflict',
+    'SCHEDULE_CONFLICT',
+    'This person is already on another team for part of that period',
+  ],
+}
+export const teamRefusal = (outcome: string) => new DomainError(...TEAM_REFUSALS[outcome])

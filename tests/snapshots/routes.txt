@@ -117,6 +117,8 @@ GET /api/v1/tasks
 GET /api/v1/tasks/:id
 GET /api/v1/team-members
 GET /api/v1/team-members/:id
+GET /api/v1/teams
+GET /api/v1/teams/:id
 GET /api/v1/templates
 GET /api/v1/templates/:id
 GET /api/v1/templates/:id/fields
@@ -246,6 +248,10 @@ POST /api/v1/tasks/:id/reassign
 POST /api/v1/tasks/:id/route
 POST /api/v1/tasks/:id/submit
 POST /api/v1/team-members
+POST /api/v1/teams
+POST /api/v1/teams/:id/availability
+POST /api/v1/teams/:id/district
+POST /api/v1/teams/:id/members
 POST /api/v1/templates
 POST /api/v1/templates/:id/publish
 POST /api/v1/templates/:id/retire
