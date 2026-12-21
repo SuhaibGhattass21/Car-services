@@ -26,3 +26,6 @@ export function requestItemFiltersOf(q: Record<string, unknown>): RequestItemFil
 export const requestItemListing = (f: RequestItemFilters) =>
   'request-items:' + JSON.stringify(KEYS.map((k) => f[k]))
 export const REQUEST_ITEM_FILTERS: string[] = [...KEYS]
+
+/** Cursors of one request's item listing are bound to that request. */
+export const itemsOfRequestListing = (request: string) => 'request-items-of:' + request

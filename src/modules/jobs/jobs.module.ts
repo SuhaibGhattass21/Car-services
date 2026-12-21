@@ -39,6 +39,9 @@ import { RequestConversionRepository } from './infrastructure/persistence/reques
 import { RequestDecideController } from './presentation/controllers/request-decide.controller'
 import { RequestDecideService } from './application/services/decide-request.service'
 import { RequestDecideRepository } from './infrastructure/persistence/request-decide.repository'
+import { RequestItemListController } from './presentation/controllers/request-item-list.controller'
+import { ItemsOfRequestService } from './application/services/items-of-request.service'
+import { ItemsOfRequestRepository } from './infrastructure/persistence/items-of-request.repository'
 import { RequestCancelController } from './presentation/controllers/request-cancel.controller'
 import { RequestCancelService } from './application/services/cancel-request.service'
 import { RequestCancelRepository } from './infrastructure/persistence/request-cancel.repository'
@@ -114,6 +117,7 @@ import { RequestAppointmentRecorderRepository } from './infrastructure/persisten
     RequestAppointmentController,
     RequestAppointmentsController,
     RequestCancelController,
+    RequestItemListController,
     RequestDecideController,
     RequestConversionController,
     RequestConfirmController,
@@ -276,6 +280,12 @@ import { RequestAppointmentRecorderRepository } from './infrastructure/persisten
       inject: [Connections, AUTHORIZER],
       useFactory: (c: Connections, a: Authorizer) =>
         new RequestDecideService(new RequestDecideRepository(c.db), a),
+    },
+    {
+      provide: ItemsOfRequestService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new ItemsOfRequestService(new ItemsOfRequestRepository(c.db), a),
     },
   ],
 })

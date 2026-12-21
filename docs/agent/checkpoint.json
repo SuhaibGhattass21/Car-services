@@ -1,15 +1,15 @@
 {
-  "task": "05.29",
+  "task": "05.30",
   "status": "tested",
-  "done": "get_requests_id: staff read one request in reach, with ETag; agrees with the list",
-  "next": "Start 05.30 requests-items (get_requests_id_items)",
+  "done": "get_requests_id_items: owner, representative with current authorization, and staff in reach list a request's items; paged, cursor bound to the request",
+  "next": "Start 05.31 requests-offer (get_requests_id_offer)",
   "files": [
-    "tests/jobs-request-detail.e2e.test.cjs",
-    "src/modules/jobs/infrastructure/persistence/request.repository.ts",
+    "tests/jobs-request-items-of.e2e.test.cjs",
+    "src/modules/jobs/infrastructure/persistence/items-of-request.repository.ts",
     "tests/snapshots/routes.txt"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T02:15:31.236Z",
-  "base": "dd0ec14"
+  "at": "2026-12-21T02:59:00.450Z",
+  "base": "5c99967"
 }
