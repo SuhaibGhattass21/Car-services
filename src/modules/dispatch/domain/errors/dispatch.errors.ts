@@ -49,3 +49,36 @@ export const CREATE_DELAY_REFUSALS: Record<string, [ErrorKind, string, string]> 
 }
 /** Typed refusal for a store outcome. */
 export const createDelayRefusal = (outcome: string) => new DomainError(...CREATE_DELAY_REFUSALS[outcome])
+
+export class DispatchNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Dispatch not found')
+  }
+}
+export const DISPATCH_STATUS_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Dispatch not found'],
+  stale: ['stale', 'STALE_VERSION', 'The dispatch changed since you read it'],
+  invalid_transition: [
+    'conflict',
+    'INVALID_TRANSITION',
+    'The dispatch is not in a state where this can happen',
+  ],
+  invalid_capture: [
+    'invalid',
+    'INVALID_CAPTURE',
+    'The time must not be in the future or before the previous step',
+  ],
+  crew_cannot_cancel: [
+    'forbidden',
+    'CREW_CANNOT_CANCEL',
+    'Only Operations can cancel a dispatch. Report a failure instead',
+  ],
+}
+/** Typed refusal for a store outcome. */
+export const dispatchStatusRefusal = (outcome: string) =>
+  new DomainError(...DISPATCH_STATUS_REFUSALS[outcome])

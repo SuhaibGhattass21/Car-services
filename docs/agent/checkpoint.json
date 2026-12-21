@@ -1,17 +1,17 @@
 {
-  "task": "06.02",
+  "task": "06.03",
   "status": "tested",
-  "done": "delays: get_delays, post_delays, get_delays_id in dispatch module; verify x3 green (19/8/111)",
-  "next": "06.03 dispatches (get_dispatches, get_dispatches_id, post_dispatches_id_status)",
+  "done": "dispatches: get_dispatches, get_dispatches_id, post_dispatches_id_status; verify x3 green (19/8/112)",
+  "next": "06.04 districts (get_districts, post_districts, get_districts_id, get_districts_id_eligible)",
   "files": [
-    "src/modules/dispatch/domain/entities/delay.entity.ts",
-    "src/modules/dispatch/application/services/delay.service.ts",
-    "src/modules/dispatch/infrastructure/persistence/delay.repository.ts",
-    "src/modules/dispatch/presentation/controllers/delays.controller.ts",
-    "tests/dispatch-delays.e2e.test.cjs"
+    "src/modules/dispatch/application/services/dispatch-status.service.ts",
+    "src/modules/dispatch/infrastructure/persistence/dispatch-status.repository.ts",
+    "src/modules/dispatch/infrastructure/persistence/dispatch-read.repository.ts",
+    "src/modules/dispatch/presentation/controllers/dispatches.controller.ts",
+    "tests/dispatch-status.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T10:02:20.710Z",
-  "base": "c709a85"
+  "at": "2026-12-21T10:13:56.063Z",
+  "base": "cb9fa56"
 }

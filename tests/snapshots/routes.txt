@@ -28,6 +28,8 @@ GET /api/v1/delegations
 GET /api/v1/delegations/:id
 GET /api/v1/departments
 GET /api/v1/departments/:id
+GET /api/v1/dispatches
+GET /api/v1/dispatches/:id
 GET /api/v1/eligibilities
 GET /api/v1/eligibilities/:id
 GET /api/v1/emergency/:id/questionnaire
@@ -147,6 +149,7 @@ POST /api/v1/customers/:id/deactivate
 POST /api/v1/delays
 POST /api/v1/delegations
 POST /api/v1/departments
+POST /api/v1/dispatches/:id/status
 POST /api/v1/eligibilities
 POST /api/v1/emergency
 POST /api/v1/emergency/:id/contact

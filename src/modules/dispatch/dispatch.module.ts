@@ -5,13 +5,30 @@ import { DispatchCreateService } from './application/services/dispatch-create.se
 import { DispatchCreateRepository } from './infrastructure/persistence/dispatch-create.repository'
 import { DelayService } from './application/services/delay.service'
 import { DelayRepository } from './infrastructure/persistence/delay.repository'
+import { DispatchReadService } from './application/services/dispatch-read.service'
+import { DispatchStatusService } from './application/services/dispatch-status.service'
+import { DispatchReadRepository } from './infrastructure/persistence/dispatch-read.repository'
+import { DispatchStatusRepository } from './infrastructure/persistence/dispatch-status.repository'
+import { DispatchesController } from './presentation/controllers/dispatches.controller'
 import { DelaysController } from './presentation/controllers/delays.controller'
 import { JobDispatchController } from './presentation/controllers/job-dispatch.controller'
 
 /** District dispatch: teams, fleet units and the assignment of a team to a job. Entities: see domain/entities. */
 @Module({
-  controllers: [JobDispatchController, DelaysController],
+  controllers: [JobDispatchController, DelaysController, DispatchesController],
   providers: [
+    {
+      provide: DispatchReadService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new DispatchReadService(new DispatchReadRepository(c.db), a),
+    },
+    {
+      provide: DispatchStatusService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new DispatchStatusService(new DispatchStatusRepository(c.db), a),
+    },
     {
       provide: DelayService,
       inject: [Connections, AUTHORIZER],
