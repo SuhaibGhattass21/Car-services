@@ -1,16 +1,16 @@
 {
-  "task": "06.04",
+  "task": "06.05",
   "status": "tested",
-  "done": "districts: get_districts, post_districts, get_districts_id, get_districts_id_eligible; verify x3 green (19/8/113)",
-  "next": "06.05 field (get_field_assignments, get_field_assignments_id_brief, get_field_assignments_id_work)",
+  "done": "field: get_field_assignments, get_field_assignments_id_brief, get_field_assignments_id_work; verify x3 green (19/8/114)",
+  "next": "06.06 field-reports (get_field_reports, post_field_reports, get_field_reports_id, post_field_reports_id_tow_decision)",
   "files": [
-    "src/modules/dispatch/application/services/district.service.ts",
-    "src/modules/dispatch/infrastructure/persistence/district.repository.ts",
-    "src/modules/dispatch/presentation/controllers/districts.controller.ts",
-    "tests/dispatch-districts.e2e.test.cjs"
+    "src/modules/dispatch/application/services/field.service.ts",
+    "src/modules/dispatch/infrastructure/persistence/field.repository.ts",
+    "src/modules/dispatch/presentation/controllers/field.controller.ts",
+    "tests/dispatch-field.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T10:28:47.396Z",
-  "base": "58a45f1"
+  "at": "2026-12-21T11:24:30.712Z",
+  "base": "e0a0cd0"
 }

@@ -45,6 +45,9 @@ GET /api/v1/fee-components/:id
 GET /api/v1/fee-offers
 GET /api/v1/fee-offers/:id
 GET /api/v1/fee-offers/:id/summary
+GET /api/v1/field/assignments
+GET /api/v1/field/assignments/:id/brief
+GET /api/v1/field/assignments/:id/work
 GET /api/v1/files/:id/access
 GET /api/v1/files/:id/status
 GET /api/v1/grant-rules

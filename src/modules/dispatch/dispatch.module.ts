@@ -13,13 +13,27 @@ import { DispatchesController } from './presentation/controllers/dispatches.cont
 import { DistrictService } from './application/services/district.service'
 import { DistrictRepository } from './infrastructure/persistence/district.repository'
 import { DistrictsController } from './presentation/controllers/districts.controller'
+import { FieldService } from './application/services/field.service'
+import { FieldRepository } from './infrastructure/persistence/field.repository'
+import { FieldController } from './presentation/controllers/field.controller'
 import { DelaysController } from './presentation/controllers/delays.controller'
 import { JobDispatchController } from './presentation/controllers/job-dispatch.controller'
 
 /** District dispatch: teams, fleet units and the assignment of a team to a job. Entities: see domain/entities. */
 @Module({
-  controllers: [JobDispatchController, DelaysController, DispatchesController, DistrictsController],
+  controllers: [
+    JobDispatchController,
+    DelaysController,
+    DispatchesController,
+    DistrictsController,
+    FieldController,
+  ],
   providers: [
+    {
+      provide: FieldService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) => new FieldService(new FieldRepository(c.db), a),
+    },
     {
       provide: DistrictService,
       inject: [Connections, AUTHORIZER],
