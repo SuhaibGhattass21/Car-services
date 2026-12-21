@@ -470,3 +470,9 @@ export class TriageNotFound extends DomainError {
     super('not_found', 'NOT_FOUND', 'Triage not found')
   }
 }
+
+export class WorkOrderNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Work order not found')
+  }
+}
