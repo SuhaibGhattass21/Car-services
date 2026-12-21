@@ -270,9 +270,11 @@ test(
 
       // A request with a job is not cancelled here.
       const withJob = await job({ coordinator: all.id })
-      await q.query(`update request set owner=$2 where id=$1`, [withJob.req, owner.id])
+      await q.query(`update request set owner=$2,state='fees' where id=$1`, [withJob.req, owner.id])
       await refuse(await cancel(withJob.req, body, owner), 409, 'JOB_EXISTS')
-      assert.equal((await stateOf(withJob.req)).state, 'confirmed')
+      assert.equal((await stateOf(withJob.req)).state, 'fees')
+      // A confirmed request is not cancelled here either.
+      await refuse(await cancel(await req(owner.id, 'confirmed'), body, owner), 409, 'REQUEST_CLOSED')
 
       // The owner cancels. A visit that was planned is cancelled with it.
       const ap = randomUUID()
@@ -322,7 +324,7 @@ test(
       )
 
       // Operations: by reach.
-      for (const state of ['review', 'fees', 'confirmed']) {
+      for (const state of ['review', 'fees', 'held']) {
         const x = await req(owner.id, state, { creator: mine.p })
         const r = await cancel(x, { reason: 'Customer asked by phone' }, all)
         assert.equal(r.status, 200, state + JSON.stringify(await r.clone().json()))

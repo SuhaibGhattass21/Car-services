@@ -327,3 +327,29 @@ export const CANCEL_REQUEST_REFUSALS: Record<string, [ErrorKind, string, string]
 /** Typed refusal for a store outcome. */
 export const cancelRequestRefusal = (outcome: string) =>
   new DomainError(...CANCEL_REQUEST_REFUSALS[outcome])
+
+export const CLASSIFY_REQUEST_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Request not found'],
+  stale: ['stale', 'STALE_VERSION', 'The request changed since you read it'],
+  wrong_state: ['conflict', 'INVALID_STATE', 'Only a submitted request can be classified'],
+  invalid_district: ['invalid', 'INVALID_DISTRICT', 'Choose an active district'],
+  invalid_service: ['invalid', 'INVALID_SERVICES', 'Choose services that are offered for this priority'],
+  services_missing: [
+    'invalid',
+    'SERVICES_MISSING',
+    'Include every service already on the request. Services are added, not removed',
+  ],
+  no_reviewer: [
+    'unavailable',
+    'NO_REVIEWER',
+    'No role is set up to review requests. An administrator must grant a role the decide operation',
+  ],
+}
+/** Typed refusal for a store outcome. */
+export const classifyRequestRefusal = (outcome: string) =>
+  new DomainError(...CLASSIFY_REQUEST_REFUSALS[outcome])

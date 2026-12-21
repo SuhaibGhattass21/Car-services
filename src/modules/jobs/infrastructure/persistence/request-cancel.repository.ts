@@ -19,7 +19,8 @@ const REACH = `(CASE WHEN $5::boolean THEN r.owner=(select id from customer wher
  where r.id IN (t.request,j.request,jw.request)
  AND (($2::boolean AND t.department=(select department from staff where actor=$4))
   OR ($3::boolean AND t.owner=(select id from staff where actor=$4))))) END)`
-const OPEN = ['submitted', 'review', 'fees', 'held', 'confirmed']
+// transitions.tsv allows cancelling from these. A confirmed request has a job, which is terminated.
+const OPEN = ['submitted', 'review', 'fees', 'held']
 
 export class RequestCancelRepository implements RequestCancelPort {
   constructor(private readonly db: DataSource) {}

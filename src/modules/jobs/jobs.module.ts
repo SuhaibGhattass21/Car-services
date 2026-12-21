@@ -27,6 +27,9 @@ import { JobsController } from './presentation/controllers/jobs.controller'
 import { MyJobsController } from './presentation/controllers/my-jobs.controller'
 import { MyRequestsController } from './presentation/controllers/my-requests.controller'
 import { RequestAppointmentController } from './presentation/controllers/request-appointment.controller'
+import { RequestClassifyController } from './presentation/controllers/request-classify.controller'
+import { RequestClassifyService } from './application/services/classify-request.service'
+import { RequestClassifyRepository } from './infrastructure/persistence/request-classify.repository'
 import { RequestCancelController } from './presentation/controllers/request-cancel.controller'
 import { RequestCancelService } from './application/services/cancel-request.service'
 import { RequestCancelRepository } from './infrastructure/persistence/request-cancel.repository'
@@ -102,6 +105,7 @@ import { RequestAppointmentRecorderRepository } from './infrastructure/persisten
     RequestAppointmentController,
     RequestAppointmentsController,
     RequestCancelController,
+    RequestClassifyController,
     RequestItemsController,
     RequestsController,
   ],
@@ -236,6 +240,12 @@ import { RequestAppointmentRecorderRepository } from './infrastructure/persisten
       inject: [Connections, AUTHORIZER],
       useFactory: (c: Connections, a: Authorizer) =>
         new RequestCancelService(new RequestCancelRepository(c.db), a),
+    },
+    {
+      provide: RequestClassifyService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new RequestClassifyService(new RequestClassifyRepository(c.db), a),
     },
   ],
 })
