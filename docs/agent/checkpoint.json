@@ -1,14 +1,15 @@
 {
-  "task": "07.04",
+  "task": "07.05",
   "status": "tested",
-  "done": "get_partners_availability built and verified",
-  "next": "07.05 workshop providers",
+  "done": "providers directory and commercial read done",
+  "next": "07.06",
   "files": [
-    "src/modules/workshop/presentation/controllers/partners.controller.ts",
-    "tests/workshop-partners.e2e.test.cjs"
+    "src/modules/workshop/workshop.module.ts",
+    "src/modules/workshop/presentation/controllers/providers.controller.ts",
+    "tests/workshop-providers.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T22:42:14.757Z",
-  "base": "f4fdc30"
+  "at": "2026-12-21T23:07:59.994Z",
+  "base": "2f47b79"
 }

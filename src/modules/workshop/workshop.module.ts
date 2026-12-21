@@ -10,6 +10,9 @@ import { JobSourcingController } from './presentation/controllers/job-sourcing.c
 import { PartnerService } from './application/services/partner.service'
 import { PartnerRepository } from './infrastructure/persistence/partner.repository'
 import { PartnersController } from './presentation/controllers/partners.controller'
+import { ProviderService } from './application/services/provider.service'
+import { ProviderRepository } from './infrastructure/persistence/provider.repository'
+import { ProvidersController } from './presentation/controllers/providers.controller'
 import { DiagnosisActionsService } from './application/services/diagnosis-actions.service'
 import { DiagnosisReadService } from './application/services/diagnosis-read.service'
 import { DiagnosisReadRepository } from './infrastructure/persistence/diagnosis-read.repository'
@@ -23,8 +26,15 @@ import { DiagnosesController } from './presentation/controllers/diagnoses.contro
     CompatibilitiesController,
     JobSourcingController,
     PartnersController,
+    ProvidersController,
   ],
   providers: [
+    {
+      provide: ProviderService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new ProviderService(new ProviderRepository(c.db), a),
+    },
     {
       provide: PartnerService,
       inject: [Connections, AUTHORIZER],

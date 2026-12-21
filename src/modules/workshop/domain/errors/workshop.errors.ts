@@ -80,3 +80,18 @@ export class JobNotFound extends DomainError {
     super('not_found', 'NOT_FOUND', 'Job not found')
   }
 }
+
+export class ProviderNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Provider not found')
+  }
+}
+export const CREATE_PROVIDER_REFUSALS: Table = {
+  conflict: COMMON.conflict,
+  invalid_contract: ['invalid', 'INVALID_CONTRACT', 'The contract must be a clean file you uploaded'],
+  provider_exists: [
+    'conflict',
+    'PROVIDER_EXISTS',
+    'A provider of this kind with this name and phone is already in the directory',
+  ],
+}
