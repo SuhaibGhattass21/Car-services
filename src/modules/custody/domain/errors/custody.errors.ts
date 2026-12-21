@@ -204,3 +204,9 @@ export const TRANSITION_LEG_REFUSALS: Record<string, [ErrorKind, string, string]
 export const createLegRefusal = (outcome: string) => new DomainError(...CREATE_LEG_REFUSALS[outcome])
 export const transitionLegRefusal = (outcome: string) =>
   new DomainError(...TRANSITION_LEG_REFUSALS[outcome])
+
+export class SignatureNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Signature not found')
+  }
+}

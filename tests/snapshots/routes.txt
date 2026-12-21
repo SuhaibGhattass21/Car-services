@@ -119,6 +119,8 @@ GET /api/v1/services
 GET /api/v1/services/:id
 GET /api/v1/shifts
 GET /api/v1/shifts/:id
+GET /api/v1/signatures
+GET /api/v1/signatures/:id
 GET /api/v1/staff
 GET /api/v1/staff-roles
 GET /api/v1/staff-roles/:id

@@ -1,14 +1,14 @@
 {
-  "task": "06.18",
+  "task": "06.19",
   "status": "tested",
-  "done": "legs list, read, plan, transition built and verified",
-  "next": "06.19 signatures get_signatures, get_signatures_id",
+  "done": "get_signatures and get_signatures_id built and verified",
+  "next": "06.20 track-sources post_track_sources_id_authorize",
   "files": [
-    "src/modules/custody/presentation/controllers/legs.controller.ts",
-    "tests/custody-legs.e2e.test.cjs"
+    "src/modules/custody/presentation/controllers/signatures.controller.ts",
+    "tests/custody-signatures.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T19:51:46.034Z",
-  "base": "7c1d687"
+  "at": "2026-12-21T20:15:57.968Z",
+  "base": "bbd87d1"
 }
