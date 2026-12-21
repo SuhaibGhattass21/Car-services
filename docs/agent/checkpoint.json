@@ -1,15 +1,15 @@
 {
-  "task": "05.33",
+  "task": "05.34",
   "status": "tested",
-  "done": "post_requests_id_payment_proof: guest with request capability reports the accepted deposit; pending InstaPay payment and Finance review task queued",
-  "next": "Start 05.34 requests-status",
+  "done": "get_requests_id_status: customer owner or capability-holding guest reads id, ref, state and current offer id",
+  "next": "Start 05.35 requests-triage",
   "files": [
-    "tests/jobs-request-payment-proof.e2e.test.cjs",
-    "src/modules/jobs/infrastructure/persistence/payment-proof.repository.ts",
+    "tests/jobs-request-status.e2e.test.cjs",
+    "src/modules/jobs/infrastructure/persistence/request-status.repository.ts",
     "tests/snapshots/routes.txt"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T07:56:27.179Z",
-  "base": "af0eafb"
+  "at": "2026-12-21T08:19:18.890Z",
+  "base": "09e0faf"
 }

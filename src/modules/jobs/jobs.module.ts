@@ -42,6 +42,9 @@ import { OfferCreateRepository } from './infrastructure/persistence/offer-create
 import { PaymentProofController } from './presentation/controllers/payment-proof.controller'
 import { PaymentProofService } from './application/services/payment-proof.service'
 import { PaymentProofRepository } from './infrastructure/persistence/payment-proof.repository'
+import { RequestStatusController } from './presentation/controllers/request-status.controller'
+import { RequestStatusService } from './application/services/request-status.service'
+import { RequestStatusRepository } from './infrastructure/persistence/request-status.repository'
 import { RequestDecideController } from './presentation/controllers/request-decide.controller'
 import { RequestDecideService } from './application/services/decide-request.service'
 import { RequestDecideRepository } from './infrastructure/persistence/request-decide.repository'
@@ -129,6 +132,7 @@ import { RequestAppointmentRecorderRepository } from './infrastructure/persisten
     RequestOfferController,
     RequestItemListController,
     RequestDecideController,
+    RequestStatusController,
     PaymentProofController,
     OfferCreateController,
     RequestConversionController,
@@ -298,6 +302,12 @@ import { RequestAppointmentRecorderRepository } from './infrastructure/persisten
       inject: [Connections, CAPABILITIES],
       useFactory: (c: Connections, caps: Capabilities) =>
         new PaymentProofService(new PaymentProofRepository(c.db), caps),
+    },
+    {
+      provide: RequestStatusService,
+      inject: [Connections, CAPABILITIES],
+      useFactory: (c: Connections, caps: Capabilities) =>
+        new RequestStatusService(new RequestStatusRepository(c.db), caps),
     },
     {
       provide: RequestDecideService,
