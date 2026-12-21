@@ -27,6 +27,9 @@ import { JobsController } from './presentation/controllers/jobs.controller'
 import { MyJobsController } from './presentation/controllers/my-jobs.controller'
 import { MyRequestsController } from './presentation/controllers/my-requests.controller'
 import { RequestAppointmentController } from './presentation/controllers/request-appointment.controller'
+import { RequestCancelController } from './presentation/controllers/request-cancel.controller'
+import { RequestCancelService } from './application/services/cancel-request.service'
+import { RequestCancelRepository } from './infrastructure/persistence/request-cancel.repository'
 import { RequestAppointmentsController } from './presentation/controllers/request-appointments.controller'
 import { RequestItemsController } from './presentation/controllers/request-items.controller'
 import { RequestsController } from './presentation/controllers/requests.controller'
@@ -98,6 +101,7 @@ import { RequestAppointmentRecorderRepository } from './infrastructure/persisten
     MyRequestsController,
     RequestAppointmentController,
     RequestAppointmentsController,
+    RequestCancelController,
     RequestItemsController,
     RequestsController,
   ],
@@ -226,6 +230,12 @@ import { RequestAppointmentRecorderRepository } from './infrastructure/persisten
       inject: [Connections, AUTHORIZER],
       useFactory: (c: Connections, a: Authorizer) =>
         new RequestAppointmentRecorder(new RequestAppointmentRecorderRepository(c.db), a),
+    },
+    {
+      provide: RequestCancelService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new RequestCancelService(new RequestCancelRepository(c.db), a),
     },
   ],
 })

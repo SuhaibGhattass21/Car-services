@@ -106,7 +106,7 @@ R1.08	--	identity	restructure-identity-workforce-and-roles	-	tested	tests/entiti
 R2.01	--	restructure	database-audit-and-proposal	-	tested	docs/evidence/database-audit.md
 R2.02	--	restructure	composition-root-and-module-flow-docs	-	tested	tests/composition.unit.test.cjs
 R2.99	--	gate	Restructure accepted	-	planned	-
-05.24	05	jobs	requests-cancel	post_requests_id_cancel	planned	-
+05.24	05	jobs	requests-cancel	post_requests_id_cancel	tested	tests/jobs-request-cancel.e2e.test.cjs
 05.25	05	jobs	requests-classify	post_requests_id_classify	planned	-
 05.26	05	jobs	requests-confirm	post_requests_id_confirm	planned	-
 05.27	05	jobs	requests-conversion	get_requests_id_conversion	planned	-

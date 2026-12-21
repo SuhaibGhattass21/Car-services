@@ -308,3 +308,22 @@ export class RequestItemNotFound extends DomainError {
     super('not_found', 'NOT_FOUND', 'Request item not found')
   }
 }
+
+export const CANCEL_REQUEST_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Request not found'],
+  stale: ['stale', 'STALE_VERSION', 'The request changed since you read it'],
+  request_closed: ['conflict', 'REQUEST_CLOSED', 'The request is no longer open'],
+  job_exists: [
+    'conflict',
+    'JOB_EXISTS',
+    'This request already has a job. Operations terminates the job instead',
+  ],
+}
+/** Typed refusal for a store outcome. */
+export const cancelRequestRefusal = (outcome: string) =>
+  new DomainError(...CANCEL_REQUEST_REFUSALS[outcome])

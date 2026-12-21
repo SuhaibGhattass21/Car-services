@@ -1,17 +1,15 @@
 {
-  "task": "R2.02",
+  "task": "05.24",
   "status": "tested",
-  "done": "Composition root split into app.module.ts, runtime.module.ts and a thin main.ts; module-flow.md written; composition unit test added",
-  "next": "Start R2.99 gate: needs a real reviewer decision",
+  "done": "post_requests_id_cancel: owner or Operations cancels an open request with no job; appointments cancelled; audit with reason",
+  "next": "Start 05.25 requests-classify (post_requests_id_classify)",
   "files": [
-    "tests/composition.unit.test.cjs",
-    "docs/implementation/module-flow.md",
-    "src/app.module.ts",
-    "src/runtime.module.ts",
-    "src/main.ts"
+    "tests/jobs-request-cancel.e2e.test.cjs",
+    "src/modules/jobs/infrastructure/persistence/request-cancel.repository.ts",
+    "tests/snapshots/routes.txt"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T01:01:39.841Z",
-  "base": "75d79aa"
+  "at": "2026-12-21T01:11:18.739Z",
+  "base": "b189801"
 }
