@@ -145,7 +145,7 @@ R2.99	--	gate	Restructure accepted	-	planned	-
 06.20	08	custody	track-sources	post_track_sources_id_authorize	tested	tests/custody-track-sources.e2e.test.cjs
 06.21	08	custody	tracking	get_tracking post_tracking get_tracking_id post_tracking_id_end get_tracking_id_positions post_tracking_id_positions	tested	tests/custody-tracking.e2e.test.cjs
 06.99	--	gate	Field and custody	-	planned	-
-07.01	09	workshop	diagnoses	get_diagnoses post_diagnoses get_diagnoses_id get_diagnoses_id_cost post_diagnoses_id_decide post_diagnoses_id_revise post_diagnoses_id_submit get_diagnoses_id_technical_review	planned	-
+07.01	09	workshop	diagnoses	get_diagnoses post_diagnoses get_diagnoses_id get_diagnoses_id_cost post_diagnoses_id_decide post_diagnoses_id_revise post_diagnoses_id_submit get_diagnoses_id_technical_review	tested	tests/workshop-diagnoses.e2e.test.cjs
 07.02	09	workshop	compatibilities	get_compatibilities post_compatibilities get_compatibilities_id	planned	-
 07.03	09	workshop	jobs-sourcing	get_jobs_id_sourcing	planned	-
 07.04	09	workshop	partners	get_partners_availability	planned	-

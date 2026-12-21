@@ -171,13 +171,14 @@ test('shifts: scheduling, cancelling and checking in', { timeout: 90000 }, async
     assert.equal((await checkIn(base, boss)).status, 403, 'a manager grant is not a check-in grant')
     assert.equal((await checkIn(base, hr)).status, 403)
 
-    // Input is strict.
+    // Input is strict. The equal pair must be the same instant, so it is read from the clock once.
+    const same = at(5)
     for (const bad of [
       {},
       mk({ extra: 1 }),
       mk({ staff: 'x' }),
       mk({ starts: 'soon' }),
-      mk({ starts: at(5), ends: at(5) }),
+      mk({ starts: same, ends: same }),
       mk({ starts: at(6), ends: at(5) }),
       mk({ starts: at(1), ends: at(26) }),
     ])

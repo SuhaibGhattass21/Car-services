@@ -30,6 +30,10 @@ GET /api/v1/delegations
 GET /api/v1/delegations/:id
 GET /api/v1/departments
 GET /api/v1/departments/:id
+GET /api/v1/diagnoses
+GET /api/v1/diagnoses/:id
+GET /api/v1/diagnoses/:id/cost
+GET /api/v1/diagnoses/:id/technical-review
 GET /api/v1/dispatches
 GET /api/v1/dispatches/:id
 GET /api/v1/districts
@@ -183,6 +187,10 @@ POST /api/v1/customers/:id/deactivate
 POST /api/v1/delays
 POST /api/v1/delegations
 POST /api/v1/departments
+POST /api/v1/diagnoses
+POST /api/v1/diagnoses/:id/decide
+POST /api/v1/diagnoses/:id/revise
+POST /api/v1/diagnoses/:id/submit
 POST /api/v1/dispatches/:id/status
 POST /api/v1/districts
 POST /api/v1/eligibilities

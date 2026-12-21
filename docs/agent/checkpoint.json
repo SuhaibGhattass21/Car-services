@@ -1,14 +1,15 @@
 {
-  "task": "06.21",
+  "task": "07.01",
   "status": "tested",
-  "done": "tracking list, bind, read, end, positions built and verified",
-  "next": "07.01 workshop diagnoses (module 09 next)",
+  "done": "diagnoses (8 routes) and workshop module built and verified",
+  "next": "07.02 workshop compatibilities",
   "files": [
-    "src/modules/custody/presentation/controllers/tracking.controller.ts",
-    "tests/custody-tracking.e2e.test.cjs"
+    "src/modules/workshop/workshop.module.ts",
+    "src/modules/workshop/presentation/controllers/diagnoses.controller.ts",
+    "tests/workshop-diagnoses.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T21:08:37.074Z",
-  "base": "929a31a"
+  "at": "2026-12-21T21:38:28.250Z",
+  "base": "7d152ee"
 }
