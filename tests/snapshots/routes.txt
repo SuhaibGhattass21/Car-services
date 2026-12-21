@@ -136,6 +136,9 @@ GET /api/v1/teams/:id
 GET /api/v1/templates
 GET /api/v1/templates/:id
 GET /api/v1/templates/:id/fields
+GET /api/v1/tracking
+GET /api/v1/tracking/:id
+GET /api/v1/tracking/:id/positions
 GET /api/v1/trainings
 GET /api/v1/trainings/:id
 GET /api/v1/transitions
@@ -277,6 +280,9 @@ POST /api/v1/templates
 POST /api/v1/templates/:id/publish
 POST /api/v1/templates/:id/retire
 POST /api/v1/track-sources/:id/authorize
+POST /api/v1/tracking
+POST /api/v1/tracking/:id/end
+POST /api/v1/tracking/:id/positions
 POST /api/v1/trainings
 POST /api/v1/trainings/:id/complete
 POST /api/v1/trainings/:id/verify

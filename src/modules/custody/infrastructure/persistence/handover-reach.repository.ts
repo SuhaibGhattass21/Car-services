@@ -33,3 +33,5 @@ export const PACKET_COLS = `h.id,h.version,h.custody,h.job,h.kind,h.from_party,h
  ${T('h', 'captured')} captured,${T('h', 'pin_at')} pin_at`
 /** A leg is reached through its job. Same parameters as the job reach. */
 export const LEG_REACH = `exists(select 1 from job j where j.id=l.job AND ${JOB_REACH})`
+/** A tracking is reached whole by organization scope, otherwise through the job it serves. */
+export const TRACKING_REACH = `(t.job IS NOT NULL AND exists(select 1 from job j where j.id=t.job AND ${JOB_REACH}))`

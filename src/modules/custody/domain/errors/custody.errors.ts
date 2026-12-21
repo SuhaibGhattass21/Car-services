@@ -227,3 +227,55 @@ export const TRACK_AUTHORITY_REFUSALS: Record<string, [ErrorKind, string, string
 }
 export const trackAuthorityRefusal = (outcome: string) =>
   new DomainError(...TRACK_AUTHORITY_REFUSALS[outcome])
+
+export class TrackingNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Tracking not found')
+  }
+}
+const TRACKING_COMMON: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Tracking not found'],
+}
+export const CREATE_TRACKING_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  ...TRACKING_COMMON,
+  not_found: ['not_found', 'NOT_FOUND', 'Job, vehicle, unit or authority not found'],
+  invalid_authority: [
+    'invalid',
+    'INVALID_AUTHORITY',
+    'The authority must be live and approve this device for this vehicle or unit',
+  ],
+  invalid_association: [
+    'invalid',
+    'INVALID_ASSOCIATION',
+    'The vehicle must be the one on this open job',
+  ],
+  tracking_exists: ['conflict', 'TRACKING_EXISTS', 'This authority already has a live tracking'],
+}
+export const END_TRACKING_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  ...TRACKING_COMMON,
+  stale: ['stale', 'STALE_VERSION', 'The tracking changed since you read it'],
+  already_ended: ['conflict', 'TRACKING_ENDED', 'The tracking has already ended'],
+}
+export const POSITIONS_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  ...TRACKING_COMMON,
+  device_not_bound: [
+    'forbidden',
+    'DEVICE_NOT_BOUND',
+    'This session is not on the device the tracking is bound to',
+  ],
+  already_ended: ['conflict', 'TRACKING_ENDED', 'The tracking has ended and takes no more readings'],
+  authority_ended: ['conflict', 'AUTHORITY_ENDED', 'The tracking authority is no longer live'],
+  invalid_point: [
+    'invalid',
+    'INVALID_POINT',
+    'A reading cannot be from before the tracking began or from the future',
+  ],
+}
+export const createTrackingRefusal = (o: string) => new DomainError(...CREATE_TRACKING_REFUSALS[o])
+export const endTrackingRefusal = (o: string) => new DomainError(...END_TRACKING_REFUSALS[o])
+export const positionsRefusal = (o: string) => new DomainError(...POSITIONS_REFUSALS[o])

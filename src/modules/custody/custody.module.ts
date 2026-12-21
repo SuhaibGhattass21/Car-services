@@ -37,6 +37,11 @@ import { SignaturesController } from './presentation/controllers/signatures.cont
 import { TrackAuthorityService } from './application/services/track-authority.service'
 import { TrackAuthorityRepository } from './infrastructure/persistence/track-authority.repository'
 import { TrackSourcesController } from './presentation/controllers/track-sources.controller'
+import { TrackingActionsService } from './application/services/tracking-actions.service'
+import { TrackingReadService } from './application/services/tracking-read.service'
+import { TrackingReadRepository } from './infrastructure/persistence/tracking-read.repository'
+import { TrackingWriteRepository } from './infrastructure/persistence/tracking-write.repository'
+import { TrackingController } from './presentation/controllers/tracking.controller'
 import { CustodiesController } from './presentation/controllers/custodies.controller'
 
 /** Possession of a customer's vehicle: custody chains and the handovers that move it. Entities: see domain/entities. */
@@ -52,6 +57,7 @@ import { CustodiesController } from './presentation/controllers/custodies.contro
     LegsController,
     SignaturesController,
     TrackSourcesController,
+    TrackingController,
   ],
   providers: [
     {
@@ -105,6 +111,18 @@ import { CustodiesController } from './presentation/controllers/custodies.contro
       inject: [Connections, AUTHORIZER],
       useFactory: (c: Connections, a: Authorizer) =>
         new TrackAuthorityService(new TrackAuthorityRepository(c.db), a),
+    },
+    {
+      provide: TrackingReadService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new TrackingReadService(new TrackingReadRepository(c.db), a),
+    },
+    {
+      provide: TrackingActionsService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new TrackingActionsService(new TrackingWriteRepository(c.db), a),
     },
     {
       provide: FleetMapService,
