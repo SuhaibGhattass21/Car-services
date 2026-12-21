@@ -210,3 +210,20 @@ export class SignatureNotFound extends DomainError {
     super('not_found', 'NOT_FOUND', 'Signature not found')
   }
 }
+
+export const TRACK_AUTHORITY_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Vehicle or fleet unit not found'],
+  not_staff: ['forbidden', 'ROLE_DENIED', 'Only a staff member can approve tracking'],
+  authority_exists: [
+    'conflict',
+    'AUTHORITY_EXISTS',
+    'This device is already approved for tracking this vehicle or unit',
+  ],
+}
+export const trackAuthorityRefusal = (outcome: string) =>
+  new DomainError(...TRACK_AUTHORITY_REFUSALS[outcome])

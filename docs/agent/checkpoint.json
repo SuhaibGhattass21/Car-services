@@ -1,14 +1,14 @@
 {
-  "task": "06.19",
+  "task": "06.20",
   "status": "tested",
-  "done": "get_signatures and get_signatures_id built and verified",
-  "next": "06.20 track-sources post_track_sources_id_authorize",
+  "done": "post_track_sources_id_authorize built and verified",
+  "next": "06.21 tracking get/post tracking, id, end, positions",
   "files": [
-    "src/modules/custody/presentation/controllers/signatures.controller.ts",
-    "tests/custody-signatures.e2e.test.cjs"
+    "src/modules/custody/presentation/controllers/track-sources.controller.ts",
+    "tests/custody-track-sources.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T20:15:57.968Z",
-  "base": "bbd87d1"
+  "at": "2026-12-21T20:28:42.219Z",
+  "base": "7de31ae"
 }

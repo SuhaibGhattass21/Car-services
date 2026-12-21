@@ -276,6 +276,7 @@ POST /api/v1/teams/:id/members
 POST /api/v1/templates
 POST /api/v1/templates/:id/publish
 POST /api/v1/templates/:id/retire
+POST /api/v1/track-sources/:id/authorize
 POST /api/v1/trainings
 POST /api/v1/trainings/:id/complete
 POST /api/v1/trainings/:id/verify

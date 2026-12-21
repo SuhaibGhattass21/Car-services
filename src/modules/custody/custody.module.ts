@@ -34,6 +34,9 @@ import { LegsController } from './presentation/controllers/legs.controller'
 import { SignatureReadService } from './application/services/signature-read.service'
 import { SignatureReadRepository } from './infrastructure/persistence/signature-read.repository'
 import { SignaturesController } from './presentation/controllers/signatures.controller'
+import { TrackAuthorityService } from './application/services/track-authority.service'
+import { TrackAuthorityRepository } from './infrastructure/persistence/track-authority.repository'
+import { TrackSourcesController } from './presentation/controllers/track-sources.controller'
 import { CustodiesController } from './presentation/controllers/custodies.controller'
 
 /** Possession of a customer's vehicle: custody chains and the handovers that move it. Entities: see domain/entities. */
@@ -48,6 +51,7 @@ import { CustodiesController } from './presentation/controllers/custodies.contro
     JobLocationController,
     LegsController,
     SignaturesController,
+    TrackSourcesController,
   ],
   providers: [
     {
@@ -95,6 +99,12 @@ import { CustodiesController } from './presentation/controllers/custodies.contro
       inject: [Connections, AUTHORIZER],
       useFactory: (c: Connections, a: Authorizer) =>
         new SignatureReadService(new SignatureReadRepository(c.db), a),
+    },
+    {
+      provide: TrackAuthorityService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new TrackAuthorityService(new TrackAuthorityRepository(c.db), a),
     },
     {
       provide: FleetMapService,
