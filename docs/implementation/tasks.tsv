@@ -103,7 +103,7 @@ R1.05	--	customers	restructure-customers	-	tested	tests/entities.integration.tes
 R1.06	--	jobs	restructure-jobs	-	tested	tests/entities.integration.test.cjs
 R1.07	--	identity	restructure-identity-auth-and-sessions	-	tested	tests/entities.integration.test.cjs
 R1.08	--	identity	restructure-identity-workforce-and-roles	-	tested	tests/entities.integration.test.cjs
-R2.01	--	restructure	database-audit-and-proposal	-	planned	-
+R2.01	--	restructure	database-audit-and-proposal	-	tested	docs/evidence/database-audit.md
 R2.02	--	restructure	composition-root-and-module-flow-docs	-	planned	-
 R2.99	--	gate	Restructure accepted	-	planned	-
 05.24	05	jobs	requests-cancel	post_requests_id_cancel	planned	-

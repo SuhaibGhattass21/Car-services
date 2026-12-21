@@ -1,15 +1,14 @@
 {
-  "task": "R1.08",
+  "task": "R2.01",
   "status": "tested",
-  "done": "Identity workforce, roles and grants restructured; identity.module.ts added; 11 entities; layout check on for identity",
-  "next": "Start R2.01 database-audit-and-proposal (proposal only)",
+  "done": "Database audit written: 107 tables, 274 FKs all indexed and RESTRICT, 11 text columns lack CHECK, no updated_at trigger; proposal only, no migration",
+  "next": "Start R2.02 composition-root-and-module-flow-docs",
   "files": [
-    "tests/entities.integration.test.cjs",
-    "src/modules/identity/identity.module.ts",
+    "docs/evidence/database-audit.md",
     "docs/implementation/restructure.md"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T00:51:20.974Z",
-  "base": "44c5b23"
+  "at": "2026-12-21T00:54:16.862Z",
+  "base": "1489fdd"
 }
