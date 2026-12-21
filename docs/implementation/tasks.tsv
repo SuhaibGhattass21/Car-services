@@ -102,7 +102,7 @@ R1.04	--	catalog	restructure-catalog	-	tested	tests/entities.integration.test.cj
 R1.05	--	customers	restructure-customers	-	tested	tests/entities.integration.test.cjs
 R1.06	--	jobs	restructure-jobs	-	tested	tests/entities.integration.test.cjs
 R1.07	--	identity	restructure-identity-auth-and-sessions	-	tested	tests/entities.integration.test.cjs
-R1.08	--	identity	restructure-identity-workforce-and-roles	-	planned	-
+R1.08	--	identity	restructure-identity-workforce-and-roles	-	tested	tests/entities.integration.test.cjs
 R2.01	--	restructure	database-audit-and-proposal	-	planned	-
 R2.02	--	restructure	composition-root-and-module-flow-docs	-	planned	-
 R2.99	--	gate	Restructure accepted	-	planned	-

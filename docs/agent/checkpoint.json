@@ -1,16 +1,15 @@
 {
-  "task": "R1.07",
+  "task": "R1.08",
   "status": "tested",
-  "done": "Identity auth and sessions moved into the layout: 4 entities, enums, typed errors, ports/services/adapters/repositories, auth controller and session middleware; identity.module.ts and wiring deferred to R1.08",
-  "next": "Start R1.08 restructure-identity-workforce-and-roles (creates identity.module.ts and enables the layout check)",
+  "done": "Identity workforce, roles and grants restructured; identity.module.ts added; 11 entities; layout check on for identity",
+  "next": "Start R2.01 database-audit-and-proposal (proposal only)",
   "files": [
     "tests/entities.integration.test.cjs",
-    "tests/session.e2e.test.cjs",
-    "tests/structure.unit.test.cjs",
+    "src/modules/identity/identity.module.ts",
     "docs/implementation/restructure.md"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T00:38:11.469Z",
-  "base": "1533838"
+  "at": "2026-12-21T00:51:20.974Z",
+  "base": "44c5b23"
 }
