@@ -1,15 +1,15 @@
 {
-  "task": "05.30",
+  "task": "05.31",
   "status": "tested",
-  "done": "get_requests_id_items: owner, representative with current authorization, and staff in reach list a request's items; paged, cursor bound to the request",
-  "next": "Start 05.31 requests-offer (get_requests_id_offer)",
+  "done": "get_requests_id_offer: owner reads the newest published fee with all components; drafts and settled terms hidden",
+  "next": "Start 05.32 requests-offers (post_requests_id_offers)",
   "files": [
-    "tests/jobs-request-items-of.e2e.test.cjs",
-    "src/modules/jobs/infrastructure/persistence/items-of-request.repository.ts",
+    "tests/jobs-request-offer.e2e.test.cjs",
+    "src/modules/jobs/infrastructure/persistence/request-offer.repository.ts",
     "tests/snapshots/routes.txt"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T02:59:00.450Z",
-  "base": "5c99967"
+  "at": "2026-12-21T03:11:27.514Z",
+  "base": "6b8f6a2"
 }

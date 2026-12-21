@@ -80,6 +80,7 @@ GET /api/v1/requests/:id
 GET /api/v1/requests/:id/appointment
 GET /api/v1/requests/:id/conversion
 GET /api/v1/requests/:id/items
+GET /api/v1/requests/:id/offer
 GET /api/v1/roles
 GET /api/v1/roles/:id
 GET /api/v1/services
