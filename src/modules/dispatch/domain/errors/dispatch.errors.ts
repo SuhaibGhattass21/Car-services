@@ -82,3 +82,22 @@ export const DISPATCH_STATUS_REFUSALS: Record<string, [ErrorKind, string, string
 /** Typed refusal for a store outcome. */
 export const dispatchStatusRefusal = (outcome: string) =>
   new DomainError(...DISPATCH_STATUS_REFUSALS[outcome])
+
+export class DistrictNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'District not found')
+  }
+}
+export const DISTRICT_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  duplicate_code: ['conflict', 'DUPLICATE_CODE', 'A district with this code already exists'],
+  not_found: ['not_found', 'NOT_FOUND', 'District or job not found'],
+  no_district: ['conflict', 'NO_DISTRICT', 'The request has no district yet. Classify it first'],
+  cross_district: ['invalid', 'CROSS_DISTRICT', 'The job is in a different district'],
+}
+/** Typed refusal for a store outcome. */
+export const districtRefusal = (outcome: string) => new DomainError(...DISTRICT_REFUSALS[outcome])

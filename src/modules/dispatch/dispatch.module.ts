@@ -10,13 +10,22 @@ import { DispatchStatusService } from './application/services/dispatch-status.se
 import { DispatchReadRepository } from './infrastructure/persistence/dispatch-read.repository'
 import { DispatchStatusRepository } from './infrastructure/persistence/dispatch-status.repository'
 import { DispatchesController } from './presentation/controllers/dispatches.controller'
+import { DistrictService } from './application/services/district.service'
+import { DistrictRepository } from './infrastructure/persistence/district.repository'
+import { DistrictsController } from './presentation/controllers/districts.controller'
 import { DelaysController } from './presentation/controllers/delays.controller'
 import { JobDispatchController } from './presentation/controllers/job-dispatch.controller'
 
 /** District dispatch: teams, fleet units and the assignment of a team to a job. Entities: see domain/entities. */
 @Module({
-  controllers: [JobDispatchController, DelaysController, DispatchesController],
+  controllers: [JobDispatchController, DelaysController, DispatchesController, DistrictsController],
   providers: [
+    {
+      provide: DistrictService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new DistrictService(new DistrictRepository(c.db), a),
+    },
     {
       provide: DispatchReadService,
       inject: [Connections, AUTHORIZER],

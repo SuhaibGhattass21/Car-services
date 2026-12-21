@@ -126,7 +126,7 @@ R2.99	--	gate	Restructure accepted	-	planned	-
 06.01	07	dispatch	jobs-dispatch	post_jobs_id_dispatch	tested	tests/dispatch-create.e2e.test.cjs
 06.02	07	dispatch	delays	get_delays post_delays get_delays_id	tested	tests/dispatch-delays.e2e.test.cjs
 06.03	07	dispatch	dispatches	get_dispatches get_dispatches_id post_dispatches_id_status	tested	tests/dispatch-status.e2e.test.cjs
-06.04	07	dispatch	districts	get_districts post_districts get_districts_id get_districts_id_eligible	planned	-
+06.04	07	dispatch	districts	get_districts post_districts get_districts_id get_districts_id_eligible	tested	tests/dispatch-districts.e2e.test.cjs
 06.05	07	dispatch	field	get_field_assignments get_field_assignments_id_brief get_field_assignments_id_work	planned	-
 06.06	07	dispatch	field-reports	get_field_reports post_field_reports get_field_reports_id post_field_reports_id_tow_decision	planned	-
 06.07	07	dispatch	fleet-events	get_fleet_events post_fleet_events get_fleet_events_id	planned	-
