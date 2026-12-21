@@ -109,3 +109,39 @@ export const CREATE_REPAIR_LOG_REFUSALS: Table = {
   invalid_provider: ['invalid', 'INVALID_PROVIDER', 'The provider must be an active provider'],
   invalid_completed: ['invalid', 'INVALID_COMPLETED', 'The completion time cannot be in the future'],
 }
+
+export class ReservationNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Reservation not found')
+  }
+}
+export const CREATE_RESERVATION_REFUSALS: Table = {
+  conflict: COMMON.conflict,
+  not_found: ['not_found', 'NOT_FOUND', 'Work order not found'],
+  work_closed: ['conflict', 'WORK_CLOSED', 'The work order is already completed or cancelled'],
+  invalid_resource: [
+    'invalid',
+    'INVALID_RESOURCE',
+    'The resource must be available and belong to an active internal workshop',
+  ],
+  invalid_window: ['invalid', 'INVALID_WINDOW', 'The booking must end in the future'],
+  resource_busy: ['conflict', 'RESOURCE_BUSY', 'The resource is already booked in this period'],
+}
+const RESERVATION_END: Table = {
+  conflict: COMMON.conflict,
+  not_found: ['not_found', 'NOT_FOUND', 'Reservation not found'],
+  stale: ['stale', 'STALE_VERSION', 'The reservation changed since you read it'],
+  not_booked: ['conflict', 'NOT_BOOKED', 'Only a booked reservation can be ended'],
+}
+export const CANCEL_RESERVATION_REFUSALS: Table = {
+  ...RESERVATION_END,
+  already_started: [
+    'conflict',
+    'ALREADY_STARTED',
+    'The booking has started, so it can only be released',
+  ],
+}
+export const RELEASE_RESERVATION_REFUSALS: Table = {
+  ...RESERVATION_END,
+  not_started: ['conflict', 'NOT_STARTED', 'The booking has not started, so it can only be cancelled'],
+}

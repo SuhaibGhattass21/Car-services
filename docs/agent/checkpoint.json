@@ -1,15 +1,15 @@
 {
-  "task": "07.06",
+  "task": "07.07",
   "status": "tested",
-  "done": "repair logs list, create, read done",
-  "next": "07.07",
+  "done": "reservations list, book, read, cancel, release done",
+  "next": "07.08",
   "files": [
     "src/modules/workshop/workshop.module.ts",
-    "src/modules/workshop/presentation/controllers/repair-logs.controller.ts",
-    "tests/workshop-repair-logs.e2e.test.cjs"
+    "src/modules/workshop/presentation/controllers/reservations.controller.ts",
+    "tests/workshop-reservations.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T23:21:30.220Z",
-  "base": "757f44b"
+  "at": "2026-12-21T23:41:36.169Z",
+  "base": "e2ee803"
 }

@@ -147,6 +147,8 @@ test('the registered entities cover the tables of restructured modules', () => {
     'signature',
     'diagnosis',
     'repair_log',
+    'resource',
+    'reservation',
     'provider',
     'compatibility',
   ])

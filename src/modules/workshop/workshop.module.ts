@@ -16,6 +16,9 @@ import { ProvidersController } from './presentation/controllers/providers.contro
 import { RepairLogService } from './application/services/repair-log.service'
 import { RepairLogRepository } from './infrastructure/persistence/repair-log.repository'
 import { RepairLogsController } from './presentation/controllers/repair-logs.controller'
+import { ReservationService } from './application/services/reservation.service'
+import { ReservationRepository } from './infrastructure/persistence/reservation.repository'
+import { ReservationsController } from './presentation/controllers/reservations.controller'
 import { DiagnosisActionsService } from './application/services/diagnosis-actions.service'
 import { DiagnosisReadService } from './application/services/diagnosis-read.service'
 import { DiagnosisReadRepository } from './infrastructure/persistence/diagnosis-read.repository'
@@ -31,8 +34,15 @@ import { DiagnosesController } from './presentation/controllers/diagnoses.contro
     PartnersController,
     ProvidersController,
     RepairLogsController,
+    ReservationsController,
   ],
   providers: [
+    {
+      provide: ReservationService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new ReservationService(new ReservationRepository(c.db), a),
+    },
     {
       provide: RepairLogService,
       inject: [Connections, AUTHORIZER],
