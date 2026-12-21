@@ -8,6 +8,7 @@ import { CatalogModule } from './modules/catalog/catalog.module'
 import { CustomersModule } from './modules/customers/customers.module'
 import { JobsModule } from './modules/jobs/jobs.module'
 import { DispatchModule } from './modules/dispatch/dispatch.module'
+import { CustodyModule } from './modules/custody/custody.module'
 import { PaymentsModule } from './modules/payments/payments.module'
 import { IdentityModule } from './modules/identity/identity.module'
 
@@ -24,6 +25,7 @@ import { IdentityModule } from './modules/identity/identity.module'
     JobsModule,
     PaymentsModule,
     DispatchModule,
+    CustodyModule,
     IdentityModule,
   ],
 })

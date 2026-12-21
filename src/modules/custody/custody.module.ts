@@ -1,0 +1,28 @@
+import { Module } from '@nestjs/common'
+import { Connections } from '../../platform/connections'
+import { AUTHORIZER, type Authorizer } from '../../shared/authorizer'
+import { CustodyReadService } from './application/services/custody-read.service'
+import { HandoverCreateService } from './application/services/handover-create.service'
+import { CustodyReadRepository } from './infrastructure/persistence/custody-read.repository'
+import { HandoverCreateRepository } from './infrastructure/persistence/handover-create.repository'
+import { CustodiesController } from './presentation/controllers/custodies.controller'
+
+/** Possession of a customer's vehicle: custody chains and the handovers that move it. Entities: see domain/entities. */
+@Module({
+  controllers: [CustodiesController],
+  providers: [
+    {
+      provide: CustodyReadService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new CustodyReadService(new CustodyReadRepository(c.db), a),
+    },
+    {
+      provide: HandoverCreateService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new HandoverCreateService(new HandoverCreateRepository(c.db), a),
+    },
+  ],
+})
+export class CustodyModule {}

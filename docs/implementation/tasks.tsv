@@ -133,7 +133,7 @@ R2.99	--	gate	Restructure accepted	-	planned	-
 06.08	07	dispatch	fleet-units	get_fleet_units post_fleet_units get_fleet_units_id	tested	tests/dispatch-fleet-units.e2e.test.cjs
 06.09	07	dispatch	team-members	get_team_members post_team_members get_team_members_id	tested	tests/dispatch-team-members.e2e.test.cjs
 06.10	07	dispatch	teams	get_teams post_teams get_teams_id post_teams_id_availability post_teams_id_district post_teams_id_members	tested	tests/dispatch-teams.e2e.test.cjs
-06.11	08	custody	custodies	get_custodies get_custodies_id post_custodies_id_handovers	planned	-
+06.11	08	custody	custodies	get_custodies get_custodies_id post_custodies_id_handovers	tested	tests/custody-custodies.e2e.test.cjs
 06.12	08	custody	field	get_field_legs	planned	-
 06.13	08	custody	fleet	get_fleet_map	planned	-
 06.14	08	custody	handovers	get_handovers get_handovers_id get_handovers_id_packet post_handovers_id_sign post_handovers_id_submit get_handovers_id_summary post_handovers_id_verify	planned	-

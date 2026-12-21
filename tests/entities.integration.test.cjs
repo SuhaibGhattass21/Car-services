@@ -138,6 +138,8 @@ test('the registered entities cover the tables of restructured modules', () => {
     'delay',
     'field_report',
     'fleet_event',
+    'custody',
+    'handover',
   ])
     assert(tables.includes(t), `${t} has no entity`)
 })

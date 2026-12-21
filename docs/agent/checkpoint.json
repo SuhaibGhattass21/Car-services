@@ -1,16 +1,17 @@
 {
-  "task": "06.10",
+  "task": "06.11",
   "status": "tested",
-  "done": "teams: get_teams, post_teams, get_teams_id, post_teams_id_availability, post_teams_id_district, post_teams_id_members; verify x3 green (19/8/119); module 07 dispatch complete",
-  "next": "06.11 custodies (module 08 custody: get_custodies, get_custodies_id, post_custodies_id_handovers)",
+  "done": "custodies (new custody module): get_custodies, get_custodies_id, post_custodies_id_handovers; verify x3 green (19/8/120)",
+  "next": "06.12 field (module 08 custody: get_field_legs)",
   "files": [
-    "src/modules/dispatch/application/services/team.service.ts",
-    "src/modules/dispatch/infrastructure/persistence/team.repository.ts",
-    "src/modules/dispatch/presentation/controllers/teams.controller.ts",
-    "tests/dispatch-teams.e2e.test.cjs"
+    "src/modules/custody/custody.module.ts",
+    "src/modules/custody/domain/entities/handover.entity.ts",
+    "src/modules/custody/infrastructure/persistence/handover-create.repository.ts",
+    "src/modules/custody/presentation/controllers/custodies.controller.ts",
+    "tests/custody-custodies.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T12:52:22.230Z",
-  "base": "3cf8509"
+  "at": "2026-12-21T13:04:58.712Z",
+  "base": "2f50987"
 }
