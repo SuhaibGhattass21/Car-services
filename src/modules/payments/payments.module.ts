@@ -1,0 +1,37 @@
+import { Module } from '@nestjs/common'
+import { Connections } from '../../platform/connections'
+import { AUTHORIZER, type Authorizer } from '../../shared/authorizer'
+import { PaymentCreateService } from './application/services/payment-create.service'
+import { PaymentReadService } from './application/services/payment-read.service'
+import { PaymentSettleService } from './application/services/payment-settle.service'
+import { PaymentCreateRepository } from './infrastructure/persistence/payment-create.repository'
+import { PaymentReadRepository } from './infrastructure/persistence/payment-read.repository'
+import { PaymentSettleRepository } from './infrastructure/persistence/payment-settle.repository'
+import { PaymentSettleController } from './presentation/controllers/payment-settle.controller'
+import { PaymentsController } from './presentation/controllers/payments.controller'
+
+/** Customer payments: reported, verified by Finance and allocated to charges. Entities: see domain/entities. */
+@Module({
+  controllers: [PaymentsController, PaymentSettleController],
+  providers: [
+    {
+      provide: PaymentReadService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new PaymentReadService(new PaymentReadRepository(c.db), a),
+    },
+    {
+      provide: PaymentCreateService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new PaymentCreateService(new PaymentCreateRepository(c.db), a),
+    },
+    {
+      provide: PaymentSettleService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new PaymentSettleService(new PaymentSettleRepository(c.db), a),
+    },
+  ],
+})
+export class PaymentsModule {}

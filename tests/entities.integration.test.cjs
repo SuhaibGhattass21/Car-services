@@ -57,9 +57,11 @@ test('every registered entity maps its table exactly: columns, types and nullabi
             ? 'integer'
             : mapped === 'varchar' && col.length
               ? `varchar(${col.length})`
-              : mapped === 'numeric' && col.precision
-                ? `numeric(${col.precision},${col.scale})`
-                : mapped,
+              : mapped === 'char' && col.length
+                ? `char(${col.length})`
+                : mapped === 'numeric' && col.precision
+                  ? `numeric(${col.precision},${col.scale})`
+                  : mapped,
         ),
         type,
         `${meta.name}.${col.databaseName} is mapped as ${mapped}, the dictionary says ${type}`,
@@ -126,6 +128,8 @@ test('the registered entities cover the tables of restructured modules', () => {
     'training',
     'evaluation',
     'delegation',
+    'payment',
+    'allocation',
   ])
     assert(tables.includes(t), `${t} has no entity`)
 })

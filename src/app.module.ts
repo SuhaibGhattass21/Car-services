@@ -7,6 +7,7 @@ import { EvidenceModule } from './modules/evidence/evidence.module'
 import { CatalogModule } from './modules/catalog/catalog.module'
 import { CustomersModule } from './modules/customers/customers.module'
 import { JobsModule } from './modules/jobs/jobs.module'
+import { PaymentsModule } from './modules/payments/payments.module'
 import { IdentityModule } from './modules/identity/identity.module'
 
 /** Composition root: the global modules first, then one module per feature area. */
@@ -20,6 +21,7 @@ import { IdentityModule } from './modules/identity/identity.module'
     CatalogModule,
     CustomersModule,
     JobsModule,
+    PaymentsModule,
     IdentityModule,
   ],
 })

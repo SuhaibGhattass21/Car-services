@@ -1,16 +1,17 @@
 {
-  "task": "05.38",
+  "task": "05.39",
   "status": "tested",
-  "done": "get_work_orders and get_work_orders_id: staff list and read work orders by job reach, filters job item workshop correction_of failed_qc state",
-  "next": "Start 05.39 payments (module 13: get_payments, post_payments, get_payments_id, post_payments_id_allocate, get_payments_id_status, post_payments_id_verify)",
+  "done": "payments module: get_payments, get_payments_id, get_payments_id_status, post_payments, post_payments_id_verify, post_payments_id_allocate with payment and allocation entities",
+  "next": "05.99 gate needs a real reviewer decision. Next buildable task: 06.01 jobs-dispatch (post_jobs_id_dispatch)",
   "files": [
-    "tests/jobs-work-orders-read.e2e.test.cjs",
-    "src/modules/jobs/infrastructure/persistence/work-order-read.repository.ts",
-    "tests/snapshots/routes.txt",
-    "tests/e2e.test.cjs"
+    "tests/payments-settle.e2e.test.cjs",
+    "tests/payments-create.e2e.test.cjs",
+    "tests/payments-read.e2e.test.cjs",
+    "src/modules/payments/payments.module.ts",
+    "tests/snapshots/routes.txt"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T09:23:22.128Z",
-  "base": "2f00b2b"
+  "at": "2026-12-21T09:39:50.077Z",
+  "base": "24f9544"
 }

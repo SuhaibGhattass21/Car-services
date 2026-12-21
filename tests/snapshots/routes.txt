@@ -67,6 +67,9 @@ GET /api/v1/me/training
 GET /api/v1/me/vehicles
 GET /api/v1/ownerships
 GET /api/v1/ownerships/:id
+GET /api/v1/payments
+GET /api/v1/payments/:id
+GET /api/v1/payments/:id/status
 GET /api/v1/policies
 GET /api/v1/policies/:id
 GET /api/v1/questions
@@ -176,6 +179,9 @@ POST /api/v1/leave-requests/:id/withdraw
 POST /api/v1/lookups
 POST /api/v1/me/deletion
 POST /api/v1/me/phone
+POST /api/v1/payments
+POST /api/v1/payments/:id/allocate
+POST /api/v1/payments/:id/verify
 POST /api/v1/policies
 POST /api/v1/policies/:id/approve
 POST /api/v1/policies/:id/retire
