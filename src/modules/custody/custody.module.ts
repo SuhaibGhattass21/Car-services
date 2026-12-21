@@ -5,12 +5,21 @@ import { CustodyReadService } from './application/services/custody-read.service'
 import { HandoverCreateService } from './application/services/handover-create.service'
 import { CustodyReadRepository } from './infrastructure/persistence/custody-read.repository'
 import { HandoverCreateRepository } from './infrastructure/persistence/handover-create.repository'
+import { FieldLegService } from './application/services/field-leg.service'
+import { FieldLegRepository } from './infrastructure/persistence/field-leg.repository'
+import { FieldLegsController } from './presentation/controllers/field-legs.controller'
 import { CustodiesController } from './presentation/controllers/custodies.controller'
 
 /** Possession of a customer's vehicle: custody chains and the handovers that move it. Entities: see domain/entities. */
 @Module({
-  controllers: [CustodiesController],
+  controllers: [CustodiesController, FieldLegsController],
   providers: [
+    {
+      provide: FieldLegService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new FieldLegService(new FieldLegRepository(c.db), a),
+    },
     {
       provide: CustodyReadService,
       inject: [Connections, AUTHORIZER],

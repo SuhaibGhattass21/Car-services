@@ -52,6 +52,7 @@ GET /api/v1/field-reports/:id
 GET /api/v1/field/assignments
 GET /api/v1/field/assignments/:id/brief
 GET /api/v1/field/assignments/:id/work
+GET /api/v1/field/legs
 GET /api/v1/files/:id/access
 GET /api/v1/files/:id/status
 GET /api/v1/fleet-events
