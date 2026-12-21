@@ -135,3 +135,17 @@ export const VERIFY_HANDOVER_REFUSALS: Record<string, [ErrorKind, string, string
 }
 export const handoverRefusal = (table: Record<string, [ErrorKind, string, string]>, outcome: string) =>
   new DomainError(...table[outcome])
+
+export const JOB_CUSTODY_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Job not found'],
+  stale: ['stale', 'STALE_VERSION', 'The job changed since you read it'],
+  job_closed: ['conflict', 'JOB_CLOSED', 'The job is closed, so it cannot take custody of a vehicle'],
+  custody_exists: ['conflict', 'CUSTODY_EXISTS', 'This job already belongs to a custody'],
+  vehicle_mismatch: ['invalid', 'VEHICLE_MISMATCH', 'The vehicle is not the one this job is for'],
+}
+export const jobCustodyRefusal = (outcome: string) => new DomainError(...JOB_CUSTODY_REFUSALS[outcome])

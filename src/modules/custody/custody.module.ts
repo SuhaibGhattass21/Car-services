@@ -18,12 +18,27 @@ import { HandoverSignRepository } from './infrastructure/persistence/handover-si
 import { HandoverSubmitRepository } from './infrastructure/persistence/handover-submit.repository'
 import { HandoverVerifyRepository } from './infrastructure/persistence/handover-verify.repository'
 import { HandoversController } from './presentation/controllers/handovers.controller'
+import { JobCustodyService } from './application/services/job-custody.service'
+import { JobCustodyRepository } from './infrastructure/persistence/job-custody.repository'
+import { JobCustodyController } from './presentation/controllers/job-custody.controller'
 import { CustodiesController } from './presentation/controllers/custodies.controller'
 
 /** Possession of a customer's vehicle: custody chains and the handovers that move it. Entities: see domain/entities. */
 @Module({
-  controllers: [CustodiesController, FieldLegsController, FleetMapController, HandoversController],
+  controllers: [
+    CustodiesController,
+    FieldLegsController,
+    FleetMapController,
+    HandoversController,
+    JobCustodyController,
+  ],
   providers: [
+    {
+      provide: JobCustodyService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new JobCustodyService(new JobCustodyRepository(c.db), a),
+    },
     {
       provide: HandoverReadService,
       inject: [Connections, AUTHORIZER],
