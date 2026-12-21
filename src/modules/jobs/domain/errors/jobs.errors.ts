@@ -443,3 +443,24 @@ export const TRIAGE_REQUEST_REFUSALS: Record<string, [ErrorKind, string, string]
 /** Typed refusal for a store outcome. */
 export const triageRequestRefusal = (outcome: string) =>
   new DomainError(...TRIAGE_REQUEST_REFUSALS[outcome])
+
+export const VERIFY_CONTACT_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Request not found'],
+  stale: ['stale', 'STALE_VERSION', 'The request changed since you read it'],
+  wrong_state: ['conflict', 'INVALID_STATE', 'The request is closed, so its contact cannot be verified'],
+  already_verified: ['conflict', 'ALREADY_VERIFIED', 'This contact is already verified'],
+  manual_not_allowed: [
+    'invalid',
+    'MANUAL_NOT_ALLOWED',
+    'Manual verification is only for emergencies taken by the call center',
+  ],
+  otp_not_proven: ['invalid', 'OTP_NOT_PROVEN', 'No phone code was entered for this request'],
+}
+/** Typed refusal for a store outcome. */
+export const verifyContactRefusal = (outcome: string) =>
+  new DomainError(...VERIFY_CONTACT_REFUSALS[outcome])

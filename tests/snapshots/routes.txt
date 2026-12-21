@@ -190,6 +190,7 @@ POST /api/v1/requests/:id/delegate
 POST /api/v1/requests/:id/offers
 POST /api/v1/requests/:id/payment-proof
 POST /api/v1/requests/:id/triage
+POST /api/v1/requests/:id/verify-contact
 POST /api/v1/roles
 POST /api/v1/roles/:id/permissions
 POST /api/v1/services
