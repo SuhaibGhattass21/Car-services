@@ -4,6 +4,9 @@ import { AUTHORIZER, type Authorizer } from '../../shared/authorizer'
 import { CompatibilityService } from './application/services/compatibility.service'
 import { CompatibilityRepository } from './infrastructure/persistence/compatibility.repository'
 import { CompatibilitiesController } from './presentation/controllers/compatibilities.controller'
+import { JobSourcingService } from './application/services/job-sourcing.service'
+import { JobSourcingRepository } from './infrastructure/persistence/job-sourcing.repository'
+import { JobSourcingController } from './presentation/controllers/job-sourcing.controller'
 import { DiagnosisActionsService } from './application/services/diagnosis-actions.service'
 import { DiagnosisReadService } from './application/services/diagnosis-read.service'
 import { DiagnosisReadRepository } from './infrastructure/persistence/diagnosis-read.repository'
@@ -12,8 +15,14 @@ import { DiagnosesController } from './presentation/controllers/diagnoses.contro
 
 /** Workshop work: diagnoses and the technical decisions on them. Entities: see domain/entities. */
 @Module({
-  controllers: [DiagnosesController, CompatibilitiesController],
+  controllers: [DiagnosesController, CompatibilitiesController, JobSourcingController],
   providers: [
+    {
+      provide: JobSourcingService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new JobSourcingService(new JobSourcingRepository(c.db), a),
+    },
     {
       provide: CompatibilityService,
       inject: [Connections, AUTHORIZER],

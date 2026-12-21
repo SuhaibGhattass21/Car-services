@@ -147,7 +147,7 @@ R2.99	--	gate	Restructure accepted	-	planned	-
 06.99	--	gate	Field and custody	-	planned	-
 07.01	09	workshop	diagnoses	get_diagnoses post_diagnoses get_diagnoses_id get_diagnoses_id_cost post_diagnoses_id_decide post_diagnoses_id_revise post_diagnoses_id_submit get_diagnoses_id_technical_review	tested	tests/workshop-diagnoses.e2e.test.cjs
 07.02	09	workshop	compatibilities	get_compatibilities post_compatibilities get_compatibilities_id	tested	tests/workshop-compatibilities.e2e.test.cjs
-07.03	09	workshop	jobs-sourcing	get_jobs_id_sourcing	planned	-
+07.03	09	workshop	jobs-sourcing	get_jobs_id_sourcing	tested	tests/workshop-job-sourcing.e2e.test.cjs
 07.04	09	workshop	partners	get_partners_availability	planned	-
 07.05	09	workshop	providers	get_providers post_providers get_providers_id get_providers_id_commercial	planned	-
 07.06	09	workshop	repair-logs	get_repair_logs post_repair_logs get_repair_logs_id	planned	-

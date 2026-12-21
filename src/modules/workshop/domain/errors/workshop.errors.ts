@@ -74,3 +74,9 @@ export const CREATE_COMPATIBILITY_REFUSALS: Table = {
   ],
   duplicate: ['conflict', 'DUPLICATE', 'This compatibility is already recorded'],
 }
+
+export class JobNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Job not found')
+  }
+}
