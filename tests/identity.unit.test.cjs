@@ -1,6 +1,6 @@
 const { test } = require('node:test'),
   assert = require('node:assert/strict')
-const c = require('../dist/modules/identity/domain/credentials')
+const c = require('../dist/modules/identity/domain/rules/credentials.rules')
 test('login input is strict and normalized', () => {
   assert.deepEqual(c.loginOf({ login: ' Ann@Example.com ', password: 'x' }), {
     login: 'ann@example.com',

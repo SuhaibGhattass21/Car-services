@@ -5,7 +5,7 @@ const { randomUUID, randomBytes } = require('node:crypto')
 const { Client } = require('pg')
 const { createApp } = require('../dist/main')
 const { dbConfig } = require('../dist/platform/config')
-const { tokenHash } = require('../dist/modules/identity/domain/credentials')
+const { tokenHash } = require('../dist/modules/identity/domain/rules/credentials.rules')
 
 test('me vehicles: a customer sees the vehicles they own now', { timeout: 120000 }, async () => {
   const q = new Client(dbConfig('migrator'))

@@ -1,13 +1,13 @@
 import { Module } from '@nestjs/common'
 import { Connections } from '../../platform/connections'
 import { AUTHORIZER, type Authorizer } from '../../shared/authorizer'
-import { CODE_SENDER, type CodeSender } from '../identity/application/activate-staff'
+import { CODE_SENDER, type CodeSender } from '../identity/application/ports/code-sender.port'
 import {
   CAPABILITIES,
   CAPABILITY_ISSUER,
   type CapabilityIssuer,
   type Capabilities,
-} from '../identity/application/capabilities'
+} from '../identity/application/ports/capability.port'
 import { AppointmentsController } from './presentation/controllers/appointments.controller'
 import { CallCenterController } from './presentation/controllers/call-center.controller'
 import { EmergencyController } from './presentation/controllers/emergency.controller'

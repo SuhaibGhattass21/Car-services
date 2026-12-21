@@ -15,6 +15,7 @@ const LAYOUT = [
   ['infrastructure/adapters', /\.adapter\.ts$/],
   ['presentation/controllers', /\.controller\.ts$/],
   ['presentation/mappers', /\.mapper\.ts$/],
+  ['presentation/middleware', /\.middleware\.ts$/],
 ]
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*\./
 /** Modules that opted in by having <module>.module.ts. Input: paths relative to src, with forward or back slashes. */

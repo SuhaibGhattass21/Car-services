@@ -6,7 +6,7 @@ const { Client } = require('pg'),
   Redis = require('ioredis')
 const { createApp } = require('../dist/main')
 const { dbConfig, redisOptions } = require('../dist/platform/config')
-const c = require('../dist/modules/identity/domain/credentials')
+const c = require('../dist/modules/identity/domain/rules/credentials.rules')
 
 const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'
 const newSecret = () => Array.from(randomBytes(20), (b) => B32[b & 31]).join('')

@@ -5,8 +5,10 @@ const { randomUUID, randomBytes } = require('node:crypto')
 const { Client } = require('pg')
 const { createApp } = require('../dist/main')
 const { dbConfig } = require('../dist/platform/config')
-const { tokenHash, codeDigest } = require('../dist/modules/identity/domain/credentials')
-const { SignedCapabilities } = require('../dist/modules/identity/application/capabilities')
+const { tokenHash, codeDigest } = require('../dist/modules/identity/domain/rules/credentials.rules')
+const {
+  SignedCapabilities,
+} = require('../dist/modules/identity/infrastructure/adapters/signed-capabilities.adapter')
 
 test('fee offers: propose, review, publish, then accept or decline', { timeout: 180000 }, async () => {
   const q = new Client(dbConfig('migrator'))

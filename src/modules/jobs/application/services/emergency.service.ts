@@ -1,9 +1,9 @@
 import { emergencyRefusal } from '../../domain/errors/jobs.errors'
 import { createHash, randomUUID } from 'node:crypto'
-import type { CapabilityIssuer, Capabilities } from '../../../identity/application/capabilities'
-import { deliver, type CodeSender } from '../../../identity/application/activate-staff'
+import type { CapabilityIssuer, Capabilities } from '../../../identity/application/ports/capability.port'
+import { deliver, type CodeSender } from '../../../identity/application/ports/code-sender.port'
 import { DomainError } from '../../../../shared/errors'
-import { codeDigest, newCode, sameDigest } from '../../../identity/domain/credentials'
+import { codeDigest, newCode, sameDigest } from '../../../identity/domain/rules/credentials.rules'
 import { CONTACT_CODE_MINUTES, type NewEmergency } from '../../domain/rules/emergency.rules'
 import { EmergencyOutcome, EmergencyPort } from '../ports/emergency.port'
 const hash = (parts: string[]) => createHash('sha256').update(parts.join('\n')).digest('hex')

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import type { DataSource } from 'typeorm'
 import type { Receipt } from '../../../../shared/receipt'
-import { endAccess } from '../../../identity/infrastructure/end-access'
+import { endAccess } from '../../../identity/infrastructure/persistence/end-access.repository'
 import { claimKey, saveReceipt, Stop, stopping } from '../../../../shared/idempotency'
 import type {
   CustomerOutcome,

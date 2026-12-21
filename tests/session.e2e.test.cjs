@@ -5,9 +5,13 @@ const { randomUUID, randomBytes } = require('node:crypto')
 const { DataSource } = require('typeorm')
 const { Client } = require('pg')
 const { dbConfig } = require('../dist/platform/config')
-const { tokenHash } = require('../dist/modules/identity/domain/credentials')
-const { PostgresSessions } = require('../dist/modules/identity/infrastructure/postgres-sessions')
-const { sessionMiddleware } = require('../dist/modules/identity/presentation/session-middleware')
+const { tokenHash } = require('../dist/modules/identity/domain/rules/credentials.rules')
+const {
+  SessionRepository,
+} = require('../dist/modules/identity/infrastructure/persistence/session.repository')
+const {
+  sessionMiddleware,
+} = require('../dist/modules/identity/presentation/middleware/session.middleware')
 
 test(
   'session middleware resolves live sessions only and guards cookie writes',
@@ -68,7 +72,7 @@ test(
     try {
       await q.connect()
       await db.initialize()
-      mw = sessionMiddleware(new PostgresSessions(db), ['https://admin.example'])
+      mw = sessionMiddleware(new SessionRepository(db), ['https://admin.example'])
       await q.query(
         `insert into department(id,code,name_ar,name_en,active) values($1,$2,'d','D',true)`,
         [dept, 's' + dept.slice(0, 8)],

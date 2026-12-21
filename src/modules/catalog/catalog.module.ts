@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common'
 import { Connections } from '../../platform/connections'
 import { AUTHORIZER, type Authorizer } from '../../shared/authorizer'
-import { CAPABILITIES, type Capabilities } from '../identity/application/capabilities'
+import { CAPABILITIES, type Capabilities } from '../identity/application/ports/capability.port'
 import { CatalogController } from './presentation/controllers/catalog.controller'
 import { ReferenceController } from './presentation/controllers/reference.controller'
 import { AnswersController } from './presentation/controllers/answers.controller'

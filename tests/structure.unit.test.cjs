@@ -26,6 +26,7 @@ test('structure: a restructured module must follow the layout', async () => {
     'modules/jobs/infrastructure/adapters/sms.adapter.ts',
     'modules/jobs/presentation/controllers/jobs.controller.ts',
     'modules/jobs/presentation/mappers/job.mapper.ts',
+    'modules/jobs/presentation/middleware/session.middleware.ts',
   ]
   assert.deepEqual(layoutProblems(ok), [])
   assert.deepEqual(layoutProblems(ok.map((f) => f.replace(/\//g, '\\'))), [], 'Windows separators')

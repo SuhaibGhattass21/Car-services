@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { newToken, tokenHash } from '../domain/credentials'
+import { newToken, tokenHash } from '../domain/rules/credentials.rules'
 import type { NewIdentity } from '../domain/identity'
 import { requireScope, type Authorizer } from '../../../shared/authorizer'
 import type { Receipt } from '../../../shared/receipt'

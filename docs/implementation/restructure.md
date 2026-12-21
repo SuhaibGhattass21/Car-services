@@ -30,6 +30,7 @@ src/modules/<module>/
   presentation/
     controllers/                <name>.controller.ts   routes only. Parse, call the service, set headers
     mappers/                    <name>.mapper.ts       entity to response shape
+    middleware/                 <name>.middleware.ts   request-level concerns such as the session
 ```
 
 ## Enforcement
@@ -42,7 +43,7 @@ src/modules/<module>/
 
 ## Naming rules
 
-- Files are kebab-case with a role suffix: `.entity.ts`, `.enum.ts`, `.errors.ts`, `.port.ts`, `.service.ts`, `.dto.ts`, `.repository.ts`, `.controller.ts`, `.mapper.ts`, `.module.ts`.
+- Files are kebab-case with a role suffix: `.entity.ts`, `.enum.ts`, `.errors.ts`, `.port.ts`, `.service.ts`, `.dto.ts`, `.repository.ts`, `.controller.ts`, `.mapper.ts`, `.middleware.ts`, `.module.ts`.
 - Classes drop the storage name: `PostgresJobTerminations` becomes `JobTerminationRepository`, `JobTerminateService` becomes `TerminateJobService`, ports end in `Port`.
 - One use case per service file. The file name states the action: `terminate-job.service.ts`, not `job-terminate.ts`.
 - Domain errors carry a stable code and a kind (`not_found`, `conflict`, `stale`, `invalid`, `forbidden`). A single exception filter in `src/shared/http` maps kinds to the status codes in the OpenAPI document. Services stop building HTTP statuses.
@@ -89,3 +90,4 @@ Shared kernel first, because every module imports it. Then smallest modules, to 
 - Refusal tables (`*_REFUSALS`) live in `domain/errors/<module>.errors.ts` as `[kind, code, message]`. Services throw `DomainError`. The controllers' `problem()` keeps the correlation id, and `DomainErrorFilter` is the fallback.
 - Tokens for values `createApp` can replace (`STORAGE`, `CAPABILITIES`) are provided by a global `RuntimeModule` in `src/main.ts`, so feature modules inject them without reading module-level state.
 - `DomainError` kinds: `unauthenticated` 401, `forbidden` 403, `not_found` 404, `conflict` 409, `stale` 412, `invalid` 422, `limited` 429, `unavailable` 503.
+- Identity is restructured in two steps. R1.07 moved the sign-in and session files (and the authorizer) into the layout and added their entities and typed errors. `identity.module.ts`, the identity providers in `src/main.ts` and the layout check for identity come in R1.08, because the check applies to the whole module once the module file exists.

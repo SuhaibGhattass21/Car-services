@@ -1,6 +1,6 @@
 import { RequestNotFound } from '../../domain/errors/catalog.errors'
 import { DomainError } from '../../../../shared/errors'
-import type { Capabilities } from '../../../identity/application/capabilities'
+import type { Capabilities } from '../../../identity/application/ports/capability.port'
 import { encodeCursor, type Page } from '../../../../shared/paging'
 import { emergencyListing } from '../../domain/rules/emergency-form.rules'
 import { EmergencyFormPort } from '../ports/emergency-form.port'

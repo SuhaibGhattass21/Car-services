@@ -5,7 +5,7 @@ const { randomUUID, randomBytes } = require('node:crypto')
 const { Client } = require('pg')
 const { dbConfig } = require('../dist/platform/config')
 const { seedAdmin } = require('../dist/database/seed-admin')
-const { checkPassword } = require('../dist/modules/identity/domain/credentials')
+const { checkPassword } = require('../dist/modules/identity/domain/rules/credentials.rules')
 const { OPERATIONS } = require('../dist/platform/operations')
 
 test('seed-admin creates one Super Admin that the authorizer accepts', { timeout: 60000 }, async () => {

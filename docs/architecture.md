@@ -17,7 +17,7 @@ src/
       domain/                     entities/ enums/ value-objects/ rules/ errors/
       application/                ports/ services/ dto/
       infrastructure/             persistence/ adapters/
-      presentation/               controllers/ mappers/
+      presentation/               controllers/ mappers/ middleware/
     (modules that are not yet restructured keep flat domain, application, infrastructure and presentation folders)
     health/                       process and dependency checks
 tests/                            Node test runner with disposable real services

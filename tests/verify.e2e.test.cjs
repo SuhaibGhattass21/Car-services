@@ -6,7 +6,7 @@ const { Client } = require('pg'),
   Redis = require('ioredis')
 const { createApp } = require('../dist/main')
 const { dbConfig, redisOptions } = require('../dist/platform/config')
-const { tokenHash } = require('../dist/modules/identity/domain/credentials')
+const { tokenHash } = require('../dist/modules/identity/domain/rules/credentials.rules')
 const throttle = (phone) => 'otp:phone:' + createHash('sha256').update(phone).digest('hex').slice(0, 32)
 const phoneOf = () => '+2010' + String(Math.floor(Math.random() * 1e8)).padStart(8, '0')
 

@@ -6,10 +6,10 @@ const { Client } = require('pg')
 const { createApp } = require('../dist/main')
 const { Connections } = require('../dist/platform/connections')
 const { dbConfig } = require('../dist/platform/config')
-const { tokenHash } = require('../dist/modules/identity/domain/credentials')
+const { tokenHash } = require('../dist/modules/identity/domain/rules/credentials.rules')
 const {
-  PostgresCustomerVerification,
-} = require('../dist/modules/identity/infrastructure/postgres-customer-verification')
+  CustomerVerificationRepository,
+} = require('../dist/modules/identity/infrastructure/persistence/customer-verification.repository')
 
 test(
   'requests delegate: an owner binds one representative to a request',
@@ -259,7 +259,7 @@ test(
         `insert into challenge(id,phone,purpose,code_hash,expires_at,attempts) values($1,$2,'register','h',now()+interval '5 minutes',0)`,
         [ch, stranger],
       )
-      const verified = await new PostgresCustomerVerification(app.get(Connections).db).verify({
+      const verified = await new CustomerVerificationRepository(app.get(Connections).db).verify({
         challenge: ch,
         fullName: 'New Person',
         key: vkey,

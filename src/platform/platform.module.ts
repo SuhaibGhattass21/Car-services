@@ -1,7 +1,7 @@
 import { Global, Module } from '@nestjs/common'
 import { Connections } from './connections'
 import { AUTHORIZER } from '../shared/authorizer'
-import { PostgresAuthorizer } from '../modules/identity/infrastructure/postgres-authorizer'
+import { AuthorizerRepository } from '../modules/identity/infrastructure/persistence/authorizer.repository'
 
 /** Opens the database and Redis connections once. Every module can inject `Connections`. */
 @Global()
@@ -19,7 +19,7 @@ import { PostgresAuthorizer } from '../modules/identity/infrastructure/postgres-
     {
       provide: AUTHORIZER,
       inject: [Connections],
-      useFactory: (c: Connections) => new PostgresAuthorizer(c.db),
+      useFactory: (c: Connections) => new AuthorizerRepository(c.db),
     },
   ],
   exports: [Connections, AUTHORIZER],

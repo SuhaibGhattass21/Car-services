@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common'
 import { Connections } from '../../platform/connections'
 import { AUTHORIZER, type Authorizer } from '../../shared/authorizer'
-import { CAPABILITIES, type Capabilities } from '../identity/application/capabilities'
+import { CAPABILITIES, type Capabilities } from '../identity/application/ports/capability.port'
 import { STORAGE, type ObjectStorage } from './application/ports/storage.port'
 import { AttachmentService } from './application/services/attachment.service'
 import { AuditEventService } from './application/services/audit-event.service'

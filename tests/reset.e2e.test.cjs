@@ -6,7 +6,7 @@ const { Client } = require('pg'),
   Redis = require('ioredis')
 const { createApp } = require('../dist/main')
 const { dbConfig, redisOptions } = require('../dist/platform/config')
-const c = require('../dist/modules/identity/domain/credentials')
+const c = require('../dist/modules/identity/domain/rules/credentials.rules')
 const fp = (l) => createHash('sha256').update(l).digest('hex').slice(0, 32)
 
 test('post_auth_reset consumes the recovery secret and keeps MFA', { timeout: 60000 }, async () => {

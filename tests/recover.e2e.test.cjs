@@ -6,7 +6,7 @@ const { Client } = require('pg'),
   Redis = require('ioredis')
 const { createApp } = require('../dist/main')
 const { dbConfig, redisOptions } = require('../dist/platform/config')
-const { tokenHash } = require('../dist/modules/identity/domain/credentials')
+const { tokenHash } = require('../dist/modules/identity/domain/rules/credentials.rules')
 const fp = (login) => 'recover:' + createHash('sha256').update(login).digest('hex').slice(0, 32)
 
 test(

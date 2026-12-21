@@ -5,7 +5,7 @@ const { randomUUID, createHash, randomBytes } = require('node:crypto')
 const { Client } = require('pg')
 const { createApp } = require('../dist/main')
 const { dbConfig } = require('../dist/platform/config')
-const c = require('../dist/modules/identity/domain/credentials')
+const c = require('../dist/modules/identity/domain/rules/credentials.rules')
 const sha = (t) => createHash('sha256').update(t).digest('hex')
 
 test('staff activation: single use, enrollment only, no session', { timeout: 60000 }, async () => {

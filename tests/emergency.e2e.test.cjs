@@ -5,7 +5,9 @@ const { randomUUID, randomBytes } = require('node:crypto')
 const { Client } = require('pg')
 const { createApp } = require('../dist/main')
 const { dbConfig } = require('../dist/platform/config')
-const { SignedCapabilities } = require('../dist/modules/identity/application/capabilities')
+const {
+  SignedCapabilities,
+} = require('../dist/modules/identity/infrastructure/adapters/signed-capabilities.adapter')
 
 test(
   'emergency: guest intake, phone proof and request-only capability',

@@ -1,6 +1,6 @@
 import { phoneRefusal } from '../../domain/errors/customers.errors'
 import { createHash } from 'node:crypto'
-import { codeDigest, sameDigest } from '../../../identity/domain/credentials'
+import { codeDigest, sameDigest } from '../../../identity/domain/rules/credentials.rules'
 import type { Actor } from '../../../../shared/actor'
 import { RoleDenied } from '../../../../shared/errors'
 import type { PhoneChange } from '../../domain/rules/phone-change.rules'

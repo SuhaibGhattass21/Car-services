@@ -5,7 +5,7 @@ const { randomUUID, randomBytes, createHash } = require('node:crypto')
 const { Client } = require('pg')
 const { createApp } = require('../dist/main')
 const { dbConfig } = require('../dist/platform/config')
-const { tokenHash } = require('../dist/modules/identity/domain/credentials')
+const { tokenHash } = require('../dist/modules/identity/domain/rules/credentials.rules')
 
 const sha = (s) => createHash('sha256').update(s).digest('hex')
 

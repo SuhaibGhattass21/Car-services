@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import type { Client } from 'pg'
-import { MIN_PASSWORD, hashPassword } from '../modules/identity/domain/credentials'
+import { MIN_PASSWORD, hashPassword } from '../modules/identity/domain/rules/credentials.rules'
 import { OPERATIONS } from '../platform/operations'
 
 export type AdminSeed = {

@@ -3,7 +3,7 @@ import type { DataSource } from 'typeorm'
 import type { StaffDirectory, StaffOutcome } from '../application/staff'
 import type { Receipt } from '../../../shared/receipt'
 import type { Staff } from '../domain/staff'
-import { endAccess } from './end-access'
+import { endAccess } from './persistence/end-access.repository'
 import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
 
 const stop = (outcome: Exclude<StaffOutcome['outcome'], 'done' | 'replay'>) =>

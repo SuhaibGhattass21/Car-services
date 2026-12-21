@@ -1,7 +1,7 @@
 import { FILE_REFUSALS, FileNotFound, fileRefusal } from '../../domain/errors/evidence.errors'
 import { createHash } from 'node:crypto'
 import type { Authorizer, Scope } from '../../../../shared/authorizer'
-import type { Capabilities } from '../../../identity/application/capabilities'
+import type { Capabilities } from '../../../identity/application/ports/capability.port'
 import type { Actor } from '../../../../shared/actor'
 import { DomainError, RoleDenied } from '../../../../shared/errors'
 import { GRANT_MINUTES, type FileStart } from '../../domain/rules/file.rules'
