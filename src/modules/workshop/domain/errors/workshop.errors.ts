@@ -58,3 +58,19 @@ export const REVISE_DIAGNOSIS_REFUSALS: Table = {
   not_returned: ['conflict', 'NOT_RETURNED', 'Only a returned diagnosis can be revised'],
 }
 export const refusalOf = (table: Table, outcome: string) => new DomainError(...table[outcome])
+
+export class CompatibilityNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Compatibility not found')
+  }
+}
+export const CREATE_COMPATIBILITY_REFUSALS: Table = {
+  conflict: COMMON.conflict,
+  invalid_provider: ['invalid', 'INVALID_PROVIDER', 'The provider must be an active supplier'],
+  invalid_lookup: [
+    'invalid',
+    'INVALID_LOOKUP',
+    'Make, model and category must be active entries of their own lists, and the model must belong to the make',
+  ],
+  duplicate: ['conflict', 'DUPLICATE', 'This compatibility is already recorded'],
+}

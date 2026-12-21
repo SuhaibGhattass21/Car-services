@@ -1,6 +1,9 @@
 import { Module } from '@nestjs/common'
 import { Connections } from '../../platform/connections'
 import { AUTHORIZER, type Authorizer } from '../../shared/authorizer'
+import { CompatibilityService } from './application/services/compatibility.service'
+import { CompatibilityRepository } from './infrastructure/persistence/compatibility.repository'
+import { CompatibilitiesController } from './presentation/controllers/compatibilities.controller'
 import { DiagnosisActionsService } from './application/services/diagnosis-actions.service'
 import { DiagnosisReadService } from './application/services/diagnosis-read.service'
 import { DiagnosisReadRepository } from './infrastructure/persistence/diagnosis-read.repository'
@@ -9,8 +12,14 @@ import { DiagnosesController } from './presentation/controllers/diagnoses.contro
 
 /** Workshop work: diagnoses and the technical decisions on them. Entities: see domain/entities. */
 @Module({
-  controllers: [DiagnosesController],
+  controllers: [DiagnosesController, CompatibilitiesController],
   providers: [
+    {
+      provide: CompatibilityService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new CompatibilityService(new CompatibilityRepository(c.db), a),
+    },
     {
       provide: DiagnosisReadService,
       inject: [Connections, AUTHORIZER],

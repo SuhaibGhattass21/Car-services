@@ -19,6 +19,8 @@ GET /api/v1/bundle-items/:id
 GET /api/v1/catalog
 GET /api/v1/catalog/:id/questions
 GET /api/v1/catalog/lookups
+GET /api/v1/compatibilities
+GET /api/v1/compatibilities/:id
 GET /api/v1/custodies
 GET /api/v1/custodies/:id
 GET /api/v1/customers
@@ -181,6 +183,7 @@ POST /api/v1/auth/staff
 POST /api/v1/auth/verify
 POST /api/v1/bundle-items
 POST /api/v1/call-center/emergencies
+POST /api/v1/compatibilities
 POST /api/v1/custodies/:id/handovers
 POST /api/v1/customers
 POST /api/v1/customers/:id/deactivate

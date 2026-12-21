@@ -1,15 +1,14 @@
 {
-  "task": "07.01",
+  "task": "07.02",
   "status": "tested",
-  "done": "diagnoses (8 routes) and workshop module built and verified",
-  "next": "07.02 workshop compatibilities",
+  "done": "compatibilities (3 routes) built and verified",
+  "next": "07.03 workshop jobs-sourcing",
   "files": [
-    "src/modules/workshop/workshop.module.ts",
-    "src/modules/workshop/presentation/controllers/diagnoses.controller.ts",
-    "tests/workshop-diagnoses.e2e.test.cjs"
+    "src/modules/workshop/presentation/controllers/compatibilities.controller.ts",
+    "tests/workshop-compatibilities.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T21:38:28.250Z",
-  "base": "7d152ee"
+  "at": "2026-12-21T22:04:08.000Z",
+  "base": "246c836"
 }
