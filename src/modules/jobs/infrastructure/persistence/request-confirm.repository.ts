@@ -3,6 +3,7 @@ import type { DataSource } from 'typeorm'
 import type { Receipt } from '../../../../shared/receipt'
 import { claimKey, saveReceipt, Stop, stopping } from '../../../../shared/idempotency'
 import { blockersOf } from '../../domain/rules/request-conversion.rules'
+import { loadConversionFacts } from './request-conversion.repository'
 import type {
   RequestConfirmPort,
   ConfirmRequestOutcome,
@@ -54,31 +55,8 @@ export class RequestConfirmRepository implements RequestConfirmPort {
         return { outcome: 'done', receipt }
       }
       if (r.version !== i.version) throw stop('stale')
-      const offer = (
-        await m.query(
-          `select f.id,f.state,f.deposit from fee_offer f
- where f.request=$1 AND f.purpose='initial' order by f.revision desc limit 1`,
-          [r.id],
-        )
-      )[0]
-      const paid = (
-        await m.query(
-          `select coalesce(sum(amount),0) total from payment where request=$1 AND state='verified'`,
-          [r.id],
-        )
-      )[0]
-      const items = await m.query(
-        `select i.id,s.name_en from request_item i join service s on s.id=i.service
- where i.request=$1 order by i.created_at,i.id`,
-        [r.id],
-      )
-      const blockers = blockersOf({
-        state: r.state,
-        verified: r.verified_at !== null && r.verification !== 'pending',
-        offer: offer ? { state: offer.state, deposit: Number(offer.deposit) } : null,
-        verifiedPaid: Number(paid.total),
-        items: items.length,
-      })
+      const { facts, offer, items } = await loadConversionFacts(m, r)
+      const blockers = blockersOf(facts)
       if (blockers.length > 0) throw new Stop<ConfirmRequestOutcome>({ outcome: 'blocked', blockers })
       const coordinator = (await m.query(`select id from staff where actor=$1`, [i.principal]))[0]
       const job = randomUUID()
@@ -92,7 +70,7 @@ export class RequestConfirmRepository implements RequestConfirmPort {
           r.vehicle,
           r.owner,
           coordinator.id,
-          offer.id,
+          offer,
         ],
       )
       const works: string[] = []
@@ -117,7 +95,7 @@ export class RequestConfirmRepository implements RequestConfirmPort {
           i.principal,
           r.id,
           JSON.stringify({ state: r.state }),
-          JSON.stringify({ state: 'confirmed', job, offer: offer.id, work_orders: works.length }),
+          JSON.stringify({ state: 'confirmed', job, offer, work_orders: works.length }),
           i.correlation,
         ],
       )

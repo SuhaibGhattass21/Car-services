@@ -8,6 +8,8 @@ export type ConversionFacts = {
 }
 /** The reasons conversion cannot happen yet. Empty means every gate is satisfied. */
 export function blockersOf(f: ConversionFacts): string[] {
+  // A request that was declined or cancelled never converts.
+  if (f.state === 'declined' || f.state === 'cancelled') return ['request_closed']
   const out: string[] = []
   if (f.state !== 'fees' && f.state !== 'held') out.push('not_accepted')
   if (!f.verified) out.push('contact_unverified')
