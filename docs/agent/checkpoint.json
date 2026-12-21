@@ -1,15 +1,15 @@
 {
-  "task": "05.32",
+  "task": "05.33",
   "status": "tested",
-  "done": "post_requests_id_offers: Operations drafts the next fee offer with disclosed charges; earlier open drafts superseded",
-  "next": "Start 05.33 requests-payment-proof",
+  "done": "post_requests_id_payment_proof: guest with request capability reports the accepted deposit; pending InstaPay payment and Finance review task queued",
+  "next": "Start 05.34 requests-status",
   "files": [
-    "tests/jobs-request-offers.e2e.test.cjs",
-    "src/modules/jobs/infrastructure/persistence/offer-create.repository.ts",
+    "tests/jobs-request-payment-proof.e2e.test.cjs",
+    "src/modules/jobs/infrastructure/persistence/payment-proof.repository.ts",
     "tests/snapshots/routes.txt"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T07:43:06.409Z",
-  "base": "576ae4c"
+  "at": "2026-12-21T07:56:27.179Z",
+  "base": "af0eafb"
 }

@@ -187,6 +187,7 @@ POST /api/v1/requests/:id/confirm
 POST /api/v1/requests/:id/decide
 POST /api/v1/requests/:id/delegate
 POST /api/v1/requests/:id/offers
+POST /api/v1/requests/:id/payment-proof
 POST /api/v1/roles
 POST /api/v1/roles/:id/permissions
 POST /api/v1/services

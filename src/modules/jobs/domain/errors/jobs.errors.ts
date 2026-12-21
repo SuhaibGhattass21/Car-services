@@ -400,3 +400,31 @@ export const CREATE_OFFER_REFUSALS: Record<string, [ErrorKind, string, string]> 
 }
 /** Typed refusal for a store outcome. */
 export const createOfferRefusal = (outcome: string) => new DomainError(...CREATE_OFFER_REFUSALS[outcome])
+
+export const PAYMENT_PROOF_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Request not found'],
+  stale: ['stale', 'STALE_VERSION', 'The request changed since you read it'],
+  wrong_state: ['conflict', 'INVALID_STATE', 'The request is not waiting for a deposit'],
+  no_offer: ['conflict', 'OFFER_NOT_ACCEPTED', 'Accept the fee offer before paying the deposit'],
+  no_deposit: ['conflict', 'NO_DEPOSIT_DUE', 'This offer needs no deposit'],
+  amount_mismatch: ['invalid', 'AMOUNT_MISMATCH', 'The amount must equal the required deposit'],
+  payment_exists: [
+    'conflict',
+    'PAYMENT_EXISTS',
+    'A deposit payment is already under review or accepted',
+  ],
+  invalid_asset: [
+    'invalid',
+    'INVALID_ASSET',
+    'The proof must be a clean file uploaded for this request and not used before',
+  ],
+  no_reviewer: ['unavailable', 'NO_REVIEWER', 'No Finance role can review the payment yet'],
+}
+/** Typed refusal for a store outcome. */
+export const paymentProofRefusal = (outcome: string) =>
+  new DomainError(...PAYMENT_PROOF_REFUSALS[outcome])
