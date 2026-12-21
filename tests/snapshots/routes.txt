@@ -62,6 +62,10 @@ GET /api/v1/fleet-units/:id
 GET /api/v1/fleet/map
 GET /api/v1/grant-rules
 GET /api/v1/grant-rules/:id
+GET /api/v1/handovers
+GET /api/v1/handovers/:id
+GET /api/v1/handovers/:id/packet
+GET /api/v1/handovers/:id/summary
 GET /api/v1/health/live
 GET /api/v1/health/ready
 GET /api/v1/interactions
@@ -193,6 +197,9 @@ POST /api/v1/fleet-units
 POST /api/v1/forms
 POST /api/v1/forms/:id/link
 POST /api/v1/grant-rules
+POST /api/v1/handovers/:id/sign
+POST /api/v1/handovers/:id/submit
+POST /api/v1/handovers/:id/verify
 POST /api/v1/identities
 POST /api/v1/identities/:id/disable
 POST /api/v1/interactions

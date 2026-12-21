@@ -11,12 +11,36 @@ import { FieldLegsController } from './presentation/controllers/field-legs.contr
 import { FleetMapService } from './application/services/fleet-map.service'
 import { FleetMapRepository } from './infrastructure/persistence/fleet-map.repository'
 import { FleetMapController } from './presentation/controllers/fleet-map.controller'
+import { HandoverActionsService } from './application/services/handover-actions.service'
+import { HandoverReadService } from './application/services/handover-read.service'
+import { HandoverReadRepository } from './infrastructure/persistence/handover-read.repository'
+import { HandoverSignRepository } from './infrastructure/persistence/handover-sign.repository'
+import { HandoverSubmitRepository } from './infrastructure/persistence/handover-submit.repository'
+import { HandoverVerifyRepository } from './infrastructure/persistence/handover-verify.repository'
+import { HandoversController } from './presentation/controllers/handovers.controller'
 import { CustodiesController } from './presentation/controllers/custodies.controller'
 
 /** Possession of a customer's vehicle: custody chains and the handovers that move it. Entities: see domain/entities. */
 @Module({
-  controllers: [CustodiesController, FieldLegsController, FleetMapController],
+  controllers: [CustodiesController, FieldLegsController, FleetMapController, HandoversController],
   providers: [
+    {
+      provide: HandoverReadService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new HandoverReadService(new HandoverReadRepository(c.db), a),
+    },
+    {
+      provide: HandoverActionsService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new HandoverActionsService(
+          new HandoverSubmitRepository(c.db),
+          new HandoverSignRepository(c.db),
+          new HandoverVerifyRepository(c.db),
+          a,
+        ),
+    },
     {
       provide: FleetMapService,
       inject: [Connections, AUTHORIZER],
