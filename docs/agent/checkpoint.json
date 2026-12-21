@@ -1,16 +1,16 @@
 {
-  "task": "05.25",
+  "task": "05.26",
   "status": "tested",
-  "done": "post_requests_id_classify: CS saves district, hazard, services and note; request moves submitted to review; review task queued for a role holding post_requests_id_decide; cancel now limited to submitted/review/fees/held",
-  "next": "Start 05.26 requests-confirm (post_requests_id_confirm)",
+  "done": "post_requests_id_confirm: gated conversion of a request into one job with pending work orders; row-locked, idempotent retry",
+  "next": "Start 05.27 requests-conversion (get_requests_id_conversion; reuse blockersOf)",
   "files": [
-    "tests/jobs-request-classify.e2e.test.cjs",
-    "tests/jobs-request-cancel.e2e.test.cjs",
-    "src/modules/jobs/infrastructure/persistence/request-classify.repository.ts",
+    "tests/jobs-request-confirm.e2e.test.cjs",
+    "src/modules/jobs/domain/rules/request-conversion.rules.ts",
+    "src/modules/jobs/infrastructure/persistence/request-confirm.repository.ts",
     "tests/snapshots/routes.txt"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T01:22:31.483Z",
-  "base": "3acf738"
+  "at": "2026-12-21T01:49:59.597Z",
+  "base": "03cd8d1"
 }

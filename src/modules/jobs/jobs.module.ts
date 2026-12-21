@@ -30,6 +30,9 @@ import { RequestAppointmentController } from './presentation/controllers/request
 import { RequestClassifyController } from './presentation/controllers/request-classify.controller'
 import { RequestClassifyService } from './application/services/classify-request.service'
 import { RequestClassifyRepository } from './infrastructure/persistence/request-classify.repository'
+import { RequestConfirmController } from './presentation/controllers/request-confirm.controller'
+import { RequestConfirmService } from './application/services/confirm-request.service'
+import { RequestConfirmRepository } from './infrastructure/persistence/request-confirm.repository'
 import { RequestCancelController } from './presentation/controllers/request-cancel.controller'
 import { RequestCancelService } from './application/services/cancel-request.service'
 import { RequestCancelRepository } from './infrastructure/persistence/request-cancel.repository'
@@ -105,6 +108,7 @@ import { RequestAppointmentRecorderRepository } from './infrastructure/persisten
     RequestAppointmentController,
     RequestAppointmentsController,
     RequestCancelController,
+    RequestConfirmController,
     RequestClassifyController,
     RequestItemsController,
     RequestsController,
@@ -246,6 +250,12 @@ import { RequestAppointmentRecorderRepository } from './infrastructure/persisten
       inject: [Connections, AUTHORIZER],
       useFactory: (c: Connections, a: Authorizer) =>
         new RequestClassifyService(new RequestClassifyRepository(c.db), a),
+    },
+    {
+      provide: RequestConfirmService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new RequestConfirmService(new RequestConfirmRepository(c.db), a),
     },
   ],
 })
