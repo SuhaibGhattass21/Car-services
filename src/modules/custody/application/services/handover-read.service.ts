@@ -2,8 +2,12 @@ import type { Authorizer, Scope } from '../../../../shared/authorizer'
 import type { Actor } from '../../../../shared/actor'
 import { RoleDenied } from '../../../../shared/errors'
 import { encodeCursor, type Page } from '../../../../shared/paging'
-import { HandoverNotFound, HandoverNotSealed } from '../../domain/errors/custody.errors'
-import { handoverListing, type HandoverFilters } from '../../domain/rules/handover.rules'
+import { HandoverNotFound, JobNotFound, HandoverNotSealed } from '../../domain/errors/custody.errors'
+import {
+  handoverListing,
+  jobHandoversListing,
+  type HandoverFilters,
+} from '../../domain/rules/handover.rules'
 import type { HandoverReadPort, HandoverWho } from '../ports/handover-read.port'
 
 /** Handover packets, read by Operations and the crew, and the summary also by the customer side. */
@@ -37,6 +41,21 @@ export class HandoverReadService {
       next_cursor:
         rows.length > items.length && last
           ? encodeCursor(handoverListing(filters), page, last.mark, last.id)
+          : undefined,
+    }
+  }
+  /** The packets of one job, for its owner and the people assigned to it. */
+  async forJob(actor: Actor, job: string, page: Page) {
+    const w = await this.who(actor, 'get_jobs_id_handovers', true)
+    const rows = await this.store.forJob(job, { ...page, limit: page.limit + 1 }, actor.principal, w)
+    if (!rows) throw new JobNotFound()
+    const items = rows.slice(0, page.limit),
+      last = items.at(-1)
+    return {
+      items: items.map(({ mark, ...h }) => h),
+      next_cursor:
+        rows.length > items.length && last
+          ? encodeCursor(jobHandoversListing(job), page, last.mark, last.id)
           : undefined,
     }
   }

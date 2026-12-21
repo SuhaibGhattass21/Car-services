@@ -1,17 +1,14 @@
 {
-  "task": "06.15",
+  "task": "06.16",
   "status": "tested",
-  "done": "06.15 jobs-custody done",
-  "next": "06.16 jobs-handovers get_jobs_id_handovers",
+  "done": "get_jobs_id_handovers built and verified",
+  "next": "06.17 jobs-location get_jobs_id_location",
   "files": [
-    "src/modules/custody/domain/rules/job-custody.rules.ts",
-    "src/modules/custody/application/services/job-custody.service.ts",
-    "src/modules/custody/infrastructure/persistence/job-custody.repository.ts",
-    "src/modules/custody/presentation/controllers/job-custody.controller.ts",
-    "tests/custody-job-custody.e2e.test.cjs"
+    "src/modules/custody/presentation/controllers/job-handovers.controller.ts",
+    "tests/custody-job-handovers.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T14:23:20.655Z",
-  "base": "f64e132"
+  "at": "2026-12-21T19:24:56.413Z",
+  "base": "0fccbfe"
 }

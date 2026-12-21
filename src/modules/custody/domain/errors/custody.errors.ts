@@ -47,6 +47,11 @@ export class HandoverNotFound extends DomainError {
     super('not_found', 'NOT_FOUND', 'Handover not found')
   }
 }
+export class JobNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Job not found')
+  }
+}
 export class HandoverNotSealed extends DomainError {
   constructor() {
     super('conflict', 'NOT_SEALED', 'The packet has not been submitted yet')

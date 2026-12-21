@@ -197,3 +197,7 @@ export function verifyHandoverOf(body: unknown): VerifyHandover {
   if (b.exception !== undefined) v.exception = id(b.exception)
   return v
 }
+
+/** What a job's handover list shows of each packet. */
+export type HandoverBrief = { id: string; kind: string; state: string; captured?: string }
+export const jobHandoversListing = (job: string) => 'job-handovers:' + job

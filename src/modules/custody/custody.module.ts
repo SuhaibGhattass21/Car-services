@@ -21,6 +21,7 @@ import { HandoversController } from './presentation/controllers/handovers.contro
 import { JobCustodyService } from './application/services/job-custody.service'
 import { JobCustodyRepository } from './infrastructure/persistence/job-custody.repository'
 import { JobCustodyController } from './presentation/controllers/job-custody.controller'
+import { JobHandoversController } from './presentation/controllers/job-handovers.controller'
 import { CustodiesController } from './presentation/controllers/custodies.controller'
 
 /** Possession of a customer's vehicle: custody chains and the handovers that move it. Entities: see domain/entities. */
@@ -31,6 +32,7 @@ import { CustodiesController } from './presentation/controllers/custodies.contro
     FleetMapController,
     HandoversController,
     JobCustodyController,
+    JobHandoversController,
   ],
   providers: [
     {

@@ -1,6 +1,6 @@
 import type { DataSource } from 'typeorm'
 import type { HandoverReadPort, HandoverWho } from '../../application/ports/handover-read.port'
-import { HANDOVER_REACH, reachArgs, T } from './handover-reach.repository'
+import { HANDOVER_REACH, JOB_REACH, reachArgs, T } from './handover-reach.repository'
 
 const COLS = `h.id,h.version,h.custody,h.job,h.kind,h.from_party,h.to_party,h.location,h.lat::float8 lat,h.lon::float8 lon,
  h.mileage,h.fuel_pct,h.exterior,h.interior,h.damage,h.belongings,h.keys,h.note,h.verifier,h.digest,h.exception,h.state,
@@ -39,6 +39,24 @@ export class HandoverReadRepository implements HandoverReadPort {
         p.after?.[1] ?? null,
         p.limit,
       ],
+    )
+    return rows.map(shape)
+  }
+  async forJob(job: string, p: Parameters<HandoverReadPort['forJob']>[1], self: string, w: HandoverWho) {
+    const args = reachArgs(w, self)
+    const seen = await this.db.query(`select 1 from job j where j.id=$6 AND ${JOB_REACH}`, [
+      ...args,
+      job,
+    ])
+    if (!seen.length) return null
+    // A customer sees a packet only once it is sealed; a draft is the crew's working copy.
+    const rows = await this.db.query(
+      `select h.id,h.kind,h.state,${T('h', 'captured')} captured,${T('h', 'updated_at')} mark from handover h
+ where h.job=$1 AND (NOT $2::boolean OR h.state<>'draft')
+ AND ($3::timestamptz IS NULL OR h.updated_at>$3)
+ AND ($4::timestamptz IS NULL OR (h.updated_at,h.id)>($4,$5::uuid))
+ ORDER BY h.updated_at,h.id LIMIT $6`,
+      [job, w.customer, p.updated_after ?? null, p.after?.[0] ?? null, p.after?.[1] ?? null, p.limit],
     )
     return rows.map(shape)
   }

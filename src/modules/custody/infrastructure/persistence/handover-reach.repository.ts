@@ -5,7 +5,7 @@ import type { HandoverWho } from '../../application/ports/handover-read.port'
  * A customer reaches a handover through the request behind its job: as owner, or as the delegate
  * of a current authorization. Staff reach it through the job, or by being on the crew of a live dispatch.
  */
-export const HANDOVER_REACH = `exists(select 1 from job j where j.id=h.job AND (
+export const JOB_REACH = `(
  ($5::boolean AND exists(select 1 from request r where r.id=j.request
    AND (r.owner=(select c.id from customer c join principal x on x.id=c.actor where x.id=$4 AND x.state='active')
     OR exists(select 1 from representative p join principal x on x.id=p.delegate
@@ -16,7 +16,8 @@ export const HANDOVER_REACH = `exists(select 1 from job j where j.id=h.job AND (
    AND (($2::boolean AND t.department=(select department from staff where actor=$4))
     OR ($3::boolean AND t.owner=(select id from staff where actor=$4))))
    OR ($3::boolean AND exists(select 1 from dispatch d where d.job=j.id AND d.state in ('assigned','accepted','arrived')
-     AND (select id from staff where actor=$4) IN (d.engineer,d.technician,d.driver)))))))`
+     AND (select id from staff where actor=$4) IN (d.engineer,d.technician,d.driver))))))`
+export const HANDOVER_REACH = `exists(select 1 from job j where j.id=h.job AND ${JOB_REACH})`
 export const reachArgs = (w: HandoverWho, self: string) => [
   w.all,
   w.department,
