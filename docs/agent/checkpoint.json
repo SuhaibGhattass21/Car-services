@@ -1,15 +1,15 @@
 {
-  "task": "R1.05",
+  "task": "R1.06",
   "status": "tested",
-  "done": "Customers restructured: 8 entities, enums, rules, customers.errors, ports/services/repositories/controllers, customers.module.ts; entity guard lists 26 tables and checks varchar/numeric length",
-  "next": "Start R1.06 restructure-jobs",
+  "done": "Jobs restructured: 9 entities, enums, rules, jobs.errors, 22 ports/services/repositories/controllers, jobs.module.ts; CODE_SENDER and CAPABILITY_ISSUER tokens",
+  "next": "Start R1.07 restructure-identity-auth-and-sessions",
   "files": [
     "tests/entities.integration.test.cjs",
     "tests/routes.e2e.test.cjs",
-    "src/modules/customers/customers.module.ts"
+    "src/modules/jobs/jobs.module.ts"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T23:50:39.181Z",
-  "base": "0d9ba13"
+  "at": "2026-12-21T00:16:02.254Z",
+  "base": "69c0b5e"
 }

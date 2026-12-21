@@ -3,6 +3,8 @@ import { codeDigest, hashPassword, newCode, newToken, tokenHash } from '../domai
 import { Denied } from '../../../shared/errors'
 
 /** Delivers a one-time code to a phone. Real providers are adapters added when activated. */
+/** Injection token for the SMS code sender. */
+export const CODE_SENDER = Symbol('CODE_SENDER')
 export interface CodeSender {
   send(phone: string, code: string): Promise<void>
 }

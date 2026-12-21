@@ -8,6 +8,7 @@ import { WorkflowModule } from './modules/workflow/workflow.module'
 import { EvidenceModule } from './modules/evidence/evidence.module'
 import { CatalogModule } from './modules/catalog/catalog.module'
 import { CustomersModule } from './modules/customers/customers.module'
+import { JobsModule } from './modules/jobs/jobs.module'
 import { STORAGE, type ObjectStorage } from './modules/evidence/application/ports/storage.port'
 import { UnavailableStorage } from './modules/evidence/infrastructure/adapters/unavailable-storage.adapter'
 import { DomainErrorFilter } from './shared/error.filter'
@@ -18,6 +19,7 @@ import {
   ActivateStaff,
   UnavailableSender,
   type CodeSender,
+  CODE_SENDER,
 } from './modules/identity/application/activate-staff'
 import { IssueChallenge } from './modules/identity/application/issue-challenge'
 import { PostgresChallenges } from './modules/identity/infrastructure/postgres-challenges'
@@ -69,72 +71,6 @@ import { PostgresShifts } from './modules/identity/infrastructure/postgres-shift
 import { TrainingsController } from './modules/identity/presentation/trainings-controller'
 import { TrainingRecordService } from './modules/identity/application/trainings'
 import { PostgresTrainings } from './modules/identity/infrastructure/postgres-trainings'
-import { EmergencyController } from './modules/jobs/presentation/emergency-controller'
-import { EmergencyService } from './modules/jobs/application/emergency'
-import { PostgresEmergencies } from './modules/jobs/infrastructure/postgres-emergencies'
-import { AppointmentsController } from './modules/jobs/presentation/appointments-controller'
-import { AppointmentService } from './modules/jobs/application/appointments'
-import { PostgresAppointments } from './modules/jobs/infrastructure/postgres-appointments'
-import { CallCenterController } from './modules/jobs/presentation/call-center-controller'
-import { CallCenterService } from './modules/jobs/application/call-center'
-import { PostgresCallCenter } from './modules/jobs/infrastructure/postgres-call-center'
-import { FeeComponentsController } from './modules/jobs/presentation/fee-components-controller'
-import { FeeComponentService } from './modules/jobs/application/fee-components'
-import { PostgresFeeComponents } from './modules/jobs/infrastructure/postgres-fee-components'
-import { FeeOffersController } from './modules/jobs/presentation/fee-offers-controller'
-import { FeeOfferService } from './modules/jobs/application/fee-offers'
-import { PostgresFeeOffers } from './modules/jobs/infrastructure/postgres-fee-offers'
-import { JobHoldsController } from './modules/jobs/presentation/job-holds-controller'
-import { JobHoldService } from './modules/jobs/application/job-holds'
-import { PostgresJobHolds } from './modules/jobs/infrastructure/postgres-job-holds'
-import { JobsController } from './modules/jobs/presentation/jobs-controller'
-import { JobService } from './modules/jobs/application/jobs'
-import { PostgresJobs } from './modules/jobs/infrastructure/postgres-jobs'
-import { JobCloseController } from './modules/jobs/presentation/job-close-controller'
-import { JobCloseService } from './modules/jobs/application/job-close'
-import { PostgresJobClosures } from './modules/jobs/infrastructure/postgres-job-close'
-import { JobDocumentsController } from './modules/jobs/presentation/job-documents-controller'
-import { JobDocumentService } from './modules/jobs/application/job-documents'
-import { PostgresJobDocuments } from './modules/jobs/infrastructure/postgres-job-documents'
-import { JobHoldOpenController } from './modules/jobs/presentation/job-hold-open-controller'
-import { JobHoldOpenService } from './modules/jobs/application/job-hold-open'
-import { PostgresJobHoldOpener } from './modules/jobs/infrastructure/postgres-job-hold-open'
-import { JobLinkedController } from './modules/jobs/presentation/job-linked-controller'
-import { LinkedRequestService } from './modules/jobs/application/job-linked'
-import { PostgresLinkedRequests } from './modules/jobs/infrastructure/postgres-linked-requests'
-import { JobReclassifyController } from './modules/jobs/presentation/job-reclassify-controller'
-import { ReclassifyService } from './modules/jobs/application/job-reclassify'
-import { PostgresReclassifier } from './modules/jobs/infrastructure/postgres-reclassify'
-import { JobReopenController } from './modules/jobs/presentation/job-reopen-controller'
-import { JobReopenService } from './modules/jobs/application/job-reopen'
-import { PostgresJobReopener } from './modules/jobs/infrastructure/postgres-job-reopen'
-import { ServiceReportController } from './modules/jobs/presentation/job-service-report-controller'
-import { ServiceReportService } from './modules/jobs/application/job-service-report'
-import { PostgresServiceReports } from './modules/jobs/infrastructure/postgres-service-report'
-import { JobTerminateController } from './modules/jobs/presentation/job-terminate-controller'
-import { JobTerminateService } from './modules/jobs/application/job-terminate'
-import { PostgresJobTerminations } from './modules/jobs/infrastructure/postgres-job-terminate'
-import { JobWorkOrdersController } from './modules/jobs/presentation/job-work-orders-controller'
-import { WorkOrderService } from './modules/jobs/application/job-work-orders'
-import { PostgresWorkOrders } from './modules/jobs/infrastructure/postgres-work-orders'
-import { MyJobsController } from './modules/jobs/presentation/my-jobs-controller'
-import { MyJobService } from './modules/jobs/application/my-jobs'
-import { PostgresMyJobs } from './modules/jobs/infrastructure/postgres-my-jobs'
-import { MyRequestsController } from './modules/jobs/presentation/my-requests-controller'
-import { MyRequestService } from './modules/jobs/application/my-requests'
-import { PostgresMyRequests } from './modules/jobs/infrastructure/postgres-my-requests'
-import { RequestItemsController } from './modules/jobs/presentation/request-items-controller'
-import { RequestItemService } from './modules/jobs/application/request-items'
-import { PostgresRequestItems } from './modules/jobs/infrastructure/postgres-request-items'
-import { RequestsController } from './modules/jobs/presentation/requests-controller'
-import { RequestService } from './modules/jobs/application/requests'
-import { PostgresRequests } from './modules/jobs/infrastructure/postgres-requests'
-import { RequestAppointmentController } from './modules/jobs/presentation/request-appointment-controller'
-import { RequestAppointmentService } from './modules/jobs/application/request-appointment'
-import { PostgresRequestAppointments } from './modules/jobs/infrastructure/postgres-request-appointment'
-import { RequestAppointmentsController } from './modules/jobs/presentation/request-appointments-controller'
-import { RequestAppointmentRecorder } from './modules/jobs/application/request-appointments'
-import { PostgresRequestAppointmentRecorder } from './modules/jobs/infrastructure/postgres-request-appointments'
 import { DepartmentsController } from './modules/identity/presentation/departments-controller'
 import { DepartmentService } from './modules/identity/application/departments'
 import { PostgresDepartments } from './modules/identity/infrastructure/postgres-departments'
@@ -159,6 +95,7 @@ import { PostgresIdentities } from './modules/identity/infrastructure/postgres-i
 import { PostgresBoundChallenges } from './modules/identity/infrastructure/postgres-bound-challenges'
 import {
   CAPABILITIES,
+  CAPABILITY_ISSUER,
   SignedCapabilities,
   type Capabilities,
 } from './modules/identity/application/capabilities'
@@ -178,8 +115,10 @@ let storage: ObjectStorage = new UnavailableStorage()
   providers: [
     { provide: STORAGE, useFactory: () => storage },
     { provide: CAPABILITIES, useFactory: () => capabilities },
+    { provide: CODE_SENDER, useFactory: () => codeSender },
+    { provide: CAPABILITY_ISSUER, useFactory: () => signed },
   ],
-  exports: [STORAGE, CAPABILITIES],
+  exports: [STORAGE, CAPABILITIES, CODE_SENDER, CAPABILITY_ISSUER],
 })
 class RuntimeModule {}
 @Module({
@@ -191,6 +130,7 @@ class RuntimeModule {}
     EvidenceModule,
     CatalogModule,
     CustomersModule,
+    JobsModule,
   ],
   controllers: [
     IdentityController,
@@ -205,28 +145,6 @@ class RuntimeModule {}
     LeaveRequestsController,
     ShiftsController,
     TrainingsController,
-    EmergencyController,
-    AppointmentsController,
-    CallCenterController,
-    FeeComponentsController,
-    FeeOffersController,
-    JobHoldsController,
-    JobsController,
-    JobCloseController,
-    JobDocumentsController,
-    ServiceReportController,
-    JobTerminateController,
-    JobWorkOrdersController,
-    MyJobsController,
-    MyRequestsController,
-    RequestItemsController,
-    RequestsController,
-    RequestAppointmentController,
-    RequestAppointmentsController,
-    JobHoldOpenController,
-    JobLinkedController,
-    JobReclassifyController,
-    JobReopenController,
     RolesController,
     GrantRulesController,
     StaffRolesController,
@@ -303,137 +221,6 @@ class RuntimeModule {}
       provide: EnrollMfa,
       inject: [Connections],
       useFactory: (c: Connections) => new EnrollMfa(new PostgresMfaEnrollments(c.db, c.redis)),
-    },
-    {
-      provide: EmergencyService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new EmergencyService(new PostgresEmergencies(c.db, c.redis), codeSender, capabilities, signed),
-    },
-    {
-      provide: AppointmentService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new AppointmentService(new PostgresAppointments(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: CallCenterService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new CallCenterService(new PostgresCallCenter(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: FeeComponentService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new FeeComponentService(new PostgresFeeComponents(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: FeeOfferService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new FeeOfferService(new PostgresFeeOffers(c.db), new PostgresAuthorizer(c.db), capabilities),
-    },
-    {
-      provide: JobHoldService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new JobHoldService(new PostgresJobHolds(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: JobService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new JobService(new PostgresJobs(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: JobCloseService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new JobCloseService(new PostgresJobClosures(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: JobDocumentService,
-      inject: [Connections],
-      useFactory: (c: Connections) => new JobDocumentService(new PostgresJobDocuments(c.db)),
-    },
-    {
-      provide: JobHoldOpenService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new JobHoldOpenService(new PostgresJobHoldOpener(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: LinkedRequestService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new LinkedRequestService(new PostgresLinkedRequests(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: ReclassifyService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new ReclassifyService(new PostgresReclassifier(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: JobReopenService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new JobReopenService(new PostgresJobReopener(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: ServiceReportService,
-      inject: [Connections],
-      useFactory: (c: Connections) => new ServiceReportService(new PostgresServiceReports(c.db)),
-    },
-    {
-      provide: JobTerminateService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new JobTerminateService(new PostgresJobTerminations(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: WorkOrderService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new WorkOrderService(new PostgresWorkOrders(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: MyJobService,
-      inject: [Connections],
-      useFactory: (c: Connections) => new MyJobService(new PostgresMyJobs(c.db)),
-    },
-    {
-      provide: MyRequestService,
-      inject: [Connections],
-      useFactory: (c: Connections) => new MyRequestService(new PostgresMyRequests(c.db)),
-    },
-    {
-      provide: RequestItemService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new RequestItemService(new PostgresRequestItems(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: RequestService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new RequestService(new PostgresRequests(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: RequestAppointmentService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new RequestAppointmentService(new PostgresRequestAppointments(c.db)),
-    },
-    {
-      provide: RequestAppointmentRecorder,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new RequestAppointmentRecorder(
-          new PostgresRequestAppointmentRecorder(c.db),
-          new PostgresAuthorizer(c.db),
-        ),
     },
     {
       provide: TrainingRecordService,

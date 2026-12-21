@@ -8,6 +8,8 @@ export interface Capabilities {
 }
 /** Proposed. How long a verified guest keeps their request-only capability. Not approved policy. */
 export const CAPABILITY_MINUTES = 120
+/** Injection token for the capability issuer. */
+export const CAPABILITY_ISSUER = Symbol('CAPABILITY_ISSUER')
 export interface CapabilityIssuer {
   issue(request: string): { capability: string; expires_at: string }
 }

@@ -100,7 +100,7 @@ R1.02	--	workflow	restructure-workflow	-	tested	tests/entities.integration.test.
 R1.03	--	evidence	restructure-evidence	-	tested	tests/entities.integration.test.cjs
 R1.04	--	catalog	restructure-catalog	-	tested	tests/entities.integration.test.cjs
 R1.05	--	customers	restructure-customers	-	tested	tests/entities.integration.test.cjs
-R1.06	--	jobs	restructure-jobs	-	planned	-
+R1.06	--	jobs	restructure-jobs	-	tested	tests/entities.integration.test.cjs
 R1.07	--	identity	restructure-identity-auth-and-sessions	-	planned	-
 R1.08	--	identity	restructure-identity-workforce-and-roles	-	planned	-
 R2.01	--	restructure	database-audit-and-proposal	-	planned	-

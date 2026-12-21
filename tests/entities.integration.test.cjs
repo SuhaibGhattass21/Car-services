@@ -78,6 +78,7 @@ test('the registered entities cover the tables of restructured modules', () => {
   for (const t of [
     'address',
     'answer',
+    'appointment',
     'approval',
     'asset',
     'attachment',
@@ -87,13 +88,19 @@ test('the registered entities cover the tables of restructured modules', () => {
     'delegation_intent',
     'eligibility',
     'exception_record',
+    'fee_component',
+    'fee_offer',
     'history_share',
     'interaction',
+    'job',
+    'job_hold',
     'lookup',
     'ownership',
     'policy',
     'question',
     'representative',
+    'request',
+    'request_item',
     'service',
     'submission',
     'sync_item',
@@ -101,7 +108,9 @@ test('the registered entities cover the tables of restructured modules', () => {
     'task_link',
     'template',
     'transition',
+    'triage',
     'vehicle',
+    'work_order',
   ])
     assert(tables.includes(t), `${t} has no entity`)
 })
