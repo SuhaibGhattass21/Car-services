@@ -1,15 +1,15 @@
 {
-  "task": "05.31",
+  "task": "05.32",
   "status": "tested",
-  "done": "get_requests_id_offer: owner reads the newest published fee with all components; drafts and settled terms hidden",
-  "next": "Start 05.32 requests-offers (post_requests_id_offers)",
+  "done": "post_requests_id_offers: Operations drafts the next fee offer with disclosed charges; earlier open drafts superseded",
+  "next": "Start 05.33 requests-payment-proof",
   "files": [
-    "tests/jobs-request-offer.e2e.test.cjs",
-    "src/modules/jobs/infrastructure/persistence/request-offer.repository.ts",
+    "tests/jobs-request-offers.e2e.test.cjs",
+    "src/modules/jobs/infrastructure/persistence/offer-create.repository.ts",
     "tests/snapshots/routes.txt"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T03:11:27.514Z",
-  "base": "6b8f6a2"
+  "at": "2026-12-21T07:43:06.409Z",
+  "base": "576ae4c"
 }

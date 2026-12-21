@@ -36,6 +36,9 @@ import { RequestConfirmRepository } from './infrastructure/persistence/request-c
 import { RequestConversionController } from './presentation/controllers/request-conversion.controller'
 import { RequestConversionService } from './application/services/request-conversion.service'
 import { RequestConversionRepository } from './infrastructure/persistence/request-conversion.repository'
+import { OfferCreateController } from './presentation/controllers/offer-create.controller'
+import { CreateOfferService } from './application/services/create-offer.service'
+import { OfferCreateRepository } from './infrastructure/persistence/offer-create.repository'
 import { RequestDecideController } from './presentation/controllers/request-decide.controller'
 import { RequestDecideService } from './application/services/decide-request.service'
 import { RequestDecideRepository } from './infrastructure/persistence/request-decide.repository'
@@ -123,6 +126,7 @@ import { RequestAppointmentRecorderRepository } from './infrastructure/persisten
     RequestOfferController,
     RequestItemListController,
     RequestDecideController,
+    OfferCreateController,
     RequestConversionController,
     RequestConfirmController,
     RequestClassifyController,
@@ -278,6 +282,12 @@ import { RequestAppointmentRecorderRepository } from './infrastructure/persisten
       inject: [Connections, AUTHORIZER],
       useFactory: (c: Connections, a: Authorizer) =>
         new RequestConversionService(new RequestConversionRepository(c.db), a),
+    },
+    {
+      provide: CreateOfferService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new CreateOfferService(new OfferCreateRepository(c.db), a),
     },
     {
       provide: RequestDecideService,

@@ -380,3 +380,23 @@ export const DECIDE_REQUEST_REFUSALS: Record<string, [ErrorKind, string, string]
 /** Typed refusal for a store outcome. */
 export const decideRequestRefusal = (outcome: string) =>
   new DomainError(...DECIDE_REQUEST_REFUSALS[outcome])
+
+export const CREATE_OFFER_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Request not found'],
+  stale: ['stale', 'STALE_VERSION', 'The request changed since you read it'],
+  wrong_state: [
+    'conflict',
+    'INVALID_STATE',
+    'Fees can only be proposed once the request is accepted for fees',
+  ],
+  invalid_policy: ['invalid', 'INVALID_POLICY', 'The policy must be approved'],
+  invalid_charges: ['invalid', 'INVALID_CHARGES', 'Check the charge services'],
+  invalid_deposit: ['invalid', 'INVALID_DEPOSIT', 'The deposit cannot be more than the fees'],
+}
+/** Typed refusal for a store outcome. */
+export const createOfferRefusal = (outcome: string) => new DomainError(...CREATE_OFFER_REFUSALS[outcome])
