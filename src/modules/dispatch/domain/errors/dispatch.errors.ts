@@ -101,3 +101,52 @@ export const DISTRICT_REFUSALS: Record<string, [ErrorKind, string, string]> = {
 }
 /** Typed refusal for a store outcome. */
 export const districtRefusal = (outcome: string) => new DomainError(...DISTRICT_REFUSALS[outcome])
+
+export class FieldReportNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Field report not found')
+  }
+}
+const IDEMPOTENCY: [ErrorKind, string, string] = [
+  'conflict',
+  'IDEMPOTENCY_CONFLICT',
+  'This request key was already used with different content',
+]
+export const CREATE_FIELD_REPORT_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: IDEMPOTENCY,
+  not_found: ['not_found', 'NOT_FOUND', 'Dispatch not found'],
+  not_inspector: [
+    'forbidden',
+    'NOT_INSPECTOR',
+    'Only the engineer or technician on the dispatch can file a field report',
+  ],
+  dispatch_not_active: [
+    'conflict',
+    'DISPATCH_NOT_ACTIVE',
+    'A report can be filed once the crew has accepted, and until the dispatch ends',
+  ],
+  invalid_work: [
+    'invalid',
+    'INVALID_WORK',
+    'The work order must be authorized or in progress, on the job being dispatched',
+  ],
+  invalid_completed: ['invalid', 'INVALID_COMPLETED', 'The completion time cannot be in the future'],
+}
+export const createFieldReportRefusal = (outcome: string) =>
+  new DomainError(...CREATE_FIELD_REPORT_REFUSALS[outcome])
+export const TOW_DECISION_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: IDEMPOTENCY,
+  not_found: ['not_found', 'NOT_FOUND', 'Field report not found'],
+  stale: ['stale', 'STALE_VERSION', 'The report changed since you read it'],
+  not_tow: [
+    'conflict',
+    'NOT_TOW_RECOMMENDATION',
+    'Only a report that recommends towing needs a tow decision',
+  ],
+  decision_exists: [
+    'conflict',
+    'DECISION_EXISTS',
+    'A tow decision was already recorded for this report',
+  ],
+}
+export const towDecisionRefusal = (outcome: string) => new DomainError(...TOW_DECISION_REFUSALS[outcome])

@@ -16,6 +16,9 @@ import { DistrictsController } from './presentation/controllers/districts.contro
 import { FieldService } from './application/services/field.service'
 import { FieldRepository } from './infrastructure/persistence/field.repository'
 import { FieldController } from './presentation/controllers/field.controller'
+import { FieldReportService } from './application/services/field-report.service'
+import { FieldReportRepository } from './infrastructure/persistence/field-report.repository'
+import { FieldReportsController } from './presentation/controllers/field-reports.controller'
 import { DelaysController } from './presentation/controllers/delays.controller'
 import { JobDispatchController } from './presentation/controllers/job-dispatch.controller'
 
@@ -27,8 +30,15 @@ import { JobDispatchController } from './presentation/controllers/job-dispatch.c
     DispatchesController,
     DistrictsController,
     FieldController,
+    FieldReportsController,
   ],
   providers: [
+    {
+      provide: FieldReportService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new FieldReportService(new FieldReportRepository(c.db), a),
+    },
     {
       provide: FieldService,
       inject: [Connections, AUTHORIZER],

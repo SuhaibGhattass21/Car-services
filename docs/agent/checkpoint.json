@@ -1,16 +1,17 @@
 {
-  "task": "06.05",
+  "task": "06.06",
   "status": "tested",
-  "done": "field: get_field_assignments, get_field_assignments_id_brief, get_field_assignments_id_work; verify x3 green (19/8/114)",
-  "next": "06.06 field-reports (get_field_reports, post_field_reports, get_field_reports_id, post_field_reports_id_tow_decision)",
+  "done": "field-reports: get_field_reports, post_field_reports, get_field_reports_id, post_field_reports_id_tow_decision; verify x3 green (19/8/115)",
+  "next": "06.07 fleet-events (get_fleet_events, post_fleet_events, get_fleet_events_id)",
   "files": [
-    "src/modules/dispatch/application/services/field.service.ts",
-    "src/modules/dispatch/infrastructure/persistence/field.repository.ts",
-    "src/modules/dispatch/presentation/controllers/field.controller.ts",
-    "tests/dispatch-field.e2e.test.cjs"
+    "src/modules/dispatch/domain/entities/field-report.entity.ts",
+    "src/modules/dispatch/application/services/field-report.service.ts",
+    "src/modules/dispatch/infrastructure/persistence/field-report.repository.ts",
+    "src/modules/dispatch/presentation/controllers/field-reports.controller.ts",
+    "tests/dispatch-field-reports.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T11:24:30.712Z",
-  "base": "e0a0cd0"
+  "at": "2026-12-21T11:42:35.089Z",
+  "base": "869f168"
 }

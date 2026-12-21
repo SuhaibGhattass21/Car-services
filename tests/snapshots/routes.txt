@@ -45,6 +45,8 @@ GET /api/v1/fee-components/:id
 GET /api/v1/fee-offers
 GET /api/v1/fee-offers/:id
 GET /api/v1/fee-offers/:id/summary
+GET /api/v1/field-reports
+GET /api/v1/field-reports/:id
 GET /api/v1/field/assignments
 GET /api/v1/field/assignments/:id/brief
 GET /api/v1/field/assignments/:id/work
@@ -169,6 +171,8 @@ POST /api/v1/fee-offers/:id/accept
 POST /api/v1/fee-offers/:id/decline
 POST /api/v1/fee-offers/:id/publish
 POST /api/v1/fee-offers/:id/review
+POST /api/v1/field-reports
+POST /api/v1/field-reports/:id/tow-decision
 POST /api/v1/files/:id/complete
 POST /api/v1/files/start
 POST /api/v1/forms
