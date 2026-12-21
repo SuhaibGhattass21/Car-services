@@ -13,6 +13,9 @@ import { PartnersController } from './presentation/controllers/partners.controll
 import { ProviderService } from './application/services/provider.service'
 import { ProviderRepository } from './infrastructure/persistence/provider.repository'
 import { ProvidersController } from './presentation/controllers/providers.controller'
+import { RepairLogService } from './application/services/repair-log.service'
+import { RepairLogRepository } from './infrastructure/persistence/repair-log.repository'
+import { RepairLogsController } from './presentation/controllers/repair-logs.controller'
 import { DiagnosisActionsService } from './application/services/diagnosis-actions.service'
 import { DiagnosisReadService } from './application/services/diagnosis-read.service'
 import { DiagnosisReadRepository } from './infrastructure/persistence/diagnosis-read.repository'
@@ -27,8 +30,15 @@ import { DiagnosesController } from './presentation/controllers/diagnoses.contro
     JobSourcingController,
     PartnersController,
     ProvidersController,
+    RepairLogsController,
   ],
   providers: [
+    {
+      provide: RepairLogService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new RepairLogService(new RepairLogRepository(c.db), a),
+    },
     {
       provide: ProviderService,
       inject: [Connections, AUTHORIZER],

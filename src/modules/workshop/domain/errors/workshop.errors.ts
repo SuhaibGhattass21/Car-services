@@ -95,3 +95,17 @@ export const CREATE_PROVIDER_REFUSALS: Table = {
     'A provider of this kind with this name and phone is already in the directory',
   ],
 }
+
+export class RepairLogNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Repair log not found')
+  }
+}
+export const CREATE_REPAIR_LOG_REFUSALS: Table = {
+  conflict: COMMON.conflict,
+  not_found: ['not_found', 'NOT_FOUND', 'Work order not found'],
+  not_staff: ['forbidden', 'ROLE_DENIED', 'Only a staff member can write a repair log'],
+  work_closed: ['conflict', 'WORK_CLOSED', 'The work order is cancelled'],
+  invalid_provider: ['invalid', 'INVALID_PROVIDER', 'The provider must be an active provider'],
+  invalid_completed: ['invalid', 'INVALID_COMPLETED', 'The completion time cannot be in the future'],
+}
