@@ -8,12 +8,21 @@ import { HandoverCreateRepository } from './infrastructure/persistence/handover-
 import { FieldLegService } from './application/services/field-leg.service'
 import { FieldLegRepository } from './infrastructure/persistence/field-leg.repository'
 import { FieldLegsController } from './presentation/controllers/field-legs.controller'
+import { FleetMapService } from './application/services/fleet-map.service'
+import { FleetMapRepository } from './infrastructure/persistence/fleet-map.repository'
+import { FleetMapController } from './presentation/controllers/fleet-map.controller'
 import { CustodiesController } from './presentation/controllers/custodies.controller'
 
 /** Possession of a customer's vehicle: custody chains and the handovers that move it. Entities: see domain/entities. */
 @Module({
-  controllers: [CustodiesController, FieldLegsController],
+  controllers: [CustodiesController, FieldLegsController, FleetMapController],
   providers: [
+    {
+      provide: FleetMapService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new FleetMapService(new FleetMapRepository(c.db), a),
+    },
     {
       provide: FieldLegService,
       inject: [Connections, AUTHORIZER],

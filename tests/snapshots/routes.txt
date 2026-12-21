@@ -59,6 +59,7 @@ GET /api/v1/fleet-events
 GET /api/v1/fleet-events/:id
 GET /api/v1/fleet-units
 GET /api/v1/fleet-units/:id
+GET /api/v1/fleet/map
 GET /api/v1/grant-rules
 GET /api/v1/grant-rules/:id
 GET /api/v1/health/live

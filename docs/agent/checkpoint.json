@@ -1,17 +1,18 @@
 {
-  "task": "06.12",
+  "task": "06.13",
   "status": "tested",
-  "done": "06.12 field get_field_legs done (leg entity, crew-only journeys)",
-  "next": "06.13 fleet (module 08 custody: get_fleet_map)",
+  "done": "06.13 fleet get_fleet_map done (tracking, position, location_authority entities)",
+  "next": "06.14 handovers (get_handovers, get_handovers_id, packet, sign, submit, summary, verify)",
   "files": [
-    "src/modules/custody/domain/entities/leg.entity.ts",
-    "src/modules/custody/application/services/field-leg.service.ts",
-    "src/modules/custody/infrastructure/persistence/field-leg.repository.ts",
-    "src/modules/custody/presentation/controllers/field-legs.controller.ts",
-    "tests/custody-field-legs.e2e.test.cjs"
+    "src/modules/custody/domain/entities/tracking.entity.ts",
+    "src/modules/custody/domain/entities/position.entity.ts",
+    "src/modules/custody/application/services/fleet-map.service.ts",
+    "src/modules/custody/infrastructure/persistence/fleet-map.repository.ts",
+    "src/modules/custody/presentation/controllers/fleet-map.controller.ts",
+    "tests/custody-fleet-map.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T13:15:50.666Z",
-  "base": "b075097"
+  "at": "2026-12-21T13:31:36.479Z",
+  "base": "5d30ada"
 }
