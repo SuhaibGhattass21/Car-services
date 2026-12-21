@@ -51,6 +51,9 @@ import { RequestTriageRepository } from './infrastructure/persistence/request-tr
 import { VerifyContactController } from './presentation/controllers/verify-contact.controller'
 import { VerifyContactService } from './application/services/verify-contact.service'
 import { ContactVerifyRepository } from './infrastructure/persistence/contact-verify.repository'
+import { TriagesController } from './presentation/controllers/triages.controller'
+import { TriageService } from './application/services/triage.service'
+import { TriageRepository } from './infrastructure/persistence/triage.repository'
 import { RequestDecideController } from './presentation/controllers/request-decide.controller'
 import { RequestDecideService } from './application/services/decide-request.service'
 import { RequestDecideRepository } from './infrastructure/persistence/request-decide.repository'
@@ -138,6 +141,7 @@ import { RequestAppointmentRecorderRepository } from './infrastructure/persisten
     RequestOfferController,
     RequestItemListController,
     RequestDecideController,
+    TriagesController,
     VerifyContactController,
     RequestTriageController,
     RequestStatusController,
@@ -328,6 +332,11 @@ import { RequestAppointmentRecorderRepository } from './infrastructure/persisten
       inject: [Connections, AUTHORIZER],
       useFactory: (c: Connections, a: Authorizer) =>
         new VerifyContactService(new ContactVerifyRepository(c.db), a),
+    },
+    {
+      provide: TriageService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) => new TriageService(new TriageRepository(c.db), a),
     },
     {
       provide: RequestDecideService,

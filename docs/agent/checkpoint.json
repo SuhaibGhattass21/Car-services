@@ -1,15 +1,15 @@
 {
-  "task": "05.36",
+  "task": "05.37",
   "status": "tested",
-  "done": "post_requests_id_verify_contact: staff mark a request contact verified, manual for call-center emergencies or otp when a code was entered",
-  "next": "Start 05.37 triages (get_triages, get_triages_id)",
+  "done": "get_triages and get_triages_id: staff list and read caller triage by request reach, filters request and verifier",
+  "next": "Start 05.38 work-orders (get_work_orders, get_work_orders_id)",
   "files": [
-    "tests/jobs-request-verify-contact.e2e.test.cjs",
-    "src/modules/jobs/infrastructure/persistence/contact-verify.repository.ts",
+    "tests/jobs-triages.e2e.test.cjs",
+    "src/modules/jobs/infrastructure/persistence/triage.repository.ts",
     "tests/snapshots/routes.txt"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T08:49:19.206Z",
-  "base": "84b56c2"
+  "at": "2026-12-21T09:05:38.339Z",
+  "base": "697bf5c"
 }

@@ -464,3 +464,9 @@ export const VERIFY_CONTACT_REFUSALS: Record<string, [ErrorKind, string, string]
 /** Typed refusal for a store outcome. */
 export const verifyContactRefusal = (outcome: string) =>
   new DomainError(...VERIFY_CONTACT_REFUSALS[outcome])
+
+export class TriageNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Triage not found')
+  }
+}

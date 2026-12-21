@@ -119,7 +119,7 @@ R2.99	--	gate	Restructure accepted	-	planned	-
 05.34	05	jobs	requests-status	get_requests_id_status	tested	tests/jobs-request-status.e2e.test.cjs
 05.35	05	jobs	requests-triage	post_requests_id_triage	tested	tests/jobs-request-triage.e2e.test.cjs
 05.36	05	jobs	requests-verify-contact	post_requests_id_verify_contact	tested	tests/jobs-request-verify-contact.e2e.test.cjs
-05.37	05	jobs	triages	get_triages get_triages_id	planned	-
+05.37	05	jobs	triages	get_triages get_triages_id	tested	tests/jobs-triages.e2e.test.cjs
 05.38	05	jobs	work-orders	get_work_orders get_work_orders_id	planned	-
 05.39	13	payments	payments	get_payments post_payments get_payments_id post_payments_id_allocate get_payments_id_status post_payments_id_verify	planned	-
 05.99	--	gate	Initial commercial flow	-	planned	-

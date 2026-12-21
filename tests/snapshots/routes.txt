@@ -103,6 +103,8 @@ GET /api/v1/trainings
 GET /api/v1/trainings/:id
 GET /api/v1/transitions
 GET /api/v1/transitions/:id
+GET /api/v1/triages
+GET /api/v1/triages/:id
 GET /api/v1/vehicles
 GET /api/v1/vehicles/:id
 GET /api/v1/vehicles/:id/history
