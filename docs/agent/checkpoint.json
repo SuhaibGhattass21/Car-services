@@ -1,15 +1,15 @@
 {
-  "task": "R1.04",
+  "task": "R1.05",
   "status": "tested",
-  "done": "Catalog restructured: 9 entities, enums, rules, catalog.errors, ports/services/repositories/controllers, catalog.module.ts",
-  "next": "Start R1.05 restructure-customers",
+  "done": "Customers restructured: 8 entities, enums, rules, customers.errors, ports/services/repositories/controllers, customers.module.ts; entity guard lists 26 tables and checks varchar/numeric length",
+  "next": "Start R1.06 restructure-jobs",
   "files": [
     "tests/entities.integration.test.cjs",
     "tests/routes.e2e.test.cjs",
-    "src/modules/catalog/catalog.module.ts"
+    "src/modules/customers/customers.module.ts"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-20T23:42:19.396Z",
-  "base": "7465948"
+  "at": "2026-12-20T23:50:39.181Z",
+  "base": "0d9ba13"
 }

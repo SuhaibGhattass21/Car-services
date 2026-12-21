@@ -6,7 +6,7 @@ const { Client } = require('pg')
 const { createApp } = require('../dist/main')
 const { dbConfig } = require('../dist/platform/config')
 const { tokenHash } = require('../dist/modules/identity/domain/credentials')
-const { normalizePlate } = require('../dist/modules/customers/domain/vehicle')
+const { normalizePlate } = require('../dist/modules/customers/domain/rules/vehicle.rules')
 
 test(
   'vehicles: one per plate, owner-guarded edits, review on duplicates, atomic transfer',

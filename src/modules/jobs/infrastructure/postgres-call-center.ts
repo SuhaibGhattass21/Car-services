@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import type { DataSource } from 'typeorm'
 import type { Receipt } from '../../../shared/receipt'
 import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
-import { normalizePlate } from '../../customers/domain/vehicle'
+import { normalizePlate } from '../../customers/domain/rules/vehicle.rules'
 import type {
   CallCenterEmergencies,
   CallCenterOutcome,

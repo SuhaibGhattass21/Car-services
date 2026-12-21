@@ -3,7 +3,7 @@ import type { Redis } from 'ioredis'
 import type { DataSource, EntityManager } from 'typeorm'
 import type { Receipt } from '../../../shared/receipt'
 import { claimKey, saveReceipt, Stop, stopping } from '../../../shared/idempotency'
-import { normalizePlate } from '../../customers/domain/vehicle'
+import { normalizePlate } from '../../customers/domain/rules/vehicle.rules'
 import type {
   ContactOutcome,
   Created,

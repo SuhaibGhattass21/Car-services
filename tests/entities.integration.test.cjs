@@ -52,7 +52,15 @@ test('every registered entity maps its table exactly: columns, types and nullabi
               ? 'timestamptz'
               : String(col.type)
       assert.equal(
-        norm(mapped === 'int4' ? 'integer' : mapped),
+        norm(
+          mapped === 'int4'
+            ? 'integer'
+            : mapped === 'varchar' && col.length
+              ? `varchar(${col.length})`
+              : mapped === 'numeric' && col.precision
+                ? `numeric(${col.precision},${col.scale})`
+                : mapped,
+        ),
         type,
         `${meta.name}.${col.databaseName} is mapped as ${mapped}, the dictionary says ${type}`,
       )
@@ -68,15 +76,32 @@ test('every registered entity maps its table exactly: columns, types and nullabi
 test('the registered entities cover the tables of restructured modules', () => {
   const tables = c.db.entityMetadatas.map((m) => m.tableName).sort()
   for (const t of [
+    'address',
+    'answer',
     'approval',
     'asset',
     'attachment',
     'audit_event',
+    'bundle_item',
+    'customer',
+    'delegation_intent',
+    'eligibility',
     'exception_record',
+    'history_share',
+    'interaction',
+    'lookup',
+    'ownership',
+    'policy',
+    'question',
+    'representative',
+    'service',
+    'submission',
     'sync_item',
     'task',
     'task_link',
+    'template',
     'transition',
+    'vehicle',
   ])
     assert(tables.includes(t), `${t} has no entity`)
 })

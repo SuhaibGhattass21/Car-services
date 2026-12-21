@@ -7,6 +7,7 @@ import { HealthModule } from './modules/health/health.module'
 import { WorkflowModule } from './modules/workflow/workflow.module'
 import { EvidenceModule } from './modules/evidence/evidence.module'
 import { CatalogModule } from './modules/catalog/catalog.module'
+import { CustomersModule } from './modules/customers/customers.module'
 import { STORAGE, type ObjectStorage } from './modules/evidence/application/ports/storage.port'
 import { UnavailableStorage } from './modules/evidence/infrastructure/adapters/unavailable-storage.adapter'
 import { DomainErrorFilter } from './shared/error.filter'
@@ -68,42 +69,6 @@ import { PostgresShifts } from './modules/identity/infrastructure/postgres-shift
 import { TrainingsController } from './modules/identity/presentation/trainings-controller'
 import { TrainingRecordService } from './modules/identity/application/trainings'
 import { PostgresTrainings } from './modules/identity/infrastructure/postgres-trainings'
-import { VehiclesController } from './modules/customers/presentation/vehicles-controller'
-import { VehicleService } from './modules/customers/application/vehicles'
-import { PostgresVehicles } from './modules/customers/infrastructure/postgres-vehicles'
-import { CustomersController } from './modules/customers/presentation/customers-controller'
-import { CustomerService } from './modules/customers/application/customers'
-import { PostgresCustomers } from './modules/customers/infrastructure/postgres-customers'
-import { InteractionsController } from './modules/customers/presentation/interactions-controller'
-import { InteractionService } from './modules/customers/application/interactions'
-import { PostgresInteractions } from './modules/customers/infrastructure/postgres-interactions'
-import { DeletionController } from './modules/customers/presentation/deletion-controller'
-import { DeletionService } from './modules/customers/application/deletion'
-import { PostgresDeletions } from './modules/customers/infrastructure/postgres-deletion'
-import { PhoneController } from './modules/customers/presentation/phone-controller'
-import { ChangePhone } from './modules/customers/application/phone-change'
-import { PostgresPhoneChanges } from './modules/customers/infrastructure/postgres-phone-change'
-import { ProfileController } from './modules/customers/presentation/profile-controller'
-import { ProfileService } from './modules/customers/application/profile'
-import { PostgresCustomerProfiles } from './modules/customers/infrastructure/postgres-profile'
-import { RepresentationsController } from './modules/customers/presentation/representations-controller'
-import { RepresentationService } from './modules/customers/application/representations'
-import { PostgresRepresentations } from './modules/customers/infrastructure/postgres-representations'
-import { MyVehiclesController } from './modules/customers/presentation/my-vehicles-controller'
-import { MyVehicleService } from './modules/customers/application/my-vehicles'
-import { PostgresMyVehicles } from './modules/customers/infrastructure/postgres-my-vehicles'
-import { OwnershipsController } from './modules/customers/presentation/ownerships-controller'
-import { OwnershipService } from './modules/customers/application/ownerships'
-import { PostgresOwnerships } from './modules/customers/infrastructure/postgres-ownerships'
-import { ReferencesController } from './modules/customers/presentation/references-controller'
-import { ReferenceMergeService } from './modules/customers/application/reference-merge'
-import { PostgresReferenceMerges } from './modules/customers/infrastructure/postgres-reference-merge'
-import { DelegationController } from './modules/customers/presentation/delegation-controller'
-import { RepresentativeService } from './modules/customers/application/delegation'
-import { PostgresRepresentatives } from './modules/customers/infrastructure/postgres-delegation'
-import { RequestDelegationController } from './modules/customers/presentation/request-delegation-controller'
-import { RequestDelegationService } from './modules/customers/application/request-delegation'
-import { PostgresRequestDelegations } from './modules/customers/infrastructure/postgres-request-delegation'
 import { EmergencyController } from './modules/jobs/presentation/emergency-controller'
 import { EmergencyService } from './modules/jobs/application/emergency'
 import { PostgresEmergencies } from './modules/jobs/infrastructure/postgres-emergencies'
@@ -170,9 +135,6 @@ import { PostgresRequestAppointments } from './modules/jobs/infrastructure/postg
 import { RequestAppointmentsController } from './modules/jobs/presentation/request-appointments-controller'
 import { RequestAppointmentRecorder } from './modules/jobs/application/request-appointments'
 import { PostgresRequestAppointmentRecorder } from './modules/jobs/infrastructure/postgres-request-appointments'
-import { AddressesController } from './modules/customers/presentation/addresses-controller'
-import { AddressService } from './modules/customers/application/addresses'
-import { PostgresAddresses } from './modules/customers/infrastructure/postgres-addresses'
 import { DepartmentsController } from './modules/identity/presentation/departments-controller'
 import { DepartmentService } from './modules/identity/application/departments'
 import { PostgresDepartments } from './modules/identity/infrastructure/postgres-departments'
@@ -221,7 +183,15 @@ let storage: ObjectStorage = new UnavailableStorage()
 })
 class RuntimeModule {}
 @Module({
-  imports: [PlatformModule, RuntimeModule, HealthModule, WorkflowModule, EvidenceModule, CatalogModule],
+  imports: [
+    PlatformModule,
+    RuntimeModule,
+    HealthModule,
+    WorkflowModule,
+    EvidenceModule,
+    CatalogModule,
+    CustomersModule,
+  ],
   controllers: [
     IdentityController,
     DepartmentsController,
@@ -235,18 +205,6 @@ class RuntimeModule {}
     LeaveRequestsController,
     ShiftsController,
     TrainingsController,
-    VehiclesController,
-    AddressesController,
-    CustomersController,
-    InteractionsController,
-    DeletionController,
-    PhoneController,
-    ProfileController,
-    RepresentationsController,
-    MyVehiclesController,
-    OwnershipsController,
-    ReferencesController,
-    DelegationController,
     EmergencyController,
     AppointmentsController,
     CallCenterController,
@@ -269,7 +227,6 @@ class RuntimeModule {}
     JobLinkedController,
     JobReclassifyController,
     JobReopenController,
-    RequestDelegationController,
     RolesController,
     GrantRulesController,
     StaffRolesController,
@@ -346,71 +303,6 @@ class RuntimeModule {}
       provide: EnrollMfa,
       inject: [Connections],
       useFactory: (c: Connections) => new EnrollMfa(new PostgresMfaEnrollments(c.db, c.redis)),
-    },
-    {
-      provide: VehicleService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new VehicleService(new PostgresVehicles(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: CustomerService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new CustomerService(new PostgresCustomers(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: InteractionService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new InteractionService(new PostgresInteractions(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: DeletionService,
-      inject: [Connections],
-      useFactory: (c: Connections) => new DeletionService(new PostgresDeletions(c.db)),
-    },
-    {
-      provide: ChangePhone,
-      inject: [Connections],
-      useFactory: (c: Connections) => new ChangePhone(new PostgresPhoneChanges(c.db)),
-    },
-    {
-      provide: ProfileService,
-      inject: [Connections],
-      useFactory: (c: Connections) => new ProfileService(new PostgresCustomerProfiles(c.db)),
-    },
-    {
-      provide: RepresentationService,
-      inject: [Connections],
-      useFactory: (c: Connections) => new RepresentationService(new PostgresRepresentations(c.db)),
-    },
-    {
-      provide: MyVehicleService,
-      inject: [Connections],
-      useFactory: (c: Connections) => new MyVehicleService(new PostgresMyVehicles(c.db)),
-    },
-    {
-      provide: OwnershipService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new OwnershipService(new PostgresOwnerships(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: ReferenceMergeService,
-      inject: [Connections],
-      useFactory: (c: Connections) =>
-        new ReferenceMergeService(new PostgresReferenceMerges(c.db), new PostgresAuthorizer(c.db)),
-    },
-    {
-      provide: RepresentativeService,
-      inject: [Connections],
-      useFactory: (c: Connections) => new RepresentativeService(new PostgresRepresentatives(c.db)),
-    },
-    {
-      provide: RequestDelegationService,
-      inject: [Connections],
-      useFactory: (c: Connections) => new RequestDelegationService(new PostgresRequestDelegations(c.db)),
     },
     {
       provide: EmergencyService,
@@ -542,11 +434,6 @@ class RuntimeModule {}
           new PostgresRequestAppointmentRecorder(c.db),
           new PostgresAuthorizer(c.db),
         ),
-    },
-    {
-      provide: AddressService,
-      inject: [Connections],
-      useFactory: (c: Connections) => new AddressService(new PostgresAddresses(c.db)),
     },
     {
       provide: TrainingRecordService,
