@@ -22,6 +22,8 @@ GET /api/v1/catalog/lookups
 GET /api/v1/customers
 GET /api/v1/customers/:id
 GET /api/v1/customers/:id/contact
+GET /api/v1/delays
+GET /api/v1/delays/:id
 GET /api/v1/delegations
 GET /api/v1/delegations/:id
 GET /api/v1/departments
@@ -142,6 +144,7 @@ POST /api/v1/bundle-items
 POST /api/v1/call-center/emergencies
 POST /api/v1/customers
 POST /api/v1/customers/:id/deactivate
+POST /api/v1/delays
 POST /api/v1/delegations
 POST /api/v1/departments
 POST /api/v1/eligibilities

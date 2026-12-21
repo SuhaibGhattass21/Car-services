@@ -30,3 +30,22 @@ export const CREATE_DISPATCH_REFUSALS: Record<string, [ErrorKind, string, string
 /** Typed refusal for a store outcome. */
 export const createDispatchRefusal = (outcome: string) =>
   new DomainError(...CREATE_DISPATCH_REFUSALS[outcome])
+
+export class DelayNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Delay not found')
+  }
+}
+export const CREATE_DELAY_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Job not found'],
+  job_closed: ['conflict', 'JOB_CLOSED', 'The job is closed, so no delay can be added'],
+  invalid_dispatch: ['invalid', 'INVALID_DISPATCH', 'The dispatch does not belong to this job'],
+  invalid_period: ['invalid', 'INVALID_PERIOD', 'A delay cannot start or end in the future'],
+}
+/** Typed refusal for a store outcome. */
+export const createDelayRefusal = (outcome: string) => new DomainError(...CREATE_DELAY_REFUSALS[outcome])
