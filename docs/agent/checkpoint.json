@@ -1,17 +1,16 @@
 {
-  "task": "05.39",
+  "task": "06.01",
   "status": "tested",
-  "done": "payments module: get_payments, get_payments_id, get_payments_id_status, post_payments, post_payments_id_verify, post_payments_id_allocate with payment and allocation entities",
-  "next": "05.99 gate needs a real reviewer decision. Next buildable task: 06.01 jobs-dispatch (post_jobs_id_dispatch)",
+  "done": "post_jobs_id_dispatch: Operations dispatches a local available team with a crew on shift, unit and tow provider; dispatch module with district, team, team_member, fleet_unit and dispatch entities",
+  "next": "Start 06.02 delays (get_delays, post_delays, get_delays_id)",
   "files": [
-    "tests/payments-settle.e2e.test.cjs",
-    "tests/payments-create.e2e.test.cjs",
-    "tests/payments-read.e2e.test.cjs",
-    "src/modules/payments/payments.module.ts",
+    "tests/dispatch-create.e2e.test.cjs",
+    "src/modules/dispatch/dispatch.module.ts",
+    "src/modules/dispatch/infrastructure/persistence/dispatch-create.repository.ts",
     "tests/snapshots/routes.txt"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T09:39:50.077Z",
-  "base": "24f9544"
+  "at": "2026-12-21T09:50:28.960Z",
+  "base": "73b530a"
 }

@@ -1,0 +1,32 @@
+import { DomainError, type ErrorKind } from '../../../../shared/errors'
+
+export const CREATE_DISPATCH_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Job not found'],
+  stale: ['stale', 'STALE_VERSION', 'The job changed since you read it'],
+  job_not_open: ['conflict', 'JOB_NOT_OPEN', 'Only a confirmed or active job can be dispatched'],
+  no_district: [
+    'conflict',
+    'NO_DISTRICT',
+    'The request has no active district yet. Classify it before dispatching',
+  ],
+  dispatch_exists: ['conflict', 'DISPATCH_EXISTS', 'This job already has a live dispatch'],
+  invalid_team: ['invalid', 'INVALID_TEAM', 'Choose a team that exists'],
+  cross_district: ['invalid', 'CROSS_DISTRICT', 'The team does not work the district of this request'],
+  team_unavailable: ['conflict', 'TEAM_UNAVAILABLE', 'The team is not available'],
+  invalid_eta: ['invalid', 'INVALID_ETA', 'The arrival time must be in the future'],
+  not_ready: ['invalid', 'NOT_READY', 'Every readiness check must pass before dispatch'],
+  invalid_crew: ['invalid', 'INVALID_CREW', 'Each person can be named once, and must be active staff'],
+  not_on_team: ['invalid', 'NOT_ON_TEAM', 'Everyone dispatched must be a current member of the team'],
+  not_on_shift: ['invalid', 'NOT_ON_SHIFT', 'Everyone dispatched must be on shift now'],
+  crew_busy: ['conflict', 'CREW_BUSY', 'Someone named is already on another live dispatch'],
+  invalid_unit: ['invalid', 'INVALID_UNIT', 'The unit must be available and belong to this team'],
+  invalid_provider: ['invalid', 'INVALID_PROVIDER', 'The tow provider must be an active tow provider'],
+}
+/** Typed refusal for a store outcome. */
+export const createDispatchRefusal = (outcome: string) =>
+  new DomainError(...CREATE_DISPATCH_REFUSALS[outcome])
