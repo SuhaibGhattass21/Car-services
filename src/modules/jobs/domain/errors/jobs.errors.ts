@@ -428,3 +428,18 @@ export const PAYMENT_PROOF_REFUSALS: Record<string, [ErrorKind, string, string]>
 /** Typed refusal for a store outcome. */
 export const paymentProofRefusal = (outcome: string) =>
   new DomainError(...PAYMENT_PROOF_REFUSALS[outcome])
+
+export const TRIAGE_REQUEST_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Request not found'],
+  stale: ['stale', 'STALE_VERSION', 'The request changed since you read it'],
+  wrong_state: ['conflict', 'INVALID_STATE', 'The request is closed, so its triage cannot change'],
+  no_triage: ['conflict', 'NO_TRIAGE', 'This request has no triage record'],
+}
+/** Typed refusal for a store outcome. */
+export const triageRequestRefusal = (outcome: string) =>
+  new DomainError(...TRIAGE_REQUEST_REFUSALS[outcome])

@@ -45,6 +45,9 @@ import { PaymentProofRepository } from './infrastructure/persistence/payment-pro
 import { RequestStatusController } from './presentation/controllers/request-status.controller'
 import { RequestStatusService } from './application/services/request-status.service'
 import { RequestStatusRepository } from './infrastructure/persistence/request-status.repository'
+import { RequestTriageController } from './presentation/controllers/request-triage.controller'
+import { RequestTriageService } from './application/services/triage-request.service'
+import { RequestTriageRepository } from './infrastructure/persistence/request-triage.repository'
 import { RequestDecideController } from './presentation/controllers/request-decide.controller'
 import { RequestDecideService } from './application/services/decide-request.service'
 import { RequestDecideRepository } from './infrastructure/persistence/request-decide.repository'
@@ -132,6 +135,7 @@ import { RequestAppointmentRecorderRepository } from './infrastructure/persisten
     RequestOfferController,
     RequestItemListController,
     RequestDecideController,
+    RequestTriageController,
     RequestStatusController,
     PaymentProofController,
     OfferCreateController,
@@ -308,6 +312,12 @@ import { RequestAppointmentRecorderRepository } from './infrastructure/persisten
       inject: [Connections, CAPABILITIES],
       useFactory: (c: Connections, caps: Capabilities) =>
         new RequestStatusService(new RequestStatusRepository(c.db), caps),
+    },
+    {
+      provide: RequestTriageService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new RequestTriageService(new RequestTriageRepository(c.db), a),
     },
     {
       provide: RequestDecideService,

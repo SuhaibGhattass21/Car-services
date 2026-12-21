@@ -1,15 +1,15 @@
 {
-  "task": "05.34",
+  "task": "05.35",
   "status": "tested",
-  "done": "get_requests_id_status: customer owner or capability-holding guest reads id, ref, state and current offer id",
-  "next": "Start 05.35 requests-triage",
+  "done": "post_requests_id_triage: Operations records verification outcome, hazard flag and notes; complete names the verifier",
+  "next": "Start 05.36 requests-verify-contact",
   "files": [
-    "tests/jobs-request-status.e2e.test.cjs",
-    "src/modules/jobs/infrastructure/persistence/request-status.repository.ts",
+    "tests/jobs-request-triage.e2e.test.cjs",
+    "src/modules/jobs/infrastructure/persistence/request-triage.repository.ts",
     "tests/snapshots/routes.txt"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T08:19:18.890Z",
-  "base": "09e0faf"
+  "at": "2026-12-21T08:27:46.078Z",
+  "base": "649e5a3"
 }
