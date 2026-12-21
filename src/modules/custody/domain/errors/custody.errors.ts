@@ -154,3 +154,53 @@ export const JOB_CUSTODY_REFUSALS: Record<string, [ErrorKind, string, string]> =
   vehicle_mismatch: ['invalid', 'VEHICLE_MISMATCH', 'The vehicle is not the one this job is for'],
 }
 export const jobCustodyRefusal = (outcome: string) => new DomainError(...JOB_CUSTODY_REFUSALS[outcome])
+
+export class LegNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Leg not found')
+  }
+}
+const LEG_COMMON: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  custody_closed: ['conflict', 'CUSTODY_CLOSED', 'The vehicle has already been returned'],
+}
+export const CREATE_LEG_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  ...LEG_COMMON,
+  not_found: ['not_found', 'NOT_FOUND', 'Job not found'],
+  job_not_in_custody: ['invalid', 'JOB_NOT_IN_CUSTODY', 'The job does not belong to this custody'],
+  invalid_dispatch: ['invalid', 'INVALID_DISPATCH', 'The dispatch must belong to the same job'],
+  invalid_offer: [
+    'invalid',
+    'INVALID_OFFER',
+    'The fee offer must belong to the job request and be live',
+  ],
+}
+export const TRANSITION_LEG_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  ...LEG_COMMON,
+  not_found: ['not_found', 'NOT_FOUND', 'Leg not found'],
+  stale: ['stale', 'STALE_VERSION', 'The leg changed since you read it'],
+  event_not_allowed: ['forbidden', 'EVENT_NOT_ALLOWED', 'Only Operations can authorize or stop a leg'],
+  wrong_state: ['conflict', 'WRONG_LEG_STATE', 'The leg is not in a state that allows this event'],
+  fees_not_accepted: ['invalid', 'FEES_NOT_ACCEPTED', 'The leg needs an accepted fee offer'],
+  handover_required: ['invalid', 'HANDOVER_REQUIRED', 'Give the handover that records this step'],
+  invalid_handover: [
+    'invalid',
+    'INVALID_HANDOVER',
+    'The handover must be another packet of the same job and custody',
+  ],
+  handover_not_verified: ['conflict', 'HANDOVER_NOT_VERIFIED', 'The departure handover is not verified'],
+  handover_not_sealed: ['conflict', 'HANDOVER_NOT_SEALED', 'The arrival handover is still a draft'],
+  location_required: [
+    'conflict',
+    'LOCATION_REQUIRED',
+    'The arrival handover needs a recorded location pin or an approved exception',
+  ],
+  receipt_not_verified: ['conflict', 'RECEIPT_NOT_VERIFIED', 'The arrival handover is not verified'],
+}
+export const createLegRefusal = (outcome: string) => new DomainError(...CREATE_LEG_REFUSALS[outcome])
+export const transitionLegRefusal = (outcome: string) =>
+  new DomainError(...TRANSITION_LEG_REFUSALS[outcome])

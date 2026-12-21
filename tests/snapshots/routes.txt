@@ -80,6 +80,8 @@ GET /api/v1/jobs/:id/location
 GET /api/v1/jobs/:id/service-report
 GET /api/v1/leave-requests
 GET /api/v1/leave-requests/:id
+GET /api/v1/legs
+GET /api/v1/legs/:id
 GET /api/v1/lookups
 GET /api/v1/lookups/:id
 GET /api/v1/me/attendance
@@ -219,6 +221,8 @@ POST /api/v1/jobs/:id/work-orders
 POST /api/v1/leave-requests
 POST /api/v1/leave-requests/:id/decide
 POST /api/v1/leave-requests/:id/withdraw
+POST /api/v1/legs
+POST /api/v1/legs/:id/transition
 POST /api/v1/lookups
 POST /api/v1/me/deletion
 POST /api/v1/me/phone

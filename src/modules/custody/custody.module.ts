@@ -25,6 +25,12 @@ import { JobHandoversController } from './presentation/controllers/job-handovers
 import { JobLocationService } from './application/services/job-location.service'
 import { JobLocationRepository } from './infrastructure/persistence/job-location.repository'
 import { JobLocationController } from './presentation/controllers/job-location.controller'
+import { LegActionsService } from './application/services/leg-actions.service'
+import { LegReadService } from './application/services/leg-read.service'
+import { LegCreateRepository } from './infrastructure/persistence/leg-create.repository'
+import { LegReadRepository } from './infrastructure/persistence/leg-read.repository'
+import { LegTransitionRepository } from './infrastructure/persistence/leg-transition.repository'
+import { LegsController } from './presentation/controllers/legs.controller'
 import { CustodiesController } from './presentation/controllers/custodies.controller'
 
 /** Possession of a customer's vehicle: custody chains and the handovers that move it. Entities: see domain/entities. */
@@ -37,6 +43,7 @@ import { CustodiesController } from './presentation/controllers/custodies.contro
     JobCustodyController,
     JobHandoversController,
     JobLocationController,
+    LegsController,
   ],
   providers: [
     {
@@ -67,6 +74,17 @@ import { CustodiesController } from './presentation/controllers/custodies.contro
       inject: [Connections, AUTHORIZER],
       useFactory: (c: Connections, a: Authorizer) =>
         new JobLocationService(new JobLocationRepository(c.db), a),
+    },
+    {
+      provide: LegReadService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) => new LegReadService(new LegReadRepository(c.db), a),
+    },
+    {
+      provide: LegActionsService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new LegActionsService(new LegCreateRepository(c.db), new LegTransitionRepository(c.db), a),
     },
     {
       provide: FleetMapService,

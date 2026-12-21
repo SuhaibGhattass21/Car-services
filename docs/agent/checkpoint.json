@@ -1,14 +1,14 @@
 {
-  "task": "06.17",
+  "task": "06.18",
   "status": "tested",
-  "done": "get_jobs_id_location built and verified",
-  "next": "06.18 legs get_legs, post_legs, get_legs_id, post_legs_id_transition",
+  "done": "legs list, read, plan, transition built and verified",
+  "next": "06.19 signatures get_signatures, get_signatures_id",
   "files": [
-    "src/modules/custody/presentation/controllers/job-location.controller.ts",
-    "tests/custody-job-location.e2e.test.cjs"
+    "src/modules/custody/presentation/controllers/legs.controller.ts",
+    "tests/custody-legs.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T19:35:12.683Z",
-  "base": "00b3d6a"
+  "at": "2026-12-21T19:51:46.034Z",
+  "base": "7c1d687"
 }

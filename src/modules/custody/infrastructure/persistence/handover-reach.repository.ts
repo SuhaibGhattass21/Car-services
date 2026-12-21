@@ -31,3 +31,5 @@ export const T = (a: string, c: string) =>
 export const PACKET_COLS = `h.id,h.version,h.custody,h.job,h.kind,h.from_party,h.to_party,h.location,h.lat::float8 lat,h.lon::float8 lon,
  h.mileage,h.fuel_pct,h.exterior,h.interior,h.damage,h.belongings,h.keys,h.note,h.exception,h.digest,h.state,
  ${T('h', 'captured')} captured,${T('h', 'pin_at')} pin_at`
+/** A leg is reached through its job. Same parameters as the job reach. */
+export const LEG_REACH = `exists(select 1 from job j where j.id=l.job AND ${JOB_REACH})`
