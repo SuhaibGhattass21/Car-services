@@ -22,6 +22,9 @@ import { JobCustodyService } from './application/services/job-custody.service'
 import { JobCustodyRepository } from './infrastructure/persistence/job-custody.repository'
 import { JobCustodyController } from './presentation/controllers/job-custody.controller'
 import { JobHandoversController } from './presentation/controllers/job-handovers.controller'
+import { JobLocationService } from './application/services/job-location.service'
+import { JobLocationRepository } from './infrastructure/persistence/job-location.repository'
+import { JobLocationController } from './presentation/controllers/job-location.controller'
 import { CustodiesController } from './presentation/controllers/custodies.controller'
 
 /** Possession of a customer's vehicle: custody chains and the handovers that move it. Entities: see domain/entities. */
@@ -33,6 +36,7 @@ import { CustodiesController } from './presentation/controllers/custodies.contro
     HandoversController,
     JobCustodyController,
     JobHandoversController,
+    JobLocationController,
   ],
   providers: [
     {
@@ -57,6 +61,12 @@ import { CustodiesController } from './presentation/controllers/custodies.contro
           new HandoverVerifyRepository(c.db),
           a,
         ),
+    },
+    {
+      provide: JobLocationService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new JobLocationService(new JobLocationRepository(c.db), a),
     },
     {
       provide: FleetMapService,

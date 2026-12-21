@@ -76,6 +76,7 @@ GET /api/v1/jobs
 GET /api/v1/jobs/:id
 GET /api/v1/jobs/:id/documents
 GET /api/v1/jobs/:id/handovers
+GET /api/v1/jobs/:id/location
 GET /api/v1/jobs/:id/service-report
 GET /api/v1/leave-requests
 GET /api/v1/leave-requests/:id

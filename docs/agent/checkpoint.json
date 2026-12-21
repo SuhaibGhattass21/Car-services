@@ -1,14 +1,14 @@
 {
-  "task": "06.16",
+  "task": "06.17",
   "status": "tested",
-  "done": "get_jobs_id_handovers built and verified",
-  "next": "06.17 jobs-location get_jobs_id_location",
+  "done": "get_jobs_id_location built and verified",
+  "next": "06.18 legs get_legs, post_legs, get_legs_id, post_legs_id_transition",
   "files": [
-    "src/modules/custody/presentation/controllers/job-handovers.controller.ts",
-    "tests/custody-job-handovers.e2e.test.cjs"
+    "src/modules/custody/presentation/controllers/job-location.controller.ts",
+    "tests/custody-job-location.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T19:24:56.413Z",
-  "base": "0fccbfe"
+  "at": "2026-12-21T19:35:12.683Z",
+  "base": "00b3d6a"
 }
