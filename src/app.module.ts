@@ -1,0 +1,26 @@
+import { Module } from '@nestjs/common'
+import { PlatformModule } from './platform/platform.module'
+import { RuntimeModule } from './runtime.module'
+import { HealthModule } from './modules/health/health.module'
+import { WorkflowModule } from './modules/workflow/workflow.module'
+import { EvidenceModule } from './modules/evidence/evidence.module'
+import { CatalogModule } from './modules/catalog/catalog.module'
+import { CustomersModule } from './modules/customers/customers.module'
+import { JobsModule } from './modules/jobs/jobs.module'
+import { IdentityModule } from './modules/identity/identity.module'
+
+/** Composition root: the global modules first, then one module per feature area. */
+@Module({
+  imports: [
+    PlatformModule,
+    RuntimeModule,
+    HealthModule,
+    WorkflowModule,
+    EvidenceModule,
+    CatalogModule,
+    CustomersModule,
+    JobsModule,
+    IdentityModule,
+  ],
+})
+export class AppModule {}

@@ -1,14 +1,17 @@
 {
-  "task": "R2.01",
+  "task": "R2.02",
   "status": "tested",
-  "done": "Database audit written: 107 tables, 274 FKs all indexed and RESTRICT, 11 text columns lack CHECK, no updated_at trigger; proposal only, no migration",
-  "next": "Start R2.02 composition-root-and-module-flow-docs",
+  "done": "Composition root split into app.module.ts, runtime.module.ts and a thin main.ts; module-flow.md written; composition unit test added",
+  "next": "Start R2.99 gate: needs a real reviewer decision",
   "files": [
-    "docs/evidence/database-audit.md",
-    "docs/implementation/restructure.md"
+    "tests/composition.unit.test.cjs",
+    "docs/implementation/module-flow.md",
+    "src/app.module.ts",
+    "src/runtime.module.ts",
+    "src/main.ts"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T00:54:16.862Z",
-  "base": "1489fdd"
+  "at": "2026-12-21T01:01:39.841Z",
+  "base": "75d79aa"
 }
