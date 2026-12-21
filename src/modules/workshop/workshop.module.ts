@@ -7,6 +7,9 @@ import { CompatibilitiesController } from './presentation/controllers/compatibil
 import { JobSourcingService } from './application/services/job-sourcing.service'
 import { JobSourcingRepository } from './infrastructure/persistence/job-sourcing.repository'
 import { JobSourcingController } from './presentation/controllers/job-sourcing.controller'
+import { PartnerService } from './application/services/partner.service'
+import { PartnerRepository } from './infrastructure/persistence/partner.repository'
+import { PartnersController } from './presentation/controllers/partners.controller'
 import { DiagnosisActionsService } from './application/services/diagnosis-actions.service'
 import { DiagnosisReadService } from './application/services/diagnosis-read.service'
 import { DiagnosisReadRepository } from './infrastructure/persistence/diagnosis-read.repository'
@@ -15,8 +18,18 @@ import { DiagnosesController } from './presentation/controllers/diagnoses.contro
 
 /** Workshop work: diagnoses and the technical decisions on them. Entities: see domain/entities. */
 @Module({
-  controllers: [DiagnosesController, CompatibilitiesController, JobSourcingController],
+  controllers: [
+    DiagnosesController,
+    CompatibilitiesController,
+    JobSourcingController,
+    PartnersController,
+  ],
   providers: [
+    {
+      provide: PartnerService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) => new PartnerService(new PartnerRepository(c.db), a),
+    },
     {
       provide: JobSourcingService,
       inject: [Connections, AUTHORIZER],

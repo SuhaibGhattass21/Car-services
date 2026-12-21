@@ -102,6 +102,7 @@ GET /api/v1/me/training
 GET /api/v1/me/vehicles
 GET /api/v1/ownerships
 GET /api/v1/ownerships/:id
+GET /api/v1/partners/availability
 GET /api/v1/payments
 GET /api/v1/payments/:id
 GET /api/v1/payments/:id/status
