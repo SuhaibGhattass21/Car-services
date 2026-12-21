@@ -183,3 +183,21 @@ export const CREATE_FLEET_UNIT_REFUSALS: Record<string, [ErrorKind, string, stri
 }
 export const createFleetUnitRefusal = (outcome: string) =>
   new DomainError(...CREATE_FLEET_UNIT_REFUSALS[outcome])
+
+export class TeamMemberNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Team member not found')
+  }
+}
+export const CREATE_TEAM_MEMBER_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: IDEMPOTENCY,
+  invalid_team: ['invalid', 'INVALID_TEAM', 'Choose a team that exists'],
+  invalid_staff: ['invalid', 'INVALID_STAFF', 'The member must be active staff'],
+  overlaps: [
+    'conflict',
+    'MEMBERSHIP_OVERLAPS',
+    'This person is already a member of the team for part of that period',
+  ],
+}
+export const createTeamMemberRefusal = (outcome: string) =>
+  new DomainError(...CREATE_TEAM_MEMBER_REFUSALS[outcome])

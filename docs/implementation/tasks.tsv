@@ -131,7 +131,7 @@ R2.99	--	gate	Restructure accepted	-	planned	-
 06.06	07	dispatch	field-reports	get_field_reports post_field_reports get_field_reports_id post_field_reports_id_tow_decision	tested	tests/dispatch-field-reports.e2e.test.cjs
 06.07	07	dispatch	fleet-events	get_fleet_events post_fleet_events get_fleet_events_id	tested	tests/dispatch-fleet-events.e2e.test.cjs
 06.08	07	dispatch	fleet-units	get_fleet_units post_fleet_units get_fleet_units_id	tested	tests/dispatch-fleet-units.e2e.test.cjs
-06.09	07	dispatch	team-members	get_team_members post_team_members get_team_members_id	planned	-
+06.09	07	dispatch	team-members	get_team_members post_team_members get_team_members_id	tested	tests/dispatch-team-members.e2e.test.cjs
 06.10	07	dispatch	teams	get_teams post_teams get_teams_id post_teams_id_availability post_teams_id_district post_teams_id_members	planned	-
 06.11	08	custody	custodies	get_custodies get_custodies_id post_custodies_id_handovers	planned	-
 06.12	08	custody	field	get_field_legs	planned	-

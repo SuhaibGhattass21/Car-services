@@ -25,6 +25,9 @@ import { FleetEventsController } from './presentation/controllers/fleet-events.c
 import { FleetUnitService } from './application/services/fleet-unit.service'
 import { FleetUnitRepository } from './infrastructure/persistence/fleet-unit.repository'
 import { FleetUnitsController } from './presentation/controllers/fleet-units.controller'
+import { TeamMemberService } from './application/services/team-member.service'
+import { TeamMemberRepository } from './infrastructure/persistence/team-member.repository'
+import { TeamMembersController } from './presentation/controllers/team-members.controller'
 import { DelaysController } from './presentation/controllers/delays.controller'
 import { JobDispatchController } from './presentation/controllers/job-dispatch.controller'
 
@@ -39,8 +42,15 @@ import { JobDispatchController } from './presentation/controllers/job-dispatch.c
     FieldReportsController,
     FleetEventsController,
     FleetUnitsController,
+    TeamMembersController,
   ],
   providers: [
+    {
+      provide: TeamMemberService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new TeamMemberService(new TeamMemberRepository(c.db), a),
+    },
     {
       provide: FleetUnitService,
       inject: [Connections, AUTHORIZER],
