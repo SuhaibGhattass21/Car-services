@@ -181,6 +181,7 @@ POST /api/v1/requests/:id/appointments
 POST /api/v1/requests/:id/cancel
 POST /api/v1/requests/:id/classify
 POST /api/v1/requests/:id/confirm
+POST /api/v1/requests/:id/decide
 POST /api/v1/requests/:id/delegate
 POST /api/v1/roles
 POST /api/v1/roles/:id/permissions

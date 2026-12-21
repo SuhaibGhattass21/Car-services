@@ -366,3 +366,17 @@ export const CONFIRM_REQUEST_REFUSALS: Record<string, [ErrorKind, string, string
 /** Typed refusal for a store outcome. */
 export const confirmRequestRefusal = (outcome: string) =>
   new DomainError(...CONFIRM_REQUEST_REFUSALS[outcome])
+
+export const DECIDE_REQUEST_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Request not found'],
+  stale: ['stale', 'STALE_VERSION', 'The request changed since you read it'],
+  wrong_state: ['conflict', 'INVALID_STATE', 'Only a request in review can be decided'],
+}
+/** Typed refusal for a store outcome. */
+export const decideRequestRefusal = (outcome: string) =>
+  new DomainError(...DECIDE_REQUEST_REFUSALS[outcome])

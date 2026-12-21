@@ -1,15 +1,15 @@
 {
-  "task": "05.27",
+  "task": "05.28",
   "status": "tested",
-  "done": "get_requests_id_conversion: Ops and Finance see blockers (codes only) and job_id; shared gate facts with confirm",
-  "next": "Start 05.28 requests-decide (post_requests_id_decide)",
+  "done": "post_requests_id_decide: Ops accepts (review to fees) or declines with a reason (review to declined); audit with reason; review task left to workflow",
+  "next": "Start 05.29 requests-detail (get_requests_id)",
   "files": [
-    "tests/jobs-request-conversion.e2e.test.cjs",
-    "src/modules/jobs/infrastructure/persistence/request-conversion.repository.ts",
+    "tests/jobs-request-decide.e2e.test.cjs",
+    "src/modules/jobs/infrastructure/persistence/request-decide.repository.ts",
     "tests/snapshots/routes.txt"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T01:57:58.118Z",
-  "base": "5cd01d5"
+  "at": "2026-12-21T02:05:48.293Z",
+  "base": "b6d205b"
 }
