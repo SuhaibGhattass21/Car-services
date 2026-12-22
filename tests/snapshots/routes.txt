@@ -128,6 +128,8 @@ GET /api/v1/requests/:id/offer
 GET /api/v1/requests/:id/status
 GET /api/v1/reservations
 GET /api/v1/reservations/:id
+GET /api/v1/resources
+GET /api/v1/resources/:id
 GET /api/v1/roles
 GET /api/v1/roles/:id
 GET /api/v1/services
@@ -278,6 +280,7 @@ POST /api/v1/requests/:id/verify-contact
 POST /api/v1/reservations
 POST /api/v1/reservations/:id/cancel
 POST /api/v1/reservations/:id/release
+POST /api/v1/resources
 POST /api/v1/roles
 POST /api/v1/roles/:id/permissions
 POST /api/v1/services

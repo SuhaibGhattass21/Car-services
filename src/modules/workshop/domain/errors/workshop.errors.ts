@@ -145,3 +145,19 @@ export const RELEASE_RESERVATION_REFUSALS: Table = {
   ...RESERVATION_END,
   not_started: ['conflict', 'NOT_STARTED', 'The booking has not started, so it can only be cancelled'],
 }
+
+export class ResourceNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Resource not found')
+  }
+}
+export const CREATE_RESOURCE_REFUSALS: Table = {
+  conflict: COMMON.conflict,
+  invalid_workshop: ['invalid', 'INVALID_WORKSHOP', 'The workshop must be an active workshop provider'],
+  invalid_staff: ['invalid', 'INVALID_STAFF', 'The staff member must be active'],
+  duplicate: [
+    'conflict',
+    'DUPLICATE',
+    'This workshop already has a resource of this kind with this label',
+  ],
+}

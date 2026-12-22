@@ -1,15 +1,15 @@
 {
-  "task": "07.07",
+  "task": "07.08",
   "status": "tested",
-  "done": "reservations list, book, read, cancel, release done",
-  "next": "07.08",
+  "done": "resources list, create, read done",
+  "next": "07.09",
   "files": [
     "src/modules/workshop/workshop.module.ts",
-    "src/modules/workshop/presentation/controllers/reservations.controller.ts",
-    "tests/workshop-reservations.e2e.test.cjs"
+    "src/modules/workshop/presentation/controllers/resources.controller.ts",
+    "tests/workshop-resources.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-21T23:41:36.169Z",
-  "base": "e2ee803"
+  "at": "2026-12-22T00:08:20.508Z",
+  "base": "31b50d8"
 }

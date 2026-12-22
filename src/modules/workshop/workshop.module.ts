@@ -19,6 +19,9 @@ import { RepairLogsController } from './presentation/controllers/repair-logs.con
 import { ReservationService } from './application/services/reservation.service'
 import { ReservationRepository } from './infrastructure/persistence/reservation.repository'
 import { ReservationsController } from './presentation/controllers/reservations.controller'
+import { ResourceService } from './application/services/resource.service'
+import { ResourceRepository } from './infrastructure/persistence/resource.repository'
+import { ResourcesController } from './presentation/controllers/resources.controller'
 import { DiagnosisActionsService } from './application/services/diagnosis-actions.service'
 import { DiagnosisReadService } from './application/services/diagnosis-read.service'
 import { DiagnosisReadRepository } from './infrastructure/persistence/diagnosis-read.repository'
@@ -35,8 +38,15 @@ import { DiagnosesController } from './presentation/controllers/diagnoses.contro
     ProvidersController,
     RepairLogsController,
     ReservationsController,
+    ResourcesController,
   ],
   providers: [
+    {
+      provide: ResourceService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new ResourceService(new ResourceRepository(c.db), a),
+    },
     {
       provide: ReservationService,
       inject: [Connections, AUTHORIZER],
