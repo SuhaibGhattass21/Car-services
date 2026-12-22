@@ -1,15 +1,16 @@
 {
-  "task": "08.05",
+  "task": "08.06",
   "status": "tested",
-  "done": "purchase line routes tested",
-  "next": "08.06",
+  "done": "supplier offer routes tested",
+  "next": "09.01",
   "files": [
-    "src/modules/procurement/application/services/purchase-line.service.ts",
-    "src/modules/procurement/infrastructure/persistence/purchase-line.repository.ts",
-    "tests/purchase-lines.e2e.test.cjs"
+    "src/modules/procurement/presentation/controllers/supplier-offers.controller.ts",
+    "src/modules/procurement/infrastructure/persistence/supplier-offer.repository.ts",
+    "src/modules/procurement/application/services/supplier-offer.service.ts",
+    "tests/supplier-offers.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-22T22:24:42.665Z",
-  "base": "0c9b6e7"
+  "at": "2026-12-22T22:38:05.519Z",
+  "base": "96a88a2"
 }

@@ -16,6 +16,9 @@ import { PartRequestsController } from './presentation/controllers/part-requests
 import { PurchaseLineService } from './application/services/purchase-line.service'
 import { PurchaseLineRepository } from './infrastructure/persistence/purchase-line.repository'
 import { PurchaseLinesController } from './presentation/controllers/purchase-lines.controller'
+import { SupplierOfferService } from './application/services/supplier-offer.service'
+import { SupplierOfferRepository } from './infrastructure/persistence/supplier-offer.repository'
+import { SupplierOffersController } from './presentation/controllers/supplier-offers.controller'
 
 /** Buying for jobs and for the company. */
 @Module({
@@ -25,8 +28,15 @@ import { PurchaseLinesController } from './presentation/controllers/purchase-lin
     MovementsController,
     PartRequestsController,
     PurchaseLinesController,
+    SupplierOffersController,
   ],
   providers: [
+    {
+      provide: SupplierOfferService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new SupplierOfferService(new SupplierOfferRepository(c.db), a),
+    },
     {
       provide: PurchaseLineService,
       inject: [Connections, AUTHORIZER],

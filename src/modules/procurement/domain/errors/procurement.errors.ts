@@ -143,3 +143,20 @@ export const MOVEMENT_REFUSALS: Table = {
     'The quantity exceeds what the original movement leaves',
   ],
 }
+
+export class SupplierOfferNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Supplier offer not found')
+  }
+}
+export const CREATE_OFFER_REFUSALS: Table = {
+  conflict: PURCHASE_REFUSALS.conflict,
+  not_found: ['not_found', 'NOT_FOUND', 'Part request not found'],
+  part_closed: [
+    'conflict',
+    'PART_NOT_ACTIONABLE',
+    'Offers are taken only for part requests that are not yet ordered, issued or cancelled',
+  ],
+  invalid_provider: ['invalid', 'INVALID_PROVIDER', 'The provider must be an active supplier'],
+  invalid_validity: ['invalid', 'INVALID_VALIDITY', 'The offer must be valid until a future time'],
+}
