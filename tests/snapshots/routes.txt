@@ -108,6 +108,8 @@ GET /api/v1/movements
 GET /api/v1/movements/:id
 GET /api/v1/ownerships
 GET /api/v1/ownerships/:id
+GET /api/v1/part-requests
+GET /api/v1/part-requests/:id
 GET /api/v1/partners/availability
 GET /api/v1/payments
 GET /api/v1/payments/:id
@@ -273,6 +275,9 @@ POST /api/v1/legs/:id/transition
 POST /api/v1/lookups
 POST /api/v1/me/deletion
 POST /api/v1/me/phone
+POST /api/v1/part-requests
+POST /api/v1/part-requests/:id/availability
+POST /api/v1/part-requests/:id/cancel
 POST /api/v1/payments
 POST /api/v1/payments/:id/allocate
 POST /api/v1/payments/:id/verify

@@ -164,7 +164,7 @@ R2.99	--	gate	Restructure accepted	-	planned	-
 08.01	11	procurement	purchases	post_purchases_id_revise get_purchases post_purchases get_purchases_id post_purchases_id_authorize post_purchases_id_cancel post_purchases_id_close get_purchases_id_manager_view post_purchases_id_order	tested	tests/purchases.e2e.test.cjs
 08.02	11	procurement	consumptions	get_consumptions post_consumptions get_consumptions_id	tested	tests/consumptions.e2e.test.cjs
 08.03	11	procurement	movements	get_movements get_movements_id	tested	tests/movements.e2e.test.cjs
-08.04	11	procurement	part-requests	get_part_requests post_part_requests get_part_requests_id post_part_requests_id_availability post_part_requests_id_cancel	planned	-
+08.04	11	procurement	part-requests	get_part_requests post_part_requests get_part_requests_id post_part_requests_id_availability post_part_requests_id_cancel	tested	tests/part-requests.e2e.test.cjs
 08.05	11	procurement	purchase-lines	get_purchase_lines get_purchase_lines_id get_purchase_lines_id_balance post_purchase_lines_id_movements	planned	-
 08.06	11	procurement	supplier-offers	get_supplier_offers post_supplier_offers get_supplier_offers_id	planned	-
 08.99	--	gate	Procurement and work	-	planned	-

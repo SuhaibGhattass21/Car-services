@@ -10,11 +10,25 @@ import { ConsumptionsController } from './presentation/controllers/consumptions.
 import { MovementService } from './application/services/movement.service'
 import { MovementRepository } from './infrastructure/persistence/movement.repository'
 import { MovementsController } from './presentation/controllers/movements.controller'
+import { PartRequestService } from './application/services/part-request.service'
+import { PartRequestRepository } from './infrastructure/persistence/part-request.repository'
+import { PartRequestsController } from './presentation/controllers/part-requests.controller'
 
 /** Buying for jobs and for the company. */
 @Module({
-  controllers: [PurchasesController, ConsumptionsController, MovementsController],
+  controllers: [
+    PurchasesController,
+    ConsumptionsController,
+    MovementsController,
+    PartRequestsController,
+  ],
   providers: [
+    {
+      provide: PartRequestService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new PartRequestService(new PartRequestRepository(c.db), a),
+    },
     {
       provide: MovementService,
       inject: [Connections, AUTHORIZER],

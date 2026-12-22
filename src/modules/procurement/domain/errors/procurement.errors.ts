@@ -76,3 +76,32 @@ export class MovementNotFound extends DomainError {
     super('not_found', 'NOT_FOUND', 'Movement not found')
   }
 }
+
+export class PartRequestNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Part request not found')
+  }
+}
+export const CREATE_PART_REFUSALS: Table = {
+  conflict: PURCHASE_REFUSALS.conflict,
+  not_found: ['not_found', 'NOT_FOUND', 'Work order not found'],
+  not_staff: ['forbidden', 'ROLE_DENIED', 'Only a staff member can request parts'],
+  work_closed: ['conflict', 'WORK_CLOSED', 'The work order is completed or cancelled'],
+  invalid_needed: ['invalid', 'INVALID_NEEDED', 'The needed-by date must be in the future'],
+}
+export const PART_ACTION_REFUSALS: Table = {
+  conflict: PURCHASE_REFUSALS.conflict,
+  not_found: ['not_found', 'NOT_FOUND', 'Part request not found'],
+  stale: ['stale', 'STALE_VERSION', 'The part request changed since you read it'],
+  not_staff: ['forbidden', 'ROLE_DENIED', 'Only a staff member can do this'],
+  not_actionable: [
+    'conflict',
+    'PART_NOT_ACTIONABLE',
+    'The part request is not in a state that allows this',
+  ],
+  invalid_offer: [
+    'invalid',
+    'INVALID_OFFER',
+    'The offer must be a current supplier offer for this part that covers the quantity',
+  ],
+}
