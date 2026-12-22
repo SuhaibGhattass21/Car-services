@@ -33,3 +33,43 @@ export class JobNotFound extends DomainError {
     super('not_found', 'NOT_FOUND', 'Job not found')
   }
 }
+
+const BASE: Table = {
+  conflict: ESTIMATE_INPUT_REFUSALS.conflict,
+  not_found: ESTIMATE_INPUT_REFUSALS.not_found,
+  stale: ESTIMATE_INPUT_REFUSALS.stale,
+  job_not_open: ESTIMATE_INPUT_REFUSALS.job_not_open,
+}
+export const CREATE_QUOTE_REFUSALS: Table = {
+  ...BASE,
+  invalid_policy: ['invalid', 'INVALID_POLICY', 'The policy must be an approved price policy'],
+  unsupported_rounding: [
+    'invalid',
+    'UNSUPPORTED_ROUNDING',
+    'The policy names a rounding method that is not supported',
+  ],
+  invalid_work: ['invalid', 'INVALID_WORK', 'Every line must belong to a work order of this job'],
+  work_closed: ['conflict', 'WORK_CLOSED', 'A work order on the quotation is completed or cancelled'],
+  invalid_part: ['invalid', 'INVALID_PART', 'A part must be a request of the same work order'],
+  no_estimate: [
+    'conflict',
+    'NO_VALIDATED_ESTIMATE',
+    'Each work order needs a validated diagnosis before it is priced',
+  ],
+  invalid_offer: [
+    'invalid',
+    'INVALID_OFFER',
+    "The offer must be a usable fee offer of this job's request",
+  ],
+  invalid_previous: ['invalid', 'INVALID_PREVIOUS', 'The previous quotation must belong to this job'],
+  previous_accepted: ['conflict', 'PREVIOUS_ACCEPTED', 'An accepted quotation cannot be revised'],
+  previous_superseded: ['conflict', 'PREVIOUS_SUPERSEDED', 'A newer revision of this quotation exists'],
+  kind_mismatch: ['invalid', 'KIND_MISMATCH', 'A revision keeps the kind of its previous version'],
+  invalid_expiry: ['invalid', 'INVALID_EXPIRY', 'The quotation must expire in the future'],
+  deposit_too_high: ['invalid', 'DEPOSIT_TOO_HIGH', 'The deposit cannot exceed the total'],
+  discount_needs_approval: [
+    'invalid',
+    'DISCOUNT_NEEDS_APPROVAL',
+    'A discount is added after creation, with Super Admin approval',
+  ],
+}

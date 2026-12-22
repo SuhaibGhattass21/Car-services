@@ -246,6 +246,7 @@ POST /api/v1/jobs/:id/dispatch
 POST /api/v1/jobs/:id/estimate-inputs
 POST /api/v1/jobs/:id/hold
 POST /api/v1/jobs/:id/linked
+POST /api/v1/jobs/:id/quotes
 POST /api/v1/jobs/:id/reclassify
 POST /api/v1/jobs/:id/reopen
 POST /api/v1/jobs/:id/terminate

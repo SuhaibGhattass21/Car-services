@@ -7,14 +7,27 @@ import { JobEstimatesController } from './presentation/controllers/job-estimates
 import { QuoteRevisionService } from './application/services/quote-revision.service'
 import { QuoteRevisionRepository } from './infrastructure/persistence/quote-revision.repository'
 import { JobQuoteRevisionsController } from './presentation/controllers/job-quote-revisions.controller'
+import { QuoteService } from './application/services/quote.service'
+import { QuoteRepository } from './infrastructure/persistence/quote.repository'
+import { JobQuotesController } from './presentation/controllers/job-quotes.controller'
 import { EstimateInputService } from './application/services/estimate-input.service'
 import { EstimateInputRepository } from './infrastructure/persistence/estimate-input.repository'
 import { JobEstimateInputsController } from './presentation/controllers/job-estimate-inputs.controller'
 
 /** Quotation work: estimates in, quotes out. Entities: see domain/entities. */
 @Module({
-  controllers: [JobEstimateInputsController, JobEstimatesController, JobQuoteRevisionsController],
+  controllers: [
+    JobEstimateInputsController,
+    JobEstimatesController,
+    JobQuoteRevisionsController,
+    JobQuotesController,
+  ],
   providers: [
+    {
+      provide: QuoteService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) => new QuoteService(new QuoteRepository(c.db), a),
+    },
     {
       provide: QuoteRevisionService,
       inject: [Connections, AUTHORIZER],
