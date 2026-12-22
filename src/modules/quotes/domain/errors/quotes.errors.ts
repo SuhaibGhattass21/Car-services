@@ -73,3 +73,36 @@ export const CREATE_QUOTE_REFUSALS: Table = {
     'A discount is added after creation, with Super Admin approval',
   ],
 }
+
+export const QUOTATION_REFUSALS: Table = {
+  ...BASE,
+  not_found: ['not_found', 'NOT_FOUND', 'Quotation not found'],
+  stale: ['stale', 'STALE_VERSION', 'The quotation changed since you read it'],
+  not_actionable: [
+    'conflict',
+    'QUOTE_NOT_ACTIONABLE',
+    'The quotation is not in a state that allows this',
+  ],
+  superseded: ['conflict', 'QUOTE_SUPERSEDED', 'A newer revision of this quotation exists'],
+  expired: ['conflict', 'QUOTE_EXPIRED', 'The quotation has expired'],
+  not_due: ['conflict', 'NOT_EXPIRED', 'The quotation has not reached its expiry'],
+  no_estimate: [
+    'conflict',
+    'NO_VALIDATED_ESTIMATE',
+    'Each work order needs a validated diagnosis before the quotation goes to review',
+  ],
+  no_lines: ['conflict', 'NO_LINES', 'The quotation has no lines'],
+  discount_too_high: ['invalid', 'DISCOUNT_TOO_HIGH', 'The discount cannot exceed the total'],
+  deposit_too_high: [
+    'invalid',
+    'DEPOSIT_TOO_HIGH',
+    'The deposit cannot exceed the total after the discount',
+  ],
+  stale_revision: ['stale', 'STALE_REVISION', 'A newer revision of this quotation exists'],
+  digest_mismatch: [
+    'conflict',
+    'DIGEST_MISMATCH',
+    'The digest is not the one of the published quotation',
+  ],
+  invalid_code: ['unauthenticated', 'INVALID_CODE', 'The code is invalid or expired'],
+}

@@ -115,6 +115,10 @@ GET /api/v1/providers/:id
 GET /api/v1/providers/:id/commercial
 GET /api/v1/questions
 GET /api/v1/questions/:id
+GET /api/v1/quotations
+GET /api/v1/quotations/:id
+GET /api/v1/quotations/:id/customer-view
+GET /api/v1/quotations/:id/publication
 GET /api/v1/records/:id/version
 GET /api/v1/reference/:family
 GET /api/v1/repair-logs
@@ -267,6 +271,14 @@ POST /api/v1/policies/:id/approve
 POST /api/v1/policies/:id/retire
 POST /api/v1/providers
 POST /api/v1/questions
+POST /api/v1/quotations/:id/accept
+POST /api/v1/quotations/:id/decline
+POST /api/v1/quotations/:id/discount
+POST /api/v1/quotations/:id/expire
+POST /api/v1/quotations/:id/invalidate
+POST /api/v1/quotations/:id/publish
+POST /api/v1/quotations/:id/review
+POST /api/v1/quotations/:id/submit
 POST /api/v1/records/:id/archive
 POST /api/v1/references/:id/merge
 POST /api/v1/repair-logs

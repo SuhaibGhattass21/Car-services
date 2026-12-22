@@ -1,15 +1,15 @@
 {
-  "task": "07.13",
+  "task": "07.14",
   "status": "tested",
-  "done": "POST /jobs/:id/quotes tested",
-  "next": "07.14 quotations",
+  "done": "12 quotation routes tested",
+  "next": "07.15 quote-lines",
   "files": [
-    "src/modules/quotes/application/services/quote.service.ts",
-    "src/modules/quotes/infrastructure/persistence/quote.repository.ts",
-    "tests/quotes-create.e2e.test.cjs"
+    "src/modules/quotes/application/services/quotation.service.ts",
+    "src/modules/quotes/infrastructure/persistence/quotation.repository.ts",
+    "tests/quotations.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-22T02:31:48.632Z",
-  "base": "bf9b15c"
+  "at": "2026-12-22T09:40:48.600Z",
+  "base": "f5ac455"
 }
