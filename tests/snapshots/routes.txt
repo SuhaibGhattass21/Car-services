@@ -84,6 +84,7 @@ GET /api/v1/jobs/:id/documents
 GET /api/v1/jobs/:id/estimates
 GET /api/v1/jobs/:id/handovers
 GET /api/v1/jobs/:id/location
+GET /api/v1/jobs/:id/quote-revisions
 GET /api/v1/jobs/:id/service-report
 GET /api/v1/jobs/:id/sourcing
 GET /api/v1/leave-requests

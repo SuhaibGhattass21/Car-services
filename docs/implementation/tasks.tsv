@@ -156,7 +156,7 @@ R2.99	--	gate	Restructure accepted	-	planned	-
 07.09	09	workshop	work-orders	post_work_orders_id_assign get_work_orders_id_feedback post_work_orders_id_feedback get_work_orders_id_specification post_work_orders_id_transition	tested	tests/workshop-work-orders.e2e.test.cjs
 07.10	10	quotes	jobs-estimate-inputs	post_jobs_id_estimate_inputs	tested	tests/quotes-estimate-inputs.e2e.test.cjs
 07.11	10	quotes	jobs-estimates	get_jobs_id_estimates	tested	tests/quotes-estimates.e2e.test.cjs
-07.12	10	quotes	jobs-quote-revisions	get_jobs_id_quote_revisions	planned	-
+07.12	10	quotes	jobs-quote-revisions	get_jobs_id_quote_revisions	tested	tests/quotes-revisions.e2e.test.cjs
 07.13	10	quotes	jobs-quotes	post_jobs_id_quotes	planned	-
 07.14	10	quotes	quotations	get_quotations get_quotations_id post_quotations_id_accept get_quotations_id_customer_view post_quotations_id_decline post_quotations_id_discount post_quotations_id_expire post_quotations_id_invalidate get_quotations_id_publication post_quotations_id_publish post_quotations_id_review post_quotations_id_submit	planned	-
 07.15	10	quotes	quote-lines	get_quote_lines get_quote_lines_id	planned	-
