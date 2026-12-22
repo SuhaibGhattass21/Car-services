@@ -70,3 +70,9 @@ export const CREATE_CONSUMPTION_REFUSALS: Table = {
     'The consumption would exceed the quantity issued by the movement',
   ],
 }
+
+export class MovementNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Movement not found')
+  }
+}

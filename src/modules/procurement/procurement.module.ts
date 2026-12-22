@@ -7,11 +7,20 @@ import { PurchasesController } from './presentation/controllers/purchases.contro
 import { ConsumptionService } from './application/services/consumption.service'
 import { ConsumptionRepository } from './infrastructure/persistence/consumption.repository'
 import { ConsumptionsController } from './presentation/controllers/consumptions.controller'
+import { MovementService } from './application/services/movement.service'
+import { MovementRepository } from './infrastructure/persistence/movement.repository'
+import { MovementsController } from './presentation/controllers/movements.controller'
 
 /** Buying for jobs and for the company. */
 @Module({
-  controllers: [PurchasesController, ConsumptionsController],
+  controllers: [PurchasesController, ConsumptionsController, MovementsController],
   providers: [
+    {
+      provide: MovementService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new MovementService(new MovementRepository(c.db), a),
+    },
     {
       provide: ConsumptionService,
       inject: [Connections, AUTHORIZER],
