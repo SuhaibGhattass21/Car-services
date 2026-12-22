@@ -104,6 +104,8 @@ GET /api/v1/me/requests
 GET /api/v1/me/roster
 GET /api/v1/me/training
 GET /api/v1/me/vehicles
+GET /api/v1/movements
+GET /api/v1/movements/:id
 GET /api/v1/ownerships
 GET /api/v1/ownerships/:id
 GET /api/v1/partners/availability

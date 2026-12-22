@@ -1,15 +1,15 @@
 {
-  "task": "08.02",
+  "task": "08.03",
   "status": "tested",
-  "done": "consumption routes tested",
-  "next": "08.03",
+  "done": "movement reads tested",
+  "next": "08.04",
   "files": [
-    "src/modules/procurement/application/services/consumption.service.ts",
-    "src/modules/procurement/infrastructure/persistence/consumption.repository.ts",
-    "tests/consumptions.e2e.test.cjs"
+    "src/modules/procurement/application/services/movement.service.ts",
+    "src/modules/procurement/infrastructure/persistence/movement.repository.ts",
+    "tests/movements.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-22T19:56:59.396Z",
-  "base": "8f65ee7"
+  "at": "2026-12-22T21:51:55.727Z",
+  "base": "966aba6"
 }

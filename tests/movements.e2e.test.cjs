@@ -256,6 +256,10 @@ test(
       const call = (path, u) =>
         fetch(pbase + path, { headers: u ? { authorization: 'Bearer ' + u.token } : {} })
       const g = (r) => r.json()
+      await q.query(
+        `insert into department(id,code,name_ar,name_en,active) values($1,$2,'b','B',true)`,
+        [deptB, tag + 'b'],
+      )
       const J = await job({ coordinator: lim.id }),
         JB = await job({ coordinator: nobody.id })
       const w1 = await work(J, 'authorized')
