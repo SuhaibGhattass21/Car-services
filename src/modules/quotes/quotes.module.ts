@@ -13,6 +13,9 @@ import { JobQuotesController } from './presentation/controllers/job-quotes.contr
 import { QuotationService } from './application/services/quotation.service'
 import { QuotationRepository } from './infrastructure/persistence/quotation.repository'
 import { QuotationsController } from './presentation/controllers/quotations.controller'
+import { QuoteLineService } from './application/services/quote-line.service'
+import { QuoteLineRepository } from './infrastructure/persistence/quote-line.repository'
+import { QuoteLinesController } from './presentation/controllers/quote-lines.controller'
 import { EstimateInputService } from './application/services/estimate-input.service'
 import { EstimateInputRepository } from './infrastructure/persistence/estimate-input.repository'
 import { JobEstimateInputsController } from './presentation/controllers/job-estimate-inputs.controller'
@@ -25,8 +28,15 @@ import { JobEstimateInputsController } from './presentation/controllers/job-esti
     JobQuoteRevisionsController,
     JobQuotesController,
     QuotationsController,
+    QuoteLinesController,
   ],
   providers: [
+    {
+      provide: QuoteLineService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new QuoteLineService(new QuoteLineRepository(c.db), a),
+    },
     {
       provide: QuotationService,
       inject: [Connections, AUTHORIZER],

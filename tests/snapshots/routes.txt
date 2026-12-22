@@ -119,6 +119,8 @@ GET /api/v1/quotations
 GET /api/v1/quotations/:id
 GET /api/v1/quotations/:id/customer-view
 GET /api/v1/quotations/:id/publication
+GET /api/v1/quote-lines
+GET /api/v1/quote-lines/:id
 GET /api/v1/records/:id/version
 GET /api/v1/reference/:family
 GET /api/v1/repair-logs
