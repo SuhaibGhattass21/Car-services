@@ -105,3 +105,41 @@ export const PART_ACTION_REFUSALS: Table = {
     'The offer must be a current supplier offer for this part that covers the quantity',
   ],
 }
+
+export class PurchaseLineNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Purchase line not found')
+  }
+}
+export const MOVEMENT_REFUSALS: Table = {
+  conflict: PURCHASE_REFUSALS.conflict,
+  not_found: ['not_found', 'NOT_FOUND', 'Purchase line not found'],
+  not_staff: ['forbidden', 'ROLE_DENIED', 'Only a staff member can post movements'],
+  purchase_not_active: [
+    'conflict',
+    'PURCHASE_NOT_ACTIVE',
+    'Movements are posted only against an ordered, partly or fully received purchase',
+  ],
+  exceeds_order: ['conflict', 'QTY_EXCEEDS_ORDER', 'Receipts would exceed the ordered quantity'],
+  insufficient: [
+    'conflict',
+    'INSUFFICIENT_BALANCE',
+    'The balance of the line does not cover this quantity',
+  ],
+  invalid_work: [
+    'invalid',
+    'INVALID_WORK',
+    'A job issue must name the approved work order of this line. Internal purchases are not issued to work',
+  ],
+  work_closed: ['conflict', 'WORK_CLOSED', 'The work order is completed or cancelled'],
+  invalid_original: [
+    'invalid',
+    'INVALID_ORIGINAL',
+    'A replacement answers a return and a reversal answers an issue, both on this line',
+  ],
+  exceeds_original: [
+    'conflict',
+    'QTY_EXCEEDS_ORIGINAL',
+    'The quantity exceeds what the original movement leaves',
+  ],
+}

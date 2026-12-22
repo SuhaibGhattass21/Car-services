@@ -119,6 +119,9 @@ GET /api/v1/policies/:id
 GET /api/v1/providers
 GET /api/v1/providers/:id
 GET /api/v1/providers/:id/commercial
+GET /api/v1/purchase-lines
+GET /api/v1/purchase-lines/:id
+GET /api/v1/purchase-lines/:id/balance
 GET /api/v1/purchases
 GET /api/v1/purchases/:id
 GET /api/v1/purchases/:id/manager-view
@@ -285,6 +288,7 @@ POST /api/v1/policies
 POST /api/v1/policies/:id/approve
 POST /api/v1/policies/:id/retire
 POST /api/v1/providers
+POST /api/v1/purchase-lines/:id/movements
 POST /api/v1/purchases
 POST /api/v1/purchases/:id/authorize
 POST /api/v1/purchases/:id/cancel

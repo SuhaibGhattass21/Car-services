@@ -13,6 +13,9 @@ import { MovementsController } from './presentation/controllers/movements.contro
 import { PartRequestService } from './application/services/part-request.service'
 import { PartRequestRepository } from './infrastructure/persistence/part-request.repository'
 import { PartRequestsController } from './presentation/controllers/part-requests.controller'
+import { PurchaseLineService } from './application/services/purchase-line.service'
+import { PurchaseLineRepository } from './infrastructure/persistence/purchase-line.repository'
+import { PurchaseLinesController } from './presentation/controllers/purchase-lines.controller'
 
 /** Buying for jobs and for the company. */
 @Module({
@@ -21,8 +24,15 @@ import { PartRequestsController } from './presentation/controllers/part-requests
     ConsumptionsController,
     MovementsController,
     PartRequestsController,
+    PurchaseLinesController,
   ],
   providers: [
+    {
+      provide: PurchaseLineService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new PurchaseLineService(new PurchaseLineRepository(c.db), a),
+    },
     {
       provide: PartRequestService,
       inject: [Connections, AUTHORIZER],
