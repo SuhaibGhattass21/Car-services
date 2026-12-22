@@ -1,15 +1,15 @@
 {
-  "task": "07.09",
+  "task": "07.10",
   "status": "tested",
-  "done": "work order assign, feedback, spec, transition done",
-  "next": "07.10",
+  "done": "estimate inputs routed to Finance task",
+  "next": "07.11",
   "files": [
-    "src/modules/workshop/workshop.module.ts",
-    "src/modules/workshop/presentation/controllers/work-order-actions.controller.ts",
-    "tests/workshop-work-orders.e2e.test.cjs"
+    "src/modules/quotes/quotes.module.ts",
+    "src/modules/quotes/presentation/controllers/job-estimate-inputs.controller.ts",
+    "tests/quotes-estimate-inputs.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-22T00:39:28.289Z",
-  "base": "2588271"
+  "at": "2026-12-22T00:55:49.364Z",
+  "base": "431e3b1"
 }

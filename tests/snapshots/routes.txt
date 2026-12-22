@@ -241,6 +241,7 @@ POST /api/v1/job-holds/:id/clear
 POST /api/v1/jobs/:id/close
 POST /api/v1/jobs/:id/custody
 POST /api/v1/jobs/:id/dispatch
+POST /api/v1/jobs/:id/estimate-inputs
 POST /api/v1/jobs/:id/hold
 POST /api/v1/jobs/:id/linked
 POST /api/v1/jobs/:id/reclassify
