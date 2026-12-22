@@ -161,3 +161,55 @@ export const CREATE_RESOURCE_REFUSALS: Table = {
     'This workshop already has a resource of this kind with this label',
   ],
 }
+
+export class WorkOrderNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Work order not found')
+  }
+}
+export class WorkNotAuthorized extends DomainError {
+  constructor() {
+    super('conflict', 'NOT_AUTHORIZED', 'The work order has not been authorized yet')
+  }
+}
+const WORK: Table = {
+  conflict: COMMON.conflict,
+  not_found: ['not_found', 'NOT_FOUND', 'Work order not found'],
+  stale: ['stale', 'STALE_VERSION', 'The work order changed since you read it'],
+  invalid_evidence: [
+    'invalid',
+    'INVALID_EVIDENCE',
+    'Evidence must be clean files you uploaded that are not attached elsewhere',
+  ],
+}
+export const ASSIGN_WORK_REFUSALS: Table = {
+  ...WORK,
+  work_closed: ['conflict', 'WORK_CLOSED', 'The work order is already completed or cancelled'],
+  invalid_workshop: ['invalid', 'INVALID_WORKSHOP', 'The workshop must be an active workshop provider'],
+  same_workshop: ['conflict', 'SAME_WORKSHOP', 'The work order is already assigned to this workshop'],
+}
+export const FEEDBACK_WORK_REFUSALS: Table = {
+  ...WORK,
+  not_staff: ['forbidden', 'ROLE_DENIED', 'Only a staff member can record feedback'],
+  invalid_workshop: ['invalid', 'INVALID_WORKSHOP', 'The workshop must be an active workshop provider'],
+  workshop_mismatch: [
+    'invalid',
+    'WORKSHOP_MISMATCH',
+    'The feedback must name the workshop the work order is assigned to',
+  ],
+}
+export const TRANSITION_WORK_REFUSALS: Table = {
+  ...WORK,
+  event_not_allowed: ['forbidden', 'EVENT_NOT_ALLOWED', 'This event needs a wider grant'],
+  invalid_transition: ['conflict', 'INVALID_TRANSITION', 'The work order cannot take this event now'],
+  job_not_open: ['conflict', 'JOB_NOT_OPEN', 'The job is not open'],
+  scope_not_accepted: ['conflict', 'SCOPE_NOT_ACCEPTED', 'No accepted quotation covers this work order'],
+  on_hold: ['conflict', 'ON_HOLD', 'An open hold blocks this work order'],
+  no_workshop: ['conflict', 'NO_WORKSHOP', 'Assign a workshop before starting the work'],
+  tests_not_passed: [
+    'conflict',
+    'TESTS_NOT_PASSED',
+    'Record a repair log whose latest result is not a failure before completing',
+  ],
+  no_reviewer: ['conflict', 'NO_REVIEWER', 'No role is set up to review quality control'],
+}

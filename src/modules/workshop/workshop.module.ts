@@ -22,6 +22,11 @@ import { ReservationsController } from './presentation/controllers/reservations.
 import { ResourceService } from './application/services/resource.service'
 import { ResourceRepository } from './infrastructure/persistence/resource.repository'
 import { ResourcesController } from './presentation/controllers/resources.controller'
+import { WorkOrderActionService } from './application/services/work-order-action.service'
+import { WorkOrderInsightService } from './application/services/work-order-insight.service'
+import { WorkOrderActionRepository } from './infrastructure/persistence/work-order-action.repository'
+import { WorkOrderInsightRepository } from './infrastructure/persistence/work-order-insight.repository'
+import { WorkOrderActionsController } from './presentation/controllers/work-order-actions.controller'
 import { DiagnosisActionsService } from './application/services/diagnosis-actions.service'
 import { DiagnosisReadService } from './application/services/diagnosis-read.service'
 import { DiagnosisReadRepository } from './infrastructure/persistence/diagnosis-read.repository'
@@ -39,8 +44,21 @@ import { DiagnosesController } from './presentation/controllers/diagnoses.contro
     RepairLogsController,
     ReservationsController,
     ResourcesController,
+    WorkOrderActionsController,
   ],
   providers: [
+    {
+      provide: WorkOrderActionService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new WorkOrderActionService(new WorkOrderActionRepository(c.db), a),
+    },
+    {
+      provide: WorkOrderInsightService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new WorkOrderInsightService(new WorkOrderInsightRepository(c.db), a),
+    },
     {
       provide: ResourceService,
       inject: [Connections, AUTHORIZER],

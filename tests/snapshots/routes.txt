@@ -168,6 +168,8 @@ GET /api/v1/vehicles/:id/history
 GET /api/v1/vehicles/:id/technical
 GET /api/v1/work-orders
 GET /api/v1/work-orders/:id
+GET /api/v1/work-orders/:id/feedback
+GET /api/v1/work-orders/:id/specification
 PATCH /api/v1/me/profile
 PATCH /api/v1/records/:id/metadata
 PATCH /api/v1/vehicles/:id
@@ -316,3 +318,6 @@ POST /api/v1/trainings/:id/complete
 POST /api/v1/trainings/:id/verify
 POST /api/v1/vehicles
 POST /api/v1/vehicles/:id/transfer
+POST /api/v1/work-orders/:id/assign
+POST /api/v1/work-orders/:id/feedback
+POST /api/v1/work-orders/:id/transition
