@@ -27,3 +27,9 @@ export const ESTIMATE_INPUT_REFUSALS: Table = {
   ],
   no_reviewer: ['conflict', 'NO_REVIEWER', 'No role is set up to receive estimates'],
 }
+
+export class JobNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Job not found')
+  }
+}

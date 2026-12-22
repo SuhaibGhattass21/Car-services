@@ -1,15 +1,15 @@
 {
-  "task": "07.10",
+  "task": "07.11",
   "status": "tested",
-  "done": "estimate inputs routed to Finance task",
-  "next": "07.11",
+  "done": "job estimates list done",
+  "next": "07.12",
   "files": [
     "src/modules/quotes/quotes.module.ts",
-    "src/modules/quotes/presentation/controllers/job-estimate-inputs.controller.ts",
-    "tests/quotes-estimate-inputs.e2e.test.cjs"
+    "src/modules/quotes/presentation/controllers/job-estimates.controller.ts",
+    "tests/quotes-estimates.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-22T00:55:49.364Z",
-  "base": "431e3b1"
+  "at": "2026-12-22T01:50:43.398Z",
+  "base": "7f86eca"
 }
