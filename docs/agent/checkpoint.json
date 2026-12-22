@@ -1,15 +1,15 @@
 {
-  "task": "08.01",
+  "task": "08.02",
   "status": "tested",
-  "done": "9 purchase routes tested",
-  "next": "08.02",
+  "done": "consumption routes tested",
+  "next": "08.03",
   "files": [
-    "src/modules/procurement/procurement.module.ts",
-    "src/modules/procurement/infrastructure/persistence/purchase.repository.ts",
-    "tests/purchases.e2e.test.cjs"
+    "src/modules/procurement/application/services/consumption.service.ts",
+    "src/modules/procurement/infrastructure/persistence/consumption.repository.ts",
+    "tests/consumptions.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-22T18:36:00.871Z",
-  "base": "1a275b3"
+  "at": "2026-12-22T19:56:59.396Z",
+  "base": "8f65ee7"
 }

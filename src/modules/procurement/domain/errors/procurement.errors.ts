@@ -48,3 +48,25 @@ export const PURCHASE_REFUSALS: Table = {
     'Closing before everything is received needs a reason',
   ],
 }
+
+export class ConsumptionNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Consumption not found')
+  }
+}
+export const CREATE_CONSUMPTION_REFUSALS: Table = {
+  conflict: PURCHASE_REFUSALS.conflict,
+  not_found: ['not_found', 'NOT_FOUND', 'Work order not found'],
+  not_staff: ['forbidden', 'ROLE_DENIED', 'Only a staff member can record consumption'],
+  work_closed: ['conflict', 'WORK_CLOSED', 'The work order is cancelled'],
+  invalid_movement: [
+    'invalid',
+    'INVALID_MOVEMENT',
+    'The movement must be an issue of stock to this work order',
+  ],
+  movement_exceeded: [
+    'conflict',
+    'MOVEMENT_EXCEEDED',
+    'The consumption would exceed the quantity issued by the movement',
+  ],
+}

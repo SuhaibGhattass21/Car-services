@@ -4,11 +4,20 @@ import { AUTHORIZER, type Authorizer } from '../../shared/authorizer'
 import { PurchaseService } from './application/services/purchase.service'
 import { PurchaseRepository } from './infrastructure/persistence/purchase.repository'
 import { PurchasesController } from './presentation/controllers/purchases.controller'
+import { ConsumptionService } from './application/services/consumption.service'
+import { ConsumptionRepository } from './infrastructure/persistence/consumption.repository'
+import { ConsumptionsController } from './presentation/controllers/consumptions.controller'
 
 /** Buying for jobs and for the company. */
 @Module({
-  controllers: [PurchasesController],
+  controllers: [PurchasesController, ConsumptionsController],
   providers: [
+    {
+      provide: ConsumptionService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new ConsumptionService(new ConsumptionRepository(c.db), a),
+    },
     {
       provide: PurchaseService,
       inject: [Connections, AUTHORIZER],

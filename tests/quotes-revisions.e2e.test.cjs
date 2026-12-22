@@ -296,17 +296,10 @@ test(
       )
       // No money, terms or policy leaves with a revision, whatever the state.
       const text = JSON.stringify(all)
-      for (const secret of [
-        'secret terms',
-        '700000',
-        '1250000',
-        '90000',
-        '300000',
-        'policy',
-        'total',
-        'deposit',
-        'cost',
-      ])
+      // Numbers could collide with digits inside ids or timestamps, so the shape is checked instead.
+      for (const it of all.items)
+        assert.deepEqual(Object.keys(it).sort(), ['expires', 'id', 'kind', 'ref', 'revision', 'state'])
+      for (const secret of ['secret terms', 'policy', 'total', 'deposit', 'cost'])
         assert.ok(!text.includes(secret), secret)
       assert.deepEqual(await ids(`/${jB.id}/quote-revisions`), [qB])
       assert.deepEqual(await ids(`/${jEmpty.id}/quote-revisions`), [])
