@@ -113,6 +113,9 @@ GET /api/v1/policies/:id
 GET /api/v1/providers
 GET /api/v1/providers/:id
 GET /api/v1/providers/:id/commercial
+GET /api/v1/purchases
+GET /api/v1/purchases/:id
+GET /api/v1/purchases/:id/manager-view
 GET /api/v1/questions
 GET /api/v1/questions/:id
 GET /api/v1/quotations
@@ -272,6 +275,12 @@ POST /api/v1/policies
 POST /api/v1/policies/:id/approve
 POST /api/v1/policies/:id/retire
 POST /api/v1/providers
+POST /api/v1/purchases
+POST /api/v1/purchases/:id/authorize
+POST /api/v1/purchases/:id/cancel
+POST /api/v1/purchases/:id/close
+POST /api/v1/purchases/:id/order
+POST /api/v1/purchases/:id/revise
 POST /api/v1/questions
 POST /api/v1/quotations/:id/accept
 POST /api/v1/quotations/:id/decline

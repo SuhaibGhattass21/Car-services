@@ -11,6 +11,7 @@ import { DispatchModule } from './modules/dispatch/dispatch.module'
 import { CustodyModule } from './modules/custody/custody.module'
 import { WorkshopModule } from './modules/workshop/workshop.module'
 import { QuotesModule } from './modules/quotes/quotes.module'
+import { ProcurementModule } from './modules/procurement/procurement.module'
 import { PaymentsModule } from './modules/payments/payments.module'
 import { IdentityModule } from './modules/identity/identity.module'
 
@@ -30,6 +31,7 @@ import { IdentityModule } from './modules/identity/identity.module'
     CustodyModule,
     WorkshopModule,
     QuotesModule,
+    ProcurementModule,
     IdentityModule,
   ],
 })

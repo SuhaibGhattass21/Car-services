@@ -1,15 +1,15 @@
 {
-  "task": "07.15",
+  "task": "08.01",
   "status": "tested",
-  "done": "quote line reads tested",
-  "next": "08.01 procurement",
+  "done": "9 purchase routes tested",
+  "next": "08.02",
   "files": [
-    "src/modules/quotes/application/services/quote-line.service.ts",
-    "src/modules/quotes/infrastructure/persistence/quote-line.repository.ts",
-    "tests/quote-lines.e2e.test.cjs"
+    "src/modules/procurement/procurement.module.ts",
+    "src/modules/procurement/infrastructure/persistence/purchase.repository.ts",
+    "tests/purchases.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-22T18:12:16.689Z",
-  "base": "93b005c"
+  "at": "2026-12-22T18:36:00.871Z",
+  "base": "1a275b3"
 }

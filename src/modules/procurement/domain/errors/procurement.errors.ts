@@ -1,0 +1,50 @@
+import { DomainError, type ErrorKind } from '../../../../shared/errors'
+
+type Table = Record<string, [ErrorKind, string, string]>
+export const refusalOf = (table: Table, outcome: string) => new DomainError(...table[outcome])
+
+export const PURCHASE_REFUSALS: Table = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Purchase not found'],
+  job_not_found: ['not_found', 'NOT_FOUND', 'Job not found'],
+  stale: ['stale', 'STALE_VERSION', 'The purchase changed since you read it'],
+  invalid_department: [
+    'invalid',
+    'INVALID_DEPARTMENT',
+    'The department must exist and be within your reach',
+  ],
+  invalid_provider: ['invalid', 'INVALID_PROVIDER', 'The provider must be an active supplier'],
+  job_not_open: ['conflict', 'JOB_NOT_OPEN', 'The job is not open'],
+  invalid_line: [
+    'invalid',
+    'INVALID_LINE',
+    'A job purchase line must rest on a line of an accepted quotation of the same job',
+  ],
+  not_actionable: [
+    'conflict',
+    'PURCHASE_NOT_ACTIONABLE',
+    'The purchase is not in a state that allows this',
+  ],
+  cost_overrun: ['conflict', 'COST_OVERRUN', 'A line costs more than the approved quote line'],
+  qty_overrun: ['conflict', 'QTY_OVERRUN', 'The quantities ordered exceed the approved quote line'],
+  quote_not_accepted: ['conflict', 'QUOTE_NOT_ACCEPTED', 'The quotation behind a line is not accepted'],
+  deposit_unpaid: [
+    'conflict',
+    'DEPOSIT_NOT_PAID',
+    'The deposit of the quotation is not covered by verified payments',
+  ],
+  lines_removed: [
+    'invalid',
+    'LINES_REMOVED',
+    'A revision keeps every existing line. Cancel the purchase to drop lines',
+  ],
+  reason_required: [
+    'invalid',
+    'REASON_REQUIRED',
+    'Closing before everything is received needs a reason',
+  ],
+}

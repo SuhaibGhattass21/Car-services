@@ -161,7 +161,7 @@ R2.99	--	gate	Restructure accepted	-	planned	-
 07.14	10	quotes	quotations	get_quotations get_quotations_id post_quotations_id_accept get_quotations_id_customer_view post_quotations_id_decline post_quotations_id_discount post_quotations_id_expire post_quotations_id_invalidate get_quotations_id_publication post_quotations_id_publish post_quotations_id_review post_quotations_id_submit	tested	tests/quotations.e2e.test.cjs
 07.15	10	quotes	quote-lines	get_quote_lines get_quote_lines_id	tested	tests/quote-lines.e2e.test.cjs
 07.99	--	gate	Workshop and quotation	-	planned	-
-08.01	11	procurement	purchases	post_purchases_id_revise get_purchases post_purchases get_purchases_id post_purchases_id_authorize post_purchases_id_cancel post_purchases_id_close get_purchases_id_manager_view post_purchases_id_order	planned	-
+08.01	11	procurement	purchases	post_purchases_id_revise get_purchases post_purchases get_purchases_id post_purchases_id_authorize post_purchases_id_cancel post_purchases_id_close get_purchases_id_manager_view post_purchases_id_order	tested	tests/purchases.e2e.test.cjs
 08.02	11	procurement	consumptions	get_consumptions post_consumptions get_consumptions_id	planned	-
 08.03	11	procurement	movements	get_movements get_movements_id	planned	-
 08.04	11	procurement	part-requests	get_part_requests post_part_requests get_part_requests_id post_part_requests_id_availability post_part_requests_id_cancel	planned	-
