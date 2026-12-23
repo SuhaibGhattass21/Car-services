@@ -88,6 +88,8 @@ GET /api/v1/health/live
 GET /api/v1/health/ready
 GET /api/v1/interactions
 GET /api/v1/interactions/:id
+GET /api/v1/invoice-lines
+GET /api/v1/invoice-lines/:id
 GET /api/v1/job-holds
 GET /api/v1/job-holds/:id
 GET /api/v1/jobs

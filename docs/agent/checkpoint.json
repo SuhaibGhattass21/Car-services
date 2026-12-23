@@ -1,16 +1,16 @@
 {
-  "task": "09.11",
+  "task": "09.12",
   "status": "tested",
-  "done": "cash batch routes tested",
-  "next": "09.12",
+  "done": "invoice line list/read tested",
+  "next": "09.13",
   "files": [
-    "src/modules/payments/application/services/cash-batch.service.ts",
-    "src/modules/payments/infrastructure/persistence/cash-batch.repository.ts",
-    "src/modules/payments/presentation/controllers/cash-batches.controller.ts",
-    "tests/payments-cash-batches.e2e.test.cjs"
+    "src/modules/payments/application/services/invoice-line.service.ts",
+    "src/modules/payments/infrastructure/persistence/invoice-line.repository.ts",
+    "src/modules/payments/presentation/controllers/invoice-lines.controller.ts",
+    "tests/payments-invoice-lines.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-23T21:30:55.657Z",
-  "base": "43f3b2c"
+  "at": "2026-12-23T22:15:55.044Z",
+  "base": "20fe4be"
 }

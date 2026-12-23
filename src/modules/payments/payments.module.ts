@@ -7,6 +7,9 @@ import { AdjustmentsController } from './presentation/controllers/adjustments.co
 import { CashBatchService } from './application/services/cash-batch.service'
 import { CashBatchRepository } from './infrastructure/persistence/cash-batch.repository'
 import { CashBatchesController } from './presentation/controllers/cash-batches.controller'
+import { InvoiceLineService } from './application/services/invoice-line.service'
+import { InvoiceLineRepository } from './infrastructure/persistence/invoice-line.repository'
+import { InvoiceLinesController } from './presentation/controllers/invoice-lines.controller'
 import { AllocationService } from './application/services/allocation.service'
 import { AllocationRepository } from './infrastructure/persistence/allocation.repository'
 import { AllocationsController } from './presentation/controllers/allocations.controller'
@@ -27,8 +30,15 @@ import { PaymentsController } from './presentation/controllers/payments.controll
     AdjustmentsController,
     AllocationsController,
     CashBatchesController,
+    InvoiceLinesController,
   ],
   providers: [
+    {
+      provide: InvoiceLineService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new InvoiceLineService(new InvoiceLineRepository(c.db), a),
+    },
     {
       provide: CashBatchService,
       inject: [Connections, AUTHORIZER],

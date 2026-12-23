@@ -149,3 +149,9 @@ export const SETTLE_CASH_BATCH_REFUSALS: Record<string, [ErrorKind, string, stri
   self_settle: ['forbidden', 'SELF_SETTLE', 'You cannot settle the cash you handed in yourself'],
   already_settled: ['conflict', 'ALREADY_SETTLED', 'This batch is already settled'],
 }
+
+export class InvoiceLineNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Invoice line not found')
+  }
+}
