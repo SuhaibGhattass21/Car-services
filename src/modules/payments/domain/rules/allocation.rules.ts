@@ -41,3 +41,34 @@ export const targetOf = (a: AllocationInput): [(typeof TARGETS)[number], string]
     : 'invoice_line' in a
       ? ['invoice_line', a.invoice_line]
       : ['quote', a.quote]
+
+/** An allocation as it is read back. */
+export type Allocation = {
+  id: string
+  version: number
+  created_at: string
+  updated_at: string
+  payment: string
+  invoice_line?: string
+  component?: string
+  quote?: string
+  /** EGP minor units. */
+  amount: number
+  reversed_by?: string
+}
+export const ALLOCATION_FILTERS = ['payment', 'invoice_line', 'component', 'quote', 'reversed_by']
+export type AllocationFilters = Partial<
+  Record<'payment' | 'invoice_line' | 'component' | 'quote' | 'reversed_by', string>
+>
+export function allocationFiltersOf(q: Record<string, unknown>): AllocationFilters {
+  const f: AllocationFilters = {}
+  for (const k of ALLOCATION_FILTERS as (keyof AllocationFilters)[]) {
+    if (q[k] === undefined) continue
+    if (typeof q[k] !== 'string' || !isUuid(q[k] as string)) throw new InvalidInput()
+    f[k] = (q[k] as string).toLowerCase()
+  }
+  return f
+}
+/** Cursors are bound to the filters of the listing they came from. */
+export const allocationListing = (f: AllocationFilters) =>
+  'allocations:' + JSON.stringify(ALLOCATION_FILTERS.map((k) => f[k as keyof AllocationFilters]))

@@ -2,6 +2,8 @@ GET /api/v1/addresses
 GET /api/v1/addresses/:id
 GET /api/v1/adjustments
 GET /api/v1/adjustments/:id
+GET /api/v1/allocations
+GET /api/v1/allocations/:id
 GET /api/v1/answers
 GET /api/v1/answers/:id
 GET /api/v1/appointments

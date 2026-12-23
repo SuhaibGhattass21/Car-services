@@ -4,6 +4,9 @@ import { AUTHORIZER, type Authorizer } from '../../shared/authorizer'
 import { AdjustmentService } from './application/services/adjustment.service'
 import { AdjustmentRepository } from './infrastructure/persistence/adjustment.repository'
 import { AdjustmentsController } from './presentation/controllers/adjustments.controller'
+import { AllocationService } from './application/services/allocation.service'
+import { AllocationRepository } from './infrastructure/persistence/allocation.repository'
+import { AllocationsController } from './presentation/controllers/allocations.controller'
 import { PaymentCreateService } from './application/services/payment-create.service'
 import { PaymentReadService } from './application/services/payment-read.service'
 import { PaymentSettleService } from './application/services/payment-settle.service'
@@ -15,8 +18,19 @@ import { PaymentsController } from './presentation/controllers/payments.controll
 
 /** Customer payments: reported, verified by Finance and allocated to charges. Entities: see domain/entities. */
 @Module({
-  controllers: [PaymentsController, PaymentSettleController, AdjustmentsController],
+  controllers: [
+    PaymentsController,
+    PaymentSettleController,
+    AdjustmentsController,
+    AllocationsController,
+  ],
   providers: [
+    {
+      provide: AllocationService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new AllocationService(new AllocationRepository(c.db), a),
+    },
     {
       provide: AdjustmentService,
       inject: [Connections, AUTHORIZER],

@@ -113,3 +113,9 @@ export const APPLY_ADJUSTMENT_REFUSALS: Record<string, [ErrorKind, string, strin
     'The amount is more than what can be returned or credited',
   ],
 }
+
+export class AllocationNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Allocation not found')
+  }
+}
