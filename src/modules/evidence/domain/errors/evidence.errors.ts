@@ -63,3 +63,17 @@ export class RecordNotFound extends DomainError {
     super('not_found', 'NOT_FOUND', 'Record not found')
   }
 }
+
+export const EXPORT_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_staff: ['forbidden', 'ROLE_DENIED', 'Only a staff member can export'],
+}
+export class ExportNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Export not found')
+  }
+}
