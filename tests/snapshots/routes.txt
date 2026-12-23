@@ -33,6 +33,8 @@ GET /api/v1/delays
 GET /api/v1/delays/:id
 GET /api/v1/delegations
 GET /api/v1/delegations/:id
+GET /api/v1/deliveries
+GET /api/v1/deliveries/:id
 GET /api/v1/departments
 GET /api/v1/departments/:id
 GET /api/v1/diagnoses
@@ -227,6 +229,8 @@ POST /api/v1/customers
 POST /api/v1/customers/:id/deactivate
 POST /api/v1/delays
 POST /api/v1/delegations
+POST /api/v1/deliveries
+POST /api/v1/deliveries/:id/outcome
 POST /api/v1/departments
 POST /api/v1/diagnoses
 POST /api/v1/diagnoses/:id/decide

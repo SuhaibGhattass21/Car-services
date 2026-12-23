@@ -44,3 +44,41 @@ export class CustodyNotFound extends DomainError {
     super('not_found', 'NOT_FOUND', 'Custody not found')
   }
 }
+export class DeliveryNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Delivery not found')
+  }
+}
+const DELIVERY_COMMON: Table = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Delivery not found'],
+}
+export const CREATE_DELIVERY_REFUSALS: Table = {
+  ...DELIVERY_COMMON,
+  not_found: ['not_found', 'NOT_FOUND', 'Job not found'],
+  custody_mismatch: ['invalid', 'CUSTODY_MISMATCH', 'The custody must be the one the job runs on'],
+  custody_not_held: ['conflict', 'CUSTODY_NOT_HELD', 'The vehicle must be held to plan its delivery'],
+  job_not_open: ['conflict', 'JOB_NOT_OPEN', 'The job is not open'],
+  delivery_open: ['conflict', 'DELIVERY_OPEN', 'This custody already has a delivery in progress'],
+  invalid_leg: [
+    'invalid',
+    'INVALID_LEG',
+    'The leg must be a live delivery leg of this job and custody that no delivery uses',
+  ],
+  invalid_time: ['invalid', 'INVALID_TIME', 'The planned time must be in the future'],
+}
+export const OUTCOME_DELIVERY_REFUSALS: Table = {
+  ...DELIVERY_COMMON,
+  stale: ['stale', 'STALE_VERSION', 'The delivery changed since you read it'],
+  delivery_closed: ['conflict', 'DELIVERY_CLOSED', 'The delivery already ended'],
+  invalid_time: ['invalid', 'INVALID_TIME', 'The planned time must be in the future'],
+  invalid_handover: [
+    'invalid',
+    'INVALID_HANDOVER',
+    'Completion needs a verified return handover of this custody and job that no other delivery used',
+  ],
+}
