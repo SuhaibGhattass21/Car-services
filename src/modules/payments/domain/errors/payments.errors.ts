@@ -55,3 +55,61 @@ export const SETTLE_PAYMENT_REFUSALS: Record<string, [ErrorKind, string, string]
 /** Typed refusal for a store outcome. */
 export const settlePaymentRefusal = (outcome: string) =>
   new DomainError(...SETTLE_PAYMENT_REFUSALS[outcome])
+
+export class AdjustmentNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Adjustment not found')
+  }
+}
+export const CREATE_ADJUSTMENT_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: KEY,
+  not_found: ['not_found', 'NOT_FOUND', 'Payment or invoice not found'],
+  not_staff: ['forbidden', 'ROLE_DENIED', 'Only a staff member can ask for an adjustment'],
+  payment_not_verified: ['conflict', 'PAYMENT_NOT_VERIFIED', 'Only a verified payment can be refunded'],
+  invoice_not_adjustable: [
+    'conflict',
+    'INVOICE_NOT_ADJUSTABLE',
+    'Only an issued or settled invoice can be adjusted',
+  ],
+  mismatch: ['invalid', 'MISMATCH', 'The payment and the invoice must belong to the same job'],
+  destination_required: [
+    'invalid',
+    'DESTINATION_REQUIRED',
+    'A refund needs the account or documented method it goes to',
+  ],
+  wrong_account: [
+    'invalid',
+    'WRONG_ACCOUNT',
+    'A transfer refund must go back to the account the payment came from',
+  ],
+  amount_exceeds: [
+    'invalid',
+    'AMOUNT_EXCEEDS',
+    'The amount is more than what can be returned or credited',
+  ],
+}
+export const APPLY_ADJUSTMENT_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: KEY,
+  not_found: ['not_found', 'NOT_FOUND', 'Adjustment not found'],
+  stale: ['stale', 'STALE_VERSION', 'The adjustment changed since you read it'],
+  not_applicable: ['conflict', 'NOT_APPLICABLE', 'The adjustment is already applied or rejected'],
+  self_apply: ['forbidden', 'SELF_APPLY', 'The person who asked for an adjustment cannot apply it'],
+  approvals_missing: [
+    'conflict',
+    'APPROVALS_MISSING',
+    'The Finance manager and the Super Admin must both approve first',
+  ],
+  proof_required: ['invalid', 'PROOF_REQUIRED', 'A refund needs proof that the money was returned'],
+  invalid_proof: ['invalid', 'INVALID_PROOF', 'The proof must be your own clean, unused file'],
+  payment_not_verified: ['conflict', 'PAYMENT_NOT_VERIFIED', 'Only a verified payment can be refunded'],
+  invoice_not_adjustable: [
+    'conflict',
+    'INVOICE_NOT_ADJUSTABLE',
+    'Only an issued or settled invoice can be adjusted',
+  ],
+  amount_exceeds: [
+    'invalid',
+    'AMOUNT_EXCEEDS',
+    'The amount is more than what can be returned or credited',
+  ],
+}

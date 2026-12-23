@@ -1,5 +1,7 @@
 GET /api/v1/addresses
 GET /api/v1/addresses/:id
+GET /api/v1/adjustments
+GET /api/v1/adjustments/:id
 GET /api/v1/answers
 GET /api/v1/answers/:id
 GET /api/v1/appointments
@@ -209,6 +211,8 @@ PATCH /api/v1/records/:id/metadata
 PATCH /api/v1/vehicles/:id
 POST /api/v1/addresses
 POST /api/v1/addresses/:id/archive
+POST /api/v1/adjustments
+POST /api/v1/adjustments/:id/apply
 POST /api/v1/appointments/:id/complete
 POST /api/v1/appointments/:id/confirm
 POST /api/v1/appointments/:id/reschedule

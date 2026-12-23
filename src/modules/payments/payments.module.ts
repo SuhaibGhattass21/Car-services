@@ -1,6 +1,9 @@
 import { Module } from '@nestjs/common'
 import { Connections } from '../../platform/connections'
 import { AUTHORIZER, type Authorizer } from '../../shared/authorizer'
+import { AdjustmentService } from './application/services/adjustment.service'
+import { AdjustmentRepository } from './infrastructure/persistence/adjustment.repository'
+import { AdjustmentsController } from './presentation/controllers/adjustments.controller'
 import { PaymentCreateService } from './application/services/payment-create.service'
 import { PaymentReadService } from './application/services/payment-read.service'
 import { PaymentSettleService } from './application/services/payment-settle.service'
@@ -12,8 +15,14 @@ import { PaymentsController } from './presentation/controllers/payments.controll
 
 /** Customer payments: reported, verified by Finance and allocated to charges. Entities: see domain/entities. */
 @Module({
-  controllers: [PaymentsController, PaymentSettleController],
+  controllers: [PaymentsController, PaymentSettleController, AdjustmentsController],
   providers: [
+    {
+      provide: AdjustmentService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new AdjustmentService(new AdjustmentRepository(c.db), a),
+    },
     {
       provide: PaymentReadService,
       inject: [Connections, AUTHORIZER],

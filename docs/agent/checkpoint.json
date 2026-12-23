@@ -1,16 +1,17 @@
 {
-  "task": "09.08",
+  "task": "09.09",
   "status": "tested",
-  "done": "release exception routes tested",
-  "next": "09.09",
+  "done": "adjustment routes tested",
+  "next": "09.10",
   "files": [
-    "src/modules/quality/presentation/controllers/release-exceptions.controller.ts",
-    "src/modules/quality/infrastructure/persistence/release-exception.repository.ts",
-    "src/modules/quality/application/services/release-exception.service.ts",
-    "tests/quality-release-exceptions.e2e.test.cjs"
+    "src/modules/payments/presentation/controllers/adjustments.controller.ts",
+    "src/modules/payments/infrastructure/persistence/adjustment.repository.ts",
+    "src/modules/payments/application/services/adjustment.service.ts",
+    "src/modules/payments/domain/rules/adjustment.rules.ts",
+    "tests/payments-adjustments.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-23T19:49:48.153Z",
-  "base": "d54491d"
+  "at": "2026-12-23T20:20:37.195Z",
+  "base": "98bb282"
 }
