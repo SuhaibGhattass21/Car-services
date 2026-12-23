@@ -131,6 +131,8 @@ GET /api/v1/purchases/:id
 GET /api/v1/purchases/:id/manager-view
 GET /api/v1/qc-items
 GET /api/v1/qc-items/:id
+GET /api/v1/qc-reports
+GET /api/v1/qc-reports/:id
 GET /api/v1/questions
 GET /api/v1/questions/:id
 GET /api/v1/quotations
@@ -307,6 +309,9 @@ POST /api/v1/purchases/:id/cancel
 POST /api/v1/purchases/:id/close
 POST /api/v1/purchases/:id/order
 POST /api/v1/purchases/:id/revise
+POST /api/v1/qc-reports/:id/decide
+POST /api/v1/qc-reports/:id/disclose
+POST /api/v1/qc-reports/:id/route
 POST /api/v1/questions
 POST /api/v1/quotations/:id/accept
 POST /api/v1/quotations/:id/decline

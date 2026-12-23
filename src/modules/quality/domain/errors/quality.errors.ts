@@ -107,3 +107,51 @@ export class QcItemNotFound extends DomainError {
     super('not_found', 'NOT_FOUND', 'Inspection item not found')
   }
 }
+export class QcReportNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Inspection report not found')
+  }
+}
+const REPORT_COMMON: Table = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Inspection report not found'],
+}
+const ROUTING: Table = {
+  job_not_open: ['conflict', 'JOB_NOT_OPEN', 'The job is closed or ended'],
+  no_assignee: ['conflict', 'NO_ASSIGNEE', 'No Operations role can take the corrective work'],
+}
+export const DECIDE_QC_REFUSALS: Table = {
+  ...REPORT_COMMON,
+  ...ROUTING,
+  stale: ['stale', 'STALE_VERSION', 'The report changed since you read it'],
+  already_routed: [
+    'conflict',
+    'ALREADY_ROUTED',
+    'Corrective work already follows this report, so its result is final',
+  ],
+  critical_failure: [
+    'invalid',
+    'CRITICAL_FAILURE',
+    'A report with a failed critical line can only be decided as failed',
+  ],
+  failed_items: ['invalid', 'FAILED_ITEMS', 'A report with failed lines cannot pass outright'],
+}
+export const DISCLOSE_QC_REFUSALS: Table = {
+  ...REPORT_COMMON,
+  not_disclosable: [
+    'conflict',
+    'NOT_DISCLOSABLE',
+    'Only a conditional report with no critical finding can be disclosed',
+  ],
+  exception_exists: ['conflict', 'EXCEPTION_EXISTS', 'This report already has a disclosure'],
+  no_owner: ['invalid', 'NO_OWNER', 'The job has no customer to disclose to'],
+}
+export const ROUTE_QC_REFUSALS: Table = {
+  ...REPORT_COMMON,
+  ...ROUTING,
+  not_failed: ['conflict', 'NOT_FAILED', 'Only a failed report is routed to corrective work'],
+}

@@ -13,6 +13,9 @@ import { MyCasesController } from './presentation/controllers/my-cases.controlle
 import { QcItemService } from './application/services/qc-item.service'
 import { QcItemRepository } from './infrastructure/persistence/qc-item.repository'
 import { QcItemsController } from './presentation/controllers/qc-items.controller'
+import { QcReportService } from './application/services/qc-report.service'
+import { QcReportRepository } from './infrastructure/persistence/qc-report.repository'
+import { QcReportsController } from './presentation/controllers/qc-reports.controller'
 import { QcService } from './application/services/qc.service'
 import { QcRepository } from './infrastructure/persistence/qc.repository'
 import { ReleaseCheckService } from './application/services/release-check.service'
@@ -28,8 +31,15 @@ import { QcController, ReleaseCheckController } from './presentation/controllers
     JobReleaseController,
     MyCasesController,
     QcItemsController,
+    QcReportsController,
   ],
   providers: [
+    {
+      provide: QcReportService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new QcReportService(new QcReportRepository(c.db), a),
+    },
     {
       provide: QcItemService,
       inject: [Connections, AUTHORIZER],
