@@ -101,6 +101,7 @@ GET /api/v1/job-holds
 GET /api/v1/job-holds/:id
 GET /api/v1/jobs
 GET /api/v1/jobs/:id
+GET /api/v1/jobs/:id/callback-window
 GET /api/v1/jobs/:id/documents
 GET /api/v1/jobs/:id/estimates
 GET /api/v1/jobs/:id/handovers

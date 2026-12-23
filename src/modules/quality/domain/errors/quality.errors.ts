@@ -210,3 +210,9 @@ export const CLAIM_REFUSALS: Table = {
     'The corrective job must be a job of the same vehicle as the case',
   ],
 }
+
+export class JobNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Job not found')
+  }
+}

@@ -1,6 +1,9 @@
 import { Module } from '@nestjs/common'
 import { Connections } from '../../platform/connections'
 import { AUTHORIZER, type Authorizer } from '../../shared/authorizer'
+import { CallbackWindowService } from './application/services/callback-window.service'
+import { CallbackWindowRepository } from './infrastructure/persistence/callback-window.repository'
+import { CallbackWindowController } from './presentation/controllers/callback-window.controller'
 import { ClaimService } from './application/services/claim.service'
 import { ClaimRepository } from './infrastructure/persistence/claim.repository'
 import { ClaimsController } from './presentation/controllers/claims.controller'
@@ -33,6 +36,7 @@ import { QcController, ReleaseCheckController } from './presentation/controllers
   controllers: [
     QcController,
     ReleaseCheckController,
+    CallbackWindowController,
     ClaimsController,
     DeliveriesController,
     JobReleaseController,
@@ -42,6 +46,11 @@ import { QcController, ReleaseCheckController } from './presentation/controllers
     ReleaseExceptionsController,
   ],
   providers: [
+    {
+      provide: CallbackWindowService,
+      inject: [Connections],
+      useFactory: (c: Connections) => new CallbackWindowService(new CallbackWindowRepository(c.db)),
+    },
     {
       provide: ClaimService,
       inject: [Connections, AUTHORIZER],
