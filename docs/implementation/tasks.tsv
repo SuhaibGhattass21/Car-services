@@ -180,7 +180,7 @@ R2.99	--	gate	Restructure accepted	-	planned	-
 09.10	13	payments	allocations	get_allocations get_allocations_id	tested	tests/payments-allocations.e2e.test.cjs
 09.11	13	payments	cash-batches	get_cash_batches post_cash_batches get_cash_batches_id post_cash_batches_id_settle get_cash_batches_id_summary	tested	tests/payments-cash-batches.e2e.test.cjs
 09.12	13	payments	invoice-lines	get_invoice_lines get_invoice_lines_id	tested	tests/payments-invoice-lines.e2e.test.cjs
-09.13	13	payments	invoices	get_invoices get_invoices_id post_invoices_id_issue get_invoices_id_receipt get_invoices_id_summary	planned	-
+09.13	13	payments	invoices	get_invoices get_invoices_id post_invoices_id_issue get_invoices_id_receipt get_invoices_id_summary	tested	tests/payments-invoices.e2e.test.cjs
 09.14	13	payments	jobs-invoices	post_jobs_id_invoices	planned	-
 09.99	--	gate	Quality and closing	-	planned	-
 10.01	15	evidence	exports	post_exports get_exports_id_status	planned	-

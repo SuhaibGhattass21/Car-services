@@ -5,7 +5,7 @@ Run commands from the repository root. The API entrypoint is dist/main.js. The w
 | Variable | Source | Consumer |
 |---|---|---|
 | APP_ENV | development, test, staging or production | Every entrypoint. Test is the local default from .env.example. |
-| PORT | Optional HTTP port, default 3000 | API |
+| PORT | Optional HTTP port, default 3002 | API |
 | DB_HOST, DB_PORT, DB_NAME | Loopback or Compose locally. Terraform passes the private RDS hostname, 5432 and automotive in production. | All |
 | DB_TLS | false only for local loopback or Compose. true with the RDS CA for production. | All |
 | DB_ADMIN_USER, DB_ADMIN_PASSWORD | Local generated password or RDS master. AWS injects only the password key of the managed secret. | Bootstrap only |

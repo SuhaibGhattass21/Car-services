@@ -13,5 +13,5 @@ COPY --from=build /app/dist ./dist
 COPY src/database/migrations ./src/database/migrations
 COPY certs/rds-global-bundle.pem ./certs/
 USER node
-EXPOSE 3000
+EXPOSE 3002
 CMD ["node","dist/main.js"]
