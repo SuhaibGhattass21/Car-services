@@ -20,6 +20,9 @@ GET /api/v1/auth/me
 GET /api/v1/auth/sessions
 GET /api/v1/bundle-items
 GET /api/v1/bundle-items/:id
+GET /api/v1/cash-batches
+GET /api/v1/cash-batches/:id
+GET /api/v1/cash-batches/:id/summary
 GET /api/v1/catalog
 GET /api/v1/catalog/:id/questions
 GET /api/v1/catalog/lookups
@@ -236,6 +239,8 @@ POST /api/v1/auth/staff
 POST /api/v1/auth/verify
 POST /api/v1/bundle-items
 POST /api/v1/call-center/emergencies
+POST /api/v1/cash-batches
+POST /api/v1/cash-batches/:id/settle
 POST /api/v1/compatibilities
 POST /api/v1/consumptions
 POST /api/v1/custodies/:id/handovers

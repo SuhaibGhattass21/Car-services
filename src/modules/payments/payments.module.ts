@@ -4,6 +4,9 @@ import { AUTHORIZER, type Authorizer } from '../../shared/authorizer'
 import { AdjustmentService } from './application/services/adjustment.service'
 import { AdjustmentRepository } from './infrastructure/persistence/adjustment.repository'
 import { AdjustmentsController } from './presentation/controllers/adjustments.controller'
+import { CashBatchService } from './application/services/cash-batch.service'
+import { CashBatchRepository } from './infrastructure/persistence/cash-batch.repository'
+import { CashBatchesController } from './presentation/controllers/cash-batches.controller'
 import { AllocationService } from './application/services/allocation.service'
 import { AllocationRepository } from './infrastructure/persistence/allocation.repository'
 import { AllocationsController } from './presentation/controllers/allocations.controller'
@@ -23,8 +26,15 @@ import { PaymentsController } from './presentation/controllers/payments.controll
     PaymentSettleController,
     AdjustmentsController,
     AllocationsController,
+    CashBatchesController,
   ],
   providers: [
+    {
+      provide: CashBatchService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new CashBatchService(new CashBatchRepository(c.db), a),
+    },
     {
       provide: AllocationService,
       inject: [Connections, AUTHORIZER],

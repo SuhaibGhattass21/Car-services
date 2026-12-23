@@ -1,16 +1,16 @@
 {
-  "task": "09.10",
+  "task": "09.11",
   "status": "tested",
-  "done": "allocation list/read tested",
-  "next": "09.11",
+  "done": "cash batch routes tested",
+  "next": "09.12",
   "files": [
-    "src/modules/payments/application/services/allocation.service.ts",
-    "src/modules/payments/infrastructure/persistence/allocation.repository.ts",
-    "src/modules/payments/presentation/controllers/allocations.controller.ts",
-    "tests/payments-allocations.e2e.test.cjs"
+    "src/modules/payments/application/services/cash-batch.service.ts",
+    "src/modules/payments/infrastructure/persistence/cash-batch.repository.ts",
+    "src/modules/payments/presentation/controllers/cash-batches.controller.ts",
+    "tests/payments-cash-batches.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-23T20:39:16.358Z",
-  "base": "3933fdd"
+  "at": "2026-12-23T21:30:55.657Z",
+  "base": "43f3b2c"
 }

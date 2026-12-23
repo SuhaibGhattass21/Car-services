@@ -119,3 +119,33 @@ export class AllocationNotFound extends DomainError {
     super('not_found', 'NOT_FOUND', 'Allocation not found')
   }
 }
+
+export class CashBatchNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Cash batch not found')
+  }
+}
+export const CREATE_CASH_BATCH_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: KEY,
+  not_staff: ['forbidden', 'ROLE_DENIED', 'Only a staff member can hand in cash'],
+  future_day: ['invalid', 'INVALID_DAY', 'The day cannot be in the future'],
+  receipt_unusable: [
+    'invalid',
+    'RECEIPT_UNUSABLE',
+    'Every receipt must be one of your own cash payments from that day that no batch has taken',
+  ],
+  reason_required: [
+    'invalid',
+    'REASON_REQUIRED',
+    'Say why the cash handed in differs from what was received',
+  ],
+  already_submitted: ['conflict', 'ALREADY_SUBMITTED', 'You already handed in a batch for that day'],
+}
+export const SETTLE_CASH_BATCH_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: KEY,
+  not_found: ['not_found', 'NOT_FOUND', 'Cash batch not found'],
+  not_staff: ['forbidden', 'ROLE_DENIED', 'Only a staff member can settle a batch'],
+  stale: ['stale', 'STALE_VERSION', 'The batch changed since you read it'],
+  self_settle: ['forbidden', 'SELF_SETTLE', 'You cannot settle the cash you handed in yourself'],
+  already_settled: ['conflict', 'ALREADY_SETTLED', 'This batch is already settled'],
+}

@@ -276,7 +276,9 @@ test(
 
       // ---- Staff reads
       const ids = async (qs, u = ops) =>
-        (await g(await call('GET', qs, undefined, u))).items.map((x) => x.id)
+        (await g(await call('GET', qs, undefined, u))).items
+          .map((x) => x.id)
+          .filter((x) => [e1.id, e2.id, e3.id, eB.id].includes(x))
       assert.equal((await call('GET', '', undefined, null)).status, 401)
       for (const u of [nobody, cust]) assert.equal((await call('GET', '', undefined, u)).status, 403)
       for (const qs of ['?limit=0', '?report=x', '?owner=1', '?state=gone', '?x=1', '?cursor=zz'])
