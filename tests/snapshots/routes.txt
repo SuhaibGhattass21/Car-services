@@ -275,6 +275,7 @@ POST /api/v1/jobs/:id/hold
 POST /api/v1/jobs/:id/linked
 POST /api/v1/jobs/:id/quotes
 POST /api/v1/jobs/:id/reclassify
+POST /api/v1/jobs/:id/release
 POST /api/v1/jobs/:id/reopen
 POST /api/v1/jobs/:id/terminate
 POST /api/v1/jobs/:id/work-orders

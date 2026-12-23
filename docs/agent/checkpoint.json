@@ -1,17 +1,16 @@
 {
-  "task": "09.03",
+  "task": "09.04",
   "status": "tested",
-  "done": "delivery routes tested",
-  "next": "next ledger row",
+  "done": "job release route tested",
+  "next": "09.05",
   "files": [
-    "src/modules/quality/presentation/controllers/deliveries.controller.ts",
-    "src/modules/quality/infrastructure/persistence/delivery.repository.ts",
-    "src/modules/quality/application/services/delivery.service.ts",
-    "src/modules/quality/domain/rules/delivery.rules.ts",
-    "tests/quality-deliveries.e2e.test.cjs"
+    "src/modules/quality/presentation/controllers/job-release.controller.ts",
+    "src/modules/quality/infrastructure/persistence/job-release.repository.ts",
+    "src/modules/quality/application/services/job-release.service.ts",
+    "tests/quality-job-release.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-23T01:38:40.829Z",
-  "base": "4c4d6fc"
+  "at": "2026-12-23T01:58:45.877Z",
+  "base": "7e068e1"
 }

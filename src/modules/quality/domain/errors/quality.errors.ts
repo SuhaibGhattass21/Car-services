@@ -82,3 +82,23 @@ export const OUTCOME_DELIVERY_REFUSALS: Table = {
     'Completion needs a verified return handover of this custody and job that no other delivery used',
   ],
 }
+export const RELEASE_JOB_REFUSALS: Table = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Job not found'],
+  stale: ['stale', 'STALE_VERSION', 'The job changed since you read it'],
+  not_releasable: ['conflict', 'JOB_NOT_RELEASABLE', 'Only a job in progress or ready can be released'],
+  custody_job: [
+    'conflict',
+    'CUSTODY_REQUIRES_RETURN',
+    'A job with the vehicle in custody is released by a verified return',
+  ],
+  no_work: ['invalid', 'NO_COMPLETED_WORK', 'The job has no completed work to release'],
+  open_work: ['invalid', 'OPEN_WORK', 'Every work order must be completed or cancelled'],
+  qc_pending: ['invalid', 'QC_PENDING', 'Completed work needs a passing quality check'],
+  open_hold: ['invalid', 'OPEN_HOLD', 'Clear every hold on the job first'],
+  open_balance: ['invalid', 'OPEN_BALANCE', 'Invoices and payments must be settled first'],
+}
