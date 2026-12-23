@@ -184,7 +184,7 @@ R2.99	--	gate	Restructure accepted	-	planned	-
 09.14	13	payments	jobs-invoices	post_jobs_id_invoices	tested	tests/payments-job-invoices.e2e.test.cjs
 09.99	--	gate	Quality and closing	-	planned	-
 10.01	15	evidence	exports	post_exports get_exports_id_status	tested	tests/evidence-exports.e2e.test.cjs
-10.02	12	quality	claims	get_claims post_claims get_claims_id post_claims_id_decide post_claims_id_review	planned	-
+10.02	12	quality	claims	get_claims post_claims get_claims_id post_claims_id_decide post_claims_id_review	tested	tests/quality-claims.e2e.test.cjs
 10.03	12	quality	jobs-callback-window	get_jobs_id_callback_window	planned	-
 10.04	12	quality	jobs-warranties	get_jobs_id_warranties	planned	-
 10.05	12	quality	support-cases	get_support_cases post_support_cases get_support_cases_id post_support_cases_id_assess post_support_cases_id_close get_support_cases_id_customer_view post_support_cases_id_resolve	planned	-

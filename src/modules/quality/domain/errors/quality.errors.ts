@@ -174,3 +174,39 @@ export const RESPOND_EXCEPTION_REFUSALS: Table = {
     'The inspection changed since it was disclosed, so it can no longer be accepted',
   ],
 }
+
+export class ClaimNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Claim not found')
+  }
+}
+export const CLAIM_REFUSALS: Table = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Claim, case or job not found'],
+  stale: ['stale', 'STALE_VERSION', 'The claim changed since you read it'],
+  not_staff: ['forbidden', 'ROLE_DENIED', 'Only a staff member can do this'],
+  case_closed: ['conflict', 'CASE_CLOSED', 'A claim cannot be raised on a closed case'],
+  duplicate: ['conflict', 'DUPLICATE_CLAIM', 'This case already has a claim'],
+  coverage_mismatch: [
+    'invalid',
+    'COVERAGE_MISMATCH',
+    'The coverage must be recorded warranty terms of the same job as the case',
+  ],
+  not_pending: ['conflict', 'NOT_PENDING', 'This claim has already been decided'],
+  not_reviewed: [
+    'conflict',
+    'NOT_REVIEWED',
+    'The proof and provider terms must be reviewed before a decision',
+  ],
+  no_coverage: ['conflict', 'NO_COVERAGE', 'A claim without recorded provider terms cannot be accepted'],
+  outside_terms: ['conflict', 'OUTSIDE_TERMS', 'The recorded provider terms do not cover this date'],
+  invalid_job: [
+    'invalid',
+    'INVALID_JOB',
+    'The corrective job must be a job of the same vehicle as the case',
+  ],
+}

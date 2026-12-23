@@ -26,6 +26,8 @@ GET /api/v1/cash-batches/:id/summary
 GET /api/v1/catalog
 GET /api/v1/catalog/:id/questions
 GET /api/v1/catalog/lookups
+GET /api/v1/claims
+GET /api/v1/claims/:id
 GET /api/v1/compatibilities
 GET /api/v1/compatibilities/:id
 GET /api/v1/consumptions
@@ -248,6 +250,9 @@ POST /api/v1/bundle-items
 POST /api/v1/call-center/emergencies
 POST /api/v1/cash-batches
 POST /api/v1/cash-batches/:id/settle
+POST /api/v1/claims
+POST /api/v1/claims/:id/decide
+POST /api/v1/claims/:id/review
 POST /api/v1/compatibilities
 POST /api/v1/consumptions
 POST /api/v1/custodies/:id/handovers

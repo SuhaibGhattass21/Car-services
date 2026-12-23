@@ -1,16 +1,16 @@
 {
-  "task": "10.01",
+  "task": "10.02",
   "status": "tested",
-  "done": "POST /exports queues a scoped export job; GET /exports/:id/status requester-only; e2e + check pass; no generator worker yet so jobs stay queued",
-  "next": "10.02",
+  "done": "claims list/create/read/review/decide; e2e + check pass",
+  "next": "10.03",
   "files": [
-    "src/modules/evidence/application/services/export.service.ts",
-    "src/modules/evidence/infrastructure/persistence/export.repository.ts",
-    "src/modules/evidence/presentation/controllers/exports.controller.ts",
-    "tests/evidence-exports.e2e.test.cjs"
+    "src/modules/quality/application/services/claim.service.ts",
+    "src/modules/quality/infrastructure/persistence/claim.repository.ts",
+    "src/modules/quality/presentation/controllers/claims.controller.ts",
+    "tests/quality-claims.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-23T23:39:04.405Z",
-  "base": "428cb48"
+  "at": "2026-12-23T23:45:38.205Z",
+  "base": "f96749e"
 }

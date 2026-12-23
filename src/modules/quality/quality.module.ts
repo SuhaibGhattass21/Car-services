@@ -1,6 +1,9 @@
 import { Module } from '@nestjs/common'
 import { Connections } from '../../platform/connections'
 import { AUTHORIZER, type Authorizer } from '../../shared/authorizer'
+import { ClaimService } from './application/services/claim.service'
+import { ClaimRepository } from './infrastructure/persistence/claim.repository'
+import { ClaimsController } from './presentation/controllers/claims.controller'
 import { DeliveryService } from './application/services/delivery.service'
 import { DeliveryRepository } from './infrastructure/persistence/delivery.repository'
 import { DeliveriesController } from './presentation/controllers/deliveries.controller'
@@ -30,6 +33,7 @@ import { QcController, ReleaseCheckController } from './presentation/controllers
   controllers: [
     QcController,
     ReleaseCheckController,
+    ClaimsController,
     DeliveriesController,
     JobReleaseController,
     MyCasesController,
@@ -38,6 +42,11 @@ import { QcController, ReleaseCheckController } from './presentation/controllers
     ReleaseExceptionsController,
   ],
   providers: [
+    {
+      provide: ClaimService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) => new ClaimService(new ClaimRepository(c.db), a),
+    },
     {
       provide: ReleaseExceptionService,
       inject: [Connections, AUTHORIZER],
