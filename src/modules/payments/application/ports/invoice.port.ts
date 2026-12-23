@@ -1,6 +1,7 @@
 import type { Page } from '../../../../shared/paging'
 import type {
   Invoice,
+  NewInvoice,
   InvoiceFilters,
   InvoiceReceipt,
   InvoiceSummary,
@@ -27,5 +28,14 @@ export interface InvoicePort {
     correlation: string
     id: string
     version: number
+  }): Promise<AdjustmentDone>
+  build(i: {
+    principal: string
+    reach: InvoiceReach
+    key: string
+    requestHash: string
+    correlation: string
+    job: string
+    value: NewInvoice
   }): Promise<AdjustmentDone>
 }

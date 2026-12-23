@@ -169,4 +169,126 @@ export class InvoiceRepository implements InvoicePort {
       return { outcome: 'done', receipt }
     })
   }
+  build(i: Parameters<InvoicePort['build']>[0]) {
+    const scope = 'post_jobs_id_invoices',
+      v = i.value
+    return stopping<AdjustmentDone>(this.db, async (m: EntityManager) => {
+      const job = (
+        await m.query(
+          `select j.id,j.request,j.state from job j where j.id=$5 AND ${JOB_RULE} for update of j`,
+          [...reachArgs(i.reach, i.principal), i.job],
+        )
+      )[0]
+      if (!job) throw stop('not_found')
+      await claimKey<Receipt>(m, scope, i.key, i.requestHash, null)
+      if (['closed', 'terminated'].includes(job.state)) throw stop('job_closed')
+      // Only charges the customer accepted can be billed: an accepted quotation and an accepted fee offer.
+      const quoted = await m.query(
+        `select l.id,l.description,l.qty::text qty,l.selling::text price,l.discount::text discount,l.total::text total
+ from quote_line l join quotation q on q.id=l.quote where l.id=any($1::uuid[]) AND q.job=$2 AND q.state='accepted'`,
+        [v.source_lines, job.id],
+      )
+      const fees = await m.query(
+        `select c.id,c.description,c.amount::text amount from fee_component c join fee_offer o on o.id=c.offer
+ where c.id=any($1::uuid[]) AND o.request=$2 AND o.state='accepted'`,
+        [v.fee_components, job.request],
+      )
+      if (quoted.length !== v.source_lines.length || fees.length !== v.fee_components.length)
+        throw stop('invalid_source')
+      let revision = 1,
+        ref = 'INV-' + randomUUID().replace(/-/g, '').slice(0, 12).toUpperCase()
+      const active = await m.query(
+        `select id from invoice where job=$1 AND state in ('issued','settled') for update`,
+        [job.id],
+      )
+      if (v.previous) {
+        const prev = (
+          await m.query('select id,job,ref,revision,state from invoice where id=$1 for update', [
+            v.previous,
+          ])
+        )[0]
+        if (!prev || prev.job !== job.id || prev.state !== 'issued') throw stop('previous_invalid')
+        const next = await m.query(
+          `select 1 from invoice where previous=$1 AND state in ('draft','issued','settled') limit 1`,
+          [prev.id],
+        )
+        if (next.length) throw stop('previous_replaced')
+        if (active.some((x: { id: string }) => x.id !== prev.id)) throw stop('issued_exists')
+        ref = prev.ref
+        revision = prev.revision + 1
+      } else if (active.length) throw stop('issued_exists')
+      // A charge sits on one live invoice of the job; the invoice being replaced gives its charges up.
+      const billed = await m.query(
+        `select 1 from invoice_line l join invoice n on n.id=l.invoice
+ where n.job=$1 AND n.state in ('draft','issued','settled') AND n.id is distinct from $2
+ AND (l.quote_line=any($3::uuid[]) OR l.component=any($4::uuid[])) limit 1`,
+        [job.id, v.previous ?? null, v.source_lines, v.fee_components],
+      )
+      if (billed.length) throw stop('already_billed')
+      const id = randomUUID()
+      const lines = [
+        ...quoted.map((x: Record<string, string>) => ({ ...x, quote_line: x.id, component: null })),
+        ...fees.map((x: Record<string, string>) => ({
+          id: x.id,
+          description: x.description,
+          qty: '1',
+          price: x.amount,
+          discount: '0',
+          total: x.amount,
+          quote_line: null,
+          component: x.id,
+        })),
+      ]
+      const total = lines.reduce((a, l) => a + BigInt(l.total), 0n)
+      await m.query(
+        `insert into invoice(id,ref,revision,job,previous,currency,discount,taxes,total,state)
+ values($1,$2,$3,$4,$5,'EGP',0,0,$6,'draft')`,
+        [id, ref, revision, job.id, v.previous ?? null, total.toString()],
+      )
+      for (const l of lines)
+        await m.query(
+          `insert into invoice_line(id,invoice,quote_line,component,description,qty,price,discount,total)
+ values($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+          [
+            randomUUID(),
+            id,
+            l.quote_line,
+            l.component,
+            l.description,
+            l.qty,
+            l.price,
+            l.discount,
+            l.total,
+          ],
+        )
+      await m.query(
+        `insert into audit_event(id,actor,action,target_type,target,before_data,after_data,correlation,occurred)
+ values($1,$2,'invoice_build','invoice',$3,$4,$5,$6,now())`,
+        [
+          randomUUID(),
+          i.principal,
+          id,
+          JSON.stringify({ replaces: v.previous ?? null }),
+          JSON.stringify({
+            job: job.id,
+            ref,
+            revision,
+            lines: lines.length,
+            total: total.toString(),
+            reason: v.reason ?? null,
+          }),
+          i.correlation,
+        ],
+      )
+      const receipt: Receipt = {
+        id,
+        version: 1,
+        state: 'draft',
+        correlation: i.correlation,
+        related: [job.id, ...(v.previous ? [v.previous] : [])],
+      }
+      await saveReceipt(m, scope, i.key, receipt)
+      return { outcome: 'done', receipt }
+    })
+  }
 }

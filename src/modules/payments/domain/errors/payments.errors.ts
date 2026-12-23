@@ -183,3 +183,25 @@ export const ISSUE_INVOICE_REFUSALS: Record<string, [ErrorKind, string, string]>
     'This job already has an issued invoice; issue the revision that replaces it',
   ],
 }
+export const BUILD_INVOICE_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: KEY,
+  not_found: ['not_found', 'NOT_FOUND', 'Job not found'],
+  job_closed: ['conflict', 'JOB_CLOSED', 'A closed or terminated job cannot get a new invoice'],
+  invalid_source: [
+    'invalid',
+    'INVALID_SOURCE',
+    'Every charge must be an accepted quote line or fee component of this job',
+  ],
+  already_billed: ['conflict', 'ALREADY_BILLED', 'A charge is already on another invoice of this job'],
+  previous_invalid: [
+    'invalid',
+    'PREVIOUS_INVALID',
+    'The invoice it replaces must be an issued invoice of the same job',
+  ],
+  previous_replaced: ['conflict', 'PREVIOUS_REPLACED', 'A revision of that invoice already exists'],
+  issued_exists: [
+    'conflict',
+    'ISSUED_EXISTS',
+    'This job already has an issued invoice; name it as the one to replace',
+  ],
+}

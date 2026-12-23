@@ -3,8 +3,12 @@ import type { Authorizer, Scope } from '../../../../shared/authorizer'
 import type { Actor } from '../../../../shared/actor'
 import { DomainError, RoleDenied } from '../../../../shared/errors'
 import { encodeCursor, type Page } from '../../../../shared/paging'
-import { InvoiceNotFound, ISSUE_INVOICE_REFUSALS } from '../../domain/errors/payments.errors'
-import { invoiceListing, type InvoiceFilters } from '../../domain/rules/invoice.rules'
+import {
+  BUILD_INVOICE_REFUSALS,
+  InvoiceNotFound,
+  ISSUE_INVOICE_REFUSALS,
+} from '../../domain/errors/payments.errors'
+import { invoiceListing, type InvoiceFilters, type NewInvoice } from '../../domain/rules/invoice.rules'
 import type { InvoicePort, InvoiceReach } from '../ports/invoice.port'
 
 const sha = (...parts: string[]) => createHash('sha256').update(parts.join('\n')).digest('hex')
@@ -74,5 +78,20 @@ export class InvoiceService {
     if (out.outcome === 'done' || out.outcome === 'replay')
       return (out as unknown as { receipt: { version: number } }).receipt
     throw new DomainError(...ISSUE_INVOICE_REFUSALS[out.outcome])
+  }
+  async build(actor: Actor, job: string, v: NewInvoice, ctx: { key: string; correlation: string }) {
+    const reach = await this.reach(actor, 'post_jobs_id_invoices')
+    const out = await this.store.build({
+      principal: actor.principal,
+      reach,
+      key: ctx.key,
+      requestHash: sha('post_jobs_id_invoices', actor.principal, job, JSON.stringify(v)),
+      correlation: ctx.correlation,
+      job,
+      value: v,
+    })
+    if (out.outcome === 'done' || out.outcome === 'replay')
+      return (out as unknown as { receipt: { version: number } }).receipt
+    throw new DomainError(...BUILD_INVOICE_REFUSALS[out.outcome])
   }
 }

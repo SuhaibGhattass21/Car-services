@@ -12,6 +12,7 @@ import { InvoiceLineRepository } from './infrastructure/persistence/invoice-line
 import { InvoiceLinesController } from './presentation/controllers/invoice-lines.controller'
 import { InvoiceService } from './application/services/invoice.service'
 import { InvoiceRepository } from './infrastructure/persistence/invoice.repository'
+import { JobInvoicesController } from './presentation/controllers/job-invoices.controller'
 import { InvoicesController } from './presentation/controllers/invoices.controller'
 import { AllocationService } from './application/services/allocation.service'
 import { AllocationRepository } from './infrastructure/persistence/allocation.repository'
@@ -35,6 +36,7 @@ import { PaymentsController } from './presentation/controllers/payments.controll
     CashBatchesController,
     InvoiceLinesController,
     InvoicesController,
+    JobInvoicesController,
   ],
   providers: [
     {

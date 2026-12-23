@@ -69,3 +69,41 @@ export const invoiceListing = (f: InvoiceFilters) =>
 /** What the lines add up to once the invoice-level discount and taxes are applied. */
 export const invoiceTotalOf = (lines: number, discount: number, taxes: number) =>
   lines - discount + taxes
+
+export type NewInvoice = {
+  previous?: string
+  source_lines: string[]
+  fee_components: string[]
+  reason?: string
+}
+const ids = (v: unknown) => {
+  if (v === undefined) return []
+  if (!Array.isArray(v) || v.length > 200) throw new InvalidInput()
+  const out = v.map((x) => {
+    if (typeof x !== 'string' || !isUuid(x)) throw new InvalidInput()
+    return x.toLowerCase()
+  })
+  if (new Set(out).size !== out.length) throw new InvalidInput()
+  return out
+}
+/** The charges Finance wants billed: accepted quote lines and accepted fee components, each named once. */
+export function newInvoiceOf(body: unknown): NewInvoice {
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) throw new InvalidInput()
+  const b = body as Record<string, unknown>
+  if (Object.keys(b).some((k) => !['previous', 'source_lines', 'fee_components', 'reason'].includes(k)))
+    throw new InvalidInput()
+  const v: NewInvoice = { source_lines: ids(b.source_lines), fee_components: ids(b.fee_components) }
+  if (v.source_lines.length + v.fee_components.length === 0) throw new InvalidInput()
+  if (b.previous !== undefined) {
+    if (typeof b.previous !== 'string' || !isUuid(b.previous)) throw new InvalidInput()
+    v.previous = b.previous.toLowerCase()
+  }
+  if (b.reason !== undefined) {
+    if (typeof b.reason !== 'string' || b.reason.trim().length < 1 || b.reason.trim().length > 2000)
+      throw new InvalidInput()
+    v.reason = b.reason.trim()
+  }
+  // A revision must say why the issued invoice is being replaced.
+  if (v.previous && !v.reason) throw new InvalidInput()
+  return v
+}
