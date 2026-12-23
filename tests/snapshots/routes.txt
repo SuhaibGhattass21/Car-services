@@ -25,6 +25,7 @@ GET /api/v1/consumptions
 GET /api/v1/consumptions/:id
 GET /api/v1/custodies
 GET /api/v1/custodies/:id
+GET /api/v1/custodies/:id/release-check
 GET /api/v1/customers
 GET /api/v1/customers/:id
 GET /api/v1/customers/:id/contact

@@ -39,3 +39,8 @@ export const CREATE_QC_REFUSALS: Table = {
   ],
   invalid_evidence: ['invalid', 'INVALID_EVIDENCE', 'Evidence must be your own clean, unused uploads'],
 }
+export class CustodyNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Custody not found')
+  }
+}

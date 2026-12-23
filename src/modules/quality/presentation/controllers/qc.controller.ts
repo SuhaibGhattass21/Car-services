@@ -4,6 +4,7 @@ import { InvalidInput } from '../../../../shared/errors'
 import { isUuid, pageOf } from '../../../../shared/paging'
 import { requireActor, type Actor } from '../../../../shared/actor'
 import { bad, problem, type Reply } from '../../../../shared/http'
+import { ReleaseCheckService } from '../../application/services/release-check.service'
 import { QcService } from '../../application/services/qc.service'
 import { newQcOf, qcListing } from '../../domain/rules/qc.rules'
 
@@ -66,6 +67,28 @@ export class QcController {
       }
       res.setHeader('Cache-Control', 'no-store')
       return await this.qc.results(actor, work, page)
+    } catch (e) {
+      throw problem(e, correlation)
+    }
+  }
+}
+
+/** What stands between a held vehicle and its owner. */
+@Controller('custodies')
+export class ReleaseCheckController {
+  constructor(private readonly checks: ReleaseCheckService) {}
+  @Get(':id/release-check')
+  async check(
+    @Req() req: { actor?: Actor },
+    @Param('id') id: string,
+    @Res({ passthrough: true }) res: Reply,
+  ) {
+    const correlation = randomUUID()
+    try {
+      const actor = requireActor(req)
+      if (!isUuid(id)) throw bad('INVALID_INPUT', 'Check the custody id', correlation)
+      res.setHeader('Cache-Control', 'no-store')
+      return await this.checks.check(actor, id.toLowerCase())
     } catch (e) {
       throw problem(e, correlation)
     }

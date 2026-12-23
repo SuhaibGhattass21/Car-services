@@ -169,7 +169,7 @@ R2.99	--	gate	Restructure accepted	-	planned	-
 08.06	11	procurement	supplier-offers	get_supplier_offers post_supplier_offers get_supplier_offers_id	tested	tests/supplier-offers.e2e.test.cjs
 08.99	--	gate	Procurement and work	-	planned	-
 09.01	12	quality	work-orders	post_work_orders_id_qc get_work_orders_id_qc_result	tested	tests/quality-qc.e2e.test.cjs
-09.02	12	quality	custodies	get_custodies_id_release_check	planned	-
+09.02	12	quality	custodies	get_custodies_id_release_check	tested	tests/quality-release-check.e2e.test.cjs
 09.03	12	quality	deliveries	get_deliveries post_deliveries get_deliveries_id post_deliveries_id_outcome	planned	-
 09.04	12	quality	jobs-release	post_jobs_id_release	planned	-
 09.05	12	quality	me-cases	get_me_cases	planned	-
