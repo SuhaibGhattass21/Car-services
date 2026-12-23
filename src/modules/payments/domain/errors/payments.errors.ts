@@ -155,3 +155,31 @@ export class InvoiceLineNotFound extends DomainError {
     super('not_found', 'NOT_FOUND', 'Invoice line not found')
   }
 }
+
+export class InvoiceNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Invoice not found')
+  }
+}
+export const ISSUE_INVOICE_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: KEY,
+  not_found: ['not_found', 'NOT_FOUND', 'Invoice not found'],
+  stale: ['stale', 'STALE_VERSION', 'The invoice changed since you read it'],
+  not_draft: ['conflict', 'NOT_DRAFT', 'Only a draft invoice can be issued'],
+  no_lines: ['invalid', 'NO_LINES', 'An invoice needs at least one line'],
+  total_mismatch: [
+    'invalid',
+    'TOTAL_MISMATCH',
+    'The lines, discount and taxes do not add up to the invoice total',
+  ],
+  previous_invalid: [
+    'invalid',
+    'PREVIOUS_INVALID',
+    'The invoice it replaces must be an issued invoice of the same job',
+  ],
+  issued_exists: [
+    'conflict',
+    'ISSUED_EXISTS',
+    'This job already has an issued invoice; issue the revision that replaces it',
+  ],
+}
