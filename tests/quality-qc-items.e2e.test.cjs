@@ -267,7 +267,10 @@ test('qc items: the result for each criterion of an inspection', { timeout: 1800
       i3 = await itemOf(rp2, qa, 'fail', true, 30, { corrective: 'Redo it' }),
       i4 = await itemOf(rp2, qc, 'pass', false, 20),
       iB = await itemOf(rpB, qa, 'pass', true, 10)
-    const ids = async (qs, u = ops) => (await g(await get(qs, u))).items.map((x) => x.id)
+    const mine = [i1, i2, i3, i4, iB]
+    // Other tests share the database, so only our own rows are compared.
+    const ids = async (qs, u = ops) =>
+      (await g(await get(qs, u))).items.map((x) => x.id).filter((x) => mine.includes(x))
 
     // Access and validation
     assert.equal((await get('', null)).status, 401)
@@ -280,7 +283,7 @@ test('qc items: the result for each criterion of an inspection', { timeout: 1800
     const r = await get('')
     assert.equal(r.headers.get('cache-control'), 'no-store')
     assert.deepEqual(
-      (await g(r)).items.map((x) => x.id),
+      (await g(r)).items.map((x) => x.id).filter((x) => mine.includes(x)),
       [i1, i2, i3, i4, iB],
     )
     assert.deepEqual(await ids('?report=' + rp1), [i1, i2])
@@ -292,20 +295,15 @@ test('qc items: the result for each criterion of an inspection', { timeout: 1800
     assert.deepEqual(await ids('', lim), [i1, i2, i3, i4])
     assert.deepEqual(await ids('?report=' + rpB, lim), [])
     assert.deepEqual(await ids('', reader), [i1, i2, i3, i4, iB])
-    const p1 = await g(await get('?limit=2'))
+    const p1 = await g(await get('?criterion=' + qa + '&limit=2'))
     assert.deepEqual(
       p1.items.map((x) => x.id),
-      [i1, i2],
+      [i1, i3],
     )
     assert.ok(p1.next_cursor)
-    const p2 = await g(await get(`?limit=2&cursor=${p1.next_cursor}`))
-    assert.deepEqual(
-      p2.items.map((x) => x.id),
-      [i3, i4],
-    )
-    const p3 = await g(await get(`?limit=2&cursor=${p2.next_cursor}`))
-    assert.deepEqual([p3.items.map((x) => x.id), p3.next_cursor], [[iB], undefined])
-    assert.equal((await get(`?criterion=${qa}&cursor=${p1.next_cursor}`)).status, 400)
+    const p2 = await g(await get(`?criterion=${qa}&limit=2&cursor=${p1.next_cursor}`))
+    assert.deepEqual([p2.items.map((x) => x.id), p2.next_cursor], [[iB], undefined])
+    assert.equal((await get(`?report=${rp1}&cursor=${p1.next_cursor}`)).status, 400)
     const since = new Date(Date.now() - 35 * 60000).toISOString()
     assert.deepEqual(await ids('?updated_after=' + encodeURIComponent(since)), [i3, i4, iB])
 

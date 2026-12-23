@@ -143,6 +143,9 @@ GET /api/v1/quote-lines
 GET /api/v1/quote-lines/:id
 GET /api/v1/records/:id/version
 GET /api/v1/reference/:family
+GET /api/v1/release-exceptions
+GET /api/v1/release-exceptions/:id
+GET /api/v1/release-exceptions/:id/summary
 GET /api/v1/repair-logs
 GET /api/v1/repair-logs/:id
 GET /api/v1/request-items
@@ -323,6 +326,7 @@ POST /api/v1/quotations/:id/review
 POST /api/v1/quotations/:id/submit
 POST /api/v1/records/:id/archive
 POST /api/v1/references/:id/merge
+POST /api/v1/release-exceptions/:id/respond
 POST /api/v1/repair-logs
 POST /api/v1/representatives/:id/revoke
 POST /api/v1/representatives/prepare

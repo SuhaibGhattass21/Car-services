@@ -175,7 +175,7 @@ R2.99	--	gate	Restructure accepted	-	planned	-
 09.05	12	quality	me-cases	get_me_cases	tested	tests/quality-me-cases.e2e.test.cjs
 09.06	12	quality	qc-items	get_qc_items get_qc_items_id	tested	tests/quality-qc-items.e2e.test.cjs
 09.07	12	quality	qc-reports	get_qc_reports get_qc_reports_id post_qc_reports_id_decide post_qc_reports_id_disclose post_qc_reports_id_route	tested	tests/quality-qc-reports.e2e.test.cjs
-09.08	12	quality	release-exceptions	get_release_exceptions_id_summary get_release_exceptions get_release_exceptions_id post_release_exceptions_id_respond	planned	-
+09.08	12	quality	release-exceptions	get_release_exceptions_id_summary get_release_exceptions get_release_exceptions_id post_release_exceptions_id_respond	tested	tests/quality-release-exceptions.e2e.test.cjs
 09.09	13	payments	adjustments	get_adjustments post_adjustments get_adjustments_id post_adjustments_id_apply	planned	-
 09.10	13	payments	allocations	get_allocations get_allocations_id	planned	-
 09.11	13	payments	cash-batches	get_cash_batches post_cash_batches get_cash_batches_id post_cash_batches_id_settle get_cash_batches_id_summary	planned	-

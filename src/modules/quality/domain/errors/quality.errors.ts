@@ -155,3 +155,22 @@ export const ROUTE_QC_REFUSALS: Table = {
   ...ROUTING,
   not_failed: ['conflict', 'NOT_FAILED', 'Only a failed report is routed to corrective work'],
 }
+export class ReleaseExceptionNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Disclosure not found')
+  }
+}
+export const RESPOND_EXCEPTION_REFUSALS: Table = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Disclosure not found'],
+  already_answered: ['conflict', 'ALREADY_ANSWERED', 'This disclosure was already answered'],
+  not_acceptable: [
+    'conflict',
+    'DISCLOSURE_CHANGED',
+    'The inspection changed since it was disclosed, so it can no longer be accepted',
+  ],
+}

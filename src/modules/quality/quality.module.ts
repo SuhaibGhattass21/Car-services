@@ -16,6 +16,9 @@ import { QcItemsController } from './presentation/controllers/qc-items.controlle
 import { QcReportService } from './application/services/qc-report.service'
 import { QcReportRepository } from './infrastructure/persistence/qc-report.repository'
 import { QcReportsController } from './presentation/controllers/qc-reports.controller'
+import { ReleaseExceptionService } from './application/services/release-exception.service'
+import { ReleaseExceptionRepository } from './infrastructure/persistence/release-exception.repository'
+import { ReleaseExceptionsController } from './presentation/controllers/release-exceptions.controller'
 import { QcService } from './application/services/qc.service'
 import { QcRepository } from './infrastructure/persistence/qc.repository'
 import { ReleaseCheckService } from './application/services/release-check.service'
@@ -32,8 +35,15 @@ import { QcController, ReleaseCheckController } from './presentation/controllers
     MyCasesController,
     QcItemsController,
     QcReportsController,
+    ReleaseExceptionsController,
   ],
   providers: [
+    {
+      provide: ReleaseExceptionService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new ReleaseExceptionService(new ReleaseExceptionRepository(c.db), a),
+    },
     {
       provide: QcReportService,
       inject: [Connections, AUTHORIZER],

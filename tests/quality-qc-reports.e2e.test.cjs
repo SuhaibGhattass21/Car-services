@@ -308,8 +308,13 @@ test('qc reports: read, decide, disclose and route inspections', { timeout: 1800
       B = await report(JB, 'pass', false, [[qa, 'pass', true]])
 
     // ---- Reading
+    const mine = [P.id, F.id, C.id, CC.id, B.id]
+    // Other tests share the database, so only our own rows are compared.
     const ids = async (qs, u = ops) =>
-      (await g(await call('GET', qs, undefined, u))).items.map((x) => x.id).sort()
+      (await g(await call('GET', qs, undefined, u))).items
+        .map((x) => x.id)
+        .filter((x) => mine.includes(x))
+        .sort()
     assert.equal((await call('GET', '', undefined, null)).status, 401)
     for (const u of [nobody, cust]) assert.equal((await call('GET', '', undefined, u)).status, 403)
     for (const qs of ['?limit=0', '?work=x', '?form=1', '?reviewer=z', '?x=1', '?cursor=zz'])
