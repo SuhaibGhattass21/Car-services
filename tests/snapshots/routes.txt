@@ -99,6 +99,7 @@ GET /api/v1/legs/:id
 GET /api/v1/lookups
 GET /api/v1/lookups/:id
 GET /api/v1/me/attendance
+GET /api/v1/me/cases
 GET /api/v1/me/deletion
 GET /api/v1/me/jobs
 GET /api/v1/me/profile

@@ -7,6 +7,9 @@ import { DeliveriesController } from './presentation/controllers/deliveries.cont
 import { JobReleaseService } from './application/services/job-release.service'
 import { JobReleaseRepository } from './infrastructure/persistence/job-release.repository'
 import { JobReleaseController } from './presentation/controllers/job-release.controller'
+import { MyCaseService } from './application/services/my-case.service'
+import { MyCaseRepository } from './infrastructure/persistence/my-case.repository'
+import { MyCasesController } from './presentation/controllers/my-cases.controller'
 import { QcService } from './application/services/qc.service'
 import { QcRepository } from './infrastructure/persistence/qc.repository'
 import { ReleaseCheckService } from './application/services/release-check.service'
@@ -15,8 +18,19 @@ import { QcController, ReleaseCheckController } from './presentation/controllers
 
 /** Inspections of finished work. */
 @Module({
-  controllers: [QcController, ReleaseCheckController, DeliveriesController, JobReleaseController],
+  controllers: [
+    QcController,
+    ReleaseCheckController,
+    DeliveriesController,
+    JobReleaseController,
+    MyCasesController,
+  ],
   providers: [
+    {
+      provide: MyCaseService,
+      inject: [Connections],
+      useFactory: (c: Connections) => new MyCaseService(new MyCaseRepository(c.db)),
+    },
     {
       provide: JobReleaseService,
       inject: [Connections, AUTHORIZER],

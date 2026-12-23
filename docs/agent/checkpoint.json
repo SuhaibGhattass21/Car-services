@@ -1,16 +1,16 @@
 {
-  "task": "09.04",
+  "task": "09.05",
   "status": "tested",
-  "done": "job release route tested",
-  "next": "09.05",
+  "done": "my cases route tested",
+  "next": "09.06",
   "files": [
-    "src/modules/quality/presentation/controllers/job-release.controller.ts",
-    "src/modules/quality/infrastructure/persistence/job-release.repository.ts",
-    "src/modules/quality/application/services/job-release.service.ts",
-    "tests/quality-job-release.e2e.test.cjs"
+    "src/modules/quality/presentation/controllers/my-cases.controller.ts",
+    "src/modules/quality/infrastructure/persistence/my-case.repository.ts",
+    "src/modules/quality/application/services/my-case.service.ts",
+    "tests/quality-me-cases.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-23T01:58:45.877Z",
-  "base": "7e068e1"
+  "at": "2026-12-23T02:21:02.458Z",
+  "base": "5715955"
 }
