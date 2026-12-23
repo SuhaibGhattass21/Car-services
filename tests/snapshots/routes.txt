@@ -191,6 +191,7 @@ GET /api/v1/vehicles/:id/technical
 GET /api/v1/work-orders
 GET /api/v1/work-orders/:id
 GET /api/v1/work-orders/:id/feedback
+GET /api/v1/work-orders/:id/qc-result
 GET /api/v1/work-orders/:id/specification
 PATCH /api/v1/me/profile
 PATCH /api/v1/records/:id/metadata
@@ -364,4 +365,5 @@ POST /api/v1/vehicles
 POST /api/v1/vehicles/:id/transfer
 POST /api/v1/work-orders/:id/assign
 POST /api/v1/work-orders/:id/feedback
+POST /api/v1/work-orders/:id/qc
 POST /api/v1/work-orders/:id/transition

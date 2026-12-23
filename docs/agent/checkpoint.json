@@ -1,16 +1,17 @@
 {
-  "task": "08.06",
+  "task": "09.01",
   "status": "tested",
-  "done": "supplier offer routes tested",
-  "next": "09.01",
+  "done": "qc record and result routes tested",
+  "next": "09.02",
   "files": [
-    "src/modules/procurement/presentation/controllers/supplier-offers.controller.ts",
-    "src/modules/procurement/infrastructure/persistence/supplier-offer.repository.ts",
-    "src/modules/procurement/application/services/supplier-offer.service.ts",
-    "tests/supplier-offers.e2e.test.cjs"
+    "src/modules/quality/quality.module.ts",
+    "src/modules/quality/presentation/controllers/qc.controller.ts",
+    "src/modules/quality/infrastructure/persistence/qc.repository.ts",
+    "src/modules/quality/application/services/qc.service.ts",
+    "tests/quality-qc.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-22T22:38:05.519Z",
-  "base": "96a88a2"
+  "at": "2026-12-23T00:52:43.789Z",
+  "base": "bed0606"
 }
