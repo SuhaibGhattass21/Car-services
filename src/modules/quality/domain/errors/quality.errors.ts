@@ -102,3 +102,8 @@ export const RELEASE_JOB_REFUSALS: Table = {
   open_hold: ['invalid', 'OPEN_HOLD', 'Clear every hold on the job first'],
   open_balance: ['invalid', 'OPEN_BALANCE', 'Invoices and payments must be settled first'],
 }
+export class QcItemNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Inspection item not found')
+  }
+}

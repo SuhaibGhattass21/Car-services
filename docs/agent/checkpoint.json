@@ -1,16 +1,16 @@
 {
-  "task": "09.05",
+  "task": "09.06",
   "status": "tested",
-  "done": "my cases route tested",
-  "next": "09.06",
+  "done": "qc item routes tested",
+  "next": "09.07",
   "files": [
-    "src/modules/quality/presentation/controllers/my-cases.controller.ts",
-    "src/modules/quality/infrastructure/persistence/my-case.repository.ts",
-    "src/modules/quality/application/services/my-case.service.ts",
-    "tests/quality-me-cases.e2e.test.cjs"
+    "src/modules/quality/presentation/controllers/qc-items.controller.ts",
+    "src/modules/quality/infrastructure/persistence/qc-item.repository.ts",
+    "src/modules/quality/application/services/qc-item.service.ts",
+    "tests/quality-qc-items.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-23T02:21:02.458Z",
-  "base": "5715955"
+  "at": "2026-12-23T02:39:35.773Z",
+  "base": "e6f1ce8"
 }
