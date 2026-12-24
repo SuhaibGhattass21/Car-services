@@ -3,6 +3,7 @@ import { createServer } from 'node:http'
 import { Worker } from 'bullmq'
 import { Connections } from './platform/connections'
 import { redisOptions } from './platform/config'
+import { assertSettings } from './platform/hardening'
 import { AuthorizerRepository } from './modules/identity/infrastructure/persistence/authorizer.repository'
 import type { ObjectStorage } from './modules/evidence/application/ports/storage.port'
 import { ExportWorkerService } from './modules/evidence/application/services/export-worker.service'
@@ -29,6 +30,7 @@ export type WorkerOptions = {
   notifyEveryMs?: number
 }
 export async function startWorker(port = 3001, options: WorkerOptions = {}) {
+  assertSettings()
   const db = new Connections()
   await db.open()
   const worker = new Worker(

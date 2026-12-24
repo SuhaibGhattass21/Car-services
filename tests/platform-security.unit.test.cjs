@@ -2,7 +2,7 @@
 require('@nestjs/common').Logger.overrideLogger(false)
 const { test } = require('node:test'),
   assert = require('node:assert/strict')
-const { rateLimit, rateLimitOf, trustProxyOf } = require('../dist/platform/hardening')
+const { rateLimit, rateLimitOf, trustProxyOf, assertSettings } = require('../dist/platform/hardening')
 const { UnhandledErrorFilter } = require('../dist/shared/unhandled-error.filter')
 const { DomainError } = require('../dist/shared/errors')
 
@@ -179,5 +179,64 @@ test('a known failure keeps its usual answer', () => {
     assert.equal(lines.length, 0, 'an expected failure is not logged as an error')
   } finally {
     console.error = original
+  }
+})
+
+test('staging and production refuse to start with a bad second-factor key or origin list', () => {
+  const before = process.env.APP_ENV
+  const key = Buffer.alloc(32, 7).toString('base64')
+  try {
+    for (const env of ['production', 'staging']) {
+      process.env.APP_ENV = env
+      assert.doesNotThrow(() =>
+        assertSettings({
+          MFA_KEY: key,
+          ALLOWED_ORIGINS: 'https://app.example.com,https://a-b.example.com:8443',
+        }),
+      )
+      assert.doesNotThrow(
+        () => assertSettings({ MFA_KEY: key }),
+        'no origins: every browser write is refused',
+      )
+      for (const bad of [
+        undefined,
+        '',
+        'short',
+        Buffer.alloc(31, 1).toString('base64'),
+        Buffer.alloc(33, 1).toString('base64'),
+      ])
+        assert.throws(() => assertSettings({ MFA_KEY: bad }), /Invalid MFA_KEY/, String(bad))
+      for (const origin of [
+        'http://app.example.com',
+        'https://app.example.com/',
+        'https://app.example.com/path',
+        'app.example.com',
+        '*',
+        'https://a.example.com, http://b.example.com',
+      ])
+        assert.throws(
+          () => assertSettings({ MFA_KEY: key, ALLOWED_ORIGINS: origin }),
+          /Invalid ALLOWED_ORIGINS/,
+          origin,
+        )
+      assert.throws(() => assertSettings({ MFA_KEY: key, TRUST_PROXY: 'x' }), /Invalid TRUST_PROXY/)
+      assert.throws(
+        () => assertSettings({ MFA_KEY: key, RATE_LIMIT_PER_MINUTE: '-5' }),
+        /Invalid RATE_LIMIT_PER_MINUTE/,
+      )
+    }
+    // A developer machine may leave the key and origins out; bad numbers are still refused
+    process.env.APP_ENV = 'test'
+    assert.doesNotThrow(() => assertSettings({}))
+    assert.throws(() => assertSettings({ TRUST_PROXY: 'x' }), /Invalid TRUST_PROXY/)
+    // The error names the setting and never repeats its value
+    process.env.APP_ENV = 'production'
+    assert.throws(
+      () => assertSettings({ MFA_KEY: 'not-the-secret-value-itself' }),
+      (e) => e.message === 'Invalid MFA_KEY',
+    )
+  } finally {
+    if (before === undefined) delete process.env.APP_ENV
+    else process.env.APP_ENV = before
   }
 })

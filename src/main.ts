@@ -9,13 +9,14 @@ import { sessionMiddleware } from './modules/identity/presentation/middleware/se
 import { SessionRepository } from './modules/identity/infrastructure/persistence/session.repository'
 import { DomainErrorFilter } from './shared/error.filter'
 import { UnhandledErrorFilter } from './shared/unhandled-error.filter'
-import { rateLimit, rateLimitOf, trustProxyOf } from './platform/hardening'
+import { assertSettings, rateLimit, rateLimitOf, trustProxyOf } from './platform/hardening'
 
 /** Largest JSON body the API reads. Files never pass through it: they go to storage by signed link. */
 const BODY_LIMIT = '256kb'
 
 export async function createApp(options: RuntimeOptions = {}) {
   applyRuntimeOptions(options)
+  assertSettings()
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     abortOnError: false,
     logger: false,

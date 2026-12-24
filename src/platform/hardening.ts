@@ -32,6 +32,23 @@ export function trustProxyOf(env: NodeJS.ProcessEnv = process.env) {
   return Number(raw.trim())
 }
 
+/**
+ * Where real people connect (staging and production) a bad setting stops the process at start, not at the first
+ * use: a missing second-factor key would otherwise surface only when someone enrols, and a malformed origin
+ * list would silently refuse every browser write. Nothing here is printed: only the name of the setting.
+ */
+export function assertSettings(env: NodeJS.ProcessEnv = process.env) {
+  rateLimitOf(env)
+  trustProxyOf(env)
+  if (local()) return
+  if (Buffer.from(env.MFA_KEY ?? '', 'base64').length !== 32) throw Error('Invalid MFA_KEY')
+  for (const origin of (env.ALLOWED_ORIGINS ?? '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean))
+    if (!/^https:\/\/[a-z0-9.-]+(:\d{1,5})?$/i.test(origin)) throw Error('Invalid ALLOWED_ORIGINS')
+}
+
 type Req = { ip?: string; method: string; path?: string; url?: string }
 type Res = {
   status(code: number): Res
