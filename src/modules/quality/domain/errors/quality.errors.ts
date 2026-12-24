@@ -282,3 +282,18 @@ export const CLOSE_CASE_REFUSALS: Table = {
     'Record the outbound contact with the customer before closing',
   ],
 }
+
+export class SurveyNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Survey not found')
+  }
+}
+export const RESPOND_SURVEY_REFUSALS: Table = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Survey not found'],
+  already_answered: ['conflict', 'ALREADY_ANSWERED', 'This survey was already answered'],
+}
