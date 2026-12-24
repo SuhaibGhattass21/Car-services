@@ -11,6 +11,7 @@ import { FileService } from './application/services/file.service'
 import { MilestoneService } from './application/services/milestone.service'
 import { RecordVersionService } from './application/services/record-version.service'
 import { TimelineService } from './application/services/timeline.service'
+import { NotificationService } from './application/services/notification.service'
 import { SyncService } from './application/services/sync.service'
 import { AttachmentRepository } from './infrastructure/persistence/attachment.repository'
 import { AuditEventRepository } from './infrastructure/persistence/audit-event.repository'
@@ -20,6 +21,7 @@ import { FileRepository } from './infrastructure/persistence/file.repository'
 import { MilestoneRepository } from './infrastructure/persistence/milestone.repository'
 import { RecordVersionRepository } from './infrastructure/persistence/record-version.repository'
 import { TimelineRepository } from './infrastructure/persistence/timeline.repository'
+import { NotificationRepository } from './infrastructure/persistence/notification.repository'
 import { SyncRepository } from './infrastructure/persistence/sync.repository'
 import { AttachmentsController } from './presentation/controllers/attachments.controller'
 import { AuditEventsController } from './presentation/controllers/audit-events.controller'
@@ -29,6 +31,7 @@ import { FilesController } from './presentation/controllers/files.controller'
 import { MilestonesController } from './presentation/controllers/milestones.controller'
 import { RecordVersionsController } from './presentation/controllers/record-versions.controller'
 import { TimelineController } from './presentation/controllers/timeline.controller'
+import { MyNotificationsController } from './presentation/controllers/my-notifications.controller'
 import { SyncController } from './presentation/controllers/sync.controller'
 
 /** Files, attachments, report exports, audit history, record versions and offline sync. Entities: see domain/entities. */
@@ -41,6 +44,7 @@ import { SyncController } from './presentation/controllers/sync.controller'
     FilesController,
     MilestonesController,
     RecordVersionsController,
+    MyNotificationsController,
     SyncController,
     TimelineController,
   ],
@@ -89,6 +93,11 @@ import { SyncController } from './presentation/controllers/sync.controller'
       provide: TimelineService,
       inject: [Connections],
       useFactory: (c: Connections) => new TimelineService(new TimelineRepository(c.db)),
+    },
+    {
+      provide: NotificationService,
+      inject: [Connections],
+      useFactory: (c: Connections) => new NotificationService(new NotificationRepository(c.db)),
     },
     {
       provide: SyncService,

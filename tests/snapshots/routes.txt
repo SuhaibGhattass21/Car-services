@@ -124,6 +124,7 @@ GET /api/v1/me/attendance
 GET /api/v1/me/cases
 GET /api/v1/me/deletion
 GET /api/v1/me/jobs
+GET /api/v1/me/notifications
 GET /api/v1/me/profile
 GET /api/v1/me/representations
 GET /api/v1/me/requests
