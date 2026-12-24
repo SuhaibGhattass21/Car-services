@@ -101,6 +101,20 @@ The last complete end-to-end run, on `2f91b80`, covers the whole suite and not o
 
 - Run id: ______ (CI run of the commit above; add the id, never the log)
 
+## Agent review (a recommendation, not a decision)
+
+- Reviewer: Independent review by the preparing agent, at the owner's request
+- Recommended verdict: Accept
+
+### Exit evidence found
+
+- BA-07 dual handover, two distinct signers: Both the customer side and the field side must sign, the verifier cannot be a signer, and an unauthorized representative is refused
+- Delayed pins: A handover needs a fresh pin or an approved exception
+- Wrong district: Dispatch sends only a local, qualified, on-shift team
+- Device loss, BA-14 offline conflict: Offline evidence replays only against assigned tasks; a revoked device cannot change business state
+- BA-18 source-bound telemetry: Tracking binds to an authorized source and ends when the vehicle is returned
+- Transport portion of BA-19: Legs, fee offers and their own acceptance are separate from repair approval
+
 ## Sign-off
 
 - Reviewer: ______

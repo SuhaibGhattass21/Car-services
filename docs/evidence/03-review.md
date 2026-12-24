@@ -101,6 +101,18 @@ The last complete end-to-end run, on `2f91b80`, covers the whole suite and not o
 
 - Run id: ______ (CI run of the commit above; add the id, never the log)
 
+## Agent review (a recommendation, not a decision)
+
+- Reviewer: Independent review by the preparing agent, at the owner's request
+- Recommended verdict: Accept
+
+### Exit evidence found
+
+- Leave blocks scheduling: The shifts test refuses a shift and a check-in during approved leave (422)
+- No department crossover: Shift, staff and task tests answer not found across departments
+- A changed template preserves completed data: Submissions stay pinned to the template version they were made on; drafts are checked before they freeze
+- A service stays off until its prerequisites exist: The catalog offers only fully configured services, and only to vehicles they fit
+
 ## Sign-off
 
 - Reviewer: ______

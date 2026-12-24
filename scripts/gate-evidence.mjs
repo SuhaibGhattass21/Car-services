@@ -206,6 +206,32 @@ for (const id of Object.keys(gates)) {
     ])
   else made[id] = record(id)
 }
+// The preparing agent's own review (docs/evidence/reviews.json) is advice for the reviewer, never a decision:
+// the sign-off below it stays empty and the ledger keeps the gate unaccepted.
+const reviews = fs.existsSync('docs/evidence/reviews.json')
+  ? JSON.parse(read('docs/evidence/reviews.json'))
+  : null
+function agentReview(id) {
+  const r = reviews?.gates?.[id]
+  if (!r) return ''
+  const list = (rows) => rows.map(([what, how]) => `- ${what}: ${how}`)
+  return [
+    '## Agent review (a recommendation, not a decision)',
+    '',
+    `- Reviewer: ${reviews.reviewer}`,
+    `- Recommended verdict: ${r.verdict}`,
+    '',
+    ...(r.met.length ? ['### Exit evidence found', '', ...list(r.met), ''] : []),
+    ...(r.findings.length ? ['### Findings', '', ...list(r.findings), ''] : []),
+    ...(r.conditions.length
+      ? ['### Conditions to settle', '', ...r.conditions.map((c) => `- ${c}`), '']
+      : []),
+  ].join('\n')
+}
+for (const id of Object.keys(made)) {
+  const block = agentReview(id)
+  if (block) made[id] = made[id].replace('## Sign-off', block + '\n## Sign-off')
+}
 if (!process.argv.includes('--check')) fs.mkdirSync('docs/evidence', { recursive: true })
 let stale = 0
 for (const [id, text] of Object.entries(made)) {

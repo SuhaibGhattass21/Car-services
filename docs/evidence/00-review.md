@@ -57,6 +57,30 @@ The last complete end-to-end run, on `2f91b80`, covers the whole suite and not o
 
 - Run id: ______ (CI run of the commit above; add the id, never the log)
 
+## Agent review (a recommendation, not a decision)
+
+- Reviewer: Independent review by the preparing agent, at the owner's request
+- Recommended verdict: Accept with conditions
+
+### Exit evidence found
+
+- Fresh checkout, install, database setup, two migration passes, grants and restore: CI run 51597941431: isolated databases, bootstrap, migrate twice, grants and the restore drill all passed
+- Container build: Same run: the image was built and both services answered readiness; the security run 51597941480 scanned the image and found nothing fixable at high or critical severity
+- Baseline contract check: spec/verify.py passes in CI (5057 references, 28 payload examples, 177 transitions, 124 rule mappings, 22 scenarios)
+- Reviewed baseline risks: docs/evidence/database-audit.md
+
+### Findings
+
+- Before this review the backend CI had never passed: 60 runs since 21 December failed, at the contract check and at the secret scan, so nothing after those steps had ever run: fixed: the contract check reads columns added by later migrations; one published test vector allow-listed by fingerprint
+- The gate asks for a private repository; the repository is now public, changed by the owner during this review: open: owner decision. The history was scanned clean (214 commits)
+- Branch protection, required checks and private vulnerability reporting cannot be verified from the repository: open: owner to enable
+- Ten Dependabot pull requests are open, mostly major upgrades (NestJS 12, TypeScript 7, Node 26) raised one package at a time: mitigated: updates are now grouped and runtime majors held back; the open pull requests should be closed or rebased
+
+### Conditions to settle
+
+- The owner confirms the repository stays public, or makes it private again
+- Branch protection requires the backend-ci and security checks
+
 ## Sign-off
 
 - Reviewer: ______

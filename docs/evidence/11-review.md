@@ -33,6 +33,20 @@
 - Set the repository variable `ENABLE_ADVANCED_SECURITY` to `true` where CodeQL and dependency review are available; enable branch protection with the required checks and private vulnerability reporting.
 - Activate and test a storage provider and a push provider before exports and push messages can work.
 
+## Agent review (a recommendation, not a decision)
+
+- Reviewer: Independent review by the preparing agent, at the owner's request
+- Recommended verdict: Not ready: cannot be done from the repository
+
+### Findings
+
+- Needs a clean staging environment, all 22 scenarios executed there, load, restore and rollback exercises, and signed-off settings: open
+- Ready as inputs: CI is green on clean runners including restore and container smoke tests, Terraform format and validation pass, and the image and infrastructure scans pass: done
+
+### Conditions to settle
+
+- Staging, evidence for each scenario, and a person to sign
+
 ## Sign-off
 
 - Reviewer: ______

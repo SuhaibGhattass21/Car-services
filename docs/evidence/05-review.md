@@ -136,6 +136,27 @@ The last complete end-to-end run, on `2f91b80`, covers the whole suite and not o
 
 - Run id: ______ (CI run of the commit above; add the id, never the log)
 
+## Agent review (a recommendation, not a decision)
+
+- Reviewer: Independent review by the preparing agent, at the owner's request
+- Recommended verdict: Accept with conditions
+
+### Exit evidence found
+
+- BA-01 guest emergency: A guest proves a phone and holds a capability limited to their own request
+- BA-02 deposit not verified: The request stays on hold and conversion is blocked; nothing dispatches or cancels by itself
+- BA-05 add-on and linked job: A later service becomes a separate linked request and job
+- BA-15 emergency intake: Call-center staff log an emergency for a caller
+- Race verification with conversion, one job per request: The conversion test fires verification and conversion together and the request yields one job
+
+### Findings
+
+- BA-02 asks to alert Operations after a configured time; no such alert exists because the duration is not approved (OP-06): open: blocked on OP-06. Reports show overdue items from recorded due times only
+
+### Conditions to settle
+
+- Decide the unverified-deposit alert duration (OP-06) and build the alert
+
 ## Sign-off
 
 - Reviewer: ______

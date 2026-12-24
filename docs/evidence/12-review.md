@@ -17,6 +17,19 @@
 - Release manifest example: `docs/evidence/release.example.json`
 - First deployment runbook: `docs/deploy/FIRST-DEPLOY.md`
 
+## Agent review (a recommendation, not a decision)
+
+- Reviewer: Independent review by the preparing agent, at the owner's request
+- Recommended verdict: Not ready: cannot be done from the repository
+
+### Findings
+
+- Needs the live deployment, the runbook executed by named operators, live provider delivery and alert reception: open
+
+### Conditions to settle
+
+- Production deployment and operators
+
 ## Sign-off
 
 - Reviewer: ______

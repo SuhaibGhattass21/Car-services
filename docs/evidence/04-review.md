@@ -80,6 +80,21 @@ The last complete end-to-end run, on `2f91b80`, covers the whole suite and not o
 
 - Run id: ______ (CI run of the commit above; add the id, never the log)
 
+## Agent review (a recommendation, not a decision)
+
+- Reviewer: Independent review by the preparing agent, at the owner's request
+- Recommended verdict: Accept
+
+### Exit evidence found
+
+- A delegate acts only on one authorized request: An owner binds one representative to one request; representatives see only live authorizations; revocation ends access at once
+- An ownership transfer reveals only approved history: The vehicles test: transfer needs consent evidence and a chosen history, and what a seller shares is bounded
+- Controlled deletion: A deletion request is reviewed, blocked by open work or balances, and keeps protected history
+
+### Findings
+
+- Customer ownership of a job was read from the request's creator in several places, so a job opened for a customer by staff was invisible to its owner: fixed: the job's owner is used wherever a customer reads: callback window, warranties, surveys, support cases, invoices and timeline
+
 ## Sign-off
 
 - Reviewer: ______

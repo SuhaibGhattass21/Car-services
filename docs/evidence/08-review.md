@@ -68,6 +68,22 @@ The last complete end-to-end run, on `2f91b80`, covers the whole suite and not o
 
 - Run id: ______ (CI run of the commit above; add the id, never the log)
 
+## Agent review (a recommendation, not a decision)
+
+- Reviewer: Independent review by the preparing agent, at the owner's request
+- Recommended verdict: Accept
+
+### Exit evidence found
+
+- BA-06 procurement gate: A job purchase needs the accepted quotation, verified deposits and an approved order; each is revalidated at order time
+- BA-21 non-job purchases: An internal purchase is a company expense and cannot be charged to a job
+- A changed cost despite an unchanged selling price: Authorization refuses COST_OVERRUN and QTY_OVERRUN against the customer-approved quote line
+- Concurrent issues never exceed receipts: Added in this review: six simultaneous issues against two units let exactly two through
+
+### Findings
+
+- Nothing tested concurrent issues, though the movement transaction already serializes on the purchase: added: the test holds the code to it
+
 ## Sign-off
 
 - Reviewer: ______

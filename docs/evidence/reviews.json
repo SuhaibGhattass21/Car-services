@@ -1,0 +1,367 @@
+{
+  "reviewer": "Independent review by the preparing agent, at the owner's request",
+  "gates": {
+    "00": {
+      "verdict": "Accept with conditions",
+      "met": [
+        [
+          "Fresh checkout, install, database setup, two migration passes, grants and restore",
+          "CI run 51597941431: isolated databases, bootstrap, migrate twice, grants and the restore drill all passed"
+        ],
+        [
+          "Container build",
+          "Same run: the image was built and both services answered readiness; the security run 51597941480 scanned the image and found nothing fixable at high or critical severity"
+        ],
+        [
+          "Baseline contract check",
+          "spec/verify.py passes in CI (5057 references, 28 payload examples, 177 transitions, 124 rule mappings, 22 scenarios)"
+        ],
+        ["Reviewed baseline risks", "docs/evidence/database-audit.md"]
+      ],
+      "findings": [
+        [
+          "Before this review the backend CI had never passed: 60 runs since 21 December failed, at the contract check and at the secret scan, so nothing after those steps had ever run",
+          "fixed: the contract check reads columns added by later migrations; one published test vector allow-listed by fingerprint"
+        ],
+        [
+          "The gate asks for a private repository; the repository is now public, changed by the owner during this review",
+          "open: owner decision. The history was scanned clean (214 commits)"
+        ],
+        [
+          "Branch protection, required checks and private vulnerability reporting cannot be verified from the repository",
+          "open: owner to enable"
+        ],
+        [
+          "Ten Dependabot pull requests are open, mostly major upgrades (NestJS 12, TypeScript 7, Node 26) raised one package at a time",
+          "mitigated: updates are now grouped and runtime majors held back; the open pull requests should be closed or rebased"
+        ]
+      ],
+      "conditions": [
+        "The owner confirms the repository stays public, or makes it private again",
+        "Branch protection requires the backend-ci and security checks"
+      ]
+    },
+    "01": {
+      "verdict": "Accept",
+      "met": [
+        [
+          "BA-11 permission boundaries",
+          "Grant rules, roles and staff roles need an organization grant; a staff member has one department with no overlap and role changes take effect live"
+        ],
+        [
+          "Replay",
+          "Staff sign-in covers replay and lockout; activation is single use and creates no session; recovery is generic and sends one secret"
+        ],
+        [
+          "Wrong purpose and wrong customer",
+          "Challenges refuse unknown purposes and bind a code to purpose, target, revision, digest and actor; a stranger's phone gets the same answer as a known one"
+        ],
+        ["Disabled account", "Identities test: invite and disable"],
+        ["Expired factor", "Refresh, reset and sessions tests"],
+        [
+          "Cross-department denial",
+          "A task of another department answers not found; staff roles allow one department"
+        ],
+        [
+          "Lock down the first admin path",
+          "The seed test shows a second admin is refused once the first exists"
+        ]
+      ],
+      "findings": [
+        [
+          "Sign-in, recovery and guest intake were limited per account but not per client address",
+          "fixed: a Redis counter limits each address, more strictly on those routes"
+        ],
+        [
+          "Production was never given MFA_KEY, so no second factor could be enrolled there",
+          "fixed in Terraform and the secrets script; the API and worker now refuse to start with a bad key"
+        ],
+        [
+          "MFA_KEY also seals push tokens and has no backup or rotation procedure; losing it locks enrolled users out",
+          "open: write the procedure before release"
+        ]
+      ],
+      "conditions": ["A documented backup and rotation procedure for MFA_KEY before the release gate"]
+    },
+    "02": {
+      "verdict": "Accept",
+      "met": [
+        ["Race two claimants", "The tasks test fires two claims at once and exactly one wins"],
+        [
+          "Repeated delivery is safe",
+          "Every write takes an idempotency key and replays its receipt; notifications and exports are made once under their keys, shown by crash and replay tests"
+        ],
+        [
+          "An unauthorized media read fails",
+          "Files answer 403 without a grant and 404 to others; downloads are clean-only; attachment visibility widens step by step"
+        ],
+        [
+          "BA-03, BA-10 authorization, BA-12, BA-14",
+          "Transitions, approvals with independent votes, record versions and offline sync tests"
+        ]
+      ],
+      "findings": [
+        [
+          "The outbox worker the gate asks for did not exist",
+          "built in task 10.17: claims in short batches, retries by key with growing pauses, parks failures, replays by hand"
+        ],
+        [
+          "The worker exposed no backlog",
+          "fixed in this review: due, waiting, parked and the age of the oldest due event, with npm run outbox-backlog"
+        ],
+        ["The backlog raises no alert", "open: monitoring belongs to the release gate"]
+      ],
+      "conditions": ["An alert on a growing outbox backlog before the release gate"]
+    },
+    "03": {
+      "verdict": "Accept",
+      "met": [
+        [
+          "Leave blocks scheduling",
+          "The shifts test refuses a shift and a check-in during approved leave (422)"
+        ],
+        ["No department crossover", "Shift, staff and task tests answer not found across departments"],
+        [
+          "A changed template preserves completed data",
+          "Submissions stay pinned to the template version they were made on; drafts are checked before they freeze"
+        ],
+        [
+          "A service stays off until its prerequisites exist",
+          "The catalog offers only fully configured services, and only to vehicles they fit"
+        ]
+      ],
+      "findings": [],
+      "conditions": []
+    },
+    "04": {
+      "verdict": "Accept",
+      "met": [
+        [
+          "A delegate acts only on one authorized request",
+          "An owner binds one representative to one request; representatives see only live authorizations; revocation ends access at once"
+        ],
+        [
+          "An ownership transfer reveals only approved history",
+          "The vehicles test: transfer needs consent evidence and a chosen history, and what a seller shares is bounded"
+        ],
+        [
+          "Controlled deletion",
+          "A deletion request is reviewed, blocked by open work or balances, and keeps protected history"
+        ]
+      ],
+      "findings": [
+        [
+          "Customer ownership of a job was read from the request's creator in several places, so a job opened for a customer by staff was invisible to its owner",
+          "fixed: the job's owner is used wherever a customer reads: callback window, warranties, surveys, support cases, invoices and timeline"
+        ]
+      ],
+      "conditions": []
+    },
+    "05": {
+      "verdict": "Accept with conditions",
+      "met": [
+        [
+          "BA-01 guest emergency",
+          "A guest proves a phone and holds a capability limited to their own request"
+        ],
+        [
+          "BA-02 deposit not verified",
+          "The request stays on hold and conversion is blocked; nothing dispatches or cancels by itself"
+        ],
+        ["BA-05 add-on and linked job", "A later service becomes a separate linked request and job"],
+        ["BA-15 emergency intake", "Call-center staff log an emergency for a caller"],
+        [
+          "Race verification with conversion, one job per request",
+          "The conversion test fires verification and conversion together and the request yields one job"
+        ]
+      ],
+      "findings": [
+        [
+          "BA-02 asks to alert Operations after a configured time; no such alert exists because the duration is not approved (OP-06)",
+          "open: blocked on OP-06. Reports show overdue items from recorded due times only"
+        ]
+      ],
+      "conditions": ["Decide the unverified-deposit alert duration (OP-06) and build the alert"]
+    },
+    "06": {
+      "verdict": "Accept",
+      "met": [
+        [
+          "BA-07 dual handover, two distinct signers",
+          "Both the customer side and the field side must sign, the verifier cannot be a signer, and an unauthorized representative is refused"
+        ],
+        ["Delayed pins", "A handover needs a fresh pin or an approved exception"],
+        ["Wrong district", "Dispatch sends only a local, qualified, on-shift team"],
+        [
+          "Device loss, BA-14 offline conflict",
+          "Offline evidence replays only against assigned tasks; a revoked device cannot change business state"
+        ],
+        [
+          "BA-18 source-bound telemetry",
+          "Tracking binds to an authorized source and ends when the vehicle is returned"
+        ],
+        [
+          "Transport portion of BA-19",
+          "Legs, fee offers and their own acceptance are separate from repair approval"
+        ]
+      ],
+      "findings": [],
+      "conditions": []
+    },
+    "07": {
+      "verdict": "Accept",
+      "met": [
+        [
+          "BA-04 no repair before the exact approval",
+          "A quotation is accepted only with a code bound to its exact revision and digest; a stale or wrongly bound code is refused"
+        ],
+        ["Stale version failure", "Quotation changes answer 412 on a stale version"],
+        [
+          "No margin leakage",
+          "Quote lines show cost to organization scope only; quote revisions never carry costs"
+        ],
+        [
+          "BA-19 a tow approval is not a repair approval",
+          "Added in this review: a code issued for dispatch is refused for a quotation"
+        ],
+        [
+          "BA-20 restricted feedback",
+          "Added in this review: a unique marker written as private feedback appears in no customer or general answer and only in the designated report"
+        ]
+      ],
+      "findings": [
+        [
+          "A repair log, the record of work done, could be written against a work order that was not yet authorized or started",
+          "fixed: a pending order refuses with NOT_AUTHORIZED and an authorized one with NOT_STARTED; the tests prove nothing is left behind"
+        ],
+        ["BA-19 and BA-20 had no test though the code met them", "added"]
+      ],
+      "conditions": []
+    },
+    "08": {
+      "verdict": "Accept",
+      "met": [
+        [
+          "BA-06 procurement gate",
+          "A job purchase needs the accepted quotation, verified deposits and an approved order; each is revalidated at order time"
+        ],
+        [
+          "BA-21 non-job purchases",
+          "An internal purchase is a company expense and cannot be charged to a job"
+        ],
+        [
+          "A changed cost despite an unchanged selling price",
+          "Authorization refuses COST_OVERRUN and QTY_OVERRUN against the customer-approved quote line"
+        ],
+        [
+          "Concurrent issues never exceed receipts",
+          "Added in this review: six simultaneous issues against two units let exactly two through"
+        ]
+      ],
+      "findings": [
+        [
+          "Nothing tested concurrent issues, though the movement transaction already serializes on the purchase",
+          "added: the test holds the code to it"
+        ]
+      ],
+      "conditions": []
+    },
+    "09": {
+      "verdict": "Accept after the fix in this review; it was not acceptable before",
+      "met": [
+        [
+          "BA-08 QC failure",
+          "A confirmed failure creates one corrective order per failed report, repeated decisions included"
+        ],
+        [
+          "BA-09 full settlement",
+          "Verified money is allocated to charges; invoices are versioned; cash batches settle"
+        ],
+        ["BA-10 refund and adjustment", "A refund, credit or debit needs two independent approvals"],
+        [
+          "Every critical defect and unpaid applicable balance blocks return",
+          "Fixed and tested in this review (see the finding)"
+        ],
+        [
+          "Race new linked work with return",
+          "Fixed and tested in this review: four races keep the invariant that a vehicle never goes home with new linked work open"
+        ]
+      ],
+      "findings": [
+        [
+          "BLOCKER: verifying a return handover, the moment a vehicle leaves custody, never applied the release rules. The job release endpoint refuses jobs in custody and leaves them to the return, and the release check was advisory, so a vehicle could leave with a failed critical inspection, open work, a hold or an unpaid invoice (BR-DEL-02, BR-QAC-05)",
+          "fixed: the return is refused with RELEASE_BLOCKED while any live job on the custody is blocked; the test fails without the fix"
+        ]
+      ],
+      "conditions": []
+    },
+    "10": {
+      "verdict": "Accept with conditions",
+      "met": [
+        [
+          "BA-13 closure and after-sales",
+          "The 14-day priority window starts at the verified return or at closure and is shown apart from warranty; recurring issues are assessed without granting free work"
+        ],
+        [
+          "BA-17 internal edits send no milestone",
+          "Only a published milestone queues a notification, once; late tasks tell no customer (tested)"
+        ],
+        [
+          "Recheck report visibility at download",
+          "A download needs the requester and both the export and the report's read grant at that moment; a revoked user is refused"
+        ],
+        ["BA-20, BA-21", "Restricted feedback and internal purchases (see gates 07 and 08)"],
+        [
+          "BA-22 accountant exports",
+          "Invoices, payments, adjustments and expenses export as private files within the requester's reach"
+        ],
+        [
+          "Reconcile job and partner amounts",
+          "Added in this review: payables outstanding, job costs and unallocated advances, with a reversed payment settling nothing"
+        ]
+      ],
+      "findings": [
+        ["Nothing reconciled job costs with partner payables", "added as three allow-listed reports"],
+        [
+          "Exports, push messages and SMS depend on providers that are not approved or built",
+          "open: exports fail with a clear reason and only in-app messages are made until providers are activated"
+        ],
+        [
+          "Several values are assumptions: the expense category family, the exportable and report keys, the reversal action name, a 24-hour download window and a 50,000-row cap",
+          "open: owner to confirm"
+        ]
+      ],
+      "conditions": [
+        "Approve and activate a storage provider",
+        "Approve a push provider and decide whether SMS and WhatsApp are required",
+        "Confirm the assumed values"
+      ]
+    },
+    "11": {
+      "verdict": "Not ready: cannot be done from the repository",
+      "met": [],
+      "findings": [
+        [
+          "Needs a clean staging environment, all 22 scenarios executed there, load, restore and rollback exercises, and signed-off settings",
+          "open"
+        ],
+        [
+          "Ready as inputs: CI is green on clean runners including restore and container smoke tests, Terraform format and validation pass, and the image and infrastructure scans pass",
+          "done"
+        ]
+      ],
+      "conditions": ["Staging, evidence for each scenario, and a person to sign"]
+    },
+    "12": {
+      "verdict": "Not ready: cannot be done from the repository",
+      "met": [],
+      "findings": [
+        [
+          "Needs the live deployment, the runbook executed by named operators, live provider delivery and alert reception",
+          "open"
+        ]
+      ],
+      "conditions": ["Production deployment and operators"]
+    }
+  }
+}

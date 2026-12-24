@@ -89,6 +89,24 @@ The last complete end-to-end run, on `2f91b80`, covers the whole suite and not o
 
 - Run id: ______ (CI run of the commit above; add the id, never the log)
 
+## Agent review (a recommendation, not a decision)
+
+- Reviewer: Independent review by the preparing agent, at the owner's request
+- Recommended verdict: Accept
+
+### Exit evidence found
+
+- BA-04 no repair before the exact approval: A quotation is accepted only with a code bound to its exact revision and digest; a stale or wrongly bound code is refused
+- Stale version failure: Quotation changes answer 412 on a stale version
+- No margin leakage: Quote lines show cost to organization scope only; quote revisions never carry costs
+- BA-19 a tow approval is not a repair approval: Added in this review: a code issued for dispatch is refused for a quotation
+- BA-20 restricted feedback: Added in this review: a unique marker written as private feedback appears in no customer or general answer and only in the designated report
+
+### Findings
+
+- A repair log, the record of work done, could be written against a work order that was not yet authorized or started: fixed: a pending order refuses with NOT_AUTHORIZED and an authorized one with NOT_STARTED; the tests prove nothing is left behind
+- BA-19 and BA-20 had no test though the code met them: added
+
 ## Sign-off
 
 - Reviewer: ______

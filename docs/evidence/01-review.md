@@ -91,6 +91,31 @@ The last complete end-to-end run, on `2f91b80`, covers the whole suite and not o
 
 - Run id: ______ (CI run of the commit above; add the id, never the log)
 
+## Agent review (a recommendation, not a decision)
+
+- Reviewer: Independent review by the preparing agent, at the owner's request
+- Recommended verdict: Accept
+
+### Exit evidence found
+
+- BA-11 permission boundaries: Grant rules, roles and staff roles need an organization grant; a staff member has one department with no overlap and role changes take effect live
+- Replay: Staff sign-in covers replay and lockout; activation is single use and creates no session; recovery is generic and sends one secret
+- Wrong purpose and wrong customer: Challenges refuse unknown purposes and bind a code to purpose, target, revision, digest and actor; a stranger's phone gets the same answer as a known one
+- Disabled account: Identities test: invite and disable
+- Expired factor: Refresh, reset and sessions tests
+- Cross-department denial: A task of another department answers not found; staff roles allow one department
+- Lock down the first admin path: The seed test shows a second admin is refused once the first exists
+
+### Findings
+
+- Sign-in, recovery and guest intake were limited per account but not per client address: fixed: a Redis counter limits each address, more strictly on those routes
+- Production was never given MFA_KEY, so no second factor could be enrolled there: fixed in Terraform and the secrets script; the API and worker now refuse to start with a bad key
+- MFA_KEY also seals push tokens and has no backup or rotation procedure; losing it locks enrolled users out: open: write the procedure before release
+
+### Conditions to settle
+
+- A documented backup and rotation procedure for MFA_KEY before the release gate
+
 ## Sign-off
 
 - Reviewer: ______

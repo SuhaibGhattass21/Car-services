@@ -85,6 +85,23 @@ The last complete end-to-end run, on `2f91b80`, covers the whole suite and not o
 
 - Run id: ______ (CI run of the commit above; add the id, never the log)
 
+## Agent review (a recommendation, not a decision)
+
+- Reviewer: Independent review by the preparing agent, at the owner's request
+- Recommended verdict: Accept after the fix in this review; it was not acceptable before
+
+### Exit evidence found
+
+- BA-08 QC failure: A confirmed failure creates one corrective order per failed report, repeated decisions included
+- BA-09 full settlement: Verified money is allocated to charges; invoices are versioned; cash batches settle
+- BA-10 refund and adjustment: A refund, credit or debit needs two independent approvals
+- Every critical defect and unpaid applicable balance blocks return: Fixed and tested in this review (see the finding)
+- Race new linked work with return: Fixed and tested in this review: four races keep the invariant that a vehicle never goes home with new linked work open
+
+### Findings
+
+- BLOCKER: verifying a return handover, the moment a vehicle leaves custody, never applied the release rules. The job release endpoint refuses jobs in custody and leaves them to the return, and the release check was advisory, so a vehicle could leave with a failed critical inspection, open work, a hold or an unpaid invoice (BR-DEL-02, BR-QAC-05): fixed: the return is refused with RELEASE_BLOCKED while any live job on the custody is blocked; the test fails without the fix
+
 ## Sign-off
 
 - Reviewer: ______

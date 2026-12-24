@@ -78,6 +78,28 @@ The last complete end-to-end run, on `2f91b80`, covers the whole suite and not o
 
 - Run id: ______ (CI run of the commit above; add the id, never the log)
 
+## Agent review (a recommendation, not a decision)
+
+- Reviewer: Independent review by the preparing agent, at the owner's request
+- Recommended verdict: Accept
+
+### Exit evidence found
+
+- Race two claimants: The tasks test fires two claims at once and exactly one wins
+- Repeated delivery is safe: Every write takes an idempotency key and replays its receipt; notifications and exports are made once under their keys, shown by crash and replay tests
+- An unauthorized media read fails: Files answer 403 without a grant and 404 to others; downloads are clean-only; attachment visibility widens step by step
+- BA-03, BA-10 authorization, BA-12, BA-14: Transitions, approvals with independent votes, record versions and offline sync tests
+
+### Findings
+
+- The outbox worker the gate asks for did not exist: built in task 10.17: claims in short batches, retries by key with growing pauses, parks failures, replays by hand
+- The worker exposed no backlog: fixed in this review: due, waiting, parked and the age of the oldest due event, with npm run outbox-backlog
+- The backlog raises no alert: open: monitoring belongs to the release gate
+
+### Conditions to settle
+
+- An alert on a growing outbox backlog before the release gate
+
 ## Sign-off
 
 - Reviewer: ______

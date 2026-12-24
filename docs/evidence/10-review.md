@@ -101,6 +101,32 @@ The last complete end-to-end run, on `2f91b80`, covers the whole suite and not o
 
 - Run id: ______ (CI run of the commit above; add the id, never the log)
 
+## Agent review (a recommendation, not a decision)
+
+- Reviewer: Independent review by the preparing agent, at the owner's request
+- Recommended verdict: Accept with conditions
+
+### Exit evidence found
+
+- BA-13 closure and after-sales: The 14-day priority window starts at the verified return or at closure and is shown apart from warranty; recurring issues are assessed without granting free work
+- BA-17 internal edits send no milestone: Only a published milestone queues a notification, once; late tasks tell no customer (tested)
+- Recheck report visibility at download: A download needs the requester and both the export and the report's read grant at that moment; a revoked user is refused
+- BA-20, BA-21: Restricted feedback and internal purchases (see gates 07 and 08)
+- BA-22 accountant exports: Invoices, payments, adjustments and expenses export as private files within the requester's reach
+- Reconcile job and partner amounts: Added in this review: payables outstanding, job costs and unallocated advances, with a reversed payment settling nothing
+
+### Findings
+
+- Nothing reconciled job costs with partner payables: added as three allow-listed reports
+- Exports, push messages and SMS depend on providers that are not approved or built: open: exports fail with a clear reason and only in-app messages are made until providers are activated
+- Several values are assumptions: the expense category family, the exportable and report keys, the reversal action name, a 24-hour download window and a 50,000-row cap: open: owner to confirm
+
+### Conditions to settle
+
+- Approve and activate a storage provider
+- Approve a push provider and decide whether SMS and WhatsApp are required
+- Confirm the assumed values
+
 ## Sign-off
 
 - Reviewer: ______
