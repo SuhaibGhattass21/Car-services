@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:16-bookworm
+    image: postgres:16-bookworm@sha256:13549a9e842d6c688c77087e518976f54fa998fb961eeb642e9f86ff0af27caa
     environment:
       POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?run npm run setup}
       POSTGRES_DB: automotive_test
@@ -12,7 +12,7 @@ services:
       timeout: 3s
       retries: 25
   redis:
-    image: redis:7-alpine
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     command: ["redis-server","--appendonly","yes","--maxmemory-policy","noeviction"]
     ports: ["127.0.0.1:56379:6379"]
     healthcheck:
@@ -35,9 +35,24 @@ services:
       postgres: {condition: service_healthy}
       redis: {condition: service_healthy}
     ports: ["127.0.0.1:3003:3003"]
+    # The process needs nothing beyond reading its own files: no writes, no extra rights, no privilege gain.
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    init: true
+    pids_limit: 256
+    mem_limit: 1g
   worker:
     <<: *runtime
     command: ["node","dist/worker.js"]
     ports: []
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3001/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
 volumes:
   db-data:
