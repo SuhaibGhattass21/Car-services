@@ -1,16 +1,16 @@
 {
-  "task": "10.03",
+  "task": "10.04",
   "status": "tested",
-  "done": "GET /jobs/:id/callback-window; owner-only 14-day priority window from verified return handover or closure; e2e + check pass",
-  "next": "10.04",
+  "done": "GET /jobs/:id/warranties owner-only paged coverage of accepted quotation lines without provider or proof; e2e + check pass",
+  "next": "10.05",
   "files": [
-    "src/modules/quality/application/services/callback-window.service.ts",
-    "src/modules/quality/infrastructure/persistence/callback-window.repository.ts",
-    "src/modules/quality/presentation/controllers/callback-window.controller.ts",
-    "tests/quality-callback-window.e2e.test.cjs"
+    "src/modules/quality/application/services/job-warranty.service.ts",
+    "src/modules/quality/infrastructure/persistence/job-warranty.repository.ts",
+    "src/modules/quality/presentation/controllers/job-warranties.controller.ts",
+    "tests/quality-job-warranties.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-23T23:54:58.528Z",
-  "base": "e4d67ad"
+  "at": "2026-12-24T00:00:28.931Z",
+  "base": "6a14edc"
 }
