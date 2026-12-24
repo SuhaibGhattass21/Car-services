@@ -13,6 +13,9 @@ COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY src/database/migrations ./src/database/migrations
 COPY certs/rds-global-bundle.pem ./certs/
+# Nothing here installs or runs packages: every command is "node ...". Removing the package managers of the
+# base image leaves less to attack and drops the vulnerable copies they bundle.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /opt/yarn-*
 USER node
 EXPOSE 3003
 # The API's own check. The worker shares this image and states its own check where it runs.
