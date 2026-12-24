@@ -1,0 +1,3 @@
+# Reviewed false positives of the secret scan, one fingerprint per line.
+# tests/identity.unit.test.cjs: the public RFC 6238 test vector used to check one-time code matching, not a credential.
+6349486fa0ffa6dccce9b1d4ca303cf67ec1c6f1:tests/identity.unit.test.cjs:generic-api-key:27
