@@ -116,7 +116,12 @@ export const REVERSE_SETTLEMENT_REFUSALS: Table = {
   no_exception: [
     'forbidden',
     'EXCEPTION_REQUIRED',
-    'Reversing a payment needs an approved exception for this settlement',
+    'Reversing a payment needs an applied exception for this settlement',
   ],
   bad_asset: ['invalid', 'INVALID_ASSET', 'The proof must be a clean file uploaded by you'],
+  stale_exception: [
+    'conflict',
+    'STALE_EXCEPTION',
+    'The settlement changed after the exception was requested; ask again',
+  ],
 }

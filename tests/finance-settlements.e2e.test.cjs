@@ -91,6 +91,7 @@ test('settlements: match, approve, pay and reverse partner payments', { timeout:
         'get_settlements_id',
         'post_settlements_id_approve',
         'post_settlements_id_reverse',
+        'post_exception_records',
       ]
     const fin = await account(
         'staff',
@@ -150,13 +151,13 @@ test('settlements: match, approve, pay and reverse partner payments', { timeout:
       dirty = await asset(fin.p, 'quarantined'),
       foreign = await asset(cust.p),
       reversalProof = await asset(mgr.p)
-    const exception = async (target, state = 'approved') => {
+    const exception = async (target, state = 'applied', action = 'reverse_settlement', revision = 3) => {
       const id = randomUUID()
       exceptions.push(id)
       await q.query(
         `insert into exception_record(id,target_type,target,revision,action,requester,reason,state)
- values($1,'settlement',$2,1,'reverse',$3,'r',$4)`,
-        [id, target, fin.id, state],
+ values($1,'settlement',$2,$5,$6,$3,'r',$4)`,
+        [id, target, fin.id, state, revision, action],
       )
       return id
     }
@@ -345,7 +346,7 @@ test('settlements: match, approve, pay and reverse partner payments', { timeout:
     assert.deepEqual([paid.state, paid.proof], ['paid', proof])
     assert.equal(paid.paid_at.toISOString(), paidAt)
 
-    // Reverse: a manager, an approved exception for this settlement, proof; the original stays
+    // Reverse: a manager, an applied D04 exception for this settlement, proof; the original stays
     const body = {
       exception_id: randomUUID(),
       proof: reversalProof,
@@ -360,12 +361,63 @@ test('settlements: match, approve, pay and reverse partner payments', { timeout:
     assert.equal((await act(s1.id, 'reverse', { ...body, reason: ' ' }, 3, mgr)).status, 400)
     await refused(await act(s1.id, 'reverse', body, 3, mgr), 403, 'EXCEPTION_REQUIRED')
     await refused(
-      await act(s1.id, 'reverse', { ...body, exception_id: await exception(s1.id, 'pending') }, 3, mgr),
+      await act(s1.id, 'reverse', { ...body, exception_id: await exception(randomUUID()) }, 3, mgr),
+      403,
+      'EXCEPTION_REQUIRED',
+    )
+    // Another action, or a settlement that changed after the request, is not this authorization.
+    await refused(
+      await act(
+        s1.id,
+        'reverse',
+        { ...body, exception_id: await exception(s1.id, 'applied', 'refund') },
+        3,
+        mgr,
+      ),
       403,
       'EXCEPTION_REQUIRED',
     )
     await refused(
-      await act(s1.id, 'reverse', { ...body, exception_id: await exception(randomUUID()) }, 3, mgr),
+      await act(
+        s1.id,
+        'reverse',
+        { ...body, exception_id: await exception(s1.id, 'applied', 'reverse_settlement', 2) },
+        3,
+        mgr,
+      ),
+      409,
+      'STALE_EXCEPTION',
+    )
+    // A real exception for a settlement can be asked for through the API, at the settlement's revision
+    const ask = (revision) =>
+      fetch(root + '/exception-records', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          authorization: 'Bearer ' + mgr.token,
+          'idempotency-key': randomUUID(),
+        },
+        body: JSON.stringify({
+          target_type: 'settlement',
+          target: s1.id,
+          revision,
+          action: 'reverse_settlement',
+          reason: 'Paid to the wrong account',
+        }),
+      })
+    const asked = await ask(3)
+    assert.equal(asked.status, 200)
+    const askedId = (await asked.json()).id
+    exceptions.push(askedId)
+    assert.deepEqual(
+      (await q.query('select state,action,target_type from exception_record where id=$1', [askedId]))
+        .rows,
+      [{ state: 'pending', action: 'reverse_settlement', target_type: 'settlement' }],
+    )
+    assert.notEqual((await ask(2)).status, 200)
+    // Pending until two independent votes apply it, so it cannot authorize a reversal yet
+    await refused(
+      await act(s1.id, 'reverse', { ...body, exception_id: askedId }, 3, mgr),
       403,
       'EXCEPTION_REQUIRED',
     )

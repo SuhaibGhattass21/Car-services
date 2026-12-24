@@ -3,7 +3,7 @@ import type { DataSource, EntityManager } from 'typeorm'
 import type { Receipt } from '../../../../shared/receipt'
 import { claimKey, saveReceipt, Stop, stopping } from '../../../../shared/idempotency'
 import type { SettlementDone, SettlementPort } from '../../application/ports/settlement.port'
-import type { Settlement } from '../../domain/rules/settlement.rules'
+import { REVERSE_SETTLEMENT_ACTION, type Settlement } from '../../domain/rules/settlement.rules'
 
 const stop = (outcome: string) => new Stop<SettlementDone>({ outcome })
 const T = (c: string) => `to_char(${c} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`
@@ -258,14 +258,17 @@ export class SettlementRepository implements SettlementPort {
       await claimKey<Receipt>(m, scope, i.key, i.requestHash, null)
       if (s.version !== i.version) throw stop('stale')
       if (s.state !== 'paid') throw stop('not_paid')
-      // A paid reversal needs an approved exception for this very settlement, used once.
+      // A paid reversal needs an applied exception (D04) for this very settlement, asked at its current
+      // revision, and good for one reversal; the same rule as reopening a closed job.
       const ex = (
         await m.query(
-          `select id from exception_record where id=$1 AND target_type='settlement' AND target=$2 AND state='approved' for update`,
-          [v.exception_id, s.id],
+          `select id,revision from exception_record
+ where id=$1 AND target_type='settlement' AND target=$2 AND action=$3 AND state='applied' for update`,
+          [v.exception_id, s.id, REVERSE_SETTLEMENT_ACTION],
         )
       )[0]
       if (!ex) throw stop('no_exception')
+      if (ex.revision !== s.version) throw stop('stale_exception')
       if (
         !(
           await m.query(`select 1 from asset where id=$1 AND owner=$2 AND state='clean'`, [
@@ -275,10 +278,6 @@ export class SettlementRepository implements SettlementPort {
         ).length
       )
         throw stop('bad_asset')
-      await m.query(
-        `update exception_record set state='applied',version=version+1,updated_at=now() where id=$1`,
-        [ex.id],
-      )
       // The original payment date and proof stay on the settlement; the reversal proof is kept beside them.
       await m.query(
         `update settlement set state='reversed',version=version+1,updated_at=now() where id=$1`,

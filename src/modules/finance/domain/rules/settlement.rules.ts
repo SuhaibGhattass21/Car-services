@@ -1,6 +1,8 @@
 import { InvalidInput } from '../../../../shared/errors'
 import { isInstant, isUuid } from '../../../../shared/paging'
 
+/** The action an exception record names when it authorizes reversing a paid settlement (D04). */
+export const REVERSE_SETTLEMENT_ACTION = 'reverse_settlement'
 export const SETTLEMENT_STATES = ['pending', 'approved', 'paid', 'reversed']
 const MAX_MINOR = 1_000_000_000_000
 /** A payment or advance to a partner. Money paid out, never mixed with customer receipts. */

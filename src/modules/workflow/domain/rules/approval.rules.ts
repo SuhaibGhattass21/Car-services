@@ -11,9 +11,16 @@ export const APPROVAL_TARGETS: Record<string, string> = {
   service: 'service',
   job: 'job',
   adjustment: 'adjustment',
+  settlement: 'settlement',
 }
 /** Actions that need the relevant manager and Super Admin. Other capacities may not vote on them. */
-export const SENSITIVE_ACTIONS = ['refund', 'financial_adjustment', 'reopen', 'signature_override']
+export const SENSITIVE_ACTIONS = [
+  'refund',
+  'financial_adjustment',
+  'reopen',
+  'signature_override',
+  'reverse_settlement',
+]
 /** Proposed. How an active role code (before any "-" suffix) maps to the capacity its holder votes in. */
 export const CAPACITY_BY_ROLE_CODE: Record<string, Capacity> = {
   manager: 'manager',

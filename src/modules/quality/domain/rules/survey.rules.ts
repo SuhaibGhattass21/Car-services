@@ -25,12 +25,19 @@ export function surveyFiltersOf(q: Record<string, unknown>): SurveyFilters {
 }
 export const surveyListing = (f: SurveyFilters) => 'surveys:' + JSON.stringify([f.job])
 export type SurveyResponse = { score: number; comments?: string }
-/** The scale is not fixed by the approved decisions, so only a whole, nonnegative score is required. */
+/** The customer rates the service from 1 (lowest) to 5 (highest). */
+export const SCORE_MIN = 1
+export const SCORE_MAX = 5
 export function surveyResponseOf(body: unknown): SurveyResponse {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) throw new InvalidInput()
   const b = body as Record<string, unknown>
   if (Object.keys(b).some((k) => !['score', 'comments'].includes(k))) throw new InvalidInput()
-  if (typeof b.score !== 'number' || !Number.isInteger(b.score) || b.score < 0 || b.score > 2147483647)
+  if (
+    typeof b.score !== 'number' ||
+    !Number.isInteger(b.score) ||
+    b.score < SCORE_MIN ||
+    b.score > SCORE_MAX
+  )
     throw new InvalidInput()
   const v: SurveyResponse = { score: b.score }
   if (b.comments !== undefined) {

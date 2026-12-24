@@ -167,6 +167,8 @@ test('surveys: a voluntary answer, once, from the job owner', { timeout: 120000 
     for (const bad of [
       {},
       { score: -1 },
+      { score: 0 },
+      { score: 6 },
       { score: 1.5 },
       { score: '5' },
       { score: 5, comments: '' },
@@ -209,8 +211,8 @@ test('surveys: a voluntary answer, once, from the job owner', { timeout: 120000 
     const audit = (await q.query(`select after_data from audit_event where target=$1`, [A.id])).rows
     assert.equal(audit.length, 1)
     assert.ok(!JSON.stringify(audit).includes(marker))
-    // An unanswered invitation stays open, and a score of zero is a valid answer without comments
-    assert.equal((await answer(B.id, { score: 0 }, other)).status, 200)
+    // The lowest score is a valid answer without comments
+    assert.equal((await answer(B.id, { score: 1 }, other)).status, 200)
     assert.equal(
       (await q.query('select comments from survey where id=$1', [B.id])).rows[0].comments,
       null,
