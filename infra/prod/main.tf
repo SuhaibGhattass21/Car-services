@@ -11,6 +11,14 @@ variable "github_repository" { type = string }
 variable "hostname" { type = string }
 variable "alert_email" { type = string }
 variable "budget_usd" { type = number }
+variable "allowed_origins" {
+  type    = list(string)
+  default = []
+  validation {
+    condition     = alltrue([for o in var.allowed_origins : can(regex("^https://[a-z0-9.-]+(:[0-9]+)?$", o))])
+    error_message = "List https origins only, without a path or trailing slash."
+  }
+}
 variable "redis_token" {
   type      = string
   sensitive = true

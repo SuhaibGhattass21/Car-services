@@ -117,7 +117,7 @@ The HTTPS listener and zero-count services now exist. A temporary 503 with no ta
 
 ## 7. Initialize secrets and GitHub federation
 
-Run `bash scripts/db-secrets.sh` in the authenticated operator terminal after confirming EXPECTED_ACCOUNT. It generates independent application and migrator passwords and skips existing versions. RDS manages the master password. Terraform stores the authenticated Redis URL in Secrets Manager. Never edit a database password only in Secrets Manager. Coordinate rotation with the database role and rolling restart. Secrets do not update inside an already-running task.
+Run `bash scripts/db-secrets.sh` in the authenticated operator terminal after confirming EXPECTED_ACCOUNT. It generates independent application and migrator passwords and the second-factor key (MFA_KEY), and skips existing versions. Keep the MFA_KEY secret safe and backed up with the other recovery material: without it no enrolled second factor can be read. RDS manages the master password. Terraform stores the authenticated Redis URL in Secrets Manager. Never edit a database password only in Secrets Manager. Coordinate rotation with the database role and rolling restart. Secrets do not update inside an already-running task.
 
 Under GitHub → Settings → Environments → production → Environment variables, add RELEASE_ROLE from release_role and DEPLOY_CONFIG from the raw single-line deployment output. These are references, no passwords. Refresh DEPLOY_CONFIG after each Terraform change to task templates or network. IAM trusts the exact subject repo:OWNER/REPOSITORY:environment:production. If your organization uses immutable numeric subjects, have the administrator match the actual approved subject in the trust policy. Never broaden it to arbitrary repositories or branches.
 
@@ -156,16 +156,16 @@ Publish a test message via SNS console → Topics → automotive-prod-ops → Pu
 
 ## 11. When something breaks
 
-| Symptom | First check | Safe action |
-|---|---|---|
-| OIDC AccessDenied | Subject, environment name, branch protection and audience | Compare against the exact trust policy. Never paste an OIDC token into chat. |
-| Scan never finishes | ECR scan mode and DescribeImageScanFindings permission | Resolve scanning or rebuild with patched dependencies. Keep the scan gate. |
-| Task stops before a log appears | ECS stopped reason, private subnet NAT, execution role, KMS and secret versions | Correct the dependency, then retry the same reviewed image. |
-| Migration fails | /ecs/automotive-prod/migrate, SQLSTATE, RDS endpoint, CA, secret and migration SG | Confirm history. Repair through a reviewed forward migration or correct configuration. Stop rollout. |
-| 503 or no healthy targets | Service counts, task definition, target health, grants and Redis | Verify TLS and the exact /api/v1/health/ready path. Never point readiness at liveness. |
-| Worker fails after API rollout | Compare API and worker revisions | Treat this as a partial release. Pause affected writes and roll both back together if compatible. |
-| Restore reports transaction_timeout | Check pg_dump, pg_restore and server major versions | Use the PostgreSQL 16 client with this PostgreSQL 16 baseline. Repeat in a clean database. |
-| Terraform lock or required replacement | Check other operator sessions and the last state version | Stop and inspect. Do not force unlock an active operation or destroy the stack. |
+| Symptom                                | First check                                                                       | Safe action                                                                                          |
+| -------------------------------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| OIDC AccessDenied                      | Subject, environment name, branch protection and audience                         | Compare against the exact trust policy. Never paste an OIDC token into chat.                         |
+| Scan never finishes                    | ECR scan mode and DescribeImageScanFindings permission                            | Resolve scanning or rebuild with patched dependencies. Keep the scan gate.                           |
+| Task stops before a log appears        | ECS stopped reason, private subnet NAT, execution role, KMS and secret versions   | Correct the dependency, then retry the same reviewed image.                                          |
+| Migration fails                        | /ecs/automotive-prod/migrate, SQLSTATE, RDS endpoint, CA, secret and migration SG | Confirm history. Repair through a reviewed forward migration or correct configuration. Stop rollout. |
+| 503 or no healthy targets              | Service counts, task definition, target health, grants and Redis                  | Verify TLS and the exact /api/v1/health/ready path. Never point readiness at liveness.               |
+| Worker fails after API rollout         | Compare API and worker revisions                                                  | Treat this as a partial release. Pause affected writes and roll both back together if compatible.    |
+| Restore reports transaction_timeout    | Check pg_dump, pg_restore and server major versions                               | Use the PostgreSQL 16 client with this PostgreSQL 16 baseline. Repeat in a clean database.           |
+| Terraform lock or required replacement | Check other operator sessions and the last state version                          | Stop and inspect. Do not force unlock an active operation or destroy the stack.                      |
 
 ## 12. Roll back and recover
 

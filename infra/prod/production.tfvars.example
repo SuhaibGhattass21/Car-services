@@ -4,4 +4,6 @@ github_repository = "REPLACE_ORG/REPLACE_REPO"
 hostname = "api.example.invalid"
 alert_email = "oncall@example.invalid"
 budget_usd = 200
+# Browser origins of the web app that may make changes with a session cookie. Empty refuses every browser write.
+allowed_origins = ["https://app.example.invalid"]
 certificate_ready = false

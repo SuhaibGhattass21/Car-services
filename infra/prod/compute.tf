@@ -18,13 +18,13 @@ locals {
   roles      = toset(["api", "worker", "migrate", "bootstrap"])
   exec_trust = jsonencode({ Version = "2012-10-17", Statement = [{ Effect = "Allow", Principal = { Service = "ecs-tasks.amazonaws.com" }, Action = "sts:AssumeRole", Condition = { StringEquals = { "aws:SourceAccount" = var.account_id } } }] })
   secrets = {
-    api       = { DB_APP_PASSWORD = aws_secretsmanager_secret.db["app"].arn, REDIS_URL = aws_secretsmanager_secret.db["redis"].arn }
-    worker    = { DB_APP_PASSWORD = aws_secretsmanager_secret.db["app"].arn, REDIS_URL = aws_secretsmanager_secret.db["redis"].arn }
+    api       = { DB_APP_PASSWORD = aws_secretsmanager_secret.db["app"].arn, REDIS_URL = aws_secretsmanager_secret.db["redis"].arn, MFA_KEY = aws_secretsmanager_secret.db["mfa"].arn }
+    worker    = { DB_APP_PASSWORD = aws_secretsmanager_secret.db["app"].arn, REDIS_URL = aws_secretsmanager_secret.db["redis"].arn, MFA_KEY = aws_secretsmanager_secret.db["mfa"].arn }
     migrate   = { DB_MIGRATOR_PASSWORD = aws_secretsmanager_secret.db["migrator"].arn }
     bootstrap = { DB_ADMIN_PASSWORD = "${aws_db_instance.pg.master_user_secret[0].secret_arn}:password::", DB_APP_PASSWORD = aws_secretsmanager_secret.db["app"].arn, DB_MIGRATOR_PASSWORD = aws_secretsmanager_secret.db["migrator"].arn }
   }
   cmds = { api = ["node", "dist/main.js"], worker = ["node", "dist/worker.js"], migrate = ["node", "dist/database/cli.js", "migrate"], bootstrap = ["node", "dist/database/cli.js", "bootstrap"] }
-  env  = { APP_ENV = "production", DB_PORT = "5432", DB_HOST = aws_db_instance.pg.address, DB_NAME = "automotive", DB_TLS = "true" }
+  env  = { APP_ENV = "production", DB_PORT = "5432", DB_HOST = aws_db_instance.pg.address, DB_NAME = "automotive", DB_TLS = "true", PORT = "3000", TRUST_PROXY = "1", ALLOWED_ORIGINS = join(",", var.allowed_origins) }
 }
 resource "aws_cloudwatch_log_group" "app" {
   for_each          = local.roles

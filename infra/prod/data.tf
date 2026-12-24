@@ -59,7 +59,7 @@ resource "aws_elasticache_parameter_group" "queue" {
 }
 resource "aws_secretsmanager_secret" "db" {
   kms_key_id              = aws_kms_key.data.arn
-  for_each                = toset(["app", "migrator", "redis"])
+  for_each                = toset(["app", "migrator", "redis", "mfa"])
   name                    = "automotive/prod/${each.key}"
   recovery_window_in_days = 14
 }
