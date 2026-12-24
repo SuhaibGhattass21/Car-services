@@ -1,16 +1,16 @@
 {
-  "task": "10.10",
+  "task": "10.11",
   "status": "tested",
-  "done": "devices list/register/unregister; token sealed with HKDF subkey of MFA_KEY; one live destination per session and per token; e2e + check pass",
-  "next": "10.11",
+  "done": "POST /jobs/:id/milestones publishes allow-listed milestone once and queues ids-only outbox row atomically; e2e + check pass",
+  "next": "10.12",
   "files": [
-    "src/modules/evidence/application/services/device.service.ts",
-    "src/modules/evidence/infrastructure/persistence/device.repository.ts",
-    "src/modules/evidence/presentation/controllers/devices.controller.ts",
-    "tests/evidence-devices.e2e.test.cjs"
+    "src/modules/evidence/application/services/milestone.service.ts",
+    "src/modules/evidence/infrastructure/persistence/milestone.repository.ts",
+    "src/modules/evidence/presentation/controllers/milestones.controller.ts",
+    "tests/evidence-milestones.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-24T00:43:13.429Z",
-  "base": "81074dc"
+  "at": "2026-12-24T00:49:19.154Z",
+  "base": "c29c40c"
 }

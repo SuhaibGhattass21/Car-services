@@ -87,3 +87,17 @@ export const DEVICE_REFUSALS: Record<string, [ErrorKind, string, string]> = {
   not_found: ['not_found', 'NOT_FOUND', 'Device not found'],
   revoked: ['conflict', 'ALREADY_REVOKED', 'This device is already unregistered'],
 }
+
+export const MILESTONE_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Job not found'],
+  not_staff: ['forbidden', 'ROLE_DENIED', 'Only a staff member can publish'],
+  terminated: ['conflict', 'JOB_TERMINATED', 'A terminated job takes no new milestone'],
+  published: ['conflict', 'ALREADY_PUBLISHED', 'This milestone was already published for the job'],
+  eta_past: ['invalid', 'ETA_IN_PAST', 'The estimated time cannot be in the past'],
+  bad_asset: ['invalid', 'INVALID_ASSET', 'Evidence must be clean files uploaded by you'],
+}

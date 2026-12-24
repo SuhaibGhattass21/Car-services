@@ -8,6 +8,7 @@ import { AuditEventService } from './application/services/audit-event.service'
 import { DeviceService } from './application/services/device.service'
 import { ExportService } from './application/services/export.service'
 import { FileService } from './application/services/file.service'
+import { MilestoneService } from './application/services/milestone.service'
 import { RecordVersionService } from './application/services/record-version.service'
 import { SyncService } from './application/services/sync.service'
 import { AttachmentRepository } from './infrastructure/persistence/attachment.repository'
@@ -15,6 +16,7 @@ import { AuditEventRepository } from './infrastructure/persistence/audit-event.r
 import { DeviceRepository } from './infrastructure/persistence/device.repository'
 import { ExportRepository } from './infrastructure/persistence/export.repository'
 import { FileRepository } from './infrastructure/persistence/file.repository'
+import { MilestoneRepository } from './infrastructure/persistence/milestone.repository'
 import { RecordVersionRepository } from './infrastructure/persistence/record-version.repository'
 import { SyncRepository } from './infrastructure/persistence/sync.repository'
 import { AttachmentsController } from './presentation/controllers/attachments.controller'
@@ -22,6 +24,7 @@ import { AuditEventsController } from './presentation/controllers/audit-events.c
 import { DevicesController } from './presentation/controllers/devices.controller'
 import { ExportsController } from './presentation/controllers/exports.controller'
 import { FilesController } from './presentation/controllers/files.controller'
+import { MilestonesController } from './presentation/controllers/milestones.controller'
 import { RecordVersionsController } from './presentation/controllers/record-versions.controller'
 import { SyncController } from './presentation/controllers/sync.controller'
 
@@ -33,6 +36,7 @@ import { SyncController } from './presentation/controllers/sync.controller'
     DevicesController,
     ExportsController,
     FilesController,
+    MilestonesController,
     RecordVersionsController,
     SyncController,
   ],
@@ -64,6 +68,12 @@ import { SyncController } from './presentation/controllers/sync.controller'
       inject: [Connections, AUTHORIZER, CAPABILITIES, STORAGE],
       useFactory: (c: Connections, a: Authorizer, caps: Capabilities, storage: ObjectStorage) =>
         new FileService(new FileRepository(c.db), a, caps, storage),
+    },
+    {
+      provide: MilestoneService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new MilestoneService(new MilestoneRepository(c.db), a),
     },
     {
       provide: RecordVersionService,
