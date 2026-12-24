@@ -1,0 +1,19 @@
+# Findings of the infrastructure scan that were reviewed and accepted. Each needs a reason and an owner decision
+# to change. Anything new that is not listed here fails the scan.
+misconfigurations:
+  - id: AWS-0053
+    paths:
+      - infra/prod/edge.tf
+    statement: The API is the public entry point. The listener serves only HTTPS and the web ACL is attached to it.
+  - id: AWS-0104
+    paths:
+      - infra/prod/main.tf
+    statement: Outbound HTTPS (port 443) only, needed to reach AWS service APIs and the image registry. Revisit when VPC endpoints replace it.
+  - id: AWS-0132
+    paths:
+      - infra/prod/data.tf
+    statement: This is the load balancer access log bucket. The load balancer can write logs only to a bucket encrypted with S3-managed keys.
+  - id: AWS-0095
+    paths:
+      - infra/prod/alerts.tf
+    statement: Alarm messages carry metric names and thresholds only. Encrypting the topic needs a customer key whose policy lets CloudWatch and Budgets publish, to be added and tested during the first deployment (release gate).

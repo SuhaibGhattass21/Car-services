@@ -2,6 +2,10 @@ name: backend-ci
 on: [push, pull_request, workflow_call]
 permissions:
   contents: read
+concurrency:
+  # A newer push to a pull request makes the older run pointless. Runs on main and releases are never cancelled.
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -19,6 +23,8 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm audit --audit-level=high
+      - name: Verify the registry signatures and provenance of installed packages
+        run: npm audit signatures
       - run: sha256sum -c ops/certs.sha256
       - run: npm run check
       - name: Require compatibility notes for changed existing contracts
