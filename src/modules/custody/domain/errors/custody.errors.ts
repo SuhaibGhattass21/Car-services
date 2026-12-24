@@ -137,6 +137,11 @@ export const VERIFY_HANDOVER_REFUSALS: Record<string, [ErrorKind, string, string
     'WRONG_CUSTODY_STATE',
     'The custody is not in the state this handover needs',
   ],
+  release_blocked: [
+    'conflict',
+    'RELEASE_BLOCKED',
+    'The vehicle cannot be handed back yet: open work, a hold, an unresolved inspection defect or an unpaid balance on a job in this custody stands in the way. See the release check',
+  ],
 }
 export const handoverRefusal = (table: Record<string, [ErrorKind, string, string]>, outcome: string) =>
   new DomainError(...table[outcome])

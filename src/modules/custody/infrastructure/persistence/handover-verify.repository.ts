@@ -8,6 +8,8 @@ import type {
   VerifyHandoverRefusal,
 } from '../../application/ports/handover-verify.port'
 import { handoverDigest } from '../../domain/rules/handover.rules'
+import { releaseCheckOf, type ReleaseFacts } from '../../../quality/domain/rules/release-check.rules'
+import { jobFacts } from '../../../quality/infrastructure/persistence/release-check.repository'
 import { HANDOVER_REACH, PACKET_COLS } from './handover-reach.repository'
 
 const stop = (outcome: VerifyHandoverRefusal) =>
@@ -68,6 +70,18 @@ export class HandoverVerifyRepository implements HandoverVerifyPort {
         // A pickup brings the vehicle in. Everything else needs it held, and a return ends the chain.
         if (c.state === 'returned' || (h.kind === 'pickup') !== (c.state === 'pending'))
           throw stop('wrong_custody_state')
+        // A return is the vehicle leaving: every live job on this custody must be clear to go (BR-DEL-02, BR-QAC-05).
+        // This reads after the custody row is locked, so a job attached at the same moment is either seen here or
+        // starts a new chain once this return has closed this one.
+        if (h.kind === 'return') {
+          const live = await m.query(
+            `select j.id from job j where j.custody=$1 AND j.state IN ('confirmed','active','ready','released') order by j.id`,
+            [c.id],
+          )
+          const facts: ReleaseFacts = { custody: c.state, jobs: [] }
+          for (const j of live as { id: string }[]) facts.jobs.push(await jobFacts(m, j.id))
+          if (!releaseCheckOf(facts).allowed) throw stop('release_blocked')
+        }
         state = 'verified'
         await m.query(
           `update handover set state='verified',verifier=$2,verified_at=now(),exception=$3,version=version+1,updated_at=now() where id=$1`,

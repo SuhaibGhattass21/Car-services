@@ -806,10 +806,108 @@ test('handovers: seal, sign and verify', { timeout: 180000 }, async () => {
     assert.deepEqual([closedC.state, closedC.returned !== null], ['returned', true])
     const ended = (await q.query('select state,ends from tracking where id=$1', [tracking])).rows[0]
     assert.deepEqual([ended.state, ended.ends !== null], ['ended', true])
+
+    // A vehicle goes home only when nothing on its custody stands in the way (BR-DEL-02, BR-QAC-05).
+    const returnPacket = async (w) => {
+      const h = await draftOf(w, { kind: 'return' })
+      await seal(h)
+      await signAs(h, owner)
+      await signAs(h, crew)
+      return h
+    }
+    const custodyState = async (w) =>
+      (await q.query('select state from custody where id=$1', [w.custody])).rows[0].state
+    const inspect = async (workId, result, critical, age) => {
+      const sub = randomUUID(),
+        rep = randomUUID()
+      L.subs.push(sub)
+      L.qcs.push(rep)
+      await q.query(`insert into submission(id,template,work,captured) values($1,$2,$3,now())`, [
+        sub,
+        L.templates[2],
+        workId,
+      ])
+      await q.query(
+        `insert into qc_report(id,work,form,method,reviewer,findings,critical,result,created_at)
+ values($1,$2,$3,'remote',$4,'f',$5,$6,now()-($7::int*interval '1 minute'))`,
+        [rep, workId, sub, ops.id, critical, result, age],
+      )
+    }
+    const blocked = async (h, w) => {
+      await refuse2(await verify(h, { decision: 'approve' }), 409, 'RELEASE_BLOCKED')
+      assert.equal(await custodyState(w), 'held', 'a refused return leaves the vehicle in custody')
+      assert.equal((await rowOf(h)).state, 'pending', 'and the packet still waiting')
+    }
+    // A failed critical inspection blocks it; a later passing inspection lifts the block
+    const wQ = await world('held')
+    const woQ = await work(wQ, 'completed', [['fail', true, 10]])
+    const hQ = await returnPacket(wQ)
+    await blocked(hQ, wQ)
+    await inspect(woQ, 'pass', false, 1)
+    assert.equal((await verify(hQ, { decision: 'approve' })).status, 200)
+    assert.equal(await custodyState(wQ), 'returned')
+    // An unpaid invoice blocks it until the money is settled
+    const wB = await world('held')
+    const invB = randomUUID()
+    await q.query(
+      `insert into invoice(id,ref,revision,job,currency,discount,taxes,total,state) values($1,$2,1,$3,'EGP',0,0,100,'issued')`,
+      [invB, 'IV' + invB.slice(0, 10), wB.id],
+    )
+    const hB = await returnPacket(wB)
+    await blocked(hB, wB)
+    await q.query(`update invoice set state='settled' where id=$1`, [invB])
+    assert.equal((await verify(hB, { decision: 'approve' })).status, 200)
+    // Another job on the same custody counts too: its open work, then its missing inspection, block the return
+    const wL = await world('held')
+    const second = await job({ vehicle: wL.vehicle, coordinator: crew.id })
+    await q.query('update job set custody=$1 where id=$2', [wL.custody, second.id])
+    const woL = await work(second, 'in_progress')
+    const hL = await returnPacket(wL)
+    await blocked(hL, wL)
+    await q.query(`update work_order set state='completed' where id=$1`, [woL])
+    await blocked(hL, wL)
+    await inspect(woL, 'pass', false, 1)
+    assert.equal((await verify(hL, { decision: 'approve' })).status, 200)
+    // New linked work attached at the same moment as the return: the vehicle never leaves with that work open
+    const linker = await account('staff', [['post_jobs_id_custody', 'organization']])
+    const api = (await app.getUrl()) + '/api/v1'
+    for (let n = 0; n < 4; n++) {
+      const w = await world('held')
+      const h = await returnPacket(w)
+      const late = await job({ vehicle: w.vehicle, coordinator: crew.id })
+      await work(late, 'in_progress')
+      const version = (await row(late.id)).version
+      const [ret, att] = await Promise.all([
+        verify(h, { decision: 'approve' }),
+        fetch(`${api}/jobs/${late.id}/custody`, {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            authorization: 'Bearer ' + linker.token,
+            'if-match': '"' + version + '"',
+            'idempotency-key': randomUUID(),
+          },
+          body: JSON.stringify({ vehicle: w.vehicle }),
+        }),
+      ])
+      assert.equal(
+        att.status < 300,
+        true,
+        'attach ' + att.status + JSON.stringify(await att.clone().json()),
+      )
+      const home = (await custodyState(w)) === 'returned'
+      const lateChain = (await q.query('select custody from job where id=$1', [late.id])).rows[0].custody
+      // Either the return came first and the new work starts a new chain, or the new work was seen and held the vehicle.
+      if (home)
+        assert.notEqual(lateChain, w.custody, 'new work cannot sit on a chain that has gone home')
+      else assert.equal(ret.status, 409)
+      assert.ok(ret.status === 200 || ret.status === 409)
+    }
   } finally {
     if (app) await app.close()
     const run = (sql, p) => q.query(sql, p).catch(() => {})
     const jobs = `(select id from job where request in (select id from request where vehicle=any($1)))`
+    await run(`delete from invoice where job in ${jobs}`, [L.vehicles])
     await run(`delete from audit_event where target in (select id from dispatch where job in ${jobs})`, [
       L.vehicles,
     ])

@@ -13,6 +13,7 @@ export type VerifyHandoverRefusal =
   | 'signatures_missing'
   | 'verifier_signed'
   | 'wrong_custody_state'
+  | 'release_blocked'
 export type VerifyHandoverOutcome =
   { outcome: 'done' | 'replay'; receipt: Receipt } | { outcome: VerifyHandoverRefusal }
 export interface HandoverVerifyPort {
