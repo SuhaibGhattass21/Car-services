@@ -57,7 +57,7 @@ export class SurveyRepository implements SurveyPort {
       const s = (
         await m.query(
           `select v.id,v.version,v.responded from survey v join job j on j.id=v.job join request r on r.id=j.request
- where v.id=$1 AND r.creator=$2 for update of v`,
+ where v.id=$1 AND j.owner=(select c.id from customer c join principal x on x.id=c.actor where x.id=$2 AND x.state='active') for update of v`,
           [i.id, i.principal],
         )
       )[0]

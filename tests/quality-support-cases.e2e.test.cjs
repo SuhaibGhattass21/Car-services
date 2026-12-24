@@ -130,7 +130,7 @@ test('support cases: open, assess, resolve, close and customer view', { timeout:
       await q.query(
         `insert into job(id,ref,request,vehicle,coordinator,state,owner,closed_at)
  values($1,$2,$3,$4,$5,$6,$7,case when $8::int IS NULL then NULL else now()-($8::int*interval '1 day') end)`,
-        [id, 'J' + id.slice(0, 12), req, vehicle, cs.id, state, owner, closedDays],
+        [id, 'J' + id.slice(0, 12), req, vehicle, cs.id, state, owner ?? creator.id, closedDays],
       )
       return id
     }

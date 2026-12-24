@@ -127,9 +127,9 @@ export class SupportCaseRepository implements SupportCasePort {
         job = (
           await m.query(
             i.customer
-              ? `select j.id,j.vehicle,(select c.id from customer c where c.actor=r.creator) cust
- from job j join request r on r.id=j.request where j.id=$1 AND r.creator=$2`
-              : `select j.id,j.vehicle,(select c.id from customer c where c.actor=r.creator) cust
+              ? `select j.id,j.vehicle,j.owner cust
+ from job j join request r on r.id=j.request where j.id=$1 AND j.owner=(select c.id from customer c join principal x on x.id=c.actor where x.id=$2 AND x.state='active')`
+              : `select j.id,j.vehicle,j.owner cust
  from job j join request r on r.id=j.request where j.id=$5 AND ${JOB_RULE}`,
             i.customer ? [jobId, i.principal] : [...args, jobId],
           )

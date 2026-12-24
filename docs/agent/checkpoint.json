@@ -1,16 +1,16 @@
 {
-  "task": "10.11",
+  "task": "10.12",
   "status": "tested",
-  "done": "POST /jobs/:id/milestones publishes allow-listed milestone once and queues ids-only outbox row atomically; e2e + check pass",
-  "next": "10.12",
+  "done": "GET /jobs/:id/timeline owner or current representative; published milestones only; also moved 10.03-10.06 customer ownership to job.owner; e2e + check pass",
+  "next": "10.13",
   "files": [
-    "src/modules/evidence/application/services/milestone.service.ts",
-    "src/modules/evidence/infrastructure/persistence/milestone.repository.ts",
-    "src/modules/evidence/presentation/controllers/milestones.controller.ts",
-    "tests/evidence-milestones.e2e.test.cjs"
+    "src/modules/evidence/application/services/timeline.service.ts",
+    "src/modules/evidence/infrastructure/persistence/timeline.repository.ts",
+    "src/modules/evidence/presentation/controllers/timeline.controller.ts",
+    "tests/evidence-timeline.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-24T00:49:19.154Z",
-  "base": "c29c40c"
+  "at": "2026-12-24T01:10:57.560Z",
+  "base": "46dee0c"
 }

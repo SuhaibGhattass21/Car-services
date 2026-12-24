@@ -77,7 +77,13 @@ test('callback window: the owner sees the 14-day priority period', { timeout: 12
       [vehicle, make, model, tag],
     )
     // closedDays: days since closure; custody: 'none' | 'draft' | 'verified' (days since the verified return)
-    const job = async ({ closed = null, custody = null, handoverDays = null, creator = owner }) => {
+    const job = async ({
+      closed = null,
+      custody = null,
+      handoverDays = null,
+      creator = owner,
+      holder = owner,
+    }) => {
       const req = randomUUID(),
         id = randomUUID()
       let cu = null
@@ -97,8 +103,8 @@ test('callback window: the owner sees the 14-day priority period', { timeout: 12
         ])
       }
       await q.query(
-        `insert into job(id,ref,request,vehicle,coordinator,custody,state,closed_at)
- values($1,$2,$3,$4,$5,$6,$7,case when $8::int IS NULL then NULL else now()-($8::int*interval '1 day') end)`,
+        `insert into job(id,ref,request,vehicle,coordinator,custody,state,closed_at,owner)
+ values($1,$2,$3,$4,$5,$6,$7,case when $8::int IS NULL then NULL else now()-($8::int*interval '1 day') end,$9)`,
         [
           id,
           'J' + id.slice(0, 12),
@@ -108,6 +114,7 @@ test('callback window: the owner sees the 14-day priority period', { timeout: 12
           cu,
           closed === null ? 'active' : 'closed',
           closed,
+          holder.id,
         ],
       )
       if (custody) {
@@ -160,6 +167,10 @@ test('callback window: the owner sees the 14-day priority period', { timeout: 12
         priority: false,
       },
     )
+    // A job opened for the customer by staff still belongs to its owner, not to whoever created the request
+    const J5 = await job({ closed: 1, creator: staff, holder: owner })
+    assert.equal((await get(J5, owner)).status, 200)
+    assert.equal((await get(J5, other)).status, 404)
     // Only the owner sees it
     assert.equal((await get(J1, other)).status, 404)
     assert.equal((await get(J1, staff)).status, 403)

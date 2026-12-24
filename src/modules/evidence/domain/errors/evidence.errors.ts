@@ -101,3 +101,9 @@ export const MILESTONE_REFUSALS: Record<string, [ErrorKind, string, string]> = {
   eta_past: ['invalid', 'ETA_IN_PAST', 'The estimated time cannot be in the past'],
   bad_asset: ['invalid', 'INVALID_ASSET', 'Evidence must be clean files uploaded by you'],
 }
+
+export class JobNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Job not found')
+  }
+}

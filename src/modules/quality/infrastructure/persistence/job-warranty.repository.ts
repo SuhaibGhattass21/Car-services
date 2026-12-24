@@ -8,7 +8,7 @@ export class JobWarrantyRepository implements JobWarrantyPort {
   constructor(private readonly db: DataSource) {}
   async list(job: string, principal: string, p: Parameters<JobWarrantyPort['list']>[2]) {
     const own = await this.db.query(
-      `select 1 from job j join request r on r.id=j.request where j.id=$1 AND r.creator=$2`,
+      `select 1 from job j join request r on r.id=j.request where j.id=$1 AND j.owner=(select c.id from customer c join principal x on x.id=c.actor where x.id=$2 AND x.state='active')`,
       [job, principal],
     )
     if (!own.length) return null

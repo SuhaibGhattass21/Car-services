@@ -106,8 +106,8 @@ test('job warranties: the owner reads recorded provider coverage', { timeout: 12
         [req, 'R' + req.slice(0, 12), vehicle, creator.p],
       )
       await q.query(
-        `insert into job(id,ref,request,vehicle,coordinator,state) values($1,$2,$3,$4,$5,'active')`,
-        [id, 'J' + id.slice(0, 12), req, vehicle, staff.id],
+        `insert into job(id,ref,request,vehicle,coordinator,state,owner) values($1,$2,$3,$4,$5,'active',$6)`,
+        [id, 'J' + id.slice(0, 12), req, vehicle, staff.id, creator.id],
       )
       return { id, req }
     }

@@ -116,8 +116,8 @@ test('surveys: a voluntary answer, once, from the job owner', { timeout: 120000 
         [req, 'R' + req.slice(0, 12), vehicle, creator.p],
       )
       await q.query(
-        `insert into job(id,ref,request,vehicle,coordinator,state,closed_at) values($1,$2,$3,$4,$5,'closed',now())`,
-        [j, 'J' + j.slice(0, 12), req, vehicle, cs.id],
+        `insert into job(id,ref,request,vehicle,coordinator,state,closed_at,owner) values($1,$2,$3,$4,$5,'closed',now(),$6)`,
+        [j, 'J' + j.slice(0, 12), req, vehicle, cs.id, creator.id],
       )
       await q.query(`insert into survey(id,job,invited) values($1,$2,now())`, [s, j])
       return { id: s, job: j }

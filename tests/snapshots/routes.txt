@@ -112,6 +112,7 @@ GET /api/v1/jobs/:id/location
 GET /api/v1/jobs/:id/quote-revisions
 GET /api/v1/jobs/:id/service-report
 GET /api/v1/jobs/:id/sourcing
+GET /api/v1/jobs/:id/timeline
 GET /api/v1/jobs/:id/warranties
 GET /api/v1/leave-requests
 GET /api/v1/leave-requests/:id

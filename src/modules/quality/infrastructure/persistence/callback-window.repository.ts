@@ -15,7 +15,7 @@ export class CallbackWindowRepository implements CallbackWindowPort {
  from job j join request r on r.id=j.request
  cross join lateral (select case when j.custody IS NULL then j.closed_at
    else (select max(h.verified_at) from handover h where h.job=j.id AND h.kind='return' AND h.state='verified') end begins) b
- where j.id=$1 AND r.creator=$2`,
+ where j.id=$1 AND j.owner=(select c.id from customer c join principal x on x.id=c.actor where x.id=$2 AND x.state='active')`,
         [job, principal, CALLBACK_DAYS],
       )
     )[0]
