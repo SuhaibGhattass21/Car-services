@@ -222,6 +222,8 @@ GET /api/v1/vehicles
 GET /api/v1/vehicles/:id
 GET /api/v1/vehicles/:id/history
 GET /api/v1/vehicles/:id/technical
+GET /api/v1/warranties
+GET /api/v1/warranties/:id
 GET /api/v1/work-orders
 GET /api/v1/work-orders/:id
 GET /api/v1/work-orders/:id/feedback
@@ -419,6 +421,7 @@ POST /api/v1/trainings/:id/complete
 POST /api/v1/trainings/:id/verify
 POST /api/v1/vehicles
 POST /api/v1/vehicles/:id/transfer
+POST /api/v1/warranties
 POST /api/v1/work-orders/:id/assign
 POST /api/v1/work-orders/:id/feedback
 POST /api/v1/work-orders/:id/qc

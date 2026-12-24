@@ -297,3 +297,29 @@ export const RESPOND_SURVEY_REFUSALS: Table = {
   not_found: ['not_found', 'NOT_FOUND', 'Survey not found'],
   already_answered: ['conflict', 'ALREADY_ANSWERED', 'This survey was already answered'],
 }
+
+export class WarrantyNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Warranty not found')
+  }
+}
+export const CREATE_WARRANTY_REFUSALS: Table = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Covered line not found'],
+  line_not_accepted: [
+    'conflict',
+    'LINE_NOT_ACCEPTED',
+    'Coverage can only be recorded for a line of an accepted quotation',
+  ],
+  bad_provider: [
+    'invalid',
+    'INVALID_PROVIDER',
+    'The provider must be an active provider of the directory',
+  ],
+  bad_asset: ['invalid', 'INVALID_ASSET', 'The proof must be a clean file uploaded by you'],
+  duplicate: ['conflict', 'DUPLICATE_WARRANTY', 'This provider already has the same terms on this line'],
+}

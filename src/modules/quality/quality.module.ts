@@ -13,6 +13,9 @@ import { SupportCasesController } from './presentation/controllers/support-cases
 import { SurveyService } from './application/services/survey.service'
 import { SurveyRepository } from './infrastructure/persistence/survey.repository'
 import { SurveysController } from './presentation/controllers/surveys.controller'
+import { WarrantyService } from './application/services/warranty.service'
+import { WarrantyRepository } from './infrastructure/persistence/warranty.repository'
+import { WarrantiesController } from './presentation/controllers/warranties.controller'
 import { ClaimService } from './application/services/claim.service'
 import { ClaimRepository } from './infrastructure/persistence/claim.repository'
 import { ClaimsController } from './presentation/controllers/claims.controller'
@@ -47,6 +50,7 @@ import { QcController, ReleaseCheckController } from './presentation/controllers
     ReleaseCheckController,
     CallbackWindowController,
     ClaimsController,
+    WarrantiesController,
     SurveysController,
     SupportCasesController,
     JobWarrantiesController,
@@ -58,6 +62,12 @@ import { QcController, ReleaseCheckController } from './presentation/controllers
     ReleaseExceptionsController,
   ],
   providers: [
+    {
+      provide: WarrantyService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new WarrantyService(new WarrantyRepository(c.db), a),
+    },
     {
       provide: SurveyService,
       inject: [Connections, AUTHORIZER],
