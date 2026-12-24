@@ -62,6 +62,8 @@ GET /api/v1/evaluations
 GET /api/v1/evaluations/:id
 GET /api/v1/exception-records
 GET /api/v1/exception-records/:id
+GET /api/v1/expenses
+GET /api/v1/expenses/:id
 GET /api/v1/exports/:id/status
 GET /api/v1/fee-components
 GET /api/v1/fee-components/:id
@@ -286,6 +288,10 @@ POST /api/v1/emergency/:id/resend
 POST /api/v1/evaluations
 POST /api/v1/exception-records
 POST /api/v1/exception-records/:id/apply
+POST /api/v1/expenses
+POST /api/v1/expenses/:id/approve
+POST /api/v1/expenses/:id/dispute
+POST /api/v1/expenses/:id/void
 POST /api/v1/exports
 POST /api/v1/fee-offers/:id/accept
 POST /api/v1/fee-offers/:id/decline

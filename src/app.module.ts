@@ -13,6 +13,7 @@ import { WorkshopModule } from './modules/workshop/workshop.module'
 import { QuotesModule } from './modules/quotes/quotes.module'
 import { ProcurementModule } from './modules/procurement/procurement.module'
 import { QualityModule } from './modules/quality/quality.module'
+import { FinanceModule } from './modules/finance/finance.module'
 import { PaymentsModule } from './modules/payments/payments.module'
 import { IdentityModule } from './modules/identity/identity.module'
 
@@ -27,6 +28,7 @@ import { IdentityModule } from './modules/identity/identity.module'
     CatalogModule,
     CustomersModule,
     JobsModule,
+    FinanceModule,
     PaymentsModule,
     DispatchModule,
     CustodyModule,

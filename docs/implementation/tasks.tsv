@@ -190,7 +190,7 @@ R2.99	--	gate	Restructure accepted	-	planned	-
 10.05	12	quality	support-cases	get_support_cases post_support_cases get_support_cases_id post_support_cases_id_assess post_support_cases_id_close get_support_cases_id_customer_view post_support_cases_id_resolve	tested	tests/quality-support-cases.e2e.test.cjs
 10.06	12	quality	surveys	get_surveys get_surveys_id post_surveys_id_respond	tested	tests/quality-surveys.e2e.test.cjs
 10.07	12	quality	warranties	get_warranties post_warranties get_warranties_id	tested	tests/quality-warranties.e2e.test.cjs
-10.08	14	finance	expenses	get_expenses post_expenses get_expenses_id post_expenses_id_approve post_expenses_id_dispute post_expenses_id_void	planned	-
+10.08	14	finance	expenses	get_expenses post_expenses get_expenses_id post_expenses_id_approve post_expenses_id_dispute post_expenses_id_void	tested	tests/finance-expenses.e2e.test.cjs
 10.09	14	finance	settlements	get_settlements post_settlements get_settlements_id post_settlements_id_approve post_settlements_id_pay post_settlements_id_reverse	planned	-
 10.10	15	evidence	devices	get_devices post_devices_register post_devices_id_unregister	planned	-
 10.11	15	evidence	jobs-milestones	post_jobs_id_milestones	planned	-

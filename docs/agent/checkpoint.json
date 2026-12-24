@@ -1,16 +1,16 @@
 {
-  "task": "10.07",
+  "task": "10.08",
   "status": "tested",
-  "done": "warranties list/create/read; coverage only for accepted lines by active providers; e2e + check pass",
-  "next": "10.08",
+  "done": "finance module: expenses list/create/read/approve/dispute/void; e2e + check pass; category family expense_category assumed",
+  "next": "10.09",
   "files": [
-    "src/modules/quality/application/services/warranty.service.ts",
-    "src/modules/quality/infrastructure/persistence/warranty.repository.ts",
-    "src/modules/quality/presentation/controllers/warranties.controller.ts",
-    "tests/quality-warranties.e2e.test.cjs"
+    "src/modules/finance/application/services/expense.service.ts",
+    "src/modules/finance/infrastructure/persistence/expense.repository.ts",
+    "src/modules/finance/presentation/controllers/expenses.controller.ts",
+    "tests/finance-expenses.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-24T00:12:27.828Z",
-  "base": "b9870be"
+  "at": "2026-12-24T00:21:25.630Z",
+  "base": "c67257a"
 }
