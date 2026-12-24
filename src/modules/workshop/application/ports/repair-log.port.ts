@@ -4,7 +4,14 @@ import type { NewRepairLog, RepairLog, RepairLogFilters } from '../../domain/rul
 import type { WorkshopReach } from './diagnosis-read.port'
 
 export type CreateRepairLogRefusal =
-  'conflict' | 'not_found' | 'not_staff' | 'work_closed' | 'invalid_provider' | 'invalid_completed'
+  | 'conflict'
+  | 'not_found'
+  | 'not_staff'
+  | 'work_closed'
+  | 'not_authorized'
+  | 'not_started'
+  | 'invalid_provider'
+  | 'invalid_completed'
 export type CreateRepairLogOutcome =
   { outcome: 'done' | 'replay'; receipt: Receipt } | { outcome: CreateRepairLogRefusal }
 export interface RepairLogPort {

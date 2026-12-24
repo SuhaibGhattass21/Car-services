@@ -77,6 +77,9 @@ export class RepairLogRepository implements RepairLogPort {
       if (!w) throw stop('not_found')
       await claimKey<Receipt>(m, scope, i.key, i.requestHash, null)
       if (w.state === 'cancelled') throw stop('work_closed')
+      // A repair log records work that was done: none before the customer's exact approval (BA-04), none before it starts.
+      if (w.state === 'pending') throw stop('not_authorized')
+      if (w.state === 'authorized') throw stop('not_started')
       if (
         v.provider &&
         (await m.query(`select 1 from provider where id=$1 AND active`, [v.provider])).length === 0

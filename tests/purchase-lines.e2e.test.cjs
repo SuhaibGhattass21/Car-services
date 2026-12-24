@@ -562,6 +562,26 @@ test('purchase lines: balances and the movements that change them', { timeout: 1
       ).rows[0].n,
       1,
     )
+    // Concurrent issues never take out more than was received: six at once against two units on the shelf
+    const before = await g(await bal(pl2))
+    assert.deepEqual(before, { received: 2, issued: 0, returned: 0, available: 2 })
+    const burst = await Promise.all(
+      Array.from({ length: 6 }, () =>
+        post(pl2, mv({ kind: 'issue', qty: 1, work: w2, source: 'Store', destination: 'Bay' })),
+      ),
+    )
+    const outcomes = await Promise.all(burst.map(async (r) => [r.status, (await r.json()).code]))
+    assert.equal(outcomes.filter(([s]) => s === 200).length, 2, JSON.stringify(outcomes))
+    assert.deepEqual(
+      outcomes.filter(([s]) => s !== 200),
+      Array(4).fill([409, 'INSUFFICIENT_BALANCE']),
+    )
+    assert.deepEqual(await g(await bal(pl2)), { received: 2, issued: 2, returned: 0, available: 0 })
+    assert.equal(
+      (await q.query(`select count(*)::int n from movement where line=$1 and kind='issue'`, [pl2]))
+        .rows[0].n,
+      2,
+    )
   } finally {
     if (app) await app.close()
     const run = (sql, p) => q.query(sql, p).catch(() => {})

@@ -106,6 +106,16 @@ export const CREATE_REPAIR_LOG_REFUSALS: Table = {
   not_found: ['not_found', 'NOT_FOUND', 'Work order not found'],
   not_staff: ['forbidden', 'ROLE_DENIED', 'Only a staff member can write a repair log'],
   work_closed: ['conflict', 'WORK_CLOSED', 'The work order is cancelled'],
+  not_authorized: [
+    'conflict',
+    'NOT_AUTHORIZED',
+    'The work order has not been authorized yet, so no repair can be recorded on it',
+  ],
+  not_started: [
+    'conflict',
+    'NOT_STARTED',
+    'The work has not started yet, so no repair can be recorded on it',
+  ],
   invalid_provider: ['invalid', 'INVALID_PROVIDER', 'The provider must be an active provider'],
   invalid_completed: ['invalid', 'INVALID_COMPLETED', 'The completion time cannot be in the future'],
 }

@@ -254,10 +254,12 @@ test('repair logs: record and read what was done on a work order', { timeout: 18
     }
     const jA = await job({ coordinator: tech.id }),
       jB = await job({ coordinator: sup.id })
-    const wA = await work(jA, 'pending'),
+    const wA = await work(jA, 'in_progress'),
       wCancelled = await work(jA, 'cancelled'),
       wDone = await work(jA, 'completed'),
-      wB = await work(jB, 'pending')
+      wB = await work(jB, 'in_progress'),
+      wPending = await work(jA, 'pending'),
+      wAuthorized = await work(jA, 'authorized')
     const pv = await provider(),
       pvOff = await provider(false)
     const g = (r) => r.json()
@@ -304,6 +306,17 @@ test('repair logs: record and read what was done on a work order', { timeout: 18
     await refuse2(await add(fresh({ work: wB })), 404, 'NOT_FOUND')
     await refuse2(await add(fresh({ work: randomUUID() })), 404, 'NOT_FOUND')
     await refuse2(await add(fresh({ work: wCancelled })), 409, 'WORK_CLOSED')
+    // No repair is recorded before the customer's exact approval, nor before the work starts
+    await refuse2(await add(fresh({ work: wPending })), 409, 'NOT_AUTHORIZED')
+    await refuse2(await add(fresh({ work: wAuthorized })), 409, 'NOT_STARTED')
+    assert.equal(
+      (
+        await q.query('select count(*)::int n from repair_log where work=any($1)', [
+          [wPending, wAuthorized],
+        ])
+      ).rows[0].n,
+      0,
+    )
     await refuse2(await add(fresh({ provider: pvOff })), 422, 'INVALID_PROVIDER')
     await refuse2(await add(fresh({ provider: randomUUID() })), 422, 'INVALID_PROVIDER')
     await refuse2(
