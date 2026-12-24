@@ -31,6 +31,7 @@ import { FilesController } from './presentation/controllers/files.controller'
 import { MilestonesController } from './presentation/controllers/milestones.controller'
 import { RecordVersionsController } from './presentation/controllers/record-versions.controller'
 import { TimelineController } from './presentation/controllers/timeline.controller'
+import { NotificationsController } from './presentation/controllers/notifications.controller'
 import { MyNotificationsController } from './presentation/controllers/my-notifications.controller'
 import { SyncController } from './presentation/controllers/sync.controller'
 
@@ -45,6 +46,7 @@ import { SyncController } from './presentation/controllers/sync.controller'
     MilestonesController,
     RecordVersionsController,
     MyNotificationsController,
+    NotificationsController,
     SyncController,
     TimelineController,
   ],

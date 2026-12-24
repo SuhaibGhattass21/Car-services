@@ -107,3 +107,12 @@ export class JobNotFound extends DomainError {
     super('not_found', 'NOT_FOUND', 'Job not found')
   }
 }
+
+export const NOTIFICATION_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Notification not found'],
+}

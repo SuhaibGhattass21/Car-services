@@ -344,6 +344,7 @@ POST /api/v1/legs/:id/transition
 POST /api/v1/lookups
 POST /api/v1/me/deletion
 POST /api/v1/me/phone
+POST /api/v1/notifications/:id/read
 POST /api/v1/part-requests
 POST /api/v1/part-requests/:id/availability
 POST /api/v1/part-requests/:id/cancel
