@@ -1,13 +1,13 @@
 {
-  "task": "10.16",
+  "task": "10.17",
   "status": "active",
-  "done": "export worker: job/source repos, worker service, worker loop, download recheck written; typecheck result above",
-  "next": "write e2e worker test with in-memory storage, run, update exports test (department filter removed), check",
+  "done": "notification worker written: delivery rules, ports, service, outbox/delivery repos, worker loop, CLI replay; typecheck result above",
+  "next": "write e2e with fake push provider, run, check",
   "files": [
-    "src/modules/evidence/application/services/export-worker.service.ts"
+    "src/modules/evidence/application/services/notification-worker.service.ts"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-24T02:04:00.663Z",
-  "base": "4ab5f39"
+  "at": "2026-12-24T02:14:14.328Z",
+  "base": "0527f42"
 }

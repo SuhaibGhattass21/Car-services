@@ -1,6 +1,8 @@
 import { Client, escapeLiteral } from 'pg'
 import { dbConfig, required } from '../platform/config'
 import { files } from './migrations'
+import { Connections } from '../platform/connections'
+import { OutboxRepository } from '../modules/evidence/infrastructure/persistence/outbox.repository'
 import { seedAdmin } from './seed-admin'
 async function seed() {
   const db = new Client({ ...dbConfig('migrator'), connectionTimeoutMillis: 7000 })
@@ -17,7 +19,30 @@ async function seed() {
     await db.end()
   }
 }
+/** Controlled replay of notification events: a person lists what ran out of tries, then replays one at a time. */
+async function outbox(cmd: string, id?: string) {
+  const c = new Connections()
+  await c.open()
+  try {
+    const repo = new OutboxRepository(c.db)
+    if (cmd === 'outbox-exhausted') {
+      const rows = await repo.exhausted()
+      for (const r of rows) console.log(r.id, r.topic, r.aggregate, 'tries=' + r.attempts, r.error ?? '')
+      console.log(rows.length + ' event(s) waiting for a decision')
+      return
+    }
+    if (!id || !/^[0-9a-f-]{36}$/i.test(id)) throw Error('Give the id of the event to replay')
+    console.log((await repo.replay(id.toLowerCase())) ? 'Replayed' : 'Nothing to replay for that id')
+  } finally {
+    await c.close()
+  }
+}
 async function run(cmd: string) {
+  if (cmd === 'outbox-exhausted' || cmd === 'replay-outbox')
+    return outbox(cmd, process.argv[3]).catch((e) => {
+      console.error('Outbox command failed:', e instanceof Error ? e.message : 'unknown')
+      process.exitCode = 1
+    })
   if (cmd === 'seed-admin')
     return seed().catch((e) => {
       console.error('Seed failed:', e instanceof Error ? e.message : 'unknown')
