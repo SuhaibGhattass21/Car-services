@@ -1,13 +1,14 @@
 {
   "task": "10.17",
-  "status": "active",
-  "done": "notification worker written: delivery rules, ports, service, outbox/delivery repos, worker loop, CLI replay; typecheck result above",
-  "next": "write e2e with fake push provider, run, check",
+  "status": "tested",
+  "done": "notification worker: once-only delivery, reconcile-before-send, backoff, park and replay; gentle verify passed (182 e2e, 32 unit, 8 integration)",
+  "next": "gate 10.99 review (human)",
   "files": [
-    "src/modules/evidence/application/services/notification-worker.service.ts"
+    "src/modules/evidence/application/services/notification-worker.service.ts",
+    "tests/evidence-notification-worker.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-24T02:14:14.328Z",
-  "base": "0527f42"
+  "at": "2026-12-24T02:25:57.697Z",
+  "base": "aaf90b8"
 }
