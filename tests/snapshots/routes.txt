@@ -185,6 +185,8 @@ GET /api/v1/roles
 GET /api/v1/roles/:id
 GET /api/v1/services
 GET /api/v1/services/:id
+GET /api/v1/settlements
+GET /api/v1/settlements/:id
 GET /api/v1/shifts
 GET /api/v1/shifts/:id
 GET /api/v1/signatures
@@ -391,6 +393,10 @@ POST /api/v1/roles/:id/permissions
 POST /api/v1/services
 POST /api/v1/services/:id/activate
 POST /api/v1/services/:id/retire
+POST /api/v1/settlements
+POST /api/v1/settlements/:id/approve
+POST /api/v1/settlements/:id/pay
+POST /api/v1/settlements/:id/reverse
 POST /api/v1/shifts
 POST /api/v1/shifts/:id/cancel
 POST /api/v1/shifts/:id/check-in
