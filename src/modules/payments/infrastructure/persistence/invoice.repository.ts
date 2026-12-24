@@ -18,7 +18,7 @@ const COLS = `i.id,i.version,i.ref,i.revision,i.job,i.previous,${T('i.issued')} 
  i.taxes::float8 taxes,i.total::float8 total,i.state,${T('i.created_at')} created_at,${T('i.updated_at')} updated_at`
 /** $1 all, $2 department, $3 assigned, $4 caller; `i` is the invoice. */
 const STAFF = `exists(select 1 from job j where j.id=i.job AND ${JOB_RULE})`
-const OWN = `(i.state<>'draft' AND exists(select 1 from job j join request r on r.id=j.request where j.id=i.job AND r.creator=$4 AND $1::boolean IS NOT NULL AND $2::boolean IS NOT NULL AND $3::boolean IS NOT NULL))`
+const OWN = `(i.state<>'draft' AND exists(select 1 from job j where j.id=i.job AND j.owner=(select c.id from customer c join principal x on x.id=c.actor where x.id=$4 AND x.state='active') AND $1::boolean IS NOT NULL AND $2::boolean IS NOT NULL AND $3::boolean IS NOT NULL))`
 const reachOf = (r: { customer?: boolean }) => (r.customer ? OWN : STAFF)
 const shape = <T>(x: Record<string, unknown>) => {
   for (const k of Object.keys(x)) if (x[k] === null) delete x[k]

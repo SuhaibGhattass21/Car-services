@@ -249,8 +249,9 @@ test('invoices: issue, revise, summary and receipt', { timeout: 180000 }, async 
       call('/' + id + '/issue', u, { method: 'POST', key, match })
     const J = await job({ coordinator: lim.id }),
       JB = await job({ coordinator: nobody.id })
-    await q.query('update request set creator=$2 where id=$1', [J.req, cust.p])
-    await q.query('update request set creator=$2 where id=$1', [JB.req, cust2.p])
+    // The owner is the job's customer; the request may have been opened by anyone, staff included.
+    await q.query('update job set owner=$2 where id=$1', [J.id, cust.id])
+    await q.query('update job set owner=$2 where id=$1', [JB.id, cust2.id])
     const offer = randomUUID(),
       comp1 = randomUUID(),
       comp2 = randomUUID()
