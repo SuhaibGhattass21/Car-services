@@ -1,5 +1,4 @@
 import { InvalidInput } from '../../../../shared/errors'
-import { isUuid } from '../../../../shared/paging'
 
 /**
  * Reports that can be exported (BR-FIN-12 accountant data), each with the read operation the requester
@@ -13,7 +12,7 @@ export const EXPORT_REPORTS: Record<string, string> = {
 }
 export const EXPORT_FORMATS = ['pdf', 'xlsx']
 export const EXPORT_STATES = ['queued', 'running', 'ready', 'failed', 'expired']
-export type ExportFilters = { starts?: string; ends?: string; department?: string; status?: string }
+export type ExportFilters = { starts?: string; ends?: string; status?: string }
 export type NewExport = { report: string; filters: ExportFilters; format: string }
 export type ExportStatus = { id: string; state: string; asset?: string; expires?: string }
 
@@ -33,16 +32,11 @@ export function newExportOf(body: unknown): NewExport {
   const f = b.filters ?? {}
   if (typeof f !== 'object' || f === null || Array.isArray(f)) throw new InvalidInput()
   const raw = f as Record<string, unknown>
-  if (Object.keys(raw).some((k) => !['starts', 'ends', 'department', 'status'].includes(k)))
-    throw new InvalidInput()
+  if (Object.keys(raw).some((k) => !['starts', 'ends', 'status'].includes(k))) throw new InvalidInput()
   const filters: ExportFilters = {}
   if (raw.starts !== undefined) filters.starts = day(raw.starts)
   if (raw.ends !== undefined) filters.ends = day(raw.ends)
   if (filters.starts && filters.ends && filters.starts > filters.ends) throw new InvalidInput()
-  if (raw.department !== undefined) {
-    if (typeof raw.department !== 'string' || !isUuid(raw.department)) throw new InvalidInput()
-    filters.department = raw.department.toLowerCase()
-  }
   if (raw.status !== undefined) {
     if (typeof raw.status !== 'string' || !/^[a-z_]{1,40}$/.test(raw.status)) throw new InvalidInput()
     filters.status = raw.status

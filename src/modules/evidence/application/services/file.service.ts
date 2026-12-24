@@ -4,6 +4,7 @@ import type { Authorizer, Scope } from '../../../../shared/authorizer'
 import type { Capabilities } from '../../../identity/application/ports/capability.port'
 import type { Actor } from '../../../../shared/actor'
 import { DomainError, RoleDenied } from '../../../../shared/errors'
+import { EXPORT_REPORTS } from '../../domain/rules/export.rules'
 import { GRANT_MINUTES, type FileStart } from '../../domain/rules/file.rules'
 import { viaStorage, type ObjectStorage } from '../ports/storage.port'
 import { FileCaller, FilePort } from '../ports/file.port'
@@ -51,6 +52,19 @@ export class FileService {
   }
   private refuse(out: { outcome: string }): never {
     throw fileRefusal(out.outcome)
+  }
+  /**
+   * A generated report belongs to the one who asked for it, and only while that person still holds the rights
+   * the export needed. Being the uploader or having wide reach is not enough: a revoked user is refused.
+   */
+  private async exportRecheck(principal: string, id: string) {
+    const job = await this.store.exportOf(id)
+    if (!job) return
+    if (job.requester !== principal) throw fileRefusal('not_found')
+    if (job.state !== 'ready' || (job.expires && Date.parse(job.expires) <= Date.now()))
+      throw fileRefusal('not_found')
+    for (const op of ['post_exports', EXPORT_REPORTS[job.report]])
+      if (!(await this.auth.scopes(principal, op)).length) throw new RoleDenied()
   }
   private hash(parts: string[]) {
     return createHash('sha256').update(parts.join('\n')).digest('hex')
@@ -147,6 +161,7 @@ export class FileService {
     if (caller.guest) throw new DomainError('unauthenticated', 'UNAUTHENTICATED', 'Sign in')
     const out = await this.store.access(id, caller)
     if (out.outcome !== 'done') this.refuse(out)
+    await this.exportRecheck(caller.principal, id)
     const expires = expiry()
     const url = await viaStorage(() =>
       this.storage.accessGrant({

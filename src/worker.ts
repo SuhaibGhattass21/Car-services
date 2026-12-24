@@ -3,7 +3,19 @@ import { createServer } from 'node:http'
 import { Worker } from 'bullmq'
 import { Connections } from './platform/connections'
 import { redisOptions } from './platform/config'
-export async function startWorker(port = 3001) {
+import { AuthorizerRepository } from './modules/identity/infrastructure/persistence/authorizer.repository'
+import type { ObjectStorage } from './modules/evidence/application/ports/storage.port'
+import { ExportWorkerService } from './modules/evidence/application/services/export-worker.service'
+import { UnavailableStorage } from './modules/evidence/infrastructure/adapters/unavailable-storage.adapter'
+import { BuiltInReportFile } from './modules/evidence/infrastructure/adapters/report-file.adapter'
+import { ExportJobRepository } from './modules/evidence/infrastructure/persistence/export-job.repository'
+import { ExportSourceRepository } from './modules/evidence/infrastructure/persistence/export-source.repository'
+
+/** How often the worker looks for queued exports. */
+const EXPORT_EVERY_MS =
+  Number(process.env.EXPORT_POLL_MS) > 0 ? Number(process.env.EXPORT_POLL_MS) : 5000
+export type WorkerOptions = { storage?: ObjectStorage; exportEveryMs?: number }
+export async function startWorker(port = 3001, options: WorkerOptions = {}) {
   const db = new Connections()
   await db.open()
   const worker = new Worker(
@@ -16,6 +28,29 @@ export async function startWorker(port = 3001) {
     { connection: redisOptions(), concurrency: 1 },
   )
   worker.on('error', () => console.error('Worker connection error'))
+  // Exports: the database holds the queue, so a restart or a crash loses no request. Until a storage
+  // provider is activated every export fails with a clear reason instead of waiting forever.
+  const exporter = new ExportWorkerService(
+    new ExportJobRepository(db.db),
+    new ExportSourceRepository(db.db),
+    new BuiltInReportFile(),
+    options.storage ?? new UnavailableStorage(),
+    new AuthorizerRepository(db.db),
+  )
+  let passing = false
+  const pass = async () => {
+    if (passing) return
+    passing = true
+    try {
+      await exporter.runOnce()
+    } catch {
+      console.error('Export pass failed')
+    } finally {
+      passing = false
+    }
+  }
+  const timer = setInterval(pass, options.exportEveryMs ?? EXPORT_EVERY_MS)
+  timer.unref()
   await worker.waitUntilReady()
   const server = createServer(async (req, res) => {
     const ok = req.url === '/ready' && worker.isRunning() && (await db.ready())
@@ -29,6 +64,7 @@ export async function startWorker(port = 3001) {
   return {
     server,
     async stop() {
+      clearInterval(timer)
       server.close()
       await worker.close()
       await db.close()

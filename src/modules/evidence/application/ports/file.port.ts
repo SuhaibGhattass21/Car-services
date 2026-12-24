@@ -56,4 +56,8 @@ export interface FilePort {
     id: string,
     caller: Extract<FileCaller, { guest: false }>,
   ): Promise<FileOutcome<{ object_key: string }>>
+  /** The export this file is the result of, if it is one: who asked, what for, and its state. */
+  exportOf(
+    id: string,
+  ): Promise<{ requester: string; report: string; state: string; expires?: string } | null>
 }

@@ -130,6 +130,19 @@ export class FileRepository implements FilePort {
       )[0] ?? null
     )
   }
+  async exportOf(id: string) {
+    const row = (
+      await this.db.query(
+        `select s.actor requester,e.report,e.state,
+ to_char(e.expires at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') expires
+ from export_job e join staff s on s.id=e.staff where e.asset=$1`,
+        [id],
+      )
+    )[0]
+    if (!row) return null
+    if (row.expires === null) delete row.expires
+    return row as { requester: string; report: string; state: string; expires?: string }
+  }
   async access(
     id: string,
     c: Extract<FileCaller, { guest: false }>,

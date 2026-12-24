@@ -14,6 +14,8 @@ export interface ObjectStorage {
   }): Promise<string>
   /** A short-lived URL to read one clean object. */
   accessGrant(i: { key: string; expires: Date }): Promise<string>
+  /** Writes one object the server itself produced, such as a generated report. */
+  put(i: { key: string; media_type: string; body: Buffer }): Promise<void>
   /** What is actually stored under the key, or null when nothing is. */
   inspect(key: string): Promise<{ bytes: number; checksum: string; media_type: string } | null>
 }

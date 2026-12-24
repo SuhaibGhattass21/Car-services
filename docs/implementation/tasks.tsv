@@ -198,7 +198,7 @@ R2.99	--	gate	Restructure accepted	-	planned	-
 10.13	15	evidence	me-notifications	get_me_notifications	tested	tests/evidence-my-notifications.e2e.test.cjs
 10.14	15	evidence	notifications	post_notifications_id_read	tested	tests/evidence-notifications.e2e.test.cjs
 10.15	15	evidence	reports	get_reports_report	tested	tests/evidence-reports.e2e.test.cjs
-10.16	15	evidence	export-worker	-	planned	-
+10.16	15	evidence	export-worker	-	active	-
 10.17	15	evidence	notification-worker	-	planned	-
 10.99	--	gate	Support and reporting	-	planned	-
 11.99	--	gate	Release candidate	-	planned	-

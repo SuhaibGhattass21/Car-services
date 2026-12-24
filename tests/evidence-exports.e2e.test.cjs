@@ -117,7 +117,7 @@ test('exports: ask for a report file and follow its status', { timeout: 120000 }
       { ...ok, filters: { cost: 1 } },
       { ...ok, filters: { starts: '2026-02-30' } },
       { ...ok, filters: { starts: '2026-03-01', ends: '2026-02-01' } },
-      { ...ok, filters: { department: 'nope' } },
+      { ...ok, filters: { department: dept } },
       { ...ok, filters: [] },
       [],
     ])
@@ -128,7 +128,7 @@ test('exports: ask for a report file and follow its status', { timeout: 120000 }
     const key = randomUUID()
     const body = {
       ...ok,
-      filters: { starts: '2026-01-01', ends: '2026-01-31', department: dept, status: 'issued' },
+      filters: { starts: '2026-01-01', ends: '2026-01-31', status: 'issued' },
     }
     const r1 = await post(body, fin, key)
     assert.equal(r1.status, 201)
