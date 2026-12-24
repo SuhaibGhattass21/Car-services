@@ -12,8 +12,12 @@ concurrency:
   group: security-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  # Code scanning and dependency review are free on public repositories and need GitHub Advanced Security on private
+  # ones. Set the repository variable ENABLE_ADVANCED_SECURITY to true where they are available; until then they are
+  # skipped rather than left failing. Secret, dependency and image scans below do not depend on it.
   code:
     name: code scanning
+    if: vars.ENABLE_ADVANCED_SECURITY == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -33,7 +37,7 @@ jobs:
           category: /language:javascript-typescript
   dependencies:
     name: dependency review
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && vars.ENABLE_ADVANCED_SECURITY == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

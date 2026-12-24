@@ -18,8 +18,9 @@ Only the `main` branch is supported. A fix is released from `main`.
   Push tokens and second-factor secrets are encrypted at rest with `MFA_KEY`.
 - **Process**: the API and worker run as an unprivileged user on a read-only filesystem with no extra capabilities.
   Production refuses to start without a valid `MFA_KEY`.
-- **Delivery**: pull requests run code scanning, dependency review, secret scanning, vulnerability scans of the image
-  and the Terraform files, and the full test suite. Releases deploy an image by digest through a protected environment.
+- **Delivery**: pull requests run secret scanning, a dependency audit, vulnerability scans of the image and the
+  Terraform files, and the full test suite. Code scanning and dependency review run too once the repository variable
+  `ENABLE_ADVANCED_SECURITY` is `true` (they need a public repository or GitHub Advanced Security). Releases deploy an image by digest through a protected environment.
 
 See `docs/deploy/configuration.md` for the settings and `.trivyignore.yaml` and `.gitleaksignore` for the findings that
 were reviewed and accepted, each with its reason.
