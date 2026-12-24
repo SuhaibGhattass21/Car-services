@@ -25,6 +25,13 @@ async function outbox(cmd: string, id?: string) {
   await c.open()
   try {
     const repo = new OutboxRepository(c.db)
+    if (cmd === 'outbox-backlog') {
+      const b = await repo.backlog()
+      console.log(
+        `due=${b.due} waiting=${b.waiting} exhausted=${b.exhausted} oldest_due_seconds=${b.oldest_due_seconds}`,
+      )
+      return
+    }
     if (cmd === 'outbox-exhausted') {
       const rows = await repo.exhausted()
       for (const r of rows) console.log(r.id, r.topic, r.aggregate, 'tries=' + r.attempts, r.error ?? '')
@@ -38,7 +45,7 @@ async function outbox(cmd: string, id?: string) {
   }
 }
 async function run(cmd: string) {
-  if (cmd === 'outbox-exhausted' || cmd === 'replay-outbox')
+  if (cmd === 'outbox-backlog' || cmd === 'outbox-exhausted' || cmd === 'replay-outbox')
     return outbox(cmd, process.argv[3]).catch((e) => {
       console.error('Outbox command failed:', e instanceof Error ? e.message : 'unknown')
       process.exitCode = 1

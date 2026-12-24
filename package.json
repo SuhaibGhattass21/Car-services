@@ -15,6 +15,7 @@
     "bootstrap": "node --env-file-if-exists=.env dist/database/cli.js bootstrap",
     "migrate": "node --env-file-if-exists=.env dist/database/cli.js migrate",
     "seed-admin": "node --env-file-if-exists=.env dist/database/cli.js seed-admin",
+    "outbox-backlog": "node --env-file-if-exists=.env dist/database/cli.js outbox-backlog",
     "outbox-exhausted": "node --env-file-if-exists=.env dist/database/cli.js outbox-exhausted",
     "replay-outbox": "node --env-file-if-exists=.env dist/database/cli.js replay-outbox",
     "gate-evidence": "node scripts/gate-evidence.mjs",

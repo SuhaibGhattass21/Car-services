@@ -22,6 +22,19 @@ const byState = (table: string, a: string) =>
   `select ${a}.state grp,count(*)::int n from ${table} ${a} join job j on j.id=${a}.job
  where ${JOB_RULE} AND ${IN_DEPARTMENT} AND ${PERIOD(a)} group by ${a}.state ${TAIL}`
 
+/** An approved expense is reached through its job, or, for an internal purchase, through the department. */
+const EXPENSE_REACH = `($1::boolean OR exists(select 1 from job j where j.id=e.job AND ${JOB_RULE})
+ OR ($2::boolean AND exists(select 1 from purchase pu where pu.id=e.purchase AND pu.job IS NULL
+   AND pu.department=(select department from staff where actor=$4))))`
+/** The reports that do not take a department keep the parameter, so every report binds the same ten. */
+const ANY_DEPARTMENT = '($7::uuid IS NULL OR true)'
+const ALL_BOUND = '($2::boolean IS NOT NULL AND $3::boolean IS NOT NULL AND $4::uuid IS NOT NULL)'
+const INCURRED = (a: string) =>
+  `${a}.incurred>=$5 AND ${a}.incurred<$6 AND ($8::timestamptz IS NULL OR ${a}.updated_at>$8)`
+/** What was settled against an expense: its share of every settlement that has not been reversed. */
+const SETTLED = `cross join lateral (select coalesce(sum(i.amount),0) settled from settlement_item i
+ join settlement st on st.id=i.settlement where i.expense=e.id AND st.state<>'reversed') s`
+
 const SQL: Record<string, { sql: string; code: string; unit: string; money?: boolean }> = {
   jobs_by_state: {
     code: 'jobs',
@@ -37,6 +50,32 @@ const SQL: Record<string, { sql: string; code: string; unit: string; money?: boo
     money: true,
     sql: `select i.state grp,count(*)::int n,coalesce(sum(i.total),0)::float8 amount from invoice i join job j on j.id=i.job
  where ${JOB_RULE} AND ${IN_DEPARTMENT} AND ${PERIOD('i')} group by i.state ${TAIL}`,
+  },
+  payables_outstanding: {
+    code: 'payable_outstanding',
+    unit: 'EGP_minor',
+    money: true,
+    sql: `select max(e.payee) grp,count(*)::int n,sum(e.amount-s.settled)::float8 amount from expense e ${SETTLED}
+ where e.state='approved' AND e.amount-s.settled>0 AND ${INCURRED('e')} AND ${ANY_DEPARTMENT} AND ${EXPENSE_REACH}
+ group by coalesce(e.provider::text,lower(e.payee)) ${TAIL}`,
+  },
+  job_costs: {
+    code: 'job_cost',
+    unit: 'EGP_minor',
+    money: true,
+    sql: `select j.ref grp,count(*)::int n,sum(e.amount)::float8 amount from expense e join job j on j.id=e.job
+ where e.state='approved' AND ${INCURRED('e')} AND ${JOB_RULE} AND ${IN_DEPARTMENT} group by j.ref ${TAIL}`,
+  },
+  advances_unallocated: {
+    code: 'advance_unallocated',
+    unit: 'EGP_minor',
+    money: true,
+    // Money already paid out that no expense has claimed. Only organization scope sees it: it belongs to no job.
+    sql: `select max(s.payee) grp,count(*)::int n,sum(s.amount-coalesce(m.matched,0))::float8 amount from settlement s
+ left join lateral (select sum(i.amount) matched from settlement_item i where i.settlement=s.id) m on true
+ where s.state='paid' AND s.amount-coalesce(m.matched,0)>0 AND s.created_at>=$5 AND s.created_at<$6
+ AND ($8::timestamptz IS NULL OR s.updated_at>$8) AND $1::boolean AND ${ANY_DEPARTMENT} AND ${ALL_BOUND}
+ group by coalesce(s.provider::text,lower(s.payee)) ${TAIL}`,
   },
   tasks_overdue: {
     code: 'overdue_tasks',

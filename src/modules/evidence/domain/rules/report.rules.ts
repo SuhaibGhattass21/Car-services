@@ -17,6 +17,16 @@ export const REPORTS: Record<string, { reads: string; about: string }> = {
     about: 'Invoices created in the period, by state, with totals',
   },
   dispatches_by_state: { reads: 'get_dispatches', about: 'Dispatches created in the period, by state' },
+  // Reconciliation of what jobs cost against what partners are owed and have been paid (BR-FIN-10).
+  payables_outstanding: {
+    reads: 'get_expenses',
+    about: 'Approved expenses not yet settled, by payee, with the amount still owed',
+  },
+  job_costs: { reads: 'get_expenses', about: 'Approved expenses charged to each job' },
+  advances_unallocated: {
+    reads: 'get_settlements',
+    about: 'Money paid to a partner in advance and not yet matched to its expenses, by payee',
+  },
   tasks_overdue: { reads: 'get_tasks', about: 'Open tasks past their recorded due time, by department' },
 }
 export const reportKnown = (key: string) => Object.hasOwn(REPORTS, key)

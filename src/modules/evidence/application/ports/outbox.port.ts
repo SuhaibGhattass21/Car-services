@@ -1,5 +1,11 @@
 import type { DeliveryReason, OutboxEvent } from '../../domain/rules/delivery.rules'
 
+export type OutboxBacklog = {
+  due: number
+  waiting: number
+  exhausted: number
+  oldest_due_seconds: number
+}
 /** The worker's view of the outbox. Every step is durable, so a crash loses and repeats nothing. */
 export interface OutboxPort {
   /**
@@ -12,6 +18,8 @@ export interface OutboxPort {
   retryLater(id: string, failed: number, reason: DeliveryReason): Promise<void>
   /** Gives the event up for a person to look at: it is no longer taken, and keeps its reason. */
   park(id: string, reason: DeliveryReason): Promise<void>
+  /** How much is waiting: due now, waiting for a retry, parked for a person, and how long the oldest due one has waited. */
+  backlog(): Promise<OutboxBacklog>
   /** Events that ran out of tries or were parked, for controlled replay. */
   exhausted(): Promise<
     { id: string; topic: string; aggregate: string; attempts: number; error: string | null }[]

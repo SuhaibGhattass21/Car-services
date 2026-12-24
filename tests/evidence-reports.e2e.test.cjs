@@ -20,6 +20,7 @@ test('reports: allow-listed aggregates within the caller reach', { timeout: 1800
     lookups = [],
     taskRole = randomUUID()
   let app
+  const extras = { expenses: [], settlements: [], assets: [] }
   const account = async (kind, grants = []) => {
     const p = randomUUID(),
       token = randomBytes(32).toString('base64url'),
@@ -90,7 +91,15 @@ test('reports: allow-listed aggregates within the caller reach', { timeout: 1800
       'tr' + tag,
     ])
     const grants = (scope, extra = []) =>
-      ['get_reports_report', 'get_jobs', 'get_invoices', 'get_tasks', ...extra].map((o) => [o, scope])
+      [
+        'get_reports_report',
+        'get_jobs',
+        'get_invoices',
+        'get_tasks',
+        'get_expenses',
+        'get_settlements',
+        ...extra,
+      ].map((o) => [o, scope])
     const mgr = await account('staff', grants('organization')),
       deptMgr = await account('staff', grants('department')),
       reportOnly = await account('staff', [['get_reports_report', 'organization']]),
@@ -150,6 +159,49 @@ test('reports: allow-listed aggregates within the caller reach', { timeout: 1800
     await invoice(J1, 'issued', 1000)
     await invoice(J2, 'issued', 500)
     await invoice(J3, 'draft', 200)
+    // Money: what jobs cost, what partners were paid for it, and an advance no expense has claimed
+    const cat = await lookup('expense_category'),
+      proof = randomUUID()
+    await q.query(
+      `insert into asset(id,owner,object_key,media_type,bytes,checksum,state) values($1,$2,$3,'application/pdf',10,'c','clean')`,
+      [proof, mgr.p, 'k-' + proof + tag],
+    )
+    extras.assets.push(proof)
+    const expense = async (job, payee, amount, state = 'approved', daysAgo = 2) => {
+      const id = randomUUID()
+      extras.expenses.push(id)
+      await q.query(
+        `insert into expense(id,job,payee,category,amount,incurred,state)
+ values($1,$2,$3,$4,$5,now()-($6::int*interval '1 day'),$7)`,
+        [id, job, payee, cat, amount, daysAgo, state],
+      )
+      return id
+    }
+    const settlement = async (payee, amount, state, items = []) => {
+      const id = randomUUID(),
+        done = state === 'paid' || state === 'reversed'
+      extras.settlements.push(id)
+      await q.query(
+        `insert into settlement(id,payee,amount,method,reference,state,paid_at,proof)
+ values($1,$2,$3,'transfer',$4,$5,$6,$7)`,
+        [id, payee, amount, 'R' + id.slice(0, 8), state, done ? new Date() : null, done ? proof : null],
+      )
+      for (const [e, a] of items)
+        await q.query('insert into settlement_item(id,settlement,expense,amount) values($1,$2,$3,$4)', [
+          randomUUID(),
+          id,
+          e,
+          a,
+        ])
+    }
+    const E1 = await expense(J1.id, 'Fast Workshop', 1000),
+      E2 = await expense(J1.id, 'Fast Workshop', 500)
+    await expense(J2.id, 'Corner Tow', 700)
+    await expense(J1.id, 'Fast Workshop', 300, 'draft') // not recognised yet
+    await expense(J1.id, 'Fast Workshop', 9999, 'approved', 60) // outside the period asked for below
+    await settlement('Fast Workshop', 400, 'paid', [[E1, 400]])
+    await settlement('Fast Workshop', 200, 'reversed', [[E2, 200]]) // a reversed payment settles nothing
+    await settlement('Fast Workshop', 1000, 'paid') // an advance: money out, matched to no expense
 
     const day = 86400000
     const period = `starts=${encodeURIComponent(new Date(Date.now() - 10 * day).toISOString())}&ends=${encodeURIComponent(new Date(Date.now() + day).toISOString())}`
@@ -211,6 +263,50 @@ test('reports: allow-listed aggregates within the caller reach', { timeout: 1800
       tag + 'b',
     ])
 
+    // Reconciliation: what is still owed to each partner, what each job cost, and advances nobody has claimed
+    const owed = await groups('payables_outstanding')
+    assert.deepEqual(owed['Fast Workshop'], {
+      code: 'payable_outstanding',
+      unit: 'EGP_minor',
+      group: 'Fast Workshop',
+      count: 2,
+      signed_amount: 1100,
+    }) // 600 + 500
+    assert.deepEqual(owed['Corner Tow'], {
+      code: 'payable_outstanding',
+      unit: 'EGP_minor',
+      group: 'Corner Tow',
+      count: 1,
+      signed_amount: 700,
+    })
+    assert.deepEqual(Object.keys(owed).sort(), ['Corner Tow', 'Fast Workshop'])
+    const refOf = async (j) => (await q.query('select ref from job where id=$1', [j.id])).rows[0].ref
+    const costs = await groups('job_costs')
+    assert.deepEqual(costs[await refOf(J1)], {
+      code: 'job_cost',
+      unit: 'EGP_minor',
+      group: await refOf(J1),
+      count: 2,
+      signed_amount: 1500,
+    })
+    assert.equal(costs[await refOf(J2)].signed_amount, 700)
+    assert.deepEqual((await groups('advances_unallocated'))['Fast Workshop'], {
+      code: 'advance_unallocated',
+      unit: 'EGP_minor',
+      group: 'Fast Workshop',
+      count: 1,
+      signed_amount: 1000,
+    })
+    // A department manager sees the jobs of their department, never an advance, which belongs to no job
+    assert.deepEqual(Object.keys(await groups('payables_outstanding', deptMgr)), ['Fast Workshop'])
+    assert.equal((await groups('payables_outstanding', deptMgr))['Fast Workshop'].signed_amount, 1100)
+    assert.deepEqual(Object.keys(await groups('job_costs', deptMgr)), [await refOf(J1)])
+    assert.deepEqual((await (await get('advances_unallocated', deptMgr)).json()).items, [])
+    // Seeing reports is not seeing expenses: the read grant of what is summarised is still required
+    for (const key of ['payables_outstanding', 'job_costs'])
+      assert.equal((await get(key, reportOnly)).status, 403)
+    assert.equal((await get('advances_unallocated', reportOnly)).status, 403)
+
     // Paging by row, a cursor stays on its report and period, and updated_after narrows the rows
     const p1 = await (await get('jobs_by_state', mgr, period + '&limit=1')).json()
     assert.deepEqual(
@@ -243,6 +339,10 @@ test('reports: allow-listed aggregates within the caller reach', { timeout: 1800
     )
   } finally {
     const run = (sql, p) => q.query(sql, p).catch(() => {})
+    await run('delete from settlement_item where settlement=any($1)', [extras.settlements])
+    await run('delete from settlement where id=any($1)', [extras.settlements])
+    await run('delete from expense where id=any($1)', [extras.expenses])
+    await run('delete from asset where id=any($1)', [extras.assets])
     await run('delete from invoice where job=any($1)', [jobs])
     await run('delete from task where department=any($1)', [[dept, deptB]])
     if (app) await app.close().catch(() => {})

@@ -204,6 +204,13 @@ test('notification worker: deliver announced milestones once, safely', { timeout
 
     // In-app first: with no push provider, a published milestone still reaches the customer, once
     const m1 = watch(await publish(J, 'dispatched'))
+    // The backlog shows what is waiting, and nothing else
+    assert.deepEqual(await worker(new UnavailablePush()).backlog(), {
+      due: 1,
+      waiting: 0,
+      exhausted: 0,
+      oldest_due_seconds: 0,
+    })
     assert.equal((await event(m1)).attempts, 0)
     assert.deepEqual(await worker(new UnavailablePush()).runOnce(), {
       delivered: 1,
@@ -274,6 +281,12 @@ test('notification worker: deliver announced milestones once, safely', { timeout
     const m3 = watch(await publish(J, 'in_repair'))
     push.down = true
     assert.deepEqual(await worker(push).runOnce(), { delivered: 0, retried: 1, parked: 0 })
+    assert.deepEqual(await worker(push).backlog(), {
+      due: 0,
+      waiting: 1,
+      exhausted: 0,
+      oldest_due_seconds: 0,
+    })
     let e3 = await event(m3)
     assert.deepEqual([e3.attempts, e3.error, e3.delivered], [1, 'push_unavailable', null])
     assert.ok(Date.parse(e3.available) - Date.now() > (backoffSeconds(1) - 5) * 1000)
@@ -342,6 +355,7 @@ test('notification worker: deliver announced milestones once, safely', { timeout
     )
     await due(m5)
     assert.deepEqual(await worker(push).runOnce(), { delivered: 0, retried: 0, parked: 0 }) // never taken again by itself
+    assert.equal((await worker(push).backlog()).exhausted, 1)
     assert.deepEqual(
       (await worker(push).exhausted()).map((x) => [x.id, x.aggregate, x.error]),
       [[e5.id, m5, 'push_unavailable']],

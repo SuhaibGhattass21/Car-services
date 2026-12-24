@@ -61,6 +61,19 @@ export class OutboxRepository implements OutboxPort {
       )
     })
   }
+  async backlog() {
+    const r = (
+      await this.db.query(
+        `select count(*) filter (where attempts<$1 AND available<=now())::int due,
+ count(*) filter (where attempts<$1 AND available>now())::int waiting,
+ count(*) filter (where attempts>=$1)::int exhausted,
+ coalesce(extract(epoch from now()-min(available) filter (where attempts<$1 AND available<=now())),0)::int oldest_due_seconds
+ from outbox where delivered IS NULL AND ($2::uuid[] IS NULL OR aggregate=any($2::uuid[]))`,
+        [MAX_ATTEMPTS, this.only ?? null],
+      )
+    )[0]
+    return r as { due: number; waiting: number; exhausted: number; oldest_due_seconds: number }
+  }
   exhausted() {
     return this.db.query(
       `select id,topic,aggregate,attempts,error from outbox

@@ -117,6 +117,10 @@ export class NotificationWorkerService {
     }
     return run
   }
+  /** What is waiting: a rising count of due events, or an old oldest one, means the worker is not keeping up. */
+  backlog() {
+    return this.outbox.backlog()
+  }
   /** Events a person must look at: they ran out of tries or were given up. */
   exhausted() {
     return this.outbox.exhausted()
