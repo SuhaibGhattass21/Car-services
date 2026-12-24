@@ -21,7 +21,7 @@ npm run verify
 
 Setup creates a private .env once. Bootstrap creates the two database roles. The verify command validates code, builds, applies migrations and grants, and runs unit, integration and end-to-end tests. It must only target the local test environment. Repeat bootstrap only when setting up a fresh cluster or repairing documented privileges. If .env already exists, preserve it. Changing passwords in .env cannot rotate existing database roles.
 
-Start the API with `npm start` and the worker in a second terminal with `npm run worker`. Browse http://127.0.0.1:3002/api/v1/health/ready and http://127.0.0.1:3002/api/v1/catalog/lookups?family=make. Expect ready=true and initially an empty items list. Worker readiness is http://127.0.0.1:3001/ready. Stop both with Ctrl+C. To try the runtime image instead, use `docker compose --profile app up -d --build` after the database steps. Stop containers with `docker compose --profile app down`. Preserve the database volume.
+Start the API with `npm start` and the worker in a second terminal with `npm run worker`. Browse http://127.0.0.1:3003/api/v1/health/ready and http://127.0.0.1:3003/api/v1/catalog/lookups?family=make. Expect ready=true and initially an empty items list. Worker readiness is http://127.0.0.1:3001/ready. Stop both with Ctrl+C. To try the runtime image instead, use `docker compose --profile app up -d --build` after the database steps. Stop containers with `docker compose --profile app down`. Preserve the database volume.
 
 ## Where to begin
 

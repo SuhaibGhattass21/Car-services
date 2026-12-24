@@ -24,7 +24,7 @@ export async function createApp(options: RuntimeOptions = {}) {
 }
 if (require.main === module)
   createApp()
-    .then((app) => app.listen(Number(process.env.PORT || 3002), '0.0.0.0'))
+    .then((app) => app.listen(Number(process.env.PORT || 3003), '0.0.0.0'))
     .catch(() => {
       console.error('API startup failed. Check configuration, database and Redis.')
       process.exit(1)
