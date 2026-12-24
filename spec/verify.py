@@ -18,6 +18,10 @@ actual={}
 for table,body in re.findall(r'CREATE TABLE "(\w+)" \(\n(.*?)\n\);',ddl,re.S):
  for col in body.splitlines():
   if col.startswith('  "'):actual[table,col.split('"')[1]]=col
+# Columns added by later migrations belong to the schema the contract describes.
+for m in sorted((root.parent/'src'/'database'/'migrations').glob('0*.sql'))[1:]:
+ for table,col,rest in re.findall(r'ALTER TABLE "?(\w+)"? ADD COLUMN "?(\w+)"? ([^;]+);',m.read_text(encoding='utf8')):
+  actual[table,col]='  "'+col+'" '+rest
 assert fields.keys()==actual.keys() and entities=={t for t,c in fields}
 for key,f in fields.items():
  assert f['sql_type'] in actual[key]
