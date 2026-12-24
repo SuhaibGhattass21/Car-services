@@ -1,16 +1,16 @@
 {
-  "task": "10.09",
+  "task": "10.10",
   "status": "tested",
-  "done": "settlements list/create/read/approve/pay/reverse in finance module; paid reversal needs an approved exception_record for the settlement; e2e + check pass",
-  "next": "10.10",
+  "done": "devices list/register/unregister; token sealed with HKDF subkey of MFA_KEY; one live destination per session and per token; e2e + check pass",
+  "next": "10.11",
   "files": [
-    "src/modules/finance/application/services/settlement.service.ts",
-    "src/modules/finance/infrastructure/persistence/settlement.repository.ts",
-    "src/modules/finance/presentation/controllers/settlements.controller.ts",
-    "tests/finance-settlements.e2e.test.cjs"
+    "src/modules/evidence/application/services/device.service.ts",
+    "src/modules/evidence/infrastructure/persistence/device.repository.ts",
+    "src/modules/evidence/presentation/controllers/devices.controller.ts",
+    "tests/evidence-devices.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-24T00:36:48.280Z",
-  "base": "992be24"
+  "at": "2026-12-24T00:43:13.429Z",
+  "base": "81074dc"
 }

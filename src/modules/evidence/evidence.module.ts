@@ -5,18 +5,21 @@ import { CAPABILITIES, type Capabilities } from '../identity/application/ports/c
 import { STORAGE, type ObjectStorage } from './application/ports/storage.port'
 import { AttachmentService } from './application/services/attachment.service'
 import { AuditEventService } from './application/services/audit-event.service'
+import { DeviceService } from './application/services/device.service'
 import { ExportService } from './application/services/export.service'
 import { FileService } from './application/services/file.service'
 import { RecordVersionService } from './application/services/record-version.service'
 import { SyncService } from './application/services/sync.service'
 import { AttachmentRepository } from './infrastructure/persistence/attachment.repository'
 import { AuditEventRepository } from './infrastructure/persistence/audit-event.repository'
+import { DeviceRepository } from './infrastructure/persistence/device.repository'
 import { ExportRepository } from './infrastructure/persistence/export.repository'
 import { FileRepository } from './infrastructure/persistence/file.repository'
 import { RecordVersionRepository } from './infrastructure/persistence/record-version.repository'
 import { SyncRepository } from './infrastructure/persistence/sync.repository'
 import { AttachmentsController } from './presentation/controllers/attachments.controller'
 import { AuditEventsController } from './presentation/controllers/audit-events.controller'
+import { DevicesController } from './presentation/controllers/devices.controller'
 import { ExportsController } from './presentation/controllers/exports.controller'
 import { FilesController } from './presentation/controllers/files.controller'
 import { RecordVersionsController } from './presentation/controllers/record-versions.controller'
@@ -27,6 +30,7 @@ import { SyncController } from './presentation/controllers/sync.controller'
   controllers: [
     AttachmentsController,
     AuditEventsController,
+    DevicesController,
     ExportsController,
     FilesController,
     RecordVersionsController,
@@ -44,6 +48,11 @@ import { SyncController } from './presentation/controllers/sync.controller'
       inject: [Connections, AUTHORIZER],
       useFactory: (c: Connections, a: Authorizer) =>
         new AuditEventService(new AuditEventRepository(c.db), a),
+    },
+    {
+      provide: DeviceService,
+      inject: [Connections],
+      useFactory: (c: Connections) => new DeviceService(new DeviceRepository(c.db)),
     },
     {
       provide: ExportService,

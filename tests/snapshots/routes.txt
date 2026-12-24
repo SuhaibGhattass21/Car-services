@@ -46,6 +46,7 @@ GET /api/v1/deliveries
 GET /api/v1/deliveries/:id
 GET /api/v1/departments
 GET /api/v1/departments/:id
+GET /api/v1/devices
 GET /api/v1/diagnoses
 GET /api/v1/diagnoses/:id
 GET /api/v1/diagnoses/:id/cost
@@ -276,6 +277,8 @@ POST /api/v1/delegations
 POST /api/v1/deliveries
 POST /api/v1/deliveries/:id/outcome
 POST /api/v1/departments
+POST /api/v1/devices/:id/unregister
+POST /api/v1/devices/register
 POST /api/v1/diagnoses
 POST /api/v1/diagnoses/:id/decide
 POST /api/v1/diagnoses/:id/revise

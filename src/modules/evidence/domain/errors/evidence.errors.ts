@@ -77,3 +77,13 @@ export class ExportNotFound extends DomainError {
     super('not_found', 'NOT_FOUND', 'Export not found')
   }
 }
+
+export const DEVICE_REFUSALS: Record<string, [ErrorKind, string, string]> = {
+  conflict: [
+    'conflict',
+    'IDEMPOTENCY_CONFLICT',
+    'This request key was already used with different content',
+  ],
+  not_found: ['not_found', 'NOT_FOUND', 'Device not found'],
+  revoked: ['conflict', 'ALREADY_REVOKED', 'This device is already unregistered'],
+}
