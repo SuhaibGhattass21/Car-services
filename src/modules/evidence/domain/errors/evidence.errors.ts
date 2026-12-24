@@ -116,3 +116,9 @@ export const NOTIFICATION_REFUSALS: Record<string, [ErrorKind, string, string]> 
   ],
   not_found: ['not_found', 'NOT_FOUND', 'Notification not found'],
 }
+
+export class ReportNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Report not found')
+  }
+}

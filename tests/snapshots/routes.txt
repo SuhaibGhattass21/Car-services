@@ -171,6 +171,7 @@ GET /api/v1/release-exceptions/:id
 GET /api/v1/release-exceptions/:id/summary
 GET /api/v1/repair-logs
 GET /api/v1/repair-logs/:id
+GET /api/v1/reports/:report
 GET /api/v1/request-items
 GET /api/v1/request-items/:id
 GET /api/v1/requests

@@ -1,16 +1,16 @@
 {
-  "task": "10.14",
+  "task": "10.15",
   "status": "tested",
-  "done": "POST /notifications/:id/read marks own delivered in_app message read once; e2e + check pass",
-  "next": "10.15",
+  "done": "GET /reports/:report: 5 allow-listed aggregate reports (jobs, work orders, invoices, dispatches by state; overdue tasks by department), reach-filtered, row paging; e2e + check pass",
+  "next": "10.99",
   "files": [
-    "src/modules/evidence/application/services/notification.service.ts",
-    "src/modules/evidence/infrastructure/persistence/notification.repository.ts",
-    "src/modules/evidence/presentation/controllers/notifications.controller.ts",
-    "tests/evidence-notifications.e2e.test.cjs"
+    "src/modules/evidence/application/services/report.service.ts",
+    "src/modules/evidence/infrastructure/persistence/report.repository.ts",
+    "src/modules/evidence/presentation/controllers/reports.controller.ts",
+    "tests/evidence-reports.e2e.test.cjs"
   ],
   "tokens": null,
   "errors": [],
-  "at": "2026-12-24T01:16:07.534Z",
-  "base": "d41df1d"
+  "at": "2026-12-24T01:19:35.690Z",
+  "base": "2a18450"
 }
