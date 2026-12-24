@@ -1,5 +1,6 @@
 import 'reflect-metadata'
 import { NestFactory } from '@nestjs/core'
+import type { NestExpressApplication } from '@nestjs/platform-express'
 import helmet from 'helmet'
 import { Connections } from './platform/connections'
 import { AppModule } from './app.module'
@@ -7,18 +8,32 @@ import { applyRuntimeOptions, type RuntimeOptions } from './runtime.module'
 import { sessionMiddleware } from './modules/identity/presentation/middleware/session.middleware'
 import { SessionRepository } from './modules/identity/infrastructure/persistence/session.repository'
 import { DomainErrorFilter } from './shared/error.filter'
+import { UnhandledErrorFilter } from './shared/unhandled-error.filter'
+import { rateLimit, rateLimitOf, trustProxyOf } from './platform/hardening'
+
+/** Largest JSON body the API reads. Files never pass through it: they go to storage by signed link. */
+const BODY_LIMIT = '256kb'
 
 export async function createApp(options: RuntimeOptions = {}) {
   applyRuntimeOptions(options)
-  const app = await NestFactory.create(AppModule, { abortOnError: false, logger: false })
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    abortOnError: false,
+    logger: false,
+    bodyParser: false,
+  })
+  // Believe a forwarded client address only from the proxies we are told stand in front of us.
+  app.set('trust proxy', trustProxyOf())
   app.use(helmet())
+  app.useBodyParser('json', { limit: BODY_LIMIT })
+  const limit = rateLimitOf()
+  if (limit.perMinute || limit.authPerMinute) app.use(rateLimit(app.get(Connections).redis, limit))
   const origins = (process.env.ALLOWED_ORIGINS ?? '')
     .split(',')
     .map((o) => o.trim())
     .filter(Boolean)
   app.use(sessionMiddleware(new SessionRepository(app.get(Connections).db), origins))
   app.setGlobalPrefix('api/v1')
-  app.useGlobalFilters(new DomainErrorFilter())
+  app.useGlobalFilters(new UnhandledErrorFilter(app.getHttpAdapter()), new DomainErrorFilter())
   app.enableShutdownHooks()
   return app
 }
