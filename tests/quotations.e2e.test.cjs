@@ -607,7 +607,7 @@ test(
         chs.push(id)
         await q.query(
           `insert into challenge(id,actor,phone,purpose,target,revision,digest,code_hash,expires_at,attempts)
- values($1,$2,$3,'quote',$4,$5,$6,$7,now()+interval '10 minutes',$8)`,
+ values($1,$2,$3,$9,$4,$5,$6,$7,now()+interval '10 minutes',$8)`,
           [
             id,
             o.actor ?? cust.p,
@@ -617,6 +617,7 @@ test(
             o.digest ?? digest,
             codeDigest(id, o.code ?? code),
             o.attempts ?? 0,
+            o.purpose ?? 'quote',
           ],
         )
         return id
@@ -655,6 +656,8 @@ test(
         await challenge(qp, { revision: 2 }),
         await challenge(qp, { digest: 'd'.repeat(64) }),
         await challenge(qp, { attempts: 5 }),
+        // Accepting a tow and its fee is not approving the repair (BA-19): a code issued for dispatch is no code for a quote
+        await challenge(qp, { purpose: 'dispatch' }),
         randomUUID(),
       ])
         await refuse2(await acc(qp, body(wrong)), 401, 'INVALID_CODE')

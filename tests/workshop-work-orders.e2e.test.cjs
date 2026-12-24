@@ -749,6 +749,52 @@ test('work orders: assign, feedback, specification and transitions', { timeout: 
     const wJ = await work(jClosed, 'authorized')
     await q.query('update work_order set workshop=$2 where id=$1', [wJ, W1])
     await refuse2(await tr(wJ, { event: 'start' }, tech, 1), 409, 'JOB_NOT_OPEN')
+    // BA-20: restricted feedback never appears in a customer or general response, only in the designated report
+    const MARK = 'BA20-' + tag + '-restricted'
+    const wM = await work(jA, 'in_progress')
+    await q.query('update work_order set workshop=$2 where id=$1', [wM, W1])
+    await q.query('update job set owner=$1 where id=$2', [owner.id, jA.id])
+    await q.query('update request set owner=$1 where id=$2', [owner.id, jA.req])
+    const fm = await fb(wM, {
+      workshop: W1,
+      findings: MARK + ' findings',
+      recommendations: MARK + ' advice',
+    })
+    assert.equal(fm.status, 200)
+    feeds.push((await g(fm)).id)
+    const api = (await app.getUrl()) + '/api/v1'
+    const surface = async (path, u) => {
+      const r = await fetch(api + path, { headers: { authorization: 'Bearer ' + u.token } })
+      return [r.status, await r.text()]
+    }
+    let reached = 0
+    for (const path of [
+      '/me/jobs',
+      '/me/requests',
+      '/me/notifications',
+      `/jobs/${jA.id}/timeline`,
+      `/jobs/${jA.id}/documents`,
+      `/jobs/${jA.id}/service-report`,
+      `/jobs/${jA.id}/warranties`,
+      `/jobs/${jA.id}/callback-window`,
+    ]) {
+      const [status, text] = await surface(path, owner)
+      if (status === 200) reached++
+      assert.ok(!text.includes(MARK), 'the owner is shown the marker at ' + path)
+    }
+    assert.ok(reached >= 4, 'the sweep must reach real customer answers, reached ' + reached)
+    // Staff who may read work orders see the order, not its private feedback
+    const viewer = await account('staff', [
+      ['get_work_orders', 'organization'],
+      ['get_work_orders_id', 'organization'],
+    ])
+    for (const path of [`/${wM}`, `?job=${jA.id}`]) {
+      const r = await get(path, viewer)
+      assert.equal(r.status, 200, path)
+      assert.ok(!(await r.text()).includes(MARK), 'the work order answer shows the marker at ' + path)
+    }
+    // Only the designated report carries it
+    assert.ok(JSON.stringify(await g(await fl(wM))).includes(MARK))
   } finally {
     if (app) await app.close()
     const run = (sql, p) => q.query(sql, p).catch(() => {})
