@@ -1,0 +1,29 @@
+{
+  "commit": "19998c3",
+  "date": "2026-12-24",
+  "environment": "Windows 11, Node 24.11, PostgreSQL 16 and Redis 7 in Docker, test files run two at a time",
+  "steps": [
+    {
+      "name": "Guard, lint, typecheck, build, unit tests",
+      "result": "passed: 40 of 40 unit tests"
+    },
+    {
+      "name": "Database migrate and grants",
+      "result": "ran without error"
+    },
+    {
+      "name": "Integration tests",
+      "result": "passed: 8 of 8"
+    },
+    {
+      "name": "End-to-end tests",
+      "result": "not completed on this commit: the run was stopped for lack of memory. The last complete run is below; CI runs the whole suite on each push"
+    }
+  ],
+  "e2e": {
+    "commit": "2f91b80",
+    "tests": 182,
+    "pass": 182,
+    "fail": 0
+  }
+}

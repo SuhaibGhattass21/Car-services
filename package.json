@@ -17,6 +17,7 @@
     "seed-admin": "node --env-file-if-exists=.env dist/database/cli.js seed-admin",
     "outbox-exhausted": "node --env-file-if-exists=.env dist/database/cli.js outbox-exhausted",
     "replay-outbox": "node --env-file-if-exists=.env dist/database/cli.js replay-outbox",
+    "gate-evidence": "node scripts/gate-evidence.mjs",
     "grants": "node --env-file-if-exists=.env dist/database/cli.js grants",
     "test": "node --test tests/unit.test.cjs tests/agent.test.cjs tests/identity.unit.test.cjs tests/structure.unit.test.cjs tests/shared.unit.test.cjs tests/composition.unit.test.cjs tests/pricing.unit.test.cjs tests/export-writers.unit.test.cjs tests/platform-security.unit.test.cjs",
     "integration": "node --env-file-if-exists=.env --test tests/integration.test.cjs tests/entities.integration.test.cjs",
