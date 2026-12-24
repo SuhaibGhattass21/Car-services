@@ -11,7 +11,7 @@ const T = (c: string) => `to_char(${c} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:
 const COLS = `c.id,c.version,c.support,c.coverage,c.issue,c.reviewer,c.eligibility,c.decision,c.corrective_job,c.resolution,
  ${T('c.created_at')} created_at,${T('c.updated_at')} updated_at`
 /** $1 all, $2 department, $3 assigned, $4 caller. A claim is reached through its support case. */
-const CASE_RULE = `($1::boolean OR s.owner=(select id from staff where actor=$4)
+export const CASE_RULE = `($1::boolean OR s.owner=(select id from staff where actor=$4)
  OR ($2::boolean AND s.owner in (select id from staff where department=(select department from staff where actor=$4)))
  OR exists(select 1 from job j where j.id=s.job AND ${JOB_RULE}))`
 const REACH = `exists(select 1 from support_case s where s.id=c.support AND ${CASE_RULE})`

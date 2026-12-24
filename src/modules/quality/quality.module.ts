@@ -7,6 +7,9 @@ import { CallbackWindowController } from './presentation/controllers/callback-wi
 import { JobWarrantyService } from './application/services/job-warranty.service'
 import { JobWarrantyRepository } from './infrastructure/persistence/job-warranty.repository'
 import { JobWarrantiesController } from './presentation/controllers/job-warranties.controller'
+import { SupportCaseService } from './application/services/support-case.service'
+import { SupportCaseRepository } from './infrastructure/persistence/support-case.repository'
+import { SupportCasesController } from './presentation/controllers/support-cases.controller'
 import { ClaimService } from './application/services/claim.service'
 import { ClaimRepository } from './infrastructure/persistence/claim.repository'
 import { ClaimsController } from './presentation/controllers/claims.controller'
@@ -41,6 +44,7 @@ import { QcController, ReleaseCheckController } from './presentation/controllers
     ReleaseCheckController,
     CallbackWindowController,
     ClaimsController,
+    SupportCasesController,
     JobWarrantiesController,
     DeliveriesController,
     JobReleaseController,
@@ -50,6 +54,12 @@ import { QcController, ReleaseCheckController } from './presentation/controllers
     ReleaseExceptionsController,
   ],
   providers: [
+    {
+      provide: SupportCaseService,
+      inject: [Connections, AUTHORIZER],
+      useFactory: (c: Connections, a: Authorizer) =>
+        new SupportCaseService(new SupportCaseRepository(c.db), a),
+    },
     {
       provide: JobWarrantyService,
       inject: [Connections],

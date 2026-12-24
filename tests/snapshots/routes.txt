@@ -195,6 +195,9 @@ GET /api/v1/submissions
 GET /api/v1/submissions/:id
 GET /api/v1/supplier-offers
 GET /api/v1/supplier-offers/:id
+GET /api/v1/support-cases
+GET /api/v1/support-cases/:id
+GET /api/v1/support-cases/:id/customer-view
 GET /api/v1/tasks
 GET /api/v1/tasks/:id
 GET /api/v1/team-members
@@ -385,6 +388,10 @@ POST /api/v1/staff
 POST /api/v1/staff-roles
 POST /api/v1/staff/:id/suspend
 POST /api/v1/supplier-offers
+POST /api/v1/support-cases
+POST /api/v1/support-cases/:id/assess
+POST /api/v1/support-cases/:id/close
+POST /api/v1/support-cases/:id/resolve
 POST /api/v1/sync/field
 POST /api/v1/tasks/:id/cancel
 POST /api/v1/tasks/:id/claim

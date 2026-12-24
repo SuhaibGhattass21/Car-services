@@ -216,3 +216,69 @@ export class JobNotFound extends DomainError {
     super('not_found', 'NOT_FOUND', 'Job not found')
   }
 }
+
+export class SupportCaseNotFound extends DomainError {
+  constructor() {
+    super('not_found', 'NOT_FOUND', 'Support case not found')
+  }
+}
+const KEY_: [ErrorKind, string, string] = [
+  'conflict',
+  'IDEMPOTENCY_CONFLICT',
+  'This request key was already used with different content',
+]
+export const CREATE_CASE_REFUSALS: Table = {
+  conflict: KEY_,
+  not_found: ['not_found', 'NOT_FOUND', 'Job, vehicle, customer or handover not found'],
+  no_subject: ['invalid', 'NO_SUBJECT', 'Name the customer, job, vehicle or handover the case is about'],
+  mismatch: [
+    'invalid',
+    'SUBJECT_MISMATCH',
+    'The job, vehicle, customer and handover do not belong together',
+  ],
+  pending: ['conflict', 'DELETION_PENDING', 'A deletion request is already open for this customer'],
+  bad_asset: ['invalid', 'INVALID_ASSET', 'Evidence must be clean files uploaded by you'],
+  not_customer: ['forbidden', 'ROLE_DENIED', 'Only the customer can open a case for themselves'],
+}
+export const ASSESS_CASE_REFUSALS: Table = {
+  conflict: KEY_,
+  not_found: ['not_found', 'NOT_FOUND', 'Support case or job not found'],
+  stale: ['stale', 'STALE_VERSION', 'The case changed since you read it'],
+  not_staff: ['forbidden', 'ROLE_DENIED', 'Only a staff member can assess a case'],
+  not_open: ['conflict', 'NOT_OPEN', 'Only an open case can be assessed'],
+  mismatch: [
+    'invalid',
+    'SUBJECT_MISMATCH',
+    'The original job must be a job of the same vehicle as the case',
+  ],
+}
+export const RESOLVE_CASE_REFUSALS: Table = {
+  conflict: KEY_,
+  not_found: ['not_found', 'NOT_FOUND', 'Support case not found'],
+  stale: ['stale', 'STALE_VERSION', 'The case changed since you read it'],
+  not_review: ['conflict', 'NOT_IN_REVIEW', 'Only a case under review can be resolved'],
+  open_work: ['conflict', 'OPEN_WORK', 'The customer still has open requests, jobs or disputes'],
+  open_balance: ['conflict', 'OPEN_BALANCE', 'The customer still has an unsettled balance'],
+  ownership_unverified: [
+    'conflict',
+    'OWNERSHIP_UNVERIFIED',
+    'No verified ownership record exists for this customer and vehicle',
+  ],
+  no_job: ['conflict', 'NO_JOB', 'A dispute must name the job whose balance is disputed'],
+  open_adjustment: [
+    'conflict',
+    'OPEN_ADJUSTMENT',
+    'An adjustment on this job is still waiting for approval or payout',
+  ],
+}
+export const CLOSE_CASE_REFUSALS: Table = {
+  conflict: KEY_,
+  not_found: ['not_found', 'NOT_FOUND', 'Support case not found'],
+  stale: ['stale', 'STALE_VERSION', 'The case changed since you read it'],
+  not_resolved: ['conflict', 'NOT_RESOLVED', 'Only a resolved case can be closed'],
+  no_communication: [
+    'conflict',
+    'NO_COMMUNICATION',
+    'Record the outbound contact with the customer before closing',
+  ],
+}
